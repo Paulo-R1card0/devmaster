@@ -24,3 +24,27 @@
     border-block: $border-width solid $color-border-soft;
   }
 }
+
+// Trilha de navegação (Início / Cursos / ...), usada nas páginas internas.
+.breadcrumb {
+  margin-bottom: $space-8;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-left: $space-2;
+    color: $color-text-subtle;
+  }
+
+  a:hover,
+  [aria-current] {
+    color: $color-text;
+  }
+}

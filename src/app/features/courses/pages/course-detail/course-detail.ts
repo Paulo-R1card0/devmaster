@@ -2,17 +2,34 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
+import { METHODOLOGY } from '../../../../core/data/methodology.data';
 import { Course } from '../../../../core/models/course.model';
 import { CourseService } from '../../../../core/services/course.service';
 import { Icon } from '../../../../shared/components/icon/icon';
+import { IconName } from '../../../../shared/components/icon/icons';
 import { CourseCard } from '../../components/course-card/course-card';
+import { ModuleList } from '../../components/module-list/module-list';
 import { countLessons } from '../../utils/course-filters';
 
 type CoursesState = { status: 'loading' | 'ready' | 'error'; courses: readonly Course[] };
 
+/** Seções da página, usadas no índice "Nesta página". */
+const SECTIONS = [
+  { id: 'sobre', label: 'Sobre o curso' },
+  { id: 'objetivos', label: 'Objetivos de aprendizagem' },
+  { id: 'pre-requisitos', label: 'Pré-requisitos' },
+  { id: 'publico-alvo', label: 'Público-alvo' },
+  { id: 'metodologia', label: 'Metodologia' },
+  { id: 'conteudo-programatico', label: 'Conteúdo programático' },
+  { id: 'projetos', label: 'Projetos práticos' },
+] as const;
+
+/** Ícone de cada etapa da metodologia, na mesma ordem dos dados. */
+const METHODOLOGY_ICONS: readonly IconName[] = ['book', 'code', 'terminal', 'target', 'layers'];
+
 @Component({
   selector: 'app-course-detail',
-  imports: [RouterLink, Icon, CourseCard],
+  imports: [RouterLink, Icon, CourseCard, ModuleList],
   templateUrl: './course-detail.html',
   styleUrl: './course-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,6 +37,12 @@ type CoursesState = { status: 'loading' | 'ready' | 'error'; courses: readonly C
 export class CourseDetail {
   /** Recebido do parâmetro de rota `:slug`. */
   readonly slug = input.required<string>();
+
+  protected readonly sections = SECTIONS;
+  protected readonly methodology = METHODOLOGY.map((step, i) => ({
+    ...step,
+    icon: METHODOLOGY_ICONS[i],
+  }));
 
   protected readonly state = toSignal(
     inject(CourseService)
@@ -31,9 +54,11 @@ export class CourseDetail {
     { initialValue: { status: 'loading', courses: [] } as CoursesState },
   );
 
-  protected readonly course = computed(() =>
-    this.state().courses.find((c) => c.slug === this.slug()),
+  private readonly coursesBySlug = computed(
+    () => new Map(this.state().courses.map((c) => [c.slug, c])),
   );
+
+  protected readonly course = computed(() => this.coursesBySlug().get(this.slug()));
 
   /** Outros cursos da mesma tecnologia, em ordem de nível. */
   private readonly sameTechnology = computed(() => {
@@ -44,9 +69,6 @@ export class CourseDetail {
       .sort((a, b) => a.level.rank - b.level.rank);
   });
 
-  protected readonly previous = computed(() =>
-    this.sameTechnology().find((c) => c.level.rank === (this.course()?.level.rank ?? 0) - 1),
-  );
   protected readonly next = computed(() =>
     this.sameTechnology().find((c) => c.level.rank === (this.course()?.level.rank ?? 0) + 1),
   );
@@ -57,4 +79,16 @@ export class CourseDetail {
     const course = this.course();
     return course ? countLessons(course) : null;
   });
+
+  protected readonly contentSummary = computed(() => {
+    const course = this.course();
+    if (!course) return '';
+    const lessons = this.lessonCount();
+    const modules = `${course.modules.length} módulos`;
+    return `${lessons ? `${modules} e ${lessons} aulas` : modules}, na ordem recomendada de estudo.`;
+  });
+
+  protected courseTitle(slug: string): string | undefined {
+    return this.coursesBySlug().get(slug)?.title;
+  }
 }

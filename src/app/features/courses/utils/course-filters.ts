@@ -90,13 +90,10 @@ export function getAvailableTechnologies(courses: readonly Course[]): Technology
   return [...unique.values()];
 }
 
-/** Total de aulas, somente se todos os módulos tiverem a quantidade cadastrada. */
+/** Total de aulas, somente se todos os módulos tiverem aulas cadastradas. */
 export function countLessons(course: Course): number | null {
-  if (
-    course.modules.length === 0 ||
-    course.modules.some((module) => module.lessons === undefined)
-  ) {
+  if (course.modules.length === 0 || course.modules.some((module) => module.lessons.length === 0)) {
     return null;
   }
-  return course.modules.reduce((total, module) => total + (module.lessons ?? 0), 0);
+  return course.modules.reduce((total, module) => total + module.lessons.length, 0);
 }

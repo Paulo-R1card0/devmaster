@@ -20,7 +20,7 @@
   color: $color-text;
 }
 
-// Cabeçalho
+// A. Cabeçalho
 .detail-hero {
   --tech-color: #{$color-accent-light};
   --tech-bg: #{$color-primary-soft};
@@ -44,37 +44,6 @@
   }
 }
 
-.breadcrumb {
-  margin-bottom: $space-8;
-
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-2;
-    font-size: $font-size-sm;
-    color: $color-text-muted;
-  }
-
-  li:not(:last-child)::after {
-    content: '/';
-    margin-left: $space-2;
-    color: $color-text-subtle;
-  }
-
-  a {
-    border-radius: 2px;
-    transition: color $transition-fast;
-
-    &:hover {
-      color: $color-text;
-    }
-  }
-
-  [aria-current] {
-    color: $color-text;
-  }
-}
-
 .detail-hero__heading {
   display: flex;
   align-items: center;
@@ -93,7 +62,6 @@
   color: var(--tech-color);
   font-family: $font-mono;
   font-size: $font-size-lg;
-  font-weight: $font-weight-medium;
 }
 
 .detail-hero__category {
@@ -137,6 +105,21 @@
   }
 }
 
+.detail-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-8;
+
+  .btn {
+    flex: 1 1 auto;
+
+    @include bp-up(sm) {
+      flex: 0 0 auto;
+    }
+  }
+}
+
 // Corpo
 .detail-body {
   display: grid;
@@ -144,7 +127,7 @@
   padding-block: $space-12;
 
   @include bp-up(lg) {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     align-items: start;
     gap: $space-12;
     padding-block: $space-16;
@@ -158,23 +141,37 @@
 }
 
 .detail-section__title {
-  margin-bottom: $space-5;
+  margin-bottom: $space-4;
   font-size: $font-size-xl;
 }
 
-.outcomes {
+.detail-section__lead {
+  margin-bottom: $space-5;
+  color: $color-text-muted;
+}
+
+.detail-prose {
+  display: grid;
+  gap: $space-4;
+  max-width: 720px;
+  color: $color-text-muted;
+}
+
+.check-list {
   display: grid;
   gap: $space-3;
 
-  @include bp-up(md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  &--columns {
+    @include bp-up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: $space-8;
+    }
   }
 
   li {
     display: flex;
     gap: $space-3;
     font-size: $font-size-sm;
-    color: $color-text-muted;
   }
 
   app-icon {
@@ -183,35 +180,160 @@
   }
 }
 
-.modules {
+.detail-pair {
+  display: grid;
+  gap: $space-5;
+
+  @include bp-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.info-card {
+  @include card-surface;
+  padding: $space-6;
+
+  .detail-section__title {
+    font-size: $font-size-lg;
+  }
+}
+
+.info-list {
   display: grid;
   gap: $space-3;
+
+  li {
+    display: grid;
+    gap: $space-1;
+    padding-left: $space-4;
+    border-left: 2px solid $color-border;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
 }
 
-.module {
-  @include card-surface;
-  display: flex;
-  align-items: center;
-  gap: $space-4;
-  padding: $space-4 $space-5;
-}
-
-.module__index {
-  font-family: $font-mono;
-  font-size: $font-size-sm;
-  color: $color-accent-light;
-}
-
-.module__title {
-  flex: 1;
-  font-weight: $font-weight-medium;
-}
-
-.module__lessons {
+.tag {
+  display: inline-block;
+  margin-left: $space-1;
+  padding: 0 $space-2;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
   font-size: $font-size-xs;
   color: $color-text-muted;
 }
 
+.text-link {
+  font-weight: $font-weight-semibold;
+  color: $color-accent-light;
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 165, 250, 0.4);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// F. Metodologia
+.method {
+  display: grid;
+  gap: $space-4;
+  padding: 0;
+
+  @include bp-up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp-up(xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.method__step {
+  @include card-surface;
+  padding: $space-5;
+}
+
+.method__icon {
+  display: inline-flex;
+  padding: $space-2;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-accent-light;
+}
+
+.method__title {
+  margin-top: $space-3;
+  font-size: $font-size-base;
+  letter-spacing: 0;
+}
+
+.method__description {
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.notice {
+  margin-top: $space-5;
+  padding: $space-3 $space-4;
+  border: $border-width solid rgba(59, 130, 246, 0.35);
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  font-size: $font-size-sm;
+  color: $color-accent-light;
+}
+
+// H. Projetos
+.projects {
+  display: grid;
+  gap: $space-4;
+
+  @include bp-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  padding: $space-6;
+}
+
+.project__module {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-accent-light;
+}
+
+.project__title {
+  margin-top: $space-2;
+  font-size: $font-size-lg;
+}
+
+.project__description {
+  margin-block: $space-3 $space-5;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.project__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: auto;
+
+  li {
+    padding: 2px $space-2;
+    border-radius: $radius-sm;
+    background: $color-primary-soft;
+    font-size: $font-size-xs;
+    color: $color-accent-light;
+  }
+}
+
+// Lateral
 .detail-aside {
   @include bp-up(lg) {
     position: sticky;
@@ -226,13 +348,22 @@
   padding: $space-6;
 }
 
-.aside-card__notice {
-  padding: $space-3 $space-4;
-  border: $border-width solid rgba(59, 130, 246, 0.35);
-  border-radius: $radius-md;
-  background: $color-primary-soft;
-  font-size: $font-size-sm;
-  color: $color-accent-light;
+.aside-card__summary {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-4;
+  margin: 0;
+
+  dt {
+    font-size: $font-size-xs;
+    color: $color-text-subtle;
+  }
+
+  dd {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+  }
 }
 
 .aside-card__item {
@@ -243,22 +374,35 @@
 }
 
 .aside-card__label {
+  margin-bottom: $space-1;
   font-size: $font-size-xs;
   font-weight: $font-weight-medium;
   letter-spacing: 0;
   color: $color-text-subtle;
 }
 
-.aside-card__link {
-  font-weight: $font-weight-semibold;
-  color: $color-accent-light;
-  text-decoration: underline;
-  text-decoration-color: rgba(96, 165, 250, 0.4);
-  text-underline-offset: 3px;
-  transition: text-decoration-color $transition-fast;
+// O índice só faz sentido ao lado do conteúdo.
+.aside-card__toc {
+  display: none;
 
-  &:hover {
-    text-decoration-color: currentColor;
+  @include bp-up(lg) {
+    display: block;
+  }
+
+  ul {
+    display: grid;
+    gap: $space-1;
+  }
+
+  a {
+    display: block;
+    padding: $space-1 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+
+    &:hover {
+      color: $color-text;
+    }
   }
 }
 

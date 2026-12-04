@@ -10,5 +10,9 @@ export const routes: Routes = [
     path: 'cursos',
     loadChildren: () => import('./features/courses/courses.routes').then((m) => m.COURSES_ROUTES),
   },
+  {
+    path: 'estudar',
+    loadChildren: () => import('./features/study/study.routes').then((m) => m.STUDY_ROUTES),
+  },
   { path: '**', redirectTo: '' },
 ];

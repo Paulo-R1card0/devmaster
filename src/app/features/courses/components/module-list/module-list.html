@@ -1,0 +1,71 @@
+<div class="module-list__toolbar">
+  <button class="module-list__toggle-all" type="button" (click)="toggleAll()">
+    {{ allExpanded() ? 'Recolher todos os módulos' : 'Expandir todos os módulos' }}
+  </button>
+</div>
+
+<ol class="module-list" role="list">
+  @for (module of modules(); track module.number) {
+    <li class="module" [class.module--open]="isExpanded(module)">
+      <h3 class="module__heading">
+        <button
+          class="module__trigger"
+          type="button"
+          [id]="idPrefix() + '-' + module.number + '-botao'"
+          [attr.aria-expanded]="isExpanded(module)"
+          [attr.aria-controls]="idPrefix() + '-' + module.number + '-painel'"
+          (click)="toggle(module)"
+        >
+          <span class="module__number" aria-hidden="true">{{ pad(module.number) }}</span>
+          <span class="module__title-wrap">
+            <span class="module__eyebrow">Módulo {{ module.number }}</span>
+            <span class="module__title">{{ module.title }}</span>
+          </span>
+          <span class="module__count">
+            {{ module.lessons.length }} {{ module.lessons.length === 1 ? 'aula' : 'aulas' }}
+          </span>
+          <app-icon class="module__chevron" name="chevron-down" [size]="20" />
+        </button>
+      </h3>
+
+      <div
+        class="module__panel"
+        role="region"
+        [id]="idPrefix() + '-' + module.number + '-painel'"
+        [attr.aria-labelledby]="idPrefix() + '-' + module.number + '-botao'"
+        [hidden]="!isExpanded(module)"
+      >
+        <p class="module__description">{{ module.description }}</p>
+
+        <div class="module__columns">
+          <div>
+            <h4 class="module__subtitle">Objetivos do módulo</h4>
+            <ul class="module__objectives" role="list">
+              @for (objective of module.objectives; track $index) {
+                <li>
+                  <app-icon name="check" [size]="16" />
+                  {{ objective.description }}
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="module__subtitle">Aulas</h4>
+            <ol class="module__lessons" role="list">
+              @for (lesson of module.lessons; track lesson.slug) {
+                <li class="lesson">
+                  <span class="lesson__code">
+                    <span class="sr-only">Aula</span>
+                    {{ lesson.code }}
+                  </span>
+                  <span class="lesson__title">{{ lesson.title }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </li>
+  }
+</ol>

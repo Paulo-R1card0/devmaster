@@ -10,6 +10,7 @@
   }
   @default {
     @if (course(); as course) {
+      <!-- A. Cabeçalho do curso -->
       <section
         class="detail-hero"
         [attr.data-tech]="course.technology.id"
@@ -37,6 +38,10 @@
 
           <dl class="detail-hero__facts">
             <div>
+              <dt>Tecnologia</dt>
+              <dd>{{ course.technology.name }}</dd>
+            </div>
+            <div>
               <dt>Nível</dt>
               <dd>{{ course.level.label }}</dd>
             </div>
@@ -51,73 +56,191 @@
               </div>
             }
             <div>
-              <dt>Área</dt>
-              <dd>{{ course.area.name }}</dd>
+              <dt>Projetos</dt>
+              <dd>{{ course.projects.length }}</dd>
             </div>
           </dl>
+
+          <div class="detail-hero__actions">
+            <a class="btn btn--primary btn--lg" [routerLink]="['/estudar', course.slug]">
+              Começar a estudar
+              <app-icon name="arrow-right" [size]="18" />
+            </a>
+            <a class="btn btn--secondary btn--lg" [routerLink]="[]" fragment="conteudo-programatico"
+              >Ver conteúdo</a
+            >
+          </div>
         </div>
       </section>
 
       <div class="container detail-body">
         <div class="detail-main">
-          <section class="detail-section" aria-labelledby="aprendizado-titulo">
-            <h2 class="detail-section__title" id="aprendizado-titulo">O que você vai aprender</h2>
-            <ul class="outcomes" role="list">
-              @for (outcome of course.outcomes; track $index) {
+          <!-- B. Sobre o curso -->
+          <section class="detail-section" id="sobre" aria-labelledby="sobre-titulo">
+            <h2 class="detail-section__title" id="sobre-titulo">Sobre o curso</h2>
+            <div class="detail-prose">
+              @for (paragraph of course.about; track $index) {
+                <p>{{ paragraph }}</p>
+              }
+            </div>
+          </section>
+
+          <!-- C. Objetivos de aprendizagem -->
+          <section class="detail-section" id="objetivos" aria-labelledby="objetivos-titulo">
+            <h2 class="detail-section__title" id="objetivos-titulo">Objetivos de aprendizagem</h2>
+            <p class="detail-section__lead">Ao concluir este curso, você será capaz de:</p>
+            <ul class="check-list check-list--columns" role="list">
+              @for (objective of course.objectives; track $index) {
                 <li>
                   <app-icon name="check" [size]="18" />
-                  {{ outcome }}
+                  {{ objective.description }}
                 </li>
               }
             </ul>
           </section>
 
-          <section class="detail-section" aria-labelledby="conteudo-titulo">
-            <h2 class="detail-section__title" id="conteudo-titulo">Conteúdo do curso</h2>
-            <ol class="modules" role="list">
-              @for (module of course.modules; track $index; let i = $index) {
-                <li class="module">
-                  <span class="module__index" aria-hidden="true">{{
-                    (i + 1).toString().padStart(2, '0')
-                  }}</span>
-                  <span class="module__title">
-                    <span class="sr-only">Módulo {{ i + 1 }}:</span>
-                    {{ module.title }}
-                  </span>
-                  @if (module.lessons !== undefined) {
-                    <span class="module__lessons">{{ module.lessons }} aulas</span>
-                  }
+          <!-- D e E. Pré-requisitos e público-alvo -->
+          <div class="detail-pair">
+            <section
+              class="detail-section info-card"
+              id="pre-requisitos"
+              aria-labelledby="pre-requisitos-titulo"
+            >
+              <h2 class="detail-section__title" id="pre-requisitos-titulo">Pré-requisitos</h2>
+              <ul class="info-list" role="list">
+                @for (item of course.prerequisites; track $index) {
+                  <li>
+                    <span>
+                      {{ item.description }}
+                      @if (item.recommended) {
+                        <span class="tag">Recomendado</span>
+                      }
+                    </span>
+                    @if (item.courseSlug && courseTitle(item.courseSlug); as title) {
+                      <a class="text-link" [routerLink]="['/cursos', item.courseSlug]"
+                        >Curso: {{ title }}</a
+                      >
+                    }
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <section
+              class="detail-section info-card"
+              id="publico-alvo"
+              aria-labelledby="publico-alvo-titulo"
+            >
+              <h2 class="detail-section__title" id="publico-alvo-titulo">Público-alvo</h2>
+              <ul class="info-list" role="list">
+                @for (item of course.audience; track $index) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </section>
+          </div>
+
+          <!-- F. Metodologia -->
+          <section class="detail-section" id="metodologia" aria-labelledby="metodologia-titulo">
+            <h2 class="detail-section__title" id="metodologia-titulo">Metodologia</h2>
+            <p class="detail-section__lead">Como as aulas deste curso são organizadas:</p>
+            <ol class="method" role="list">
+              @for (step of methodology; track step.title) {
+                <li class="method__step">
+                  <span class="method__icon" aria-hidden="true"
+                    ><app-icon [name]="step.icon" [size]="20"
+                  /></span>
+                  <h3 class="method__title">{{ step.title }}</h3>
+                  <p class="method__description">{{ step.description }}</p>
                 </li>
               }
             </ol>
+            <p class="notice">
+              As aulas, os exercícios e os desafios estão em preparação e serão disponibilizados na
+              área de aprendizagem.
+            </p>
+          </section>
+
+          <!-- G. Conteúdo programático -->
+          <section
+            class="detail-section"
+            id="conteudo-programatico"
+            aria-labelledby="conteudo-titulo"
+          >
+            <h2 class="detail-section__title" id="conteudo-titulo">Conteúdo programático</h2>
+            <p class="detail-section__lead">{{ contentSummary() }}</p>
+            <app-module-list [modules]="course.modules" />
+          </section>
+
+          <!-- H. Projetos práticos -->
+          <section class="detail-section" id="projetos" aria-labelledby="projetos-titulo">
+            <h2 class="detail-section__title" id="projetos-titulo">Projetos práticos</h2>
+            <p class="detail-section__lead">Projetos que você vai desenvolver ao longo do curso:</p>
+            <ul class="projects" role="list">
+              @for (project of course.projects; track project.title) {
+                <li class="project">
+                  <p class="project__module">Ao final do Módulo {{ project.moduleNumber }}</p>
+                  <h3 class="project__title">{{ project.title }}</h3>
+                  <p class="project__description">{{ project.description }}</p>
+                  <ul
+                    class="project__skills"
+                    role="list"
+                    [attr.aria-label]="'Habilidades aplicadas em ' + project.title"
+                  >
+                    @for (skill of project.skills; track skill) {
+                      <li>{{ skill }}</li>
+                    }
+                  </ul>
+                </li>
+              }
+            </ul>
           </section>
         </div>
 
-        <aside class="detail-aside" aria-label="Informações do curso">
+        <aside class="detail-aside" aria-label="Resumo do curso">
           <div class="aside-card">
-            <p class="aside-card__notice">As aulas deste curso serão disponibilizadas em breve.</p>
-
-            <div class="aside-card__item">
-              <h2 class="aside-card__label">Pré-requisito</h2>
-              @if (previous(); as prev) {
-                <a class="aside-card__link" [routerLink]="['/cursos', prev.slug]">{{
-                  prev.title
-                }}</a>
-              } @else {
-                <p>Nenhum. Ideal para começar.</p>
+            <dl class="aside-card__summary">
+              <div>
+                <dt>Módulos</dt>
+                <dd>{{ course.modules.length }}</dd>
+              </div>
+              @if (lessonCount(); as lessons) {
+                <div>
+                  <dt>Aulas</dt>
+                  <dd>{{ lessons }}</dd>
+                </div>
               }
-            </div>
+              <div>
+                <dt>Projetos</dt>
+                <dd>{{ course.projects.length }}</dd>
+              </div>
+            </dl>
+
+            <a class="btn btn--primary btn--block" [routerLink]="['/estudar', course.slug]"
+              >Começar a estudar</a
+            >
 
             <div class="aside-card__item">
               <h2 class="aside-card__label">Próximo passo</h2>
               @if (next(); as nextCourse) {
-                <a class="aside-card__link" [routerLink]="['/cursos', nextCourse.slug]">{{
+                <a class="text-link" [routerLink]="['/cursos', nextCourse.slug]">{{
                   nextCourse.title
                 }}</a>
               } @else {
                 <p>Este é o último nível de {{ course.technology.name }}.</p>
               }
             </div>
+
+            <nav class="aside-card__toc" aria-label="Nesta página">
+              <h2 class="aside-card__label">Nesta página</h2>
+              <ul role="list">
+                @for (section of sections; track section.id) {
+                  <li>
+                    <a [routerLink]="[]" [fragment]="section.id">{{ section.label }}</a>
+                  </li>
+                }
+              </ul>
+            </nav>
 
             <a class="btn btn--secondary btn--block" routerLink="/cursos">
               <app-icon name="chevron-left" [size]="16" />

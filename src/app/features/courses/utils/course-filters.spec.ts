@@ -1,5 +1,5 @@
 import { COURSE_RECORDS } from '../../../core/data/courses.data';
-import { Course } from '../../../core/models/course.model';
+import { Course, CourseModule } from '../../../core/models/course.model';
 import { toCourse } from '../../../core/services/course.service';
 import {
   countLessons,
@@ -133,14 +133,26 @@ describe('course-filters', () => {
   });
 
   it('só soma aulas quando todos os módulos as têm cadastradas', () => {
-    expect(countLessons(courses[0])).toBeNull();
-    const withLessons = {
-      ...courses[0],
-      modules: [
-        { title: 'A', lessons: 3 },
-        { title: 'B', lessons: 5 },
-      ],
-    };
+    const incomplete = { ...courses[0], modules: [moduleWith(1, 3), moduleWith(2, 0)] };
+    expect(countLessons(incomplete)).toBeNull();
+    expect(countLessons({ ...courses[0], modules: [] })).toBeNull();
+    const withLessons = { ...courses[0], modules: [moduleWith(1, 3), moduleWith(2, 5)] };
     expect(countLessons(withLessons)).toBe(8);
   });
 });
+
+/** Módulo de teste com a quantidade de aulas informada. */
+function moduleWith(number: number, lessonCount: number): CourseModule {
+  return {
+    number,
+    title: `Módulo ${number}`,
+    description: '',
+    objectives: [],
+    lessons: Array.from({ length: lessonCount }, (_, i) => ({
+      number: i + 1,
+      code: `${number}.${i + 1}`,
+      slug: `aula-${i + 1}`,
+      title: `Aula ${i + 1}`,
+    })),
+  };
+}

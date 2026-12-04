@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { COURSE_RECORDS } from '../../../../core/data/courses.data';
 import { CourseDetail } from './course-detail';
 
 describe('CourseDetail page', () => {
@@ -17,34 +18,111 @@ describe('CourseDetail page', () => {
     return { harness, el: harness.routeNativeElement as HTMLElement };
   }
 
-  it('should render course overview, outcomes and modules', async () => {
+  const text = (el: Element | null | undefined) =>
+    el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+
+  it('should render course overview, objectives and modules', async () => {
     const { el } = await setup('/cursos/css-intermediario');
     expect(el.querySelector('h1')?.textContent).toContain('CSS Intermediário');
     expect(el.querySelector('.detail-hero__facts')?.textContent).toContain('Intermediário');
-    expect(el.querySelectorAll('.outcomes li')).toHaveLength(4);
+    expect(el.querySelectorAll('#objetivos .check-list li').length).toBeGreaterThanOrEqual(4);
     expect(el.querySelectorAll('.module')).toHaveLength(4);
     expect(el.querySelector('.module')?.textContent).toContain('Flexbox');
   });
 
+  it.each(COURSE_RECORDS.map((r) => [r.slug, r] as const))(
+    'should render the specific curriculum of %s',
+    async (slug, record) => {
+      const { el } = await setup(`/cursos/${slug}`);
+      expect(text(el.querySelector('h1'))).toBe(record.title);
+      expect(text(el.querySelector('.detail-hero__badge'))).not.toBe('');
+      expect(text(el.querySelector('.detail-hero__description'))).toBe(record.description);
+      const modules = el.querySelectorAll('.module');
+      expect(modules).toHaveLength(record.modules.length);
+      expect(text(modules[0].querySelector('.module__title'))).toContain(record.modules[0].title);
+      const firstLessons = Array.from(modules[0].querySelectorAll('.lesson__title')).map(text);
+      expect(firstLessons).toEqual(record.modules[0].lessons);
+    },
+  );
+
+  it('should render every section of the page', async () => {
+    const { el } = await setup('/cursos/html-basico');
+    for (const id of [
+      'sobre',
+      'objetivos',
+      'pre-requisitos',
+      'publico-alvo',
+      'metodologia',
+      'conteudo-programatico',
+      'projetos',
+    ]) {
+      expect(el.querySelector(`#${id} h2`), id).not.toBeNull();
+    }
+    expect(el.querySelectorAll('#metodologia .method__step')).toHaveLength(5);
+    expect(text(el.querySelector('#metodologia .notice'))).toContain('em preparação');
+    expect(el.querySelectorAll('#projetos .project').length).toBeGreaterThanOrEqual(2);
+  });
+
   it('should link previous and next levels of the same technology', async () => {
     const { el } = await setup('/cursos/css-intermediario');
-    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('.aside-card__link'));
-    expect(links.map((a) => [a.textContent?.trim(), a.getAttribute('href')])).toEqual([
-      ['CSS Básico', '/cursos/css-basico'],
-      ['CSS Avançado', '/cursos/css-avancado'],
-    ]);
+    const prerequisiteLinks = Array.from(
+      el.querySelectorAll<HTMLAnchorElement>('#pre-requisitos a'),
+    );
+    expect(prerequisiteLinks.map((a) => a.getAttribute('href'))).toContain('/cursos/css-basico');
+    const nextStep = el.querySelector<HTMLAnchorElement>('.aside-card__item a');
+    expect(text(nextStep)).toBe('CSS Avançado');
+    expect(nextStep?.getAttribute('href')).toBe('/cursos/css-avancado');
     expect(el.querySelectorAll('.detail-related .course-card__title')).toHaveLength(2);
   });
 
   it('should indicate when there is no prerequisite', async () => {
     const { el } = await setup('/cursos/html-basico');
-    expect(el.querySelector('.aside-card')?.textContent).toContain('Nenhum. Ideal para começar.');
+    expect(text(el.querySelector('#pre-requisitos'))).toContain(
+      'Nenhum conhecimento prévio de programação é necessário.',
+    );
+    expect(el.querySelector('#pre-requisitos a')).toBeNull();
+  });
+
+  it('should require prior knowledge in advanced courses', async () => {
+    const { el } = await setup('/cursos/javascript-avancado');
+    expect(text(el.querySelector('#pre-requisitos'))).not.toContain('Nenhum conhecimento');
+    expect(el.querySelector('#pre-requisitos a')?.getAttribute('href')).toBe(
+      '/cursos/javascript-intermediario',
+    );
+  });
+
+  it('should point "Começar a estudar" to the learning area of the course', async () => {
+    const { el } = await setup('/cursos/javascript-basico');
+    const starts = Array.from(el.querySelectorAll<HTMLAnchorElement>('a')).filter((a) =>
+      text(a).startsWith('Começar a estudar'),
+    );
+    expect(starts.length).toBe(2);
+    starts.forEach((a) => expect(a.getAttribute('href')).toBe('/estudar/javascript-basico'));
+  });
+
+  it('should offer navigation back to the catalog', async () => {
+    const { el } = await setup('/cursos/css-basico');
+    const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(el.querySelector('.breadcrumb a[href="/cursos"]')).not.toBeNull();
+    expect(hrefs.filter((h) => h === '/cursos').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('should not show progress or completion status', async () => {
+    const { el } = await setup('/cursos/html-intermediario');
+    expect(el.textContent).not.toMatch(/concluíd|progresso|\d+\s?%/i);
   });
 
   it('should update when navigating to another course', async () => {
     const { harness, el } = await setup('/cursos/javascript-basico');
     await harness.navigateByUrl('/cursos/javascript-avancado');
     expect(el.querySelector('h1')?.textContent).toContain('JavaScript Avançado');
+  });
+
+  it('should not repeat element ids on the page', async () => {
+    const { el } = await setup('/cursos/html-avancado');
+    const ids = Array.from(el.querySelectorAll('[id]')).map((e) => e.id);
+    expect(ids).not.toContain('conteudo');
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('should show a not found message for unknown courses', async () => {
