@@ -193,6 +193,21 @@
   overflow-wrap: anywhere;
 }
 
+.lesson__link {
+  color: $color-text;
+  text-decoration: underline;
+  text-decoration-color: rgba(96, 165, 250, 0.5);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $color-accent-light;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
 // Telas pequenas: a contagem de aulas desce para baixo do título.
 @include bp-down(sm) {
   .module__trigger {

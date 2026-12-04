@@ -62,7 +62,7 @@
           </dl>
 
           <div class="detail-hero__actions">
-            <a class="btn btn--primary btn--lg" [routerLink]="['/estudar', course.slug]">
+            <a class="btn btn--primary btn--lg" [routerLink]="['/aprender', course.slug]">
               Começar a estudar
               <app-icon name="arrow-right" [size]="18" />
             </a>
@@ -156,8 +156,14 @@
               }
             </ol>
             <p class="notice">
-              As aulas, os exercícios e os desafios estão em preparação e serão disponibilizados na
-              área de aprendizagem.
+              @if (availableCount(); as count) {
+                {{ count }} de {{ lessonCount() }} aulas deste curso já estão disponíveis na área de
+                aprendizagem, com explicações, exemplos de código e erros comuns. As demais aulas,
+                os exercícios e os desafios estão em preparação.
+              } @else {
+                As aulas, os exercícios e os desafios estão em preparação e serão disponibilizados
+                na área de aprendizagem.
+              }
             </p>
           </section>
 
@@ -169,7 +175,11 @@
           >
             <h2 class="detail-section__title" id="conteudo-titulo">Conteúdo programático</h2>
             <p class="detail-section__lead">{{ contentSummary() }}</p>
-            <app-module-list [modules]="course.modules" />
+            <app-module-list
+              [modules]="course.modules"
+              [courseSlug]="course.slug"
+              [available]="available.value()"
+            />
           </section>
 
           <!-- H. Projetos práticos -->
@@ -216,7 +226,7 @@
               </div>
             </dl>
 
-            <a class="btn btn--primary btn--block" [routerLink]="['/estudar', course.slug]"
+            <a class="btn btn--primary btn--block" [routerLink]="['/aprender', course.slug]"
               >Começar a estudar</a
             >
 

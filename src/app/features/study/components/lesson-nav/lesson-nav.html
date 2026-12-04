@@ -1,0 +1,74 @@
+@let loc = location();
+@if (compact()) {
+  <nav class="compact" aria-label="Navegação entre aulas">
+    @if (loc.previous; as prev) {
+      <a
+        class="compact__link"
+        [routerLink]="prev.path"
+        [attr.aria-label]="'Aula anterior: ' + prev.lesson.code + ' ' + prev.lesson.title"
+      >
+        <app-icon name="chevron-left" [size]="18" />
+      </a>
+    } @else {
+      <span class="compact__link is-disabled" aria-hidden="true"
+        ><app-icon name="chevron-left" [size]="18"
+      /></span>
+    }
+    <span class="compact__position">{{ loc.current.position }}/{{ loc.total }}</span>
+    @if (loc.next; as next) {
+      <a
+        class="compact__link"
+        [routerLink]="next.path"
+        [attr.aria-label]="'Próxima aula: ' + next.lesson.code + ' ' + next.lesson.title"
+      >
+        <app-icon name="chevron-right" [size]="18" />
+      </a>
+    } @else {
+      <span class="compact__link is-disabled" aria-hidden="true"
+        ><app-icon name="chevron-right" [size]="18"
+      /></span>
+    }
+  </nav>
+} @else {
+  <nav class="pager" aria-label="Navegação entre aulas">
+    @if (loc.previous; as prev) {
+      <a class="pager__link pager__link--prev" [routerLink]="prev.path" rel="prev">
+        <span class="pager__direction"
+          ><app-icon name="arrow-left" [size]="16" /> Aula anterior</span
+        >
+        <span class="pager__title">{{ prev.lesson.code }} · {{ prev.lesson.title }}</span>
+      </a>
+    } @else {
+      <span class="pager__link pager__link--prev is-disabled" aria-disabled="true">
+        <span class="pager__direction"
+          ><app-icon name="arrow-left" [size]="16" /> Aula anterior</span
+        >
+        <span class="pager__title">Esta é a primeira aula do curso</span>
+      </span>
+    }
+
+    <p class="pager__position">
+      Aula <strong>{{ loc.current.position }}</strong> de {{ loc.total }}
+      <span class="pager__module">Módulo {{ loc.current.module.number }}</span>
+    </p>
+
+    @if (loc.next; as next) {
+      <a class="pager__link pager__link--next" [routerLink]="next.path" rel="next">
+        <span class="pager__direction"
+          >Próxima aula <app-icon name="arrow-right" [size]="16"
+        /></span>
+        <span class="pager__title">{{ next.lesson.code }} · {{ next.lesson.title }}</span>
+        @if (isPending(next.lesson.slug)) {
+          <span class="pager__pending">Em preparação</span>
+        }
+      </a>
+    } @else {
+      <span class="pager__link pager__link--next is-disabled" aria-disabled="true">
+        <span class="pager__direction"
+          >Próxima aula <app-icon name="arrow-right" [size]="16"
+        /></span>
+        <span class="pager__title">Você chegou à última aula do curso</span>
+      </span>
+    }
+  </nav>
+}

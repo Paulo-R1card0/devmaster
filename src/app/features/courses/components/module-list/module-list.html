@@ -59,7 +59,11 @@
                     <span class="sr-only">Aula</span>
                     {{ lesson.code }}
                   </span>
-                  <span class="lesson__title">{{ lesson.title }}</span>
+                  @if (linkFor(module, lesson.number, lesson.slug); as path) {
+                    <a class="lesson__title lesson__link" [routerLink]="path">{{ lesson.title }}</a>
+                  } @else {
+                    <span class="lesson__title">{{ lesson.title }}</span>
+                  }
                 </li>
               }
             </ol>

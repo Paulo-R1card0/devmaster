@@ -1,0 +1,151 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: block;
+}
+
+.study-header {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  height: $study-header-height;
+  padding-inline: $space-3;
+  border-bottom: $border-width solid $color-border-soft;
+  background: $color-bg;
+
+  @include bp-up(md) {
+    gap: $space-4;
+    padding-inline: $space-5;
+  }
+}
+
+.study-header__toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $space-2;
+  height: 40px;
+  padding: 0 $space-3;
+  border: $border-width solid $color-border;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: $color-accent;
+    background: $color-primary-soft;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.study-header__toggle-label {
+  @include bp-down(sm) {
+    @include visually-hidden;
+  }
+}
+
+.study-header__logo {
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  // No celular fica só o símbolo, para sobrar espaço ao nome do curso.
+  @include bp-down(md) {
+    ::ng-deep .logo__text {
+      @include visually-hidden;
+    }
+  }
+}
+
+.study-header__course {
+  min-width: 0;
+  padding-left: $space-3;
+  border-left: $border-width solid $color-border;
+
+  @include bp-up(md) {
+    padding-left: $space-4;
+  }
+}
+
+.study-header__course-title {
+  overflow: hidden;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.study-header__meta {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-width: 0;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.study-header__level {
+  flex-shrink: 0;
+  padding: 0 $space-2;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
+}
+
+.study-header__lesson {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.study-header__lesson-title {
+  @include bp-down(lg) {
+    display: none;
+  }
+}
+
+.study-header__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $space-3;
+  margin-left: auto;
+}
+
+.study-header__nav {
+  @include bp-down(md) {
+    display: none;
+  }
+}
+
+.study-header__back {
+  min-height: 40px;
+  padding-inline: $space-3;
+  font-size: $font-size-sm;
+}
+
+.study-header__back-label {
+  @include bp-down(sm) {
+    display: none;
+  }
+}
+
+.study-header__back-short {
+  @include bp-up(sm) {
+    display: none;
+  }
+}

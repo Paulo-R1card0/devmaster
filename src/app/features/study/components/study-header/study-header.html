@@ -1,0 +1,49 @@
+<header class="study-header">
+  @if (location()) {
+    <button
+      class="study-header__toggle"
+      id="curriculo-botao"
+      type="button"
+      aria-controls="curriculo"
+      [attr.aria-expanded]="sidebarExpanded()"
+      (click)="toggleSidebar.emit()"
+    >
+      <app-icon name="sidebar" [size]="18" />
+      <span class="study-header__toggle-label">Currículo</span>
+    </button>
+  }
+
+  <a class="study-header__logo" routerLink="/" aria-label="DevMaster, página inicial">
+    <app-logo />
+  </a>
+
+  @if (course(); as course) {
+    <div class="study-header__course">
+      <p class="study-header__course-title">{{ course.title }}</p>
+      <p class="study-header__meta">
+        <span class="study-header__level">{{ course.level.label }}</span>
+        @if (location(); as loc) {
+          <span class="study-header__lesson" aria-live="polite">
+            Aula {{ loc.current.lesson.code
+            }}<span class="study-header__lesson-title"> · {{ loc.current.lesson.title }}</span>
+          </span>
+        }
+      </p>
+    </div>
+  }
+
+  <div class="study-header__actions">
+    @if (location(); as loc) {
+      <app-lesson-nav class="study-header__nav" [location]="loc" [compact]="true" />
+    }
+    @if (course(); as course) {
+      <a class="btn btn--secondary study-header__back" [routerLink]="['/cursos', course.slug]">
+        <app-icon name="chevron-left" [size]="16" />
+        <span class="study-header__back-label">Página do curso</span>
+        <span class="sr-only study-header__back-short">Voltar à página do curso</span>
+      </a>
+    } @else {
+      <a class="btn btn--secondary study-header__back" routerLink="/cursos">Catálogo</a>
+    }
+  </div>
+</header>

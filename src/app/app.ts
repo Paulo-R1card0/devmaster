@@ -1,8 +1,13 @@
-import { ViewportScroller } from '@angular/common';
+import { DOCUMENT, ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { Footer } from './layout/footer/footer';
 import { HEADER_HEIGHT, Header } from './layout/header/header';
+
+/** Rotas que usam o layout de foco, sem o cabeçalho e o rodapé do site. */
+const FOCUS_PREFIX = '/aprender';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +17,17 @@ import { HEADER_HEIGHT, Header } from './layout/header/header';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  private readonly router = inject(Router);
+
+  /** Ambiente de aprendizagem: layout enxuto, voltado à leitura. */
+  protected readonly focusMode = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url.startsWith(FOCUS_PREFIX)),
+    ),
+    { initialValue: inject(DOCUMENT).location.pathname.startsWith(FOCUS_PREFIX) },
+  );
+
   constructor() {
     // Compensa o cabeçalho fixo ao rolar até uma âncora.
     inject(ViewportScroller).setOffset([0, HEADER_HEIGHT]);

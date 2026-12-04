@@ -1,0 +1,259 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Tipografia pensada para leitura prolongada.
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-10;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #cbd5e1;
+
+  :is(h2, h3) {
+    color: $color-text;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: $font-size-xl;
+  }
+
+  h3 {
+    font-size: $font-size-lg;
+  }
+
+  strong {
+    color: $color-text;
+    font-weight: $font-weight-semibold;
+  }
+
+  ::ng-deep .inline-code {
+    padding: 0.1em 0.35em;
+    border-radius: $radius-sm;
+    background: #16233a;
+    font-family: $font-mono;
+    font-size: 0.875em;
+    color: #bfdbfe;
+    overflow-wrap: anywhere;
+  }
+}
+
+.lesson-intro {
+  display: grid;
+  gap: $space-4;
+  font-size: 1.125rem;
+  color: $color-text;
+}
+
+.lesson-goals {
+  padding: $space-5 $space-6;
+  border: $border-width solid rgba(59, 130, 246, 0.35);
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+}
+
+.lesson-goals__title {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-base !important;
+  color: $color-accent-light !important;
+}
+
+.lesson-goals__list,
+.summary__list {
+  display: grid;
+  gap: $space-2;
+  margin-top: $space-3;
+
+  li {
+    display: flex;
+    gap: $space-3;
+  }
+
+  app-icon {
+    margin-top: 0.45em;
+    color: $color-accent-light;
+  }
+}
+
+.lesson-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-5;
+
+  h2 {
+    margin-top: $space-6;
+  }
+
+  h3 {
+    margin-top: $space-3;
+  }
+}
+
+.lesson-list {
+  display: grid;
+  gap: $space-2;
+  padding-left: $space-6;
+  list-style: disc;
+
+  &--ordered {
+    list-style: decimal;
+  }
+
+  li::marker {
+    color: $color-accent-light;
+  }
+}
+
+.lesson-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-3;
+  min-width: 0;
+}
+
+.lesson-explanation {
+  padding-left: $space-4;
+  border-left: 2px solid $color-border;
+  font-size: $font-size-base;
+}
+
+.lesson-explanation__title {
+  margin-bottom: $space-2;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.callout {
+  display: flex;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  border: $border-width solid $color-border;
+  border-left-width: 4px;
+  border-radius: $radius-md;
+  background: $color-bg-alt;
+  font-size: $font-size-base;
+
+  &--importante {
+    border-left-color: $color-accent-light;
+    --callout-color: #{$color-accent-light};
+  }
+
+  &--atencao {
+    border-left-color: #fbbf24;
+    --callout-color: #fbbf24;
+  }
+
+  &--dica {
+    border-left-color: #4ade80;
+    --callout-color: #4ade80;
+  }
+}
+
+.callout__icon {
+  margin-top: 0.3em;
+  color: var(--callout-color);
+}
+
+.callout__title {
+  font-weight: $font-weight-semibold;
+  color: var(--callout-color);
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-3;
+  min-width: 0;
+  padding: $space-5;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-bg-alt;
+
+  @include bp-up(md) {
+    padding: $space-6;
+  }
+}
+
+.example__label {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $color-accent-light;
+}
+
+.example__title {
+  margin-top: -$space-2;
+}
+
+.lesson-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-4;
+  min-width: 0;
+  padding-top: $space-8;
+  border-top: $border-width solid $color-border-soft;
+}
+
+.mistakes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-6;
+}
+
+.mistake {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-2;
+  min-width: 0;
+}
+
+.mistake__title {
+  display: flex;
+  gap: $space-2;
+  font-size: $font-size-base !important;
+
+  app-icon {
+    margin-top: 0.2em;
+    color: #fbbf24;
+  }
+}
+
+.references {
+  display: grid;
+  gap: $space-3;
+}
+
+.reference {
+  display: grid;
+  gap: $space-1;
+  padding: $space-3 $space-4;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+
+  &:hover {
+    border-color: $color-accent;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.reference__title {
+  font-weight: $font-weight-medium;
+  color: $color-accent-light;
+}
+
+.reference__source {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

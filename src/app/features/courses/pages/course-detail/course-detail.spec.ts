@@ -97,7 +97,7 @@ describe('CourseDetail page', () => {
       text(a).startsWith('Começar a estudar'),
     );
     expect(starts.length).toBe(2);
-    starts.forEach((a) => expect(a.getAttribute('href')).toBe('/estudar/javascript-basico'));
+    starts.forEach((a) => expect(a.getAttribute('href')).toBe('/aprender/javascript-basico'));
   });
 
   it('should offer navigation back to the catalog', async () => {

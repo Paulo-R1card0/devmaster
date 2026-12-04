@@ -1,0 +1,79 @@
+<div class="sidebar">
+  <div class="sidebar__header">
+    <div>
+      <h2 class="sidebar__title">Currículo do curso</h2>
+      @if (availableCount() !== null) {
+        <p class="sidebar__summary">
+          {{ availableCount() }} de {{ totalLessons() }} aulas disponíveis
+        </p>
+      }
+    </div>
+    <button
+      class="sidebar__close"
+      type="button"
+      aria-label="Fechar currículo"
+      (click)="closed.emit()"
+    >
+      <app-icon name="close" [size]="18" />
+    </button>
+  </div>
+
+  <ol class="sidebar__modules" role="list">
+    @for (module of course().modules; track module.number) {
+      <li class="sidebar-module" [class.is-open]="isExpanded(module)">
+        <h3 class="sidebar-module__heading">
+          <button
+            class="sidebar-module__trigger"
+            type="button"
+            [id]="'curriculo-modulo-' + module.number"
+            [attr.aria-expanded]="isExpanded(module)"
+            [attr.aria-controls]="'curriculo-modulo-' + module.number + '-aulas'"
+            (click)="toggle(module)"
+          >
+            <span class="sidebar-module__text">
+              <span class="sidebar-module__label">Módulo {{ module.number }}</span>
+              <span class="sidebar-module__name">{{ module.title }}</span>
+              <span class="sidebar-module__count">
+                {{ module.lessons.length }} {{ module.lessons.length === 1 ? 'aula' : 'aulas' }}
+              </span>
+            </span>
+            <app-icon class="sidebar-module__chevron" name="chevron-down" [size]="18" />
+          </button>
+        </h3>
+
+        <ol
+          class="sidebar-module__lessons"
+          role="list"
+          [id]="'curriculo-modulo-' + module.number + '-aulas'"
+          [hidden]="!isExpanded(module)"
+        >
+          @for (lesson of module.lessons; track lesson.slug) {
+            @let current = isCurrent(module, lesson.number);
+            @let pending = isPending(lesson.slug);
+            <li>
+              <a
+                class="sidebar-lesson"
+                [class.is-current]="current"
+                [class.is-pending]="pending"
+                [routerLink]="pathFor(module, lesson.number)"
+                [attr.aria-current]="current ? 'page' : null"
+                (click)="lessonSelected.emit()"
+              >
+                <span class="sidebar-lesson__code">{{ lesson.code }}</span>
+                <span class="sidebar-lesson__text">
+                  <span class="sidebar-lesson__title">{{ lesson.title }}</span>
+                  @if (pending) {
+                    <span class="sidebar-lesson__status">Em preparação</span>
+                  }
+                  @if (current) {
+                    <span class="sr-only">(aula atual)</span>
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ol>
+      </li>
+    }
+  </ol>
+</div>

@@ -1,0 +1,136 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.pager {
+  display: grid;
+  gap: $space-3;
+  grid-template-areas: 'position position' 'prev next';
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @include bp-up(md) {
+    grid-template-areas: 'prev position next';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  min-height: 72px;
+  padding: $space-3 $space-4;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  transition:
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &--prev {
+    grid-area: prev;
+  }
+
+  &--next {
+    grid-area: next;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  &:is(a):hover {
+    border-color: $color-accent;
+    background: $color-primary-soft;
+  }
+
+  &:is(a):focus-visible {
+    @include focus-ring;
+  }
+
+  &.is-disabled {
+    border-style: dashed;
+    background: transparent;
+    color: $color-text-subtle;
+  }
+}
+
+.pager__direction {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-accent-light;
+
+  .is-disabled & {
+    color: $color-text-subtle;
+  }
+}
+
+.pager__title {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.pager__pending {
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.pager__position {
+  grid-area: position;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.pager__module {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.compact {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+}
+
+.compact__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: $border-width solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text;
+
+  &:is(a):hover {
+    border-color: $color-accent;
+  }
+
+  &:is(a):focus-visible {
+    @include focus-ring;
+  }
+
+  &.is-disabled {
+    color: $color-text-subtle;
+    opacity: 0.5;
+  }
+}
+
+.compact__position {
+  min-width: 3.5rem;
+  text-align: center;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

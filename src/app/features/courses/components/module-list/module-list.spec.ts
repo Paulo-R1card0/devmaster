@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { COURSE_RECORDS } from '../../../../core/data/courses.data';
 import { toCourse } from '../../../../core/services/course.service';
 import { ModuleList } from './module-list';
@@ -88,5 +89,25 @@ describe('ModuleList (acordeão)', () => {
       'false',
       'false',
     ]);
+  });
+
+  it('should link only the lessons that already have content', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(ModuleList);
+    const first = course.modules[0].lessons[0];
+    fixture.componentRef.setInput('modules', course.modules);
+    fixture.componentRef.setInput('courseSlug', course.slug);
+    fixture.componentRef.setInput('available', new Set([first.slug]));
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const links = el.querySelectorAll<HTMLAnchorElement>('a.lesson__link');
+    expect(links).toHaveLength(1);
+    expect(links[0].textContent?.trim()).toBe(first.title);
+    expect(links[0].getAttribute('href')).toBe(`/aprender/${course.slug}/modulo-1/aula-1`);
+  });
+
+  it('should not link lessons when availability is unknown', async () => {
+    const { el } = await setup();
+    expect(el.querySelector('a.lesson__link')).toBeNull();
   });
 });

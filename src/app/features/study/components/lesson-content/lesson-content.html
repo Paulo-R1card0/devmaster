@@ -1,0 +1,147 @@
+@let lesson = content();
+
+<div class="lesson-intro">
+  @for (paragraph of lesson.introduction; track $index) {
+    <p [appRichText]="paragraph"></p>
+  }
+</div>
+
+<section class="lesson-goals" aria-labelledby="objetivos-aula">
+  <h2 class="lesson-goals__title" id="objetivos-aula">
+    <app-icon name="target" [size]="18" />
+    Objetivos da aula
+  </h2>
+  <ul class="lesson-goals__list" role="list">
+    @for (objective of lesson.objectives; track $index) {
+      <li>
+        <app-icon name="check" [size]="16" />
+        <span [appRichText]="objective"></span>
+      </li>
+    }
+  </ul>
+</section>
+
+<div class="lesson-body">
+  @for (block of lesson.body; track $index) {
+    @switch (block.type) {
+      @case ('heading') {
+        @if (block.level === 3) {
+          <h3 [appRichText]="block.text"></h3>
+        } @else {
+          <h2 [appRichText]="block.text"></h2>
+        }
+      }
+      @case ('paragraph') {
+        <p [appRichText]="block.text"></p>
+      }
+      @case ('list') {
+        @if (block.ordered) {
+          <ol class="lesson-list lesson-list--ordered">
+            @for (item of block.items; track $index) {
+              <li [appRichText]="item"></li>
+            }
+          </ol>
+        } @else {
+          <ul class="lesson-list">
+            @for (item of block.items; track $index) {
+              <li [appRichText]="item"></li>
+            }
+          </ul>
+        }
+      }
+      @case ('code') {
+        <div class="lesson-code">
+          <app-code-block [sample]="block.sample" />
+          @if (block.explanation; as explanation) {
+            <div class="lesson-explanation">
+              <p class="lesson-explanation__title">Como este código funciona</p>
+              <ul class="lesson-list">
+                @for (item of explanation; track $index) {
+                  <li [appRichText]="item"></li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      }
+      @case ('callout') {
+        <aside
+          class="callout"
+          [class]="'callout--' + block.variant"
+          [attr.aria-label]="callouts[block.variant].label"
+        >
+          <app-icon class="callout__icon" [name]="callouts[block.variant].icon" [size]="20" />
+          <div>
+            <p class="callout__title">{{ block.title ?? callouts[block.variant].label }}</p>
+            <p [appRichText]="block.text"></p>
+          </div>
+        </aside>
+      }
+      @case ('example') {
+        <section class="example" [attr.aria-label]="'Exemplo prático: ' + block.title">
+          <p class="example__label">Exemplo prático</p>
+          <h3 class="example__title">{{ block.title }}</h3>
+          <p [appRichText]="block.text"></p>
+          @if (block.sample; as sample) {
+            <app-code-block [sample]="sample" />
+          }
+          @if (block.explanation; as explanation) {
+            <ul class="lesson-list">
+              @for (item of explanation; track $index) {
+                <li [appRichText]="item"></li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    }
+  }
+</div>
+
+<section class="lesson-section" aria-labelledby="erros-comuns">
+  <h2 id="erros-comuns">Erros comuns</h2>
+  <div class="mistakes">
+    @for (mistake of lesson.mistakes; track $index) {
+      <div class="mistake">
+        <h3 class="mistake__title">
+          <app-icon name="alert" [size]="18" />
+          <span [appRichText]="mistake.title"></span>
+        </h3>
+        <p [appRichText]="mistake.description"></p>
+        @if (mistake.sample; as sample) {
+          <app-code-block [sample]="sample" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="lesson-section summary" aria-labelledby="resumo">
+  <h2 id="resumo">Resumo</h2>
+  <ul class="summary__list" role="list">
+    @for (item of lesson.summary; track $index) {
+      <li>
+        <app-icon name="check" [size]="16" />
+        <span [appRichText]="item"></span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="lesson-section" aria-labelledby="referencias">
+  <h2 id="referencias">Referências complementares</h2>
+  <ul class="references" role="list">
+    @for (reference of lesson.references; track reference.url) {
+      <li>
+        <a class="reference" [href]="reference.url" target="_blank" rel="noopener noreferrer">
+          <span class="reference__title">{{ reference.title }}</span>
+          <span class="reference__source">
+            {{ reference.source }}
+            <app-icon name="external" [size]="14" />
+            <span class="sr-only">(abre em nova aba)</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

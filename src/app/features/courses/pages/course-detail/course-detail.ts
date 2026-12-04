@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { METHODOLOGY } from '../../../../core/data/methodology.data';
 import { Course } from '../../../../core/models/course.model';
 import { CourseService } from '../../../../core/services/course.service';
+import { LessonService } from '../../../../core/services/lesson.service';
 import { Icon } from '../../../../shared/components/icon/icon';
 import { IconName } from '../../../../shared/components/icon/icons';
 import { CourseCard } from '../../components/course-card/course-card';
@@ -78,6 +79,21 @@ export class CourseDetail {
   protected readonly lessonCount = computed(() => {
     const course = this.course();
     return course ? countLessons(course) : null;
+  });
+
+  private readonly lessonService = inject(LessonService);
+
+  /** Aulas que já têm conteúdo na área de aprendizagem. */
+  protected readonly available = rxResource({
+    params: () => this.course()?.slug,
+    stream: ({ params }) => this.lessonService.getAvailableLessons(params),
+  });
+
+  protected readonly availableCount = computed(() => {
+    const course = this.course();
+    const available = this.available.value();
+    if (!course || !available) return null;
+    return course.modules.flatMap((m) => m.lessons).filter((l) => available.has(l.slug)).length;
   });
 
   protected readonly contentSummary = computed(() => {

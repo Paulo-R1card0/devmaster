@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CourseModule } from '../../../../core/models/course.model';
+import { lessonPath } from '../../../study/utils/lesson-navigation';
 import { Icon } from '../../../../shared/components/icon/icon';
 
 /**
@@ -9,7 +11,7 @@ import { Icon } from '../../../../shared/components/icon/icon';
  */
 @Component({
   selector: 'app-module-list',
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   templateUrl: './module-list.html',
   styleUrl: './module-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,6 +20,9 @@ export class ModuleList {
   readonly modules = input.required<readonly CourseModule[]>();
   /** Prefixo dos ids, para manter ids únicos na página. */
   readonly idPrefix = input('modulo');
+  /** Com o curso e as aulas disponíveis, os títulos viram links para as aulas. */
+  readonly courseSlug = input<string>();
+  readonly available = input<ReadonlySet<string>>();
 
   /** Módulos abertos. Reinicia (com o primeiro aberto) ao trocar de curso. */
   protected readonly expanded = linkedSignal<readonly CourseModule[], ReadonlySet<number>>({
@@ -44,6 +49,14 @@ export class ModuleList {
     this.expanded.set(
       this.allExpanded() ? new Set() : new Set(this.modules().map((m) => m.number)),
     );
+  }
+
+  /** Caminho da aula, se ela já tiver conteúdo. */
+  protected linkFor(module: CourseModule, lessonNumber: number, slug: string): string[] | null {
+    const courseSlug = this.courseSlug();
+    return courseSlug && this.available()?.has(slug)
+      ? lessonPath(courseSlug, module.number, lessonNumber)
+      : null;
   }
 
   protected pad(value: number): string {

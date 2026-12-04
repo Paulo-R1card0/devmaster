@@ -1,0 +1,127 @@
+@switch (state().status) {
+  @case ('loading') {
+    <app-study-header />
+    <p class="study-status" role="status">Carregando…</p>
+  }
+  @case ('error') {
+    <app-study-header />
+    <div class="study-status" role="alert">
+      <h1 class="study-status__title">Não foi possível carregar o curso</h1>
+      <a class="btn btn--secondary" routerLink="/cursos">Voltar ao catálogo</a>
+    </div>
+  }
+  @default {
+    @if (course(); as course) {
+      @if (location(); as loc) {
+        <app-study-header
+          [course]="course"
+          [location]="loc"
+          [sidebarExpanded]="sidebarExpanded()"
+          [inert]="drawerOpen()"
+          (toggleSidebar)="toggleSidebar()"
+        />
+
+        <div class="study" [class.is-collapsed]="collapsed()">
+          <aside
+            class="study__sidebar"
+            id="curriculo"
+            aria-label="Currículo do curso"
+            [class.is-open]="drawerOpen()"
+            [attr.role]="isDesktop() ? null : 'dialog'"
+            [attr.aria-modal]="isDesktop() ? null : drawerOpen()"
+          >
+            <app-study-sidebar
+              [course]="course"
+              [current]="loc.current"
+              [available]="available.value()"
+              (lessonSelected)="onLessonSelected()"
+              (closed)="closeSidebar()"
+            />
+          </aside>
+          @if (drawerOpen()) {
+            <div class="study__backdrop" aria-hidden="true" (click)="closeDrawer()"></div>
+          }
+
+          <div class="study__main" [inert]="drawerOpen()">
+            <article class="lesson" aria-labelledby="aula-titulo">
+              <header class="lesson__header">
+                <p class="lesson__eyebrow">
+                  Módulo {{ loc.current.module.number }} · {{ loc.current.module.title }}
+                </p>
+                <h1 class="lesson__title" id="aula-titulo" tabindex="-1">
+                  <span class="lesson__code">Aula {{ loc.current.lesson.code }}</span>
+                  {{ loc.current.lesson.title }}
+                </h1>
+              </header>
+
+              @if (content.isLoading()) {
+                <p class="lesson__loading" role="status">Carregando conteúdo da aula…</p>
+              } @else if (content.error()) {
+                <div class="lesson-pending" role="alert">
+                  <p>
+                    Não foi possível carregar o conteúdo desta aula. Atualize a página para tentar
+                    novamente.
+                  </p>
+                </div>
+              } @else if (content.value(); as lessonContent) {
+                <app-lesson-content [content]="lessonContent" />
+              } @else {
+                <div class="lesson-pending">
+                  <p class="lesson-pending__tag">
+                    <app-icon name="clock" [size]="16" />
+                    Conteúdo em preparação
+                  </p>
+                  <p>
+                    Esta aula faz parte do currículo de <strong>{{ course.title }}</strong>, mas o
+                    conteúdo ainda está sendo escrito. Ela será liberada quando estiver completa,
+                    com explicações, exemplos e exercícios.
+                  </p>
+                  <h2 class="lesson-pending__subtitle">
+                    O que o módulo {{ loc.current.module.number }} vai abordar
+                  </h2>
+                  <p>{{ loc.current.module.description }}</p>
+                  <ul class="lesson-pending__list" role="list">
+                    @for (objective of loc.current.module.objectives; track $index) {
+                      <li>
+                        <app-icon name="check" [size]="16" />
+                        {{ objective.description }}
+                      </li>
+                    }
+                  </ul>
+                  @if (firstAvailable(); as first) {
+                    <a class="btn btn--primary" [routerLink]="first.path">
+                      Estudar a partir da aula {{ first.lesson.code }}
+                    </a>
+                  }
+                </div>
+              }
+            </article>
+
+            <app-lesson-nav class="study__pager" [location]="loc" [available]="available.value()" />
+          </div>
+        </div>
+      } @else {
+        <app-study-header [course]="course" />
+        <div class="study-status">
+          <h1 class="study-status__title">Aula não encontrada</h1>
+          <p>Esta aula não existe no currículo de {{ course.title }}.</p>
+          <div class="study-status__actions">
+            <a class="btn btn--primary" [routerLink]="['/aprender', course.slug]"
+              >Ir para a primeira aula</a
+            >
+            <a class="btn btn--secondary" [routerLink]="['/cursos', course.slug]"
+              >Ver página do curso</a
+            >
+          </div>
+        </div>
+      }
+    } @else {
+      <app-study-header />
+      <div class="study-status">
+        <h1 class="study-status__title">Curso não encontrado</h1>
+        <p>O curso que você procura não existe ou foi removido.</p>
+        <a class="btn btn--primary" routerLink="/cursos">Ver catálogo de cursos</a>
+      </div>
+    }
+  }
+}

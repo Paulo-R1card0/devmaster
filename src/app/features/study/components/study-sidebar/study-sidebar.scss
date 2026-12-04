@@ -1,0 +1,172 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.sidebar__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-5 $space-4 $space-4;
+  background: $color-bg-alt;
+}
+
+.sidebar__title {
+  font-size: $font-size-base;
+  letter-spacing: 0;
+}
+
+.sidebar__summary {
+  margin-top: $space-1;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.sidebar__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: $border-width solid $color-border;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.sidebar__modules {
+  display: grid;
+  gap: $space-2;
+  padding: 0 $space-3 $space-6;
+}
+
+.sidebar-module__heading {
+  font-size: inherit;
+  letter-spacing: 0;
+}
+
+.sidebar-module__trigger {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  width: 100%;
+  padding: $space-3;
+  border: 0;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface-hover;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.sidebar-module__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.sidebar-module__label,
+.sidebar-module__count {
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.sidebar-module__name {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.sidebar-module__chevron {
+  margin-top: 2px;
+  color: $color-text-muted;
+  transition: transform $transition-fast;
+
+  .is-open & {
+    transform: rotate(180deg);
+  }
+}
+
+.sidebar-module__lessons {
+  display: grid;
+  gap: 2px;
+  margin: $space-1 0 $space-2;
+
+  // `display: grid` anularia o atributo hidden do módulo recolhido.
+  &[hidden] {
+    display: none;
+  }
+}
+
+.sidebar-lesson {
+  display: flex;
+  gap: $space-3;
+  padding: $space-2 $space-3;
+  border-left: 2px solid transparent;
+  border-radius: 0 $radius-sm $radius-sm 0;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  &:hover {
+    background: $color-surface-hover;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &.is-current {
+    border-left-color: $color-accent-light;
+    background: $color-primary-soft;
+    color: $color-text;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.sidebar-lesson__code {
+  flex-shrink: 0;
+  min-width: 2rem;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  line-height: 1.7;
+  color: $color-accent-light;
+
+  .is-pending & {
+    color: $color-text-subtle;
+  }
+}
+
+.sidebar-lesson__text {
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar-lesson__status {
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}

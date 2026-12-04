@@ -1,0 +1,33 @@
+<figure class="code">
+  <figcaption class="code__header">
+    <span class="code__language">{{ label() }}</span>
+    @if (sample().title; as title) {
+      <span class="code__title">{{ title }}</span>
+    }
+    <button
+      class="code__copy"
+      type="button"
+      [class.is-copied]="status() === 'copied'"
+      [attr.aria-label]="'Copiar código ' + label()"
+      (click)="copy()"
+    >
+      <app-icon [name]="status() === 'copied' ? 'check' : 'copy'" [size]="16" />
+      <span aria-hidden="true">{{ status() === 'copied' ? 'Copiado' : 'Copiar' }}</span>
+    </button>
+    <span class="sr-only" aria-live="polite">
+      @switch (status()) {
+        @case ('copied') {
+          Código copiado para a área de transferência.
+        }
+        @case ('error') {
+          Não foi possível copiar. Selecione o código e copie manualmente.
+        }
+      }
+    </span>
+  </figcaption>
+  <!-- prettier-ignore -->
+  <pre class="code__pre" tabindex="0" [attr.aria-label]="'Código ' + label()"><code>@for (token of tokens(); track $index) {<span [class]="'tk-' + token.type">{{ token.text }}</span>}</code></pre>
+  @if (status() === 'error') {
+    <p class="code__error">Não foi possível copiar. Selecione o código e copie manualmente.</p>
+  }
+</figure>

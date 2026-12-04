@@ -1,0 +1,124 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.code {
+  margin: 0;
+  overflow: hidden;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: #0b1220;
+}
+
+.code__header {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  min-height: 44px;
+  padding: $space-1 $space-2 $space-1 $space-4;
+  border-bottom: $border-width solid $color-border-soft;
+  background: $color-bg-alt;
+  font-size: $font-size-xs;
+}
+
+.code__language {
+  font-family: $font-mono;
+  font-weight: $font-weight-semibold;
+  color: $color-accent-light;
+}
+
+.code__title {
+  overflow: hidden;
+  font-family: $font-mono;
+  color: $color-text-muted;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 $space-3;
+  border: $border-width solid transparent;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-muted;
+  font: inherit;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-border;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &.is-copied {
+    color: #4ade80;
+  }
+}
+
+.code__pre {
+  margin: 0;
+  padding: $space-4;
+  overflow-x: auto;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  tab-size: 2;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: -2px;
+  }
+}
+
+.code__error {
+  padding: $space-2 $space-4;
+  border-top: $border-width solid $color-border-soft;
+  font-size: $font-size-xs;
+  color: #fca5a5;
+}
+
+// Cores com contraste mínimo de 4.5:1 sobre o fundo do bloco.
+.tk-comment {
+  color: #8b9bb4;
+  font-style: italic;
+}
+.tk-keyword,
+.tk-at-rule {
+  color: #c4a5fd;
+}
+.tk-string {
+  color: #86efac;
+}
+.tk-number {
+  color: #fdba74;
+}
+.tk-function {
+  color: #7dd3fc;
+}
+.tk-operator,
+.tk-punctuation {
+  color: #94a3b8;
+}
+.tk-tag {
+  color: #93c5fd;
+}
+.tk-attribute,
+.tk-property {
+  color: #fcd34d;
+}
+.tk-selector {
+  color: #93c5fd;
+}

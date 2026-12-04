@@ -11,8 +11,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/courses/courses.routes').then((m) => m.COURSES_ROUTES),
   },
   {
-    path: 'estudar',
+    path: 'aprender',
     loadChildren: () => import('./features/study/study.routes').then((m) => m.STUDY_ROUTES),
   },
+  // Endereço usado na Etapa 3, mantido para links antigos.
+  { path: 'estudar/:courseSlug', redirectTo: '/aprender/:courseSlug' },
   { path: '**', redirectTo: '' },
 ];
