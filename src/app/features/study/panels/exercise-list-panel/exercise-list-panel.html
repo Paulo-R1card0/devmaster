@@ -1,0 +1,56 @@
+<header class="list__intro">
+  <h2 class="list__title">Exercícios da aula</h2>
+  @if (items().length) {
+    <p class="list__summary">
+      {{ completed() }} de {{ items().length }} concluído{{ items().length > 1 ? 's' : '' }}. Cada
+      exercício é corrigido automaticamente e pode ser refeito quantas vezes quiser.
+    </p>
+  }
+</header>
+
+@if (context.exercises.isLoading()) {
+  <p class="list__status" role="status">Carregando exercícios…</p>
+} @else if (context.exercises.error()) {
+  <p class="list__status" role="alert">
+    Não foi possível carregar os exercícios. Atualize a página para tentar novamente.
+  </p>
+} @else if (items().length) {
+  <ol class="list" role="list">
+    @for (item of items(); track item.exercise.id; let i = $index) {
+      <li class="card" [attr.data-state]="item.state">
+        <span class="card__number" aria-hidden="true">{{ i + 1 }}</span>
+        <div class="card__body">
+          <h3 class="card__title">
+            <a class="card__link" [routerLink]="context.exercisePath(item.exercise.id)">
+              {{ item.exercise.title }}
+            </a>
+          </h3>
+          <p class="card__meta">
+            <span>{{ typeLabels[item.exercise.type] }}</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ difficultyLabels[item.exercise.difficulty] }}</span>
+          </p>
+          <p class="card__desc">{{ item.exercise.description }}</p>
+        </div>
+        <p class="card__state">
+          @if (item.state === 'completed') {
+            <app-icon name="check" [size]="16" />
+          }
+          {{ progressLabels[item.state] }}
+          @if (item.progress; as p) {
+            <span class="card__attempts">
+              {{ p.attempts }} tentativa{{ p.attempts > 1 ? 's' : '' }} · melhor resultado
+              {{ p.bestScore }}%
+            </span>
+          }
+        </p>
+      </li>
+    }
+  </ol>
+  <app-profile-switcher class="list__profile" />
+} @else {
+  <div class="list__empty">
+    <p>Esta aula ainda não tem exercícios. Pratique livremente no laboratório.</p>
+    <a class="btn btn--secondary" [routerLink]="context.labPath()">Abrir o laboratório</a>
+  </div>
+}

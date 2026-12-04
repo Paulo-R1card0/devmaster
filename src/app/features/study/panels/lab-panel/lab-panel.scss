@@ -1,0 +1,25 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+.lab__intro {
+  display: grid;
+  gap: $space-2;
+  margin-bottom: $space-6;
+}
+
+.lab__title {
+  font-size: $font-size-xl;
+}
+
+.lab__text {
+  max-width: 70ch;
+  color: $color-text-muted;
+}
+
+.lab__save {
+  font-size: $font-size-sm;
+  color: $color-text-subtle;
+}

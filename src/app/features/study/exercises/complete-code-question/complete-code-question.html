@@ -1,0 +1,18 @@
+<div class="template">
+  <p class="template__label">{{ languageLabel() }}: preencha as lacunas</p>
+  <pre
+    class="template__code"
+  ><code>@for (segment of segments(); track $index) {@if (segment.kind === 'text') {<span>{{ segment.text }}</span>} @else {<input
+          class="template__blank"
+          type="text"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          [attr.aria-label]="segment.label"
+          [attr.data-blank]="segment.id"
+          [style.width.ch]="segment.size + 2"
+          [disabled]="disabled()"
+          [value]="blanks()[segment.id] ?? ''"
+          (input)="set(segment.id, $event)"
+        />}}</code></pre>
+</div>

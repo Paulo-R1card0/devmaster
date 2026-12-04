@@ -1,0 +1,59 @@
+<div class="preview">
+  <div class="preview__frame" #frameHost></div>
+
+  <p class="preview__status" role="status" aria-live="polite">{{ summary() }}</p>
+
+  <section class="preview__console" aria-label="Console e erros">
+    <header class="preview__console-header">
+      <button
+        type="button"
+        class="preview__console-toggle"
+        [attr.aria-expanded]="consoleOpen()"
+        [attr.aria-controls]="consoleId"
+        (click)="toggleConsole()"
+      >
+        <app-icon name="terminal" [size]="16" />
+        Console
+        @if (entries().length || errors().length) {
+          <span class="preview__count">{{ entries().length + errors().length }}</span>
+        }
+        <app-icon name="chevron-down" [size]="16" class="preview__chevron" />
+      </button>
+      @if (entries().length) {
+        <button type="button" class="preview__clear" (click)="clearConsole()">
+          Limpar console
+        </button>
+      }
+    </header>
+
+    @if (consoleOpen()) {
+      <div class="preview__console-body" [id]="consoleId">
+        @for (error of errors(); track $index) {
+          <div class="preview__error">
+            <p class="preview__error-title">
+              <app-icon name="x-circle" [size]="16" />
+              <strong>{{ error.name }}</strong>: {{ error.message }}
+              @if (error.line) {
+                <span class="preview__line">(linha {{ error.line }})</span>
+              }
+            </p>
+            <p class="preview__error-help">{{ error.explanation }}</p>
+          </div>
+        }
+        @if (entries().length) {
+          <ol class="preview__entries" role="list">
+            @for (entry of entries(); track $index) {
+              <li class="preview__entry" [attr.data-level]="entry.level">{{ entry.text }}</li>
+            }
+          </ol>
+        }
+        @if (truncated()) {
+          <p class="preview__note">Limite de mensagens atingido; as seguintes foram omitidas.</p>
+        }
+        @if (!entries().length && !errors().length) {
+          <p class="preview__note">Nada foi exibido no console.</p>
+        }
+      </div>
+    }
+  </section>
+</div>

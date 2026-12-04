@@ -11,7 +11,9 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 - **Etapa 3 — Páginas dos cursos (concluída):** página completa de cada curso com objetivos, pré-requisitos, público-alvo, metodologia, conteúdo programático em módulos expansíveis e projetos práticos. São 9 cursos, 36 módulos, 177 aulas e 18 projetos.
 - **Etapa 4 — Ambiente de aprendizagem (concluída):** área de estudo em `/aprender` com cabeçalho do curso, currículo lateral recolhível (painel deslizante no celular), aula com conteúdo didático, blocos de código com destaque de sintaxe e botão copiar, e navegação entre aulas. O módulo 1 de cada curso está completo (42 aulas); as demais aulas aparecem como "em preparação".
 
-Ainda não há backend, autenticação, exercícios interativos nem acompanhamento de progresso.
+- **Etapa 5 — Exercícios e laboratório (concluída):** cada aula ganhou as abas Conteúdo, Exercícios e Laboratório. O laboratório tem editor Monaco (HTML, CSS e JavaScript) e resultado em tempo real em um iframe isolado. São 42 exercícios de cinco tipos, com correção automática, retorno detalhado, dicas, novas tentativas, solução comentada e progresso salvo no navegador por perfil local.
+
+Ainda não há backend nem autenticação. O progresso fica apenas no navegador (LocalStorage) e não é uma conta.
 
 ## Páginas
 
@@ -22,6 +24,9 @@ Ainda não há backend, autenticação, exercícios interativos nem acompanhamen
 | `/cursos/:slug` | Página do curso, ex.: `/cursos/css-intermediario` |
 | `/aprender/:slug` | Abre a primeira aula do curso |
 | `/aprender/:slug/modulo-N/aula-N` | Aula, ex.: `/aprender/html-basico/modulo-1/aula-2` |
+| `.../aula-N/exercicios` | Exercícios da aula, com o progresso local |
+| `.../aula-N/exercicios/:id` | Um exercício, ex.: `.../modulo-1/aula-4/exercicios/html-basico-primeiro-documento` |
+| `.../aula-N/laboratorio` | Laboratório da aula (rascunho salvo por aula) |
 | `/estudar/:slug` | Endereço antigo, redireciona para `/aprender/:slug` |
 
 ## Tecnologias
@@ -29,6 +34,7 @@ Ainda não há backend, autenticação, exercícios interativos nem acompanhamen
 - Angular 22 (componentes standalone, Signals, Router)
 - TypeScript
 - SCSS (sistema de design com variáveis em `src/styles/_tokens.scss`)
+- Monaco Editor 0.58 (carregado sob demanda, só no laboratório e nos exercícios de código)
 - Vitest para testes unitários
 
 ## Como executar
@@ -56,18 +62,22 @@ src/
 ├── styles/            # Tokens, mixins e estilos globais (SCSS)
 └── app/
     ├── core/
-    │   ├── models/    # Tipos de cursos, aulas (conteúdo), tecnologias, trilhas e navegação
+    │   ├── models/    # Tipos de cursos, aulas, exercícios, progresso, tecnologias e navegação
     │   ├── data/      # Dados locais (formato de uma futura API)
-    │   │   ├── courses/  # Currículo dos cursos, um arquivo por tecnologia
-    │   │   └── lessons/  # Conteúdo das aulas, um arquivo por curso (carregado sob demanda)
-    │   └── services/  # CourseService e LessonService: acesso a cursos e aulas
-    ├── shared/        # Componentes reutilizáveis (logo, ícones, bloco de código, texto formatado)
+    │   │   ├── courses/    # Currículo dos cursos, um arquivo por tecnologia
+    │   │   ├── lessons/    # Conteúdo das aulas, um arquivo por curso (carregado sob demanda)
+    │   │   └── exercises/  # Exercícios, um arquivo por curso (carregado sob demanda)
+    │   ├── sandbox/   # Execução isolada: documento do iframe, runtime, protocolo de mensagens
+    │   └── services/  # Cursos, aulas, exercícios, avaliação automática e progresso local
+    ├── shared/        # Componentes reutilizáveis (logo, ícones, bloco de código, editor,
+    │                  # resultado em iframe, área de trabalho de código)
     ├── layout/        # Cabeçalho e rodapé
     └── features/
         ├── home/      # Página inicial, hero e diferenciais
         ├── courses/   # Catálogo, página do curso, módulos, card e regras de busca
         ├── learning/  # Cards e seção de trilhas
-        └── study/     # Ambiente de aprendizagem: página da aula, cabeçalho, currículo, navegação
+        └── study/     # Ambiente de aprendizagem: página da aula, currículo, navegação,
+                       # abas (conteúdo, exercícios, laboratório) e componentes de exercício
 ```
 
 ## Adicionando cursos e áreas
@@ -81,3 +91,43 @@ Para usar uma API REST, troque a origem dos dados em `CourseService` (`src/app/c
 O conteúdo fica em `src/app/core/data/lessons/<curso>.lessons.ts`, separado da interface. Cada arquivo exporta `CONTENT`, um objeto indexado pelo identificador (slug) da aula, gerado a partir do título no currículo. Uma aula (`LessonContent`, em `src/app/core/models/lesson-content.model.ts`) tem introdução, objetivos, corpo, erros comuns, resumo e referências. O corpo é uma lista de blocos: `heading`, `paragraph`, `list`, `code` (com explicação opcional), `callout` (`importante`, `atencao` ou `dica`) e `example`. Nos textos, use `` `código` `` e `**destaque**`. Os trechos de código são criados com `html()`, `css()`, `js()` ou `text()` de `helpers.ts`.
 
 Basta acrescentar a aula ao objeto: ela passa a aparecer como disponível no currículo e na página do curso. O teste `lessons.data.spec.ts` verifica se cada aula pertence ao currículo e segue a estrutura mínima. Com o backend, o `LessonService` pode passar a buscar o conteúdo por HTTP sem mudanças nos componentes.
+
+## Laboratório e segurança
+
+O código do aluno nunca roda no contexto da aplicação Angular: não há `eval`, `new Function` nem inserção do código na página principal. Cada execução cria um iframe novo:
+
+- **Sandbox sem `allow-same-origin`:** o iframe usa só `sandbox="allow-scripts allow-forms"` e tem origem opaca (`null`). O código não acessa o LocalStorage, o sessionStorage, o IndexedDB, os cookies nem o DOM da aplicação, não lê a URL da janela principal, não abre popups e não navega a página principal (sem `allow-top-navigation` e `allow-popups`).
+- **Content Security Policy** no documento do iframe: `default-src 'none'`, sem `connect-src` (bloqueia `fetch`, XHR e WebSocket), sem `frame-src`, `object-src`, `base-uri` e `form-action`. Scripts são aceitos apenas inline ou `blob:` (sem scripts externos e sem `unsafe-eval`). Imagens e mídia são aceitas somente via `https:`, `data:` e `blob:`. Câmera, microfone, geolocalização e pagamento são desativados pelo atributo `allow`, e o iframe tem `referrerpolicy="no-referrer"`.
+- **Mensagens:** só o iframe fala com a aplicação, nunca o contrário. Cada mensagem é aceita apenas se vier da janela daquele iframe (`event.source`) com origem `null` e trouxer o identificador do protocolo e o token aleatório da execução. Depois disso, a estrutura passa por um validador que descarta campos desconhecidos e limita tamanhos e quantidades. O conteúdo é exibido apenas como texto.
+- **Laços infinitos:** laços `for`, `while` e `do...while` recebem uma proteção que interrompe a execução depois de 1 segundo (`InfiniteLoopError`). Nos exercícios só de JavaScript, o código roda em um Web Worker dentro do iframe, encerrado depois de 3 segundos.
+- **Avaliação:** os critérios automáticos rodam em outro iframe isolado e invisível. Os critérios `source` (expressões regulares sobre o texto do código) rodam na aplicação, sem executar nada.
+
+**Limitações conhecidas:**
+- O iframe compartilha o processo e a thread da página. A proteção cobre laços, mas código pesado sem laços (ex.: recursão longa) ainda pode deixar a aba lenta por alguns instantes.
+- A avaliação roda no mesmo ambiente que o código do aluno. Quem conhece o funcionamento interno pode enganar os critérios, por exemplo sobrescrevendo funções do DOM. Isso não afeta a segurança da aplicação: o progresso é só local e não vale como certificação.
+- Links externos não navegam a partir do resultado (o clique é registrado no console), e formulários não são enviados.
+- Não há execução de Java, Python nem código em servidor.
+
+## Exercícios
+
+Tipos: múltipla escolha, verdadeiro ou falso, completar código, escrever código e desafio prático. Cada exercício (`src/app/core/models/exercise.model.ts`) traz curso, módulo, aula, título, descrição, instruções, dificuldade, dicas, critérios e solução comentada.
+
+A avaliação (`EvaluationService`) nunca compara com uma resposta fixa. Exercícios de código usam critérios declarativos executados no iframe:
+
+| Critério | Verifica |
+| --- | --- |
+| `element`, `attribute`, `text` | DOM resultante: elementos, quantidade, atributos e textos |
+| `style` | Estilo calculado (`getComputedStyle`), ex.: cor final em `rgb(...)` |
+| `css-rule` | Regras escritas (CSSOM), ex.: se o negrito veio de um seletor de classe |
+| `layout` | Posição real dos elementos (lado a lado ou empilhados) |
+| `test` | Teste em JavaScript com `assert` e `equal`, para comportamento e resultados |
+| `console`, `no-errors` | Saída no console e ausência de erros de execução |
+| `source` | Padrão no texto do código, sem executá-lo (ex.: uso de `for` ou de `rem`) |
+
+O retorno mostra os critérios atendidos e os pendentes, com uma dica para cada pendente. Os erros de execução aparecem explicados em português, com sugestões para a próxima tentativa. As tentativas são ilimitadas. As dicas ficam sempre disponíveis. A solução comentada é liberada depois que o exercício é concluído ou depois de 2 tentativas (`ATTEMPTS_TO_UNLOCK_SOLUTION`).
+
+**Adicionando exercícios:** acrescente o objeto ao arquivo `src/app/core/data/exercises/<curso>.exercises.ts`, com `lessonSlug` e `moduleNumber` da aula. A aba "Exercícios" aparece sozinha nas aulas que têm exercícios. O teste `exercises.data.spec.ts` confere a aula, os identificadores, as alternativas, as lacunas e as dicas de cada critério.
+
+## Progresso local
+
+O progresso fica no LocalStorage, separado por perfil local (`devmaster.perfis` e `devmaster.progresso.<perfil>`). Para cada exercício são salvos: tentativas, última resposta, último resultado, melhor resultado e conclusão. Os rascunhos do laboratório também ficam salvos, um por aula. O perfil "Meu perfil" é criado na primeira resposta, e é possível criar outros para quem divide o computador. Não é autenticação. A persistência fica atrás do token `PROGRESS_STORE` (`progress-store.ts`): para usar uma API REST, basta fornecer outra implementação, sem mudar serviços nem componentes.

@@ -1,0 +1,224 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.workspace {
+  display: grid;
+  gap: $space-3;
+}
+
+// ---------- Alternância Código/Resultado (abaixo de 992px) ----------
+.workspace__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: $space-1;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  @include bp-up(lg) {
+    display: none;
+  }
+}
+
+.workspace__switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 40px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: $color-primary;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// ---------- Painéis ----------
+.workspace__panels {
+  display: grid;
+  overflow: hidden;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+
+  @include bp-up(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: clamp(460px, calc(100vh - 260px), 760px);
+
+    .is-expanded & {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.workspace__code,
+.workspace__result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+
+  @include bp-down(lg) {
+    height: clamp(380px, 70vh, 640px);
+  }
+}
+
+.workspace__code {
+  @include bp-up(lg) {
+    border-right: $border-width solid $color-border;
+
+    .is-expanded & {
+      display: none;
+    }
+  }
+
+  @include bp-down(lg) {
+    [data-view='result'] & {
+      display: none;
+    }
+  }
+}
+
+.workspace__result {
+  @include bp-down(lg) {
+    [data-view='code'] & {
+      display: none;
+    }
+  }
+}
+
+.workspace__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 $space-2;
+  border-bottom: $border-width solid $color-border;
+  background: $color-bg-alt;
+}
+
+.workspace__tabs {
+  display: flex;
+  gap: $space-1;
+  overflow-x: auto;
+}
+
+.workspace__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  min-height: 36px;
+  padding: 0 $space-3;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &[aria-selected='true'] {
+    border-bottom-color: $color-accent-light;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.workspace__lock {
+  font-family: $font-sans;
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.workspace__editor {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  app-code-editor {
+    height: 100%;
+  }
+}
+
+.workspace__result-title {
+  padding-left: $space-2;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-muted;
+}
+
+.workspace__icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-text;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.workspace__expand {
+  @include bp-down(lg) {
+    display: none;
+  }
+}
+
+.workspace__preview {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+// ---------- Ações ----------
+.workspace__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  .btn {
+    @include bp-down(sm) {
+      flex: 1 1 calc(50% - #{$space-2});
+      white-space: normal;
+    }
+  }
+}
+
+.workspace__auto[aria-checked='true'] {
+  border-color: $color-accent;
+}
+
+.workspace__announcer {
+  @include visually-hidden;
+}

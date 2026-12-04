@@ -1,0 +1,184 @@
+@if (context.exercises.isLoading()) {
+  <p class="ex__status" role="status">Carregando exercício…</p>
+} @else if (exercise(); as ex) {
+  <nav class="ex__crumbs" aria-label="Navegação do exercício">
+    <a class="ex__back" [routerLink]="context.exercisesPath()">
+      <app-icon name="arrow-left" [size]="16" /> Todos os exercícios
+    </a>
+    <span class="ex__position">Exercício {{ index() + 1 }} de {{ list().length }}</span>
+  </nav>
+
+  <header class="ex__header">
+    <p class="ex__meta">
+      <span class="ex__tag">{{ typeLabels[ex.type] }}</span>
+      <span class="ex__tag ex__tag--muted">{{ difficultyLabels[ex.difficulty] }}</span>
+      @if (record()?.completed) {
+        <span class="ex__tag ex__tag--done"><app-icon name="check" [size]="14" /> Concluído</span>
+      }
+    </p>
+    <h2 class="ex__title">{{ ex.title }}</h2>
+    <p class="ex__desc" [appRichText]="ex.description"></p>
+    @if (ex.instructions.length) {
+      <h3 class="ex__subtitle">Instruções</h3>
+      <ol class="ex__instructions">
+        @for (step of ex.instructions; track $index) {
+          <li [appRichText]="step"></li>
+        }
+      </ol>
+    }
+    @if (record(); as r) {
+      @if (!result()) {
+        <p class="ex__last">
+          Última tentativa em {{ formatDate(r.lastAttempt.at) }}:
+          {{ statusLabels[r.lastAttempt.status] }} ({{ r.lastAttempt.passedCriteria }} de
+          {{ r.lastAttempt.totalCriteria }} critérios). Tentativas: {{ r.attempts }}. Melhor
+          resultado: {{ r.bestScore }}%.
+        </p>
+      }
+    }
+  </header>
+
+  <div class="answer" [attr.aria-busy]="evaluating()">
+    @switch (ex.type) {
+      @case ('multiple-choice') {
+        <app-choice-question
+          [exercise]="ex"
+          [(selected)]="choice"
+          [disabled]="locked()"
+          [checked]="choiceChecked()"
+        />
+      }
+      @case ('true-false') {
+        <app-true-false-question
+          [exercise]="ex"
+          [(answers)]="statements"
+          [disabled]="locked()"
+          [checked]="statementsChecked()"
+        />
+      }
+      @case ('complete-code') {
+        <app-complete-code-question [exercise]="ex" [(blanks)]="blanks" [disabled]="locked()" />
+        @if (ex.environment === 'dom') {
+          <button type="button" class="btn btn--ghost ex__preview-toggle" (click)="togglePreview()">
+            <app-icon name="play" [size]="16" />
+            {{ showPreview() ? 'Ocultar resultado' : 'Visualizar resultado' }}
+          </button>
+          @if (showPreview()) {
+            <app-sandbox-preview
+              class="ex__preview"
+              [files]="previewFiles()"
+              [runId]="previewRun()"
+              frameTitle="Resultado do código completado"
+            />
+          }
+        }
+      }
+      @default {
+        @if (codeExercise(); as code) {
+          <app-code-workspace
+            [(files)]="files"
+            [initial]="code.starter"
+            [keys]="workspaceKeys()"
+            [editable]="code.editable"
+            [environment]="code.environment"
+            [label]="'Exercício: ' + code.title"
+          />
+        }
+      }
+    }
+  </div>
+
+  @if (validation()) {
+    <p class="ex__validation" role="alert">{{ validation() }}</p>
+  }
+
+  <div class="ex__actions">
+    @if (!result() || isCode()) {
+      <button
+        type="button"
+        class="btn btn--primary ex__check"
+        [attr.aria-disabled]="evaluating()"
+        (click)="check()"
+      >
+        <app-icon name="check" [size]="16" />
+        {{
+          evaluating() ? 'Verificando…' : result() ? 'Verificar novamente' : 'Verificar resposta'
+        }}
+      </button>
+    } @else {
+      <button type="button" class="btn btn--primary ex__retry" (click)="retry()">
+        <app-icon name="refresh" [size]="16" /> Tentar novamente
+      </button>
+    }
+    @if (result()?.status === 'passed' && next(); as nextExercise) {
+      <a class="btn btn--secondary" [routerLink]="context.exercisePath(nextExercise.id)">
+        Próximo exercício <app-icon name="arrow-right" [size]="16" />
+      </a>
+    }
+  </div>
+  <p class="ex__live" role="status" aria-live="polite">
+    {{ evaluating() ? 'Verificando sua resposta…' : '' }}
+  </p>
+
+  @if (result(); as r) {
+    <app-exercise-feedback class="ex__feedback" [result]="r" [attempts]="record()?.attempts ?? 1" />
+  }
+
+  @if (ex.hints?.length) {
+    <details class="ex__box">
+      <summary class="ex__summary">
+        <app-icon name="bulb" [size]="16" /> Dicas ({{ ex.hints!.length }})
+      </summary>
+      <ul class="ex__hints">
+        @for (hint of ex.hints; track $index) {
+          <li [appRichText]="hint"></li>
+        }
+      </ul>
+    </details>
+  }
+
+  @if (solutionUnlocked()) {
+    <details class="ex__box ex__solution">
+      <summary class="ex__summary">
+        <app-icon name="unlock" [size]="16" /> Solução comentada
+      </summary>
+      <div class="ex__solution-body">
+        @for (paragraph of ex.solution.explanation; track $index) {
+          <p [appRichText]="paragraph"></p>
+        }
+        @for (sample of solutionSamples(); track sample.language) {
+          <app-code-block [sample]="sample" />
+        }
+      </div>
+    </details>
+  } @else {
+    <p class="ex__locked">
+      A solução comentada é liberada quando você concluir o exercício ou depois de
+      {{ unlockAfter }} tentativas.
+    </p>
+  }
+
+  <nav class="ex__pager" aria-label="Outros exercícios da aula">
+    @if (previous(); as prev) {
+      <a class="ex__pager-link" [routerLink]="context.exercisePath(prev.id)">
+        <app-icon name="chevron-left" [size]="16" />
+        <span><small>Anterior</small>{{ prev.title }}</span>
+      </a>
+    }
+    <a class="ex__pager-link ex__pager-link--center" [routerLink]="context.basePath()">
+      <app-icon name="book" [size]="16" /> Voltar ao conteúdo
+    </a>
+    @if (next(); as nextEx) {
+      <a class="ex__pager-link ex__pager-link--end" [routerLink]="context.exercisePath(nextEx.id)">
+        <span><small>Próximo</small>{{ nextEx.title }}</span>
+        <app-icon name="chevron-right" [size]="16" />
+      </a>
+    }
+  </nav>
+} @else {
+  <div class="ex__missing">
+    <h2 class="ex__title">Exercício não encontrado</h2>
+    <p>Este exercício não existe nesta aula.</p>
+    <a class="btn btn--secondary" [routerLink]="context.exercisesPath()">Ver exercícios da aula</a>
+  </div>
+}

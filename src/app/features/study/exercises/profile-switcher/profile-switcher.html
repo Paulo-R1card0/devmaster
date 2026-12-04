@@ -1,0 +1,45 @@
+<div class="profile">
+  <app-icon name="user" [size]="18" class="profile__icon" />
+  <div class="profile__body">
+    @if (progress.profiles().length > 1) {
+      <label class="profile__label" for="perfil-local">Perfil local</label>
+      <select id="perfil-local" class="profile__select" (change)="select($event)">
+        @for (p of progress.profiles(); track p.id) {
+          <option [value]="p.id" [selected]="p.id === progress.activeProfile()?.id">
+            {{ p.name }}
+          </option>
+        }
+      </select>
+    } @else {
+      <p class="profile__label">
+        Perfil local: <strong>{{ progress.activeProfile()?.name ?? 'Meu perfil' }}</strong>
+      </p>
+    }
+    <p class="profile__note">
+      O progresso fica salvo apenas neste navegador. Não é uma conta e não é enviado a nenhum
+      servidor.
+    </p>
+  </div>
+
+  @if (creating()) {
+    <form class="profile__form" (submit)="create($event)">
+      <label class="profile__label" for="perfil-nome">Nome do novo perfil</label>
+      <div class="profile__row">
+        <input
+          id="perfil-nome"
+          class="profile__input"
+          maxlength="40"
+          autocomplete="off"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+        <button type="submit" class="btn btn--primary">Criar</button>
+        <button type="button" class="btn btn--ghost" (click)="creating.set(false)">Cancelar</button>
+      </div>
+    </form>
+  } @else {
+    <button type="button" class="btn btn--ghost profile__new" (click)="creating.set(true)">
+      Novo perfil
+    </button>
+  }
+</div>

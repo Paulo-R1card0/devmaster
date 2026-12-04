@@ -12,31 +12,24 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { catchError, map, of } from 'rxjs';
-import { Course } from '../../../../core/models/course.model';
-import { CourseService } from '../../../../core/services/course.service';
-import { LessonService } from '../../../../core/services/lesson.service';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Icon } from '../../../../shared/components/icon/icon';
-import { LessonContentView } from '../../components/lesson-content/lesson-content';
 import { LessonNav } from '../../components/lesson-nav/lesson-nav';
 import { StudyHeader } from '../../components/study-header/study-header';
 import { StudySidebar } from '../../components/study-sidebar/study-sidebar';
-import { flattenLessons, locateLesson } from '../../utils/lesson-navigation';
-
-type CoursesState = { status: 'loading' | 'ready' | 'error'; courses: readonly Course[] };
+import { LessonContext } from '../../lesson-context';
 
 const DESKTOP_QUERY = '(min-width: 992px)';
 
 /**
- * Ambiente de aprendizagem: cabeçalho, currículo lateral, conteúdo da aula
- * e navegação entre aulas. A aula é identificada só pela URL, então o
+ * Ambiente de aprendizagem: cabeçalho, currículo lateral, abas da aula
+ * (conteúdo, exercícios, laboratório) e navegação entre aulas. A aula é identificada só pela URL, então o
  * acesso direto e a atualização da página abrem sempre a mesma aula.
  */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, Icon, StudyHeader, StudySidebar, LessonContentView, LessonNav],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, Icon, StudyHeader, StudySidebar, LessonNav],
+  providers: [LessonContext],
   templateUrl: './lesson-page.html',
   styleUrl: './lesson-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,52 +41,14 @@ export class LessonPage {
   readonly moduleId = input.required<string>();
   readonly lessonId = input.required<string>();
 
-  private readonly lessons = inject(LessonService);
+  protected readonly context = inject(LessonContext);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
 
-  protected readonly state = toSignal(
-    inject(CourseService)
-      .getCourses()
-      .pipe(
-        map((courses): CoursesState => ({ status: 'ready', courses })),
-        catchError(() => of<CoursesState>({ status: 'error', courses: [] })),
-      ),
-    { initialValue: { status: 'loading', courses: [] } as CoursesState },
-  );
-
-  protected readonly course = computed(() =>
-    this.state().courses.find((course) => course.slug === this.courseSlug()),
-  );
-
-  protected readonly location = computed(() => {
-    const course = this.course();
-    return course ? locateLesson(course, this.moduleId(), this.lessonId()) : undefined;
-  });
-
-  protected readonly content = rxResource({
-    params: () => {
-      const course = this.course();
-      const location = this.location();
-      return course && location
-        ? { course: course.slug, lesson: location.current.lesson.slug }
-        : undefined;
-    },
-    stream: ({ params }) => this.lessons.getLessonContent(params.course, params.lesson),
-  });
-
-  protected readonly available = rxResource({
-    params: () => this.course()?.slug,
-    stream: ({ params }) => this.lessons.getAvailableLessons(params),
-  });
-
-  /** Primeira aula com conteúdo, sugerida quando a aula atual está em preparação. */
-  protected readonly firstAvailable = computed(() => {
-    const course = this.course();
-    const available = this.available.value();
-    if (!course || !available) return undefined;
-    return flattenLessons(course).find((ref) => available.has(ref.lesson.slug));
-  });
+  protected readonly state = this.context.state;
+  protected readonly course = this.context.course;
+  protected readonly location = this.context.location;
+  protected readonly available = this.context.available;
 
   // Barra lateral: recolhível no desktop, painel deslizante no celular/tablet.
   protected readonly isDesktop = signal(true);
@@ -104,6 +59,14 @@ export class LessonPage {
   );
 
   constructor() {
+    effect(() =>
+      this.context.params.set({
+        courseSlug: this.courseSlug(),
+        moduleId: this.moduleId(),
+        lessonId: this.lessonId(),
+      }),
+    );
+
     const media = typeof window.matchMedia === 'function' ? window.matchMedia(DESKTOP_QUERY) : null;
     if (media) {
       this.isDesktop.set(media.matches);

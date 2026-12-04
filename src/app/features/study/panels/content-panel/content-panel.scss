@@ -1,0 +1,80 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.lesson__loading {
+  color: $color-text-muted;
+}
+
+.lesson-pending {
+  display: grid;
+  gap: $space-4;
+  justify-items: start;
+  padding: $space-6;
+  border: $border-width dashed $color-border-strong;
+  border-radius: $radius-lg;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.lesson-pending__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  background: rgba(251, 191, 36, 0.12);
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #fcd34d;
+}
+
+.lesson-pending__subtitle {
+  margin-top: $space-2;
+  font-size: $font-size-lg;
+}
+
+.lesson-pending__list {
+  display: grid;
+  gap: $space-2;
+
+  li {
+    display: flex;
+    gap: $space-2;
+  }
+
+  app-icon {
+    margin-top: 0.3em;
+    color: $color-accent-light;
+  }
+}
+
+.practice {
+  display: grid;
+  gap: $space-3;
+  margin-top: $space-12;
+  padding: $space-6;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-bg-alt;
+}
+
+.practice__title {
+  font-size: $font-size-lg;
+}
+
+.practice__text {
+  color: $color-text-muted;
+}
+
+.practice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+}

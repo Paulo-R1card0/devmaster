@@ -1,0 +1,24 @@
+<div class="code-editor" #host [attr.data-mode]="mode()">
+  @if (mode() === 'fallback') {
+    <textarea
+      class="code-editor__textarea"
+      [id]="editorId()"
+      [value]="value()"
+      [readOnly]="readonly()"
+      [attr.aria-label]="label()"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+      wrap="soft"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    ></textarea>
+  } @else {
+    <div class="code-editor__monaco" [id]="editorId()"></div>
+    @if (mode() === 'loading') {
+      <p class="code-editor__loading" role="status">
+        Carregando editor de {{ labels[language()] }}…
+      </p>
+    }
+  }
+</div>

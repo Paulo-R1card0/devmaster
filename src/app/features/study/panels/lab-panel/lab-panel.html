@@ -1,0 +1,23 @@
+<header class="lab__intro">
+  <h2 class="lab__title">Laboratório</h2>
+  <p class="lab__text">
+    Escreva HTML, CSS e JavaScript e veja o resultado em tempo real. O código roda em uma área
+    isolada, sem acesso aos dados da plataforma.
+  </p>
+  <p class="lab__save" aria-live="polite">
+    @if (saved()) {
+      Rascunho salvo neste navegador{{ profile() ? ', no perfil "' + profile()!.name + '"' : '' }}.
+    } @else {
+      Suas alterações serão salvas neste navegador, para esta aula.
+    }
+  </p>
+</header>
+
+@if (loadedKey()) {
+  <app-code-workspace
+    [files]="files()"
+    (filesChange)="onFilesChange($event)"
+    [initial]="starter()"
+    label="Laboratório da aula"
+  />
+}

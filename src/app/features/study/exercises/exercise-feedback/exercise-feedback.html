@@ -1,0 +1,94 @@
+<section class="feedback" [attr.data-status]="result().status" aria-labelledby="feedback-titulo">
+  <h3 class="feedback__title" id="feedback-titulo" tabindex="-1">
+    <app-icon [name]="result().status === 'passed' ? 'check' : 'alert'" [size]="20" />
+    {{ title() }}
+  </h3>
+  <p class="feedback__score">
+    {{ passed().length }} de {{ result().criteria.length }} critério{{
+      result().criteria.length > 1 ? 's' : ''
+    }}
+    atendido{{ passed().length === 1 ? '' : 's' }} ({{ result().score }}%) · tentativa
+    {{ attempts() }}
+  </p>
+
+  @if (result().errors.length) {
+    <div class="feedback__group">
+      <h4 class="feedback__subtitle">Erros na execução</h4>
+      <ul class="feedback__list" role="list">
+        @for (error of result().errors; track $index) {
+          <li class="feedback__error">
+            <p>
+              <strong>{{ error.name }}</strong>: {{ error.message }}
+              @if (error.line) {
+                <span class="feedback__muted">(linha {{ error.line }})</span>
+              }
+            </p>
+            <p class="feedback__muted">{{ error.explanation }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (failed().length) {
+    <div class="feedback__group">
+      <h4 class="feedback__subtitle">A revisar</h4>
+      <ul class="feedback__list" role="list">
+        @for (criterion of failed(); track criterion.id) {
+          <li class="criterion" data-passed="false">
+            <app-icon name="x-circle" [size]="18" class="criterion__icon" />
+            <div>
+              <p class="criterion__text">
+                <span class="visually-hidden">Não atendido: </span>{{ criterion.description }}
+              </p>
+              @if (criterion.detail) {
+                <p class="criterion__detail">{{ criterion.detail }}</p>
+              }
+              @if (criterion.hint) {
+                <p class="criterion__hint" [appRichText]="criterion.hint"></p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (passed().length) {
+    <div class="feedback__group">
+      <h4 class="feedback__subtitle">Atendidos</h4>
+      <ul class="feedback__list" role="list">
+        @for (criterion of passed(); track criterion.id) {
+          <li class="criterion" data-passed="true">
+            <app-icon name="check" [size]="18" class="criterion__icon" />
+            <p class="criterion__text">
+              <span class="visually-hidden">Atendido: </span>{{ criterion.description }}
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (result().suggestions.length) {
+    <div class="feedback__group">
+      <h4 class="feedback__subtitle">Próximos passos</h4>
+      <ul class="feedback__tips">
+        @for (tip of result().suggestions; track $index) {
+          <li [appRichText]="tip"></li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (result().console.length) {
+    <details class="feedback__console">
+      <summary>Saída do console ({{ result().console.length }})</summary>
+      <ol class="feedback__lines" role="list">
+        @for (line of result().console; track $index) {
+          <li>{{ line }}</li>
+        }
+      </ol>
+    </details>
+  }
+</section>

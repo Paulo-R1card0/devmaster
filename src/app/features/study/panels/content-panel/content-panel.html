@@ -1,0 +1,70 @@
+@if (context.location(); as loc) {
+  @let content = context.content;
+  @if (content.isLoading()) {
+    <p class="lesson__loading" role="status">Carregando conteúdo da aula…</p>
+  } @else if (content.error()) {
+    <div class="lesson-pending" role="alert">
+      <p>
+        Não foi possível carregar o conteúdo desta aula. Atualize a página para tentar novamente.
+      </p>
+    </div>
+  } @else if (content.value(); as lessonContent) {
+    <app-lesson-content [content]="lessonContent" />
+  } @else {
+    <div class="lesson-pending">
+      <p class="lesson-pending__tag">
+        <app-icon name="clock" [size]="16" />
+        Conteúdo em preparação
+      </p>
+      <p>
+        Esta aula faz parte do currículo de <strong>{{ context.course()?.title }}</strong>, mas o
+        texto ainda está sendo escrito. Ele será liberado quando estiver completo, com explicações e
+        exemplos.
+      </p>
+      <h2 class="lesson-pending__subtitle">
+        O que o módulo {{ loc.current.module.number }} vai abordar
+      </h2>
+      <p>{{ loc.current.module.description }}</p>
+      <ul class="lesson-pending__list" role="list">
+        @for (objective of loc.current.module.objectives; track $index) {
+          <li>
+            <app-icon name="check" [size]="16" />
+            {{ objective.description }}
+          </li>
+        }
+      </ul>
+      @if (context.firstAvailable(); as first) {
+        <a class="btn btn--primary" [routerLink]="first.path">
+          Estudar a partir da aula {{ first.lesson.code }}
+        </a>
+      }
+    </div>
+  }
+
+  @if (!content.isLoading()) {
+    <aside class="practice" aria-labelledby="praticar-titulo">
+      <h2 class="practice__title" id="praticar-titulo">Pratique esta aula</h2>
+      @if (context.exerciseCount(); as count) {
+        <p class="practice__text">
+          {{ count === 1 ? 'Há 1 exercício' : 'Há ' + count + ' exercícios' }} sobre este assunto,
+          com correção automática e dicas. Use o laboratório para experimentar livremente.
+        </p>
+      } @else {
+        <p class="practice__text">
+          Experimente os exemplos no laboratório: escreva HTML, CSS e JavaScript e veja o resultado
+          na hora.
+        </p>
+      }
+      <div class="practice__actions">
+        @if (context.exerciseCount()) {
+          <a class="btn btn--primary" [routerLink]="context.exercisesPath()">
+            <app-icon name="target" [size]="16" /> Fazer os exercícios
+          </a>
+        }
+        <a class="btn btn--secondary" [routerLink]="context.labPath()">
+          <app-icon name="flask" [size]="16" /> Abrir o laboratório
+        </a>
+      </div>
+    </aside>
+  }
+}

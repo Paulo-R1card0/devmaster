@@ -34,6 +34,7 @@
               [course]="course"
               [current]="loc.current"
               [available]="available.value()"
+              [exerciseCounts]="context.courseExerciseCounts.value()"
               (lessonSelected)="onLessonSelected()"
               (closed)="closeSidebar()"
             />
@@ -43,7 +44,7 @@
           }
 
           <div class="study__main" [inert]="drawerOpen()">
-            <article class="lesson" aria-labelledby="aula-titulo">
+            <article class="lesson" [class.is-wide]="context.wide()" aria-labelledby="aula-titulo">
               <header class="lesson__header">
                 <p class="lesson__eyebrow">
                   Módulo {{ loc.current.module.number }} · {{ loc.current.module.title }}
@@ -54,50 +55,46 @@
                 </h1>
               </header>
 
-              @if (content.isLoading()) {
-                <p class="lesson__loading" role="status">Carregando conteúdo da aula…</p>
-              } @else if (content.error()) {
-                <div class="lesson-pending" role="alert">
-                  <p>
-                    Não foi possível carregar o conteúdo desta aula. Atualize a página para tentar
-                    novamente.
-                  </p>
-                </div>
-              } @else if (content.value(); as lessonContent) {
-                <app-lesson-content [content]="lessonContent" />
-              } @else {
-                <div class="lesson-pending">
-                  <p class="lesson-pending__tag">
-                    <app-icon name="clock" [size]="16" />
-                    Conteúdo em preparação
-                  </p>
-                  <p>
-                    Esta aula faz parte do currículo de <strong>{{ course.title }}</strong>, mas o
-                    conteúdo ainda está sendo escrito. Ela será liberada quando estiver completa,
-                    com explicações, exemplos e exercícios.
-                  </p>
-                  <h2 class="lesson-pending__subtitle">
-                    O que o módulo {{ loc.current.module.number }} vai abordar
-                  </h2>
-                  <p>{{ loc.current.module.description }}</p>
-                  <ul class="lesson-pending__list" role="list">
-                    @for (objective of loc.current.module.objectives; track $index) {
-                      <li>
-                        <app-icon name="check" [size]="16" />
-                        {{ objective.description }}
-                      </li>
-                    }
-                  </ul>
-                  @if (firstAvailable(); as first) {
-                    <a class="btn btn--primary" [routerLink]="first.path">
-                      Estudar a partir da aula {{ first.lesson.code }}
-                    </a>
-                  }
-                </div>
-              }
+              <nav class="lesson-tabs" aria-label="Seções da aula">
+                <a
+                  class="lesson-tabs__link"
+                  [routerLink]="loc.current.path"
+                  routerLinkActive="is-active"
+                  ariaCurrentWhenActive="page"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                >
+                  <app-icon name="book" [size]="16" /> Conteúdo
+                </a>
+                @if (context.exerciseCount(); as count) {
+                  <a
+                    class="lesson-tabs__link"
+                    [routerLink]="context.exercisesPath()"
+                    routerLinkActive="is-active"
+                    ariaCurrentWhenActive="page"
+                  >
+                    <app-icon name="target" [size]="16" /> Exercícios
+                    <span class="lesson-tabs__count">{{ count }}</span>
+                  </a>
+                }
+                <a
+                  class="lesson-tabs__link"
+                  [routerLink]="context.labPath()"
+                  routerLinkActive="is-active"
+                  ariaCurrentWhenActive="page"
+                >
+                  <app-icon name="flask" [size]="16" /> Laboratório
+                </a>
+              </nav>
+
+              <router-outlet />
             </article>
 
-            <app-lesson-nav class="study__pager" [location]="loc" [available]="available.value()" />
+            <app-lesson-nav
+              class="study__pager"
+              [class.is-wide]="context.wide()"
+              [location]="loc"
+              [available]="available.value()"
+            />
           </div>
         </div>
       } @else {

@@ -24,6 +24,8 @@ export class StudySidebar {
   readonly current = input.required<LessonRef>();
   /** Aulas com conteúdo. Enquanto não carrega, nenhuma é marcada como pendente. */
   readonly available = input<ReadonlySet<string>>();
+  /** Quantidade de exercícios por aula (slug). */
+  readonly exerciseCounts = input<ReadonlyMap<string, number>>();
 
   readonly lessonSelected = output<void>();
   readonly closed = output<void>();

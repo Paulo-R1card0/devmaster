@@ -65,6 +65,11 @@
                   @if (pending) {
                     <span class="sidebar-lesson__status">Em preparação</span>
                   }
+                  @if (exerciseCounts()?.get(lesson.slug); as count) {
+                    <span class="sidebar-lesson__exercises">
+                      {{ count }} exercício{{ count > 1 ? 's' : '' }}
+                    </span>
+                  }
                   @if (current) {
                     <span class="sr-only">(aula atual)</span>
                   }

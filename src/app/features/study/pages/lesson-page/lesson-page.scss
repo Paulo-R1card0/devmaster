@@ -144,52 +144,58 @@ $sidebar-width: 320px;
   color: $color-accent-light;
 }
 
-.lesson__loading {
-  color: $color-text-muted;
+.lesson.is-wide,
+.study__pager.is-wide {
+  max-width: $container-max;
 }
 
-.lesson-pending {
-  display: grid;
-  gap: $space-4;
-  justify-items: start;
-  padding: $space-6;
-  border: $border-width dashed $color-border-strong;
-  border-radius: $radius-lg;
-  color: $color-text-muted;
-
-  strong {
-    color: $color-text;
-  }
+// Abas da aula: conteúdo, exercícios e laboratório.
+.lesson-tabs {
+  display: flex;
+  gap: $space-1;
+  margin-bottom: $space-8;
+  overflow-x: auto;
+  border-bottom: $border-width solid $color-border;
 }
 
-.lesson-pending__tag {
+.lesson-tabs__link {
   display: inline-flex;
   align-items: center;
   gap: $space-2;
-  padding: $space-1 $space-3;
-  border-radius: $radius-full;
-  background: rgba(251, 191, 36, 0.12);
+  min-height: 44px;
+  padding: 0 $space-2;
+  margin-bottom: -1px;
+
+  @include bp-up(sm) {
+    padding-inline: $space-4;
+  }
+  border-bottom: 2px solid transparent;
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
-  color: #fcd34d;
-}
+  color: $color-text-muted;
+  white-space: nowrap;
+  text-decoration: none;
 
-.lesson-pending__subtitle {
-  margin-top: $space-2;
-  font-size: $font-size-lg;
-}
-
-.lesson-pending__list {
-  display: grid;
-  gap: $space-2;
-
-  li {
-    display: flex;
-    gap: $space-2;
+  &:hover {
+    color: $color-text;
   }
 
-  app-icon {
-    margin-top: 0.3em;
-    color: $color-accent-light;
+  &.is-active {
+    border-bottom-color: $color-accent-light;
+    color: $color-text;
   }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.lesson-tabs__count {
+  min-width: 1.5rem;
+  padding: 0 $space-1;
+  border-radius: $radius-full;
+  background: $color-primary-soft;
+  font-size: $font-size-xs;
+  color: $color-accent-light;
+  text-align: center;
 }

@@ -1,0 +1,121 @@
+<section
+  class="workspace"
+  [class.is-expanded]="expanded()"
+  [attr.data-view]="view()"
+  [attr.aria-label]="label()"
+>
+  <!-- Celular e tablet: alterna entre código e resultado -->
+  <div class="workspace__switch" role="group" aria-label="Painel exibido">
+    <button
+      type="button"
+      class="workspace__switch-btn"
+      [attr.aria-pressed]="view() === 'code'"
+      (click)="view.set('code')"
+    >
+      <app-icon name="code" [size]="16" /> Código
+    </button>
+    <button
+      type="button"
+      class="workspace__switch-btn"
+      [attr.aria-pressed]="view() === 'result'"
+      (click)="view.set('result')"
+    >
+      <app-icon name="play" [size]="16" /> Resultado
+    </button>
+  </div>
+
+  <div class="workspace__panels">
+    <div class="workspace__code">
+      <div class="workspace__bar">
+        <div
+          class="workspace__tabs"
+          role="tablist"
+          aria-label="Arquivos"
+          (keydown)="onTabKeydown($event)"
+        >
+          @for (key of tabs(); track key) {
+            <button
+              type="button"
+              role="tab"
+              class="workspace__tab"
+              [id]="id + '-tab-' + key"
+              [attr.aria-selected]="key === activeKey()"
+              [attr.aria-controls]="id + '-editor'"
+              [attr.tabindex]="key === activeKey() ? 0 : -1"
+              [attr.data-file]="key"
+              (click)="select(key)"
+            >
+              {{ labels[key] }}
+              @if (!editable().includes(key)) {
+                <span class="workspace__lock">(somente leitura)</span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <div
+        class="workspace__editor"
+        role="tabpanel"
+        [id]="id + '-editor'"
+        [attr.aria-labelledby]="id + '-tab-' + activeKey()"
+      >
+        <app-code-editor
+          [language]="activeKey()"
+          [value]="value(activeKey())"
+          (valueChange)="onEdit(activeKey(), $event)"
+          [readonly]="activeReadonly()"
+          [label]="'Código ' + labels[activeKey()] + (activeReadonly() ? ' (somente leitura)' : '')"
+        />
+      </div>
+    </div>
+
+    <div class="workspace__result">
+      <div class="workspace__bar workspace__bar--result">
+        <span class="workspace__result-title">Resultado</span>
+        <button
+          type="button"
+          class="workspace__icon-btn workspace__expand"
+          [attr.aria-pressed]="expanded()"
+          [attr.aria-label]="expanded() ? 'Recolher resultado' : 'Expandir resultado'"
+          [attr.title]="expanded() ? 'Recolher resultado' : 'Expandir resultado'"
+          (click)="toggleExpanded()"
+        >
+          <app-icon [name]="expanded() ? 'shrink' : 'expand'" [size]="16" />
+        </button>
+      </div>
+      <app-sandbox-preview
+        class="workspace__preview"
+        [files]="ranFiles()"
+        [runId]="runId()"
+        [environment]="environment()"
+        [frameTitle]="'Resultado: ' + label()"
+      />
+    </div>
+  </div>
+
+  <div class="workspace__actions">
+    <button type="button" class="btn btn--primary workspace__run" (click)="runAndShow()">
+      <app-icon name="play" [size]="16" /> Executar
+    </button>
+    <button
+      type="button"
+      class="btn btn--secondary workspace__auto"
+      role="switch"
+      [attr.aria-checked]="autoRun()"
+      (click)="toggleAutoRun()"
+    >
+      <app-icon name="refresh" [size]="16" />
+      Atualizar automaticamente: {{ autoRun() ? 'ligado' : 'desligado' }}
+    </button>
+    <button type="button" class="btn btn--ghost workspace__clear" (click)="clear()">
+      <app-icon name="trash" [size]="16" /> Limpar código
+    </button>
+    <button type="button" class="btn btn--ghost workspace__restore" (click)="restore()">
+      <app-icon name="undo" [size]="16" /> Restaurar inicial
+    </button>
+    <ng-content select="[workspaceActions]" />
+  </div>
+
+  <p class="workspace__announcer" role="status" aria-live="polite">{{ announcement() }}</p>
+</section>

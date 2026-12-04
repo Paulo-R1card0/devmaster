@@ -1,0 +1,137 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.feedback {
+  display: grid;
+  gap: $space-4;
+  padding: $space-5;
+  border: $border-width solid $color-border;
+  border-left-width: 4px;
+  border-radius: $radius-lg;
+  background: $color-bg-alt;
+
+  &[data-status='passed'] {
+    border-left-color: #4ade80;
+  }
+
+  &[data-status='partial'] {
+    border-left-color: #fbbf24;
+  }
+
+  &[data-status='failed'],
+  &[data-status='error'] {
+    border-left-color: #f87171;
+  }
+}
+
+.feedback__title {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-lg;
+
+  &:focus {
+    outline: none;
+  }
+
+  [data-status='passed'] & {
+    color: #86efac;
+  }
+}
+
+.feedback__score,
+.feedback__muted {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.feedback__group {
+  display: grid;
+  gap: $space-2;
+}
+
+.feedback__subtitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $color-text-subtle;
+}
+
+.feedback__list {
+  display: grid;
+  gap: $space-2;
+}
+
+.feedback__error {
+  padding: $space-3;
+  border-radius: $radius-sm;
+  background: rgba(248, 113, 113, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.criterion {
+  display: flex;
+  gap: $space-3;
+}
+
+.criterion__icon {
+  margin-top: 2px;
+  color: #f87171;
+
+  [data-passed='true'] & {
+    color: #4ade80;
+  }
+}
+
+.criterion__detail {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: #fecaca;
+  overflow-wrap: anywhere;
+}
+
+.criterion__hint {
+  margin-top: $space-1;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.feedback__tips {
+  display: grid;
+  gap: $space-1;
+  padding-left: $space-5;
+  list-style: disc;
+  color: $color-text-muted;
+}
+
+.feedback__console {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  summary {
+    cursor: pointer;
+  }
+
+  .feedback__lines {
+    max-height: 200px;
+    margin-top: $space-2;
+    overflow: auto;
+    padding: $space-3;
+    border-radius: $radius-sm;
+    background: $color-surface;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

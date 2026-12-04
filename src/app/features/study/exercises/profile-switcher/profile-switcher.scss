@@ -1,0 +1,63 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-4;
+  border: $border-width solid $color-border-soft;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.profile__icon {
+  margin-top: 2px;
+  color: $color-accent-light;
+}
+
+.profile__body {
+  display: grid;
+  flex: 1 1 240px;
+  gap: $space-1;
+}
+
+.profile__label {
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.profile__note {
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.profile__select,
+.profile__input {
+  min-height: 40px;
+  max-width: 280px;
+  padding: 0 $space-3;
+  border: $border-width solid $color-border-strong;
+  border-radius: $radius-sm;
+  background: $color-bg;
+  color: $color-text;
+  font: inherit;
+  font-size: $font-size-sm;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.profile__form {
+  display: grid;
+  flex-basis: 100%;
+  gap: $space-2;
+}
+
+.profile__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}

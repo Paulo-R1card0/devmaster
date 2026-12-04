@@ -1,0 +1,31 @@
+<ol class="question question--list" role="list">
+  @for (statement of exercise().statements; track statement.id; let i = $index) {
+    @let mark = checked() ? (checked()![statement.id] ? 'right' : 'wrong') : null;
+    <li>
+      <fieldset class="statement" [disabled]="disabled()" [attr.data-mark]="mark">
+        <legend class="statement__text">
+          <span class="statement__number">{{ i + 1 }}.</span> {{ statement.text }}
+        </legend>
+        <div class="statement__choices">
+          @for (choice of [true, false]; track choice) {
+            <label class="option option--inline">
+              <input
+                type="radio"
+                class="option__input"
+                [name]="exercise().id + '-' + statement.id"
+                [checked]="answers()[statement.id] === choice"
+                (change)="set(statement.id, choice)"
+              />
+              <span class="option__text">{{ choice ? 'Verdadeiro' : 'Falso' }}</span>
+            </label>
+          }
+          @if (mark) {
+            <span class="option__mark" [attr.data-mark]="mark">
+              {{ mark === 'right' ? 'Acertou' : 'Reveja' }}
+            </span>
+          }
+        </div>
+      </fieldset>
+    </li>
+  }
+</ol>

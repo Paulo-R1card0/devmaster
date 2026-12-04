@@ -1,0 +1,26 @@
+<fieldset class="question" [disabled]="disabled()">
+  <legend class="question__legend">{{ exercise().question }}</legend>
+  @if (sample(); as s) {
+    <app-code-block class="question__code" [sample]="s" />
+  }
+  <div class="question__options">
+    @for (option of exercise().options; track option.id) {
+      @let mark =
+        checked()?.optionId === option.id ? (checked()!.correct ? 'right' : 'wrong') : null;
+      <label class="option" [attr.data-mark]="mark">
+        <input
+          type="radio"
+          class="option__input"
+          [name]="exercise().id"
+          [value]="option.id"
+          [checked]="selected() === option.id"
+          (change)="selected.set(option.id)"
+        />
+        <span class="option__text">{{ option.text }}</span>
+        @if (mark) {
+          <span class="option__mark">{{ mark === 'right' ? 'Correta' : 'Incorreta' }}</span>
+        }
+      </label>
+    }
+  </div>
+</fieldset>
