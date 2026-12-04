@@ -1,0 +1,152 @@
+@switch (state().status) {
+  @case ('loading') {
+    <p class="detail-status container" role="status" aria-busy="true">Carregando curso…</p>
+  }
+  @case ('error') {
+    <div class="detail-status container" role="alert">
+      <h1 class="detail-status__title">Não foi possível carregar o curso</h1>
+      <a class="btn btn--secondary" routerLink="/cursos">Voltar ao catálogo</a>
+    </div>
+  }
+  @default {
+    @if (course(); as course) {
+      <section
+        class="detail-hero"
+        [attr.data-tech]="course.technology.id"
+        aria-labelledby="curso-titulo"
+      >
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Você está em">
+            <ol role="list">
+              <li><a routerLink="/">Início</a></li>
+              <li><a routerLink="/cursos">Cursos</a></li>
+              <li aria-current="page">{{ course.title }}</li>
+            </ol>
+          </nav>
+
+          <div class="detail-hero__heading">
+            <span class="detail-hero__badge" aria-hidden="true">{{ course.technology.badge }}</span>
+            <div>
+              <p class="detail-hero__category">
+                {{ course.technology.name }} · {{ course.technology.category }}
+              </p>
+              <h1 class="detail-hero__title" id="curso-titulo">{{ course.title }}</h1>
+            </div>
+          </div>
+          <p class="detail-hero__description">{{ course.description }}</p>
+
+          <dl class="detail-hero__facts">
+            <div>
+              <dt>Nível</dt>
+              <dd>{{ course.level.label }}</dd>
+            </div>
+            <div>
+              <dt>Módulos</dt>
+              <dd>{{ course.modules.length }}</dd>
+            </div>
+            @if (lessonCount(); as lessons) {
+              <div>
+                <dt>Aulas</dt>
+                <dd>{{ lessons }}</dd>
+              </div>
+            }
+            <div>
+              <dt>Área</dt>
+              <dd>{{ course.area.name }}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="container detail-body">
+        <div class="detail-main">
+          <section class="detail-section" aria-labelledby="aprendizado-titulo">
+            <h2 class="detail-section__title" id="aprendizado-titulo">O que você vai aprender</h2>
+            <ul class="outcomes" role="list">
+              @for (outcome of course.outcomes; track $index) {
+                <li>
+                  <app-icon name="check" [size]="18" />
+                  {{ outcome }}
+                </li>
+              }
+            </ul>
+          </section>
+
+          <section class="detail-section" aria-labelledby="conteudo-titulo">
+            <h2 class="detail-section__title" id="conteudo-titulo">Conteúdo do curso</h2>
+            <ol class="modules" role="list">
+              @for (module of course.modules; track $index; let i = $index) {
+                <li class="module">
+                  <span class="module__index" aria-hidden="true">{{
+                    (i + 1).toString().padStart(2, '0')
+                  }}</span>
+                  <span class="module__title">
+                    <span class="sr-only">Módulo {{ i + 1 }}:</span>
+                    {{ module.title }}
+                  </span>
+                  @if (module.lessons !== undefined) {
+                    <span class="module__lessons">{{ module.lessons }} aulas</span>
+                  }
+                </li>
+              }
+            </ol>
+          </section>
+        </div>
+
+        <aside class="detail-aside" aria-label="Informações do curso">
+          <div class="aside-card">
+            <p class="aside-card__notice">As aulas deste curso serão disponibilizadas em breve.</p>
+
+            <div class="aside-card__item">
+              <h2 class="aside-card__label">Pré-requisito</h2>
+              @if (previous(); as prev) {
+                <a class="aside-card__link" [routerLink]="['/cursos', prev.slug]">{{
+                  prev.title
+                }}</a>
+              } @else {
+                <p>Nenhum. Ideal para começar.</p>
+              }
+            </div>
+
+            <div class="aside-card__item">
+              <h2 class="aside-card__label">Próximo passo</h2>
+              @if (next(); as nextCourse) {
+                <a class="aside-card__link" [routerLink]="['/cursos', nextCourse.slug]">{{
+                  nextCourse.title
+                }}</a>
+              } @else {
+                <p>Este é o último nível de {{ course.technology.name }}.</p>
+              }
+            </div>
+
+            <a class="btn btn--secondary btn--block" routerLink="/cursos">
+              <app-icon name="chevron-left" [size]="16" />
+              Voltar ao catálogo
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      @if (related().length) {
+        <section class="detail-related" aria-labelledby="relacionados-titulo">
+          <div class="container">
+            <h2 class="detail-section__title" id="relacionados-titulo">
+              Outros cursos de {{ course.technology.name }}
+            </h2>
+            <ul class="detail-related__grid" role="list">
+              @for (item of related(); track item.slug) {
+                <li><app-course-card [course]="item" /></li>
+              }
+            </ul>
+          </div>
+        </section>
+      }
+    } @else {
+      <div class="detail-status container">
+        <h1 class="detail-status__title">Curso não encontrado</h1>
+        <p>O curso que você procura não existe ou foi removido.</p>
+        <a class="btn btn--primary" routerLink="/cursos">Ver todos os cursos</a>
+      </div>
+    }
+  }
+}

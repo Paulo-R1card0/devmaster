@@ -1,5 +1,10 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -11,6 +16,8 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
       // Reexecuta a rolagem ao clicar novamente no link da seção atual.
       withRouterConfig({ onSameUrlNavigation: 'reload' }),
+      // Entrega parâmetros de rota (ex.: :slug) como inputs dos componentes.
+      withComponentInputBinding(),
     ),
   ],
 };

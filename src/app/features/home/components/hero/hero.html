@@ -21,11 +21,11 @@
           Começar a aprender
           <app-icon name="arrow-right" [size]="18" />
         </a>
-        <a class="btn btn--secondary btn--lg" routerLink="/" fragment="cursos">Explorar cursos</a>
+        <a class="btn btn--secondary btn--lg" routerLink="/cursos">Explorar cursos</a>
       </div>
 
       <dl class="hero__highlights">
-        @for (item of highlights; track item.label) {
+        @for (item of highlights(); track item.label) {
           <div class="hero__highlight">
             <dt class="sr-only">{{ item.label }}</dt>
             <dd>

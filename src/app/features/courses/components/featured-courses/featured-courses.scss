@@ -5,6 +5,27 @@
   display: block;
 }
 
+.featured__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 $space-6;
+  margin-bottom: $space-10;
+
+  app-section-header {
+    margin-bottom: 0;
+  }
+
+  @include bp-up(lg) {
+    margin-bottom: $space-12;
+  }
+}
+
+.featured__all {
+  margin-top: $space-6;
+}
+
 .courses-grid {
   display: grid;
   gap: $space-5;

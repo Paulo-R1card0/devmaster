@@ -1,26 +1,24 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { COURSE_LEVELS } from '../../../../core/data/courses.data';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { COURSE_LEVELS } from '../../../../core/data/catalog-taxonomy.data';
 import { Course } from '../../../../core/models/course.model';
 import { Icon } from '../../../../shared/components/icon/icon';
+import { countLessons } from '../../utils/course-filters';
 
 @Component({
   selector: 'app-course-card',
-  imports: [Icon],
+  imports: [RouterLink, Icon],
   templateUrl: './course-card.html',
   styleUrl: './course-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CourseCard {
   readonly course = input.required<Course>();
+  /** Nível do título do card, conforme a hierarquia da página. */
+  readonly headingLevel = input<2 | 3>(3);
 
-  protected readonly expanded = signal(false);
   protected readonly levels = COURSE_LEVELS;
-
-  /** Posição do nível (1 a 3), usada no indicador visual. */
-  protected readonly levelIndex = computed(() => COURSE_LEVELS.indexOf(this.course().level) + 1);
-  protected readonly detailsId = computed(() => `curso-${this.course().id}-detalhes`);
-
-  protected toggleDetails(): void {
-    this.expanded.update((value) => !value);
-  }
+  protected readonly titleId = computed(() => `curso-${this.course().slug}`);
+  protected readonly moduleCount = computed(() => this.course().modules.length);
+  protected readonly lessonCount = computed(() => countLessons(this.course()));
 }

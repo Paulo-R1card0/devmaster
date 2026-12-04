@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FEATURED_COURSES } from '../../core/data/courses.data';
+import { TECHNOLOGIES } from '../../core/data/catalog-taxonomy.data';
 import { LEARNING_PATHS } from '../../core/data/learning-paths.data';
 import { MAIN_NAV_LINKS } from '../../core/data/navigation.data';
 import { Logo } from '../../shared/components/logo/logo';
@@ -14,7 +14,7 @@ import { Logo } from '../../shared/components/logo/logo';
 })
 export class Footer {
   protected readonly links = MAIN_NAV_LINKS;
-  protected readonly courses = FEATURED_COURSES;
+  protected readonly technologies = TECHNOLOGIES;
   protected readonly paths = LEARNING_PATHS;
   protected readonly year = new Date().getFullYear();
 }

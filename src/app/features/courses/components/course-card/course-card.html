@@ -1,53 +1,50 @@
 <article
   class="course-card"
-  [attr.data-tech]="course().id"
-  [attr.aria-labelledby]="'curso-' + course().id"
+  [attr.data-tech]="course().technology.id"
+  [attr.aria-labelledby]="titleId()"
 >
   <div class="course-card__top">
-    <span class="course-card__badge" aria-hidden="true">{{ course().badge }}</span>
+    <span class="course-card__badge" aria-hidden="true">{{ course().technology.badge }}</span>
     <span class="course-card__level">
       <span class="course-card__level-bars" aria-hidden="true">
-        @for (level of levels; track level) {
-          <i [class.is-filled]="$index < levelIndex()"></i>
+        @for (level of levels; track level.id) {
+          <i [class.is-filled]="level.rank <= course().level.rank"></i>
         }
       </span>
       <span class="sr-only">Nível:</span>
-      {{ course().level }}
+      {{ course().level.label }}
     </span>
   </div>
 
-  <p class="course-card__category">{{ course().category }}</p>
-  <h3 class="course-card__title" [id]="'curso-' + course().id">{{ course().name }}</h3>
+  <p class="course-card__category">
+    {{ course().technology.name }} · {{ course().technology.category }}
+  </p>
+  @if (headingLevel() === 2) {
+    <h2 class="course-card__title" [id]="titleId()">{{ course().title }}</h2>
+  } @else {
+    <h3 class="course-card__title" [id]="titleId()">{{ course().title }}</h3>
+  }
   <p class="course-card__description">{{ course().description }}</p>
 
-  @if (expanded()) {
-    <div class="course-card__details" [id]="detailsId()">
-      <p class="course-card__details-title">O que você vai aprender</p>
-      <ul class="course-card__topics" role="list">
-        @for (topic of course().topics; track topic) {
-          <li>
-            <app-icon name="check" [size]="16" />
-            {{ topic }}
-          </li>
-        }
-      </ul>
-      <p class="course-card__note">Página completa do curso disponível em breve.</p>
-    </div>
-  }
+  <ul class="course-card__meta" role="list">
+    <li>
+      <app-icon name="layers" [size]="16" />
+      {{ moduleCount() }} {{ moduleCount() === 1 ? 'módulo' : 'módulos' }}
+    </li>
+    @if (lessonCount(); as lessons) {
+      <li>
+        <app-icon name="terminal" [size]="16" />
+        {{ lessons }} {{ lessons === 1 ? 'aula' : 'aulas' }}
+      </li>
+    }
+  </ul>
 
-  <button
+  <a
     class="btn btn--secondary btn--block course-card__action"
-    type="button"
-    [attr.aria-expanded]="expanded()"
-    [attr.aria-controls]="detailsId()"
-    (click)="toggleDetails()"
+    [routerLink]="['/cursos', course().slug]"
+    [attr.aria-label]="'Ver curso ' + course().title"
   >
-    {{ expanded() ? 'Ocultar detalhes' : 'Conhecer o curso' }}
-    <app-icon
-      class="course-card__chevron"
-      [class.is-open]="expanded()"
-      name="chevron-down"
-      [size]="16"
-    />
-  </button>
+    Ver curso
+    <app-icon name="arrow-right" [size]="16" />
+  </a>
 </article>

@@ -1,0 +1,108 @@
+<section class="catalog-hero" aria-labelledby="catalogo-titulo">
+  <div class="container">
+    <p class="catalog-hero__eyebrow">Catálogo</p>
+    <h1 class="catalog-hero__title" id="catalogo-titulo">Explore nossos cursos</h1>
+    <p class="catalog-hero__description">
+      Desenvolva suas habilidades, aprenda novas tecnologias e prepare-se para construir aplicações
+      reais.
+    </p>
+    @if (state().status === 'ready') {
+      <ul class="catalog-hero__facts" role="list">
+        <li>
+          <strong>{{ courses().length }}</strong>
+          {{ courses().length === 1 ? 'curso disponível' : 'cursos disponíveis' }}
+        </li>
+        @for (area of areas(); track area) {
+          <li class="catalog-hero__area">{{ area }}</li>
+        }
+      </ul>
+    }
+  </div>
+</section>
+
+<section class="catalog" aria-label="Lista de cursos">
+  <div class="container">
+    @switch (state().status) {
+      @case ('loading') {
+        <p class="catalog__status" role="status" aria-busy="true">Carregando cursos…</p>
+      }
+      @case ('error') {
+        <div class="catalog__empty" role="alert">
+          <h2 class="catalog__empty-title">Não foi possível carregar os cursos</h2>
+          <p>Verifique sua conexão e tente novamente em instantes.</p>
+        </div>
+      }
+      @default {
+        <app-catalog-filters
+          [technologies]="technologies()"
+          [levels]="levels"
+          [sortOptions]="sortOptions()"
+          [(search)]="search"
+          [(technology)]="technology"
+          [(level)]="level"
+          [(sort)]="sort"
+        />
+
+        <div class="catalog__summary">
+          <p class="catalog__count" role="status" aria-live="polite">
+            @if (activeFilters().length) {
+              {{ results().length }} de {{ courses().length }} cursos encontrados
+            } @else {
+              Mostrando todos os {{ courses().length }} cursos
+            }
+          </p>
+
+          @if (activeFilters().length) {
+            <div class="catalog__active" aria-label="Filtros ativos">
+              <span class="catalog__active-label">Filtros ativos:</span>
+              <ul class="catalog__active-list" role="list">
+                @for (filter of activeFilters(); track filter.key) {
+                  <li>
+                    <button
+                      class="active-filter"
+                      type="button"
+                      [attr.aria-label]="'Remover filtro ' + filter.label"
+                      (click)="removeFilter(filter.key)"
+                    >
+                      {{ filter.label }}
+                      <app-icon name="close" [size]="14" />
+                    </button>
+                  </li>
+                }
+              </ul>
+              <button class="catalog__clear" type="button" (click)="clearFilters()">
+                Limpar filtros
+              </button>
+            </div>
+          }
+        </div>
+
+        @if (results().length) {
+          <ul class="catalog__grid" role="list">
+            @for (course of results(); track course.slug) {
+              <li><app-course-card [course]="course" [headingLevel]="2" /></li>
+            }
+          </ul>
+        } @else {
+          <div class="catalog__empty">
+            <span class="catalog__empty-icon" aria-hidden="true"
+              ><app-icon name="search" [size]="24"
+            /></span>
+            <h2 class="catalog__empty-title">Nenhum curso encontrado</h2>
+            <p>
+              @if (search().trim()) {
+                Não encontramos cursos para “{{ search().trim() }}” com os filtros selecionados.
+              } @else {
+                Não há cursos com essa combinação de filtros.
+              }
+              Tente outros termos ou remova algum filtro.
+            </p>
+            <button class="btn btn--primary" type="button" (click)="clearFilters()">
+              Limpar filtros
+            </button>
+          </div>
+        }
+      }
+    }
+  </div>
+</section>

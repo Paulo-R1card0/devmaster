@@ -7,17 +7,14 @@
   box-sizing: border-box;
 }
 
+// Sem `scroll-behavior: smooth`: o Router rola até o topo a cada troca de
+// página, e a animação faria a nova página aparecer deslizando.
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: calc(#{$header-height} + #{$space-4});
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

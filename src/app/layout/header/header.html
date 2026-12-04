@@ -19,7 +19,7 @@
               [class.header__link--active]="isActive(link)"
               [routerLink]="link.path"
               [fragment]="link.fragment"
-              [attr.aria-current]="isActive(link) ? 'location' : null"
+              [attr.aria-current]="isActive(link) ? (link.fragment ? 'location' : 'page') : null"
             >
               {{ link.label }}
             </a>
@@ -63,7 +63,7 @@
                 [class.mobile-menu__link--active]="isActive(link)"
                 [routerLink]="link.path"
                 [fragment]="link.fragment"
-                [attr.aria-current]="isActive(link) ? 'location' : null"
+                [attr.aria-current]="isActive(link) ? (link.fragment ? 'location' : 'page') : null"
                 (click)="closeMenu()"
               >
                 {{ link.label }}

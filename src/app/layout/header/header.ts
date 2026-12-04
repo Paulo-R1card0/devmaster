@@ -32,18 +32,27 @@ export class Header {
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
 
-  /** Âncora atual da URL, usada para destacar o link ativo. */
-  private readonly currentFragment = toSignal(
+  /** Caminho e âncora atuais, usados para destacar o link ativo. */
+  private readonly location = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
-      map(() => this.router.parseUrl(this.router.url).fragment),
+      map(() => this.readLocation()),
     ),
-    { initialValue: null },
+    { initialValue: this.readLocation() },
   );
 
   protected isActive(link: NavLink): boolean {
-    const fragment = this.currentFragment() ?? 'inicio';
-    return link.fragment === fragment;
+    const { path, fragment } = this.location();
+    if (link.fragment) {
+      return path === link.path && (fragment ?? 'inicio') === link.fragment;
+    }
+    return path === link.path || path.startsWith(`${link.path}/`);
+  }
+
+  private readLocation(): { path: string; fragment: string | null } {
+    const tree = this.router.parseUrl(this.router.url);
+    const segments = tree.root.children['primary']?.segments.map((s) => s.path) ?? [];
+    return { path: `/${segments.join('/')}`, fragment: tree.fragment };
   }
 
   protected toggleMenu(): void {

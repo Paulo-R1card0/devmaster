@@ -28,9 +28,11 @@
       <div class="footer__column">
         <h2 class="footer__title">Categorias</h2>
         <ul class="footer__list" role="list">
-          @for (course of courses; track course.id) {
+          @for (tech of technologies; track tech.id) {
             <li>
-              <a class="footer__link" routerLink="/" fragment="cursos">{{ course.category }}</a>
+              <a class="footer__link" routerLink="/cursos" [queryParams]="{ tecnologia: tech.id }">
+                {{ tech.name }} — {{ tech.category }}
+              </a>
             </li>
           }
         </ul>

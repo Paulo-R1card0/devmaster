@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -47,6 +47,19 @@ describe('Header', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await fixture.whenStable();
     expect(el.querySelector('#menu-mobile')).toBeNull();
+  });
+
+  it('should highlight Cursos on catalog and course pages', async () => {
+    const { fixture, el } = await setup();
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+    const active = () => el.querySelector('.header__link--active')?.textContent?.trim();
+
+    expect(active()).toBe('Início');
+    await router.navigateByUrl('/cursos/html-basico');
+    await fixture.whenStable();
+    expect(active()).toBe('Cursos');
+    expect(el.querySelector('.header__link--active')?.getAttribute('aria-current')).toBe('page');
   });
 
   it('should close the mobile menu when a link is clicked', async () => {

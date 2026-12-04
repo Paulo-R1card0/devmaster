@@ -6,9 +6,18 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 
 ## Status
 
-**Etapa 1 — Fundação visual (concluída):** página inicial com cabeçalho e menu mobile, hero, cursos em destaque, trilhas de aprendizagem, diferenciais e rodapé.
+- **Etapa 1 — Fundação visual (concluída):** página inicial com cabeçalho e menu mobile, hero, cursos em destaque, trilhas de aprendizagem, diferenciais e rodapé.
+- **Etapa 2 — Catálogo de cursos (concluída):** página `/cursos` com pesquisa, filtros por tecnologia e dificuldade, ordenação e 9 cursos de Front-end; página de visão geral de cada curso em `/cursos/:slug`.
 
-Ainda não há backend, autenticação nem páginas próprias de cursos e trilhas.
+Ainda não há backend, autenticação, aulas nem acompanhamento de progresso.
+
+## Páginas
+
+| Rota | Conteúdo |
+| --- | --- |
+| `/` | Página inicial |
+| `/cursos` | Catálogo (aceita `?tecnologia=html` e `?nivel=basico`) |
+| `/cursos/:slug` | Visão geral do curso, ex.: `/cursos/css-intermediario` |
 
 ## Tecnologias
 
@@ -41,11 +50,20 @@ Acesse `http://localhost:4200`.
 src/
 ├── styles/            # Tokens, mixins e estilos globais (SCSS)
 └── app/
-    ├── core/          # Modelos e dados (cursos, trilhas, navegação)
+    ├── core/
+    │   ├── models/    # Tipos de cursos, tecnologias, trilhas e navegação
+    │   ├── data/      # Dados locais (formato de uma futura API)
+    │   └── services/  # CourseService: ponto único de acesso aos cursos
     ├── shared/        # Componentes reutilizáveis (logo, ícones, cabeçalho de seção)
     ├── layout/        # Cabeçalho e rodapé
     └── features/
         ├── home/      # Página inicial, hero e diferenciais
-        ├── courses/   # Cards e seção de cursos
+        ├── courses/   # Catálogo, página do curso, card, filtros e regras de busca
         └── learning/  # Cards e seção de trilhas
 ```
+
+## Adicionando cursos e áreas
+
+Os cursos ficam em `src/app/core/data/courses.data.ts`. Para uma nova área (ex.: Back-end), acrescente-a em `AreaId` e `AREAS`, cadastre suas tecnologias em `TechnologyId` e `TECHNOLOGIES` e depois os cursos. Os filtros do catálogo são gerados a partir dos dados.
+
+Para usar uma API REST, troque a origem dos dados em `CourseService` (`src/app/core/services/course.service.ts`) por uma chamada HTTP. Os componentes não precisam mudar.

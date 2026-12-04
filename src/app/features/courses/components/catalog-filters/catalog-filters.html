@@ -1,0 +1,102 @@
+<div class="filters">
+  <div class="filters__top">
+    <div class="filters__search">
+      <label class="sr-only" for="busca-cursos">Pesquisar cursos</label>
+      <app-icon class="filters__search-icon" name="search" [size]="18" />
+      <input
+        #searchInput
+        id="busca-cursos"
+        class="filters__input"
+        type="search"
+        placeholder="Pesquisar cursos"
+        aria-describedby="busca-cursos-dica"
+        autocomplete="off"
+        enterkeyhint="search"
+        [value]="search()"
+        (input)="onSearch($event)"
+      />
+      <span class="sr-only" id="busca-cursos-dica"
+        >Pesquisa por nome, tecnologia, descrição ou assunto</span
+      >
+      @if (search()) {
+        <button
+          class="filters__clear"
+          type="button"
+          aria-label="Limpar pesquisa"
+          (click)="clearSearch()"
+        >
+          <app-icon name="close" [size]="16" />
+        </button>
+      }
+    </div>
+
+    <div class="filters__sort">
+      <label class="filters__label" for="ordenacao-cursos">Ordenar por</label>
+      <div class="filters__select-wrap">
+        <select id="ordenacao-cursos" class="filters__select" (change)="onSort($event)">
+          @for (option of sortOptions(); track option.value) {
+            <option [value]="option.value" [selected]="option.value === sort()">
+              {{ option.label }}
+            </option>
+          }
+        </select>
+        <app-icon class="filters__select-icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+  </div>
+
+  <div class="filters__row">
+    <div class="filters__group" role="group" aria-labelledby="filtro-tecnologia">
+      <span class="filters__label" id="filtro-tecnologia">Tecnologia</span>
+      <div class="chips">
+        <button
+          class="chip"
+          type="button"
+          [class.chip--active]="technology() === null"
+          [attr.aria-pressed]="technology() === null"
+          (click)="technology.set(null)"
+        >
+          Todos
+        </button>
+        @for (tech of technologies(); track tech.id) {
+          <button
+            class="chip"
+            type="button"
+            [attr.data-tech]="tech.id"
+            [class.chip--active]="technology() === tech.id"
+            [attr.aria-pressed]="technology() === tech.id"
+            (click)="technology.set(tech.id)"
+          >
+            {{ tech.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="filters__group" role="group" aria-labelledby="filtro-nivel">
+      <span class="filters__label" id="filtro-nivel">Dificuldade</span>
+      <div class="chips">
+        <button
+          class="chip"
+          type="button"
+          [class.chip--active]="level() === null"
+          [attr.aria-pressed]="level() === null"
+          (click)="level.set(null)"
+        >
+          Todos os níveis
+        </button>
+        @for (item of levels(); track item.id) {
+          <button
+            class="chip"
+            type="button"
+            [class.chip--active]="level() === item.id"
+            [attr.aria-pressed]="level() === item.id"
+            (click)="level.set(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

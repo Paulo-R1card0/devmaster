@@ -1,4 +1,5 @@
-import { CourseId, CourseLevel } from './course.model';
+import { CourseLevelId } from './course.model';
+import { TechnologyId } from './technology.model';
 
 export interface LearningPath {
   id: string;
@@ -7,9 +8,9 @@ export interface LearningPath {
   objective: string;
   description: string;
   /** Nível em que a trilha começa e onde termina. */
-  levelRange: readonly [CourseLevel, CourseLevel];
-  /** Cursos da plataforma que compõem a trilha, em ordem. */
-  courses: readonly CourseId[];
+  levelRange: readonly [CourseLevelId, CourseLevelId];
+  /** Tecnologias estudadas na trilha, em ordem. */
+  technologies: readonly TechnologyId[];
   /** Etapas de estudo da trilha, em ordem. */
   steps: readonly string[];
 }

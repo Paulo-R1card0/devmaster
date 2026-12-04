@@ -106,27 +106,22 @@
 
 .course-card__description {
   margin-top: $space-3;
+  margin-bottom: $space-5;
   font-size: $font-size-sm;
   color: $color-text-muted;
 }
 
-.course-card__details {
-  padding-top: $space-5;
+.course-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-5;
+  // Empurra módulos e botão para a base, alinhando-os entre os cards.
+  margin-block: auto $space-6;
+  padding-top: $space-4;
   border-top: $border-width solid $color-border-soft;
-}
-
-.course-card__details-title {
-  margin-bottom: $space-3;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-semibold;
-}
-
-.course-card__topics {
-  display: grid;
-  gap: $space-2;
 
   li {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: $space-2;
     font-size: $font-size-sm;
@@ -138,26 +133,6 @@
   }
 }
 
-.course-card__note {
-  margin-top: $space-4;
-  font-size: $font-size-xs;
-  color: $color-text-subtle;
-}
-
 .course-card__action {
-  margin-top: auto;
-}
-
-// Espaço mínimo entre o conteúdo e o botão, mantendo os botões alinhados.
-.course-card__description,
-.course-card__details {
-  margin-bottom: $space-6;
-}
-
-.course-card__chevron {
-  transition: transform $transition-base;
-
-  &.is-open {
-    transform: rotate(180deg);
-  }
+  flex-shrink: 0;
 }
