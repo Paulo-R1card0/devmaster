@@ -1,0 +1,234 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  padding-block: $space-12 $space-16;
+  overflow: hidden;
+
+  // Grade sutil de fundo, discreta e sem efeitos de brilho.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(38, 52, 73, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 52, 73, 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    pointer-events: none;
+  }
+
+  @include bp-up(lg) {
+    padding-block: $space-20 $space-24;
+  }
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  gap: $space-12;
+  align-items: center;
+
+  @include bp-up(lg) {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: $space-16;
+  }
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-6;
+  padding: $space-1 $space-3;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
+  background: $color-bg-alt;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+}
+
+.hero__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $color-accent;
+}
+
+.hero__title {
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+
+  @include bp-up(md) {
+    font-size: $font-size-4xl;
+  }
+
+  @include bp-up(xl) {
+    font-size: 3.75rem;
+  }
+}
+
+.hero__title-accent {
+  display: block;
+  color: $color-accent-light;
+}
+
+.hero__description {
+  max-width: 540px;
+  margin-top: $space-6;
+  font-size: $font-size-md;
+  color: $color-text-muted;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-8;
+
+  .btn {
+    flex: 1 1 auto;
+
+    @include bp-up(sm) {
+      flex: 0 0 auto;
+    }
+  }
+}
+
+.hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-6 $space-8;
+  margin: $space-10 0 0;
+  padding-top: $space-6;
+  border-top: $border-width solid $color-border-soft;
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+}
+
+.hero__highlight-value {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+}
+
+.hero__highlight-label {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+// Janela de editor estilizada
+.editor {
+  min-width: 0;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-elevated;
+  overflow: hidden;
+}
+
+.editor__bar {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-3 $space-4;
+  border-bottom: $border-width solid $color-border-soft;
+  background: $color-bg-alt;
+}
+
+.editor__dots {
+  display: inline-flex;
+  gap: 6px;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $color-border-strong;
+  }
+}
+
+.editor__file {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.editor__code {
+  margin: 0;
+  padding: $space-5 $space-4;
+  overflow-x: auto;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+
+  @include bp-up(md) {
+    font-size: $font-size-sm;
+    padding: $space-6 $space-5;
+  }
+}
+
+.editor__line {
+  display: flex;
+  min-height: 1.75em;
+}
+
+.editor__ln {
+  flex: 0 0 2.25ch;
+  margin-right: $space-4;
+  text-align: right;
+  color: $color-text-subtle;
+  user-select: none;
+}
+
+.editor__text {
+  white-space: pre;
+}
+
+.tok--keyword {
+  color: $syntax-keyword;
+}
+.tok--string {
+  color: $syntax-string;
+}
+.tok--function {
+  color: $syntax-function;
+}
+.tok--property {
+  color: $syntax-property;
+}
+.tok--comment {
+  color: $syntax-comment;
+  font-style: italic;
+}
+.tok--punctuation {
+  color: $syntax-punctuation;
+}
+.tok--plain {
+  color: $color-text;
+}
+
+.editor__status {
+  display: flex;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  border-top: $border-width solid $color-border-soft;
+  background: $color-bg-alt;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.editor__prompt {
+  color: $color-accent-light;
+}

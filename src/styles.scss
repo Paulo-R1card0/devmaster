@@ -1,0 +1,6 @@
+// Estilos globais do DevMaster.
+// Tokens e mixins ficam em src/styles e podem ser importados pelos
+// componentes com `@use 'tokens' as *;` e `@use 'mixins' as *;`.
+@use 'base';
+@use 'layout';
+@use 'buttons';

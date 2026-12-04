@@ -1,0 +1,45 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  max-width: 640px;
+  margin-bottom: $space-10;
+
+  @include bp-up(lg) {
+    margin-bottom: $space-12;
+  }
+}
+
+:host(.section-header--center) {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-header__eyebrow {
+  margin-bottom: $space-3;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-accent-light;
+}
+
+.section-header__title {
+  font-size: $font-size-2xl;
+
+  @include bp-up(md) {
+    font-size: $font-size-3xl;
+  }
+}
+
+.section-header__description {
+  margin-top: $space-4;
+  font-size: $font-size-base;
+  color: $color-text-muted;
+
+  @include bp-up(md) {
+    font-size: $font-size-md;
+  }
+}

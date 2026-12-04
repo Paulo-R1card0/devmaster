@@ -1,0 +1,143 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  display: block;
+}
+
+.header {
+  background: rgba(8, 13, 24, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: $border-width solid transparent;
+  transition: border-color $transition-base;
+
+  &--scrolled {
+    border-bottom-color: $color-border-soft;
+  }
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+  height: $header-height;
+}
+
+.header__brand {
+  display: inline-flex;
+  border-radius: $radius-sm;
+}
+
+.header__nav {
+  display: none;
+  margin-right: auto;
+
+  @include bp-up(lg) {
+    display: block;
+  }
+}
+
+.header__links {
+  display: flex;
+  gap: $space-1;
+}
+
+.header__link {
+  display: inline-block;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: $color-text;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  &--active {
+    color: $color-text;
+  }
+}
+
+.header__actions {
+  display: none;
+  align-items: center;
+  gap: $space-2;
+
+  @include bp-up(lg) {
+    display: flex;
+  }
+}
+
+.header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $color-border-strong;
+  }
+
+  @include bp-up(lg) {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  border-top: $border-width solid $color-border-soft;
+  background: $color-bg;
+  padding-block: $space-4 $space-6;
+  max-height: calc(100dvh - #{$header-height});
+  overflow-y: auto;
+
+  @include bp-up(lg) {
+    display: none;
+  }
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.mobile-menu__link {
+  display: block;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+
+  &:hover,
+  &--active {
+    color: $color-text;
+    background: $color-bg-alt;
+  }
+}
+
+.mobile-menu__actions {
+  display: grid;
+  gap: $space-3;
+  margin-top: $space-5;
+  padding-top: $space-5;
+  border-top: $border-width solid $color-border-soft;
+
+  @include bp-up(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

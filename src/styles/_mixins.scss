@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use 'tokens' as *;
+
+// Mobile-first: aplica estilos a partir do breakpoint informado.
+@mixin bp-up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Aplica estilos abaixo do breakpoint informado.
+@mixin bp-down($name) {
+  @media (max-width: (map.get($breakpoints, $name) - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-accent-light;
+  outline-offset: 2px;
+}
+
+// Superfície padrão de cards.
+@mixin card-surface {
+  background: $color-bg-alt;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+@mixin card-hover {
+  transition:
+    border-color $transition-base,
+    transform $transition-base,
+    background-color $transition-base;
+
+  &:hover {
+    border-color: $color-border-strong;
+    background: $color-surface-hover;
+    transform: translateY(-2px);
+  }
+}

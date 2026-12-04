@@ -1,0 +1,54 @@
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="hero__eyebrow">
+        <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+        Plataforma gratuita de programação
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        Domine a programação.
+        <span class="hero__title-accent">Construa seu futuro.</span>
+      </h1>
+
+      <p class="hero__description">
+        Aprenda programação com uma metodologia prática, desenvolva projetos reais e prepare-se para
+        os desafios do mercado de tecnologia.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" routerLink="/" fragment="trilhas">
+          Começar a aprender
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a class="btn btn--secondary btn--lg" routerLink="/" fragment="cursos">Explorar cursos</a>
+      </div>
+
+      <dl class="hero__highlights">
+        @for (item of highlights; track item.label) {
+          <div class="hero__highlight">
+            <dt class="sr-only">{{ item.label }}</dt>
+            <dd>
+              <span class="hero__highlight-value">{{ item.value }}</span>
+              <span class="hero__highlight-label">{{ item.label }}</span>
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <figure class="editor" aria-label="Exemplo de código JavaScript">
+      <div class="editor__bar">
+        <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="editor__file">trilha.js</span>
+      </div>
+      <pre
+        class="editor__code"
+      ><code>@for (line of codeLines; track $index) {<span class="editor__line"><span class="editor__ln" aria-hidden="true">{{ $index + 1 }}</span><span class="editor__text">@for (token of line; track $index) {<span [class]="'tok tok--' + token.type">{{ token.text }}</span>}</span></span>}</code></pre>
+      <div class="editor__status">
+        <span class="editor__prompt" aria-hidden="true">$</span>
+        <span>Master the Code. Build Your Future.</span>
+      </div>
+    </figure>
+  </div>
+</section>

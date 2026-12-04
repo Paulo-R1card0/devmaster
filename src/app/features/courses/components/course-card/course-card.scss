@@ -1,0 +1,163 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.course-card {
+  --tech-color: #{$color-accent-light};
+  --tech-bg: #{$color-primary-soft};
+
+  @include card-surface;
+  @include card-hover;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $space-6;
+
+  // Identificação discreta de cada tecnologia.
+  &[data-tech='html'] {
+    --tech-color: #fb923c;
+    --tech-bg: rgba(251, 146, 60, 0.1);
+  }
+
+  &[data-tech='css'] {
+    --tech-color: #60a5fa;
+    --tech-bg: rgba(96, 165, 250, 0.12);
+  }
+
+  &[data-tech='javascript'] {
+    --tech-color: #facc15;
+    --tech-bg: rgba(250, 204, 21, 0.1);
+  }
+}
+
+.course-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-6;
+}
+
+.course-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  background: var(--tech-bg);
+  color: var(--tech-color);
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.course-card__level {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-muted;
+}
+
+.course-card__level-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+
+  i {
+    width: 4px;
+    border-radius: 1px;
+    background: $color-border-strong;
+
+    &:nth-child(1) {
+      height: 6px;
+    }
+    &:nth-child(2) {
+      height: 9px;
+    }
+    &:nth-child(3) {
+      height: 12px;
+    }
+
+    &.is-filled {
+      background: $color-accent;
+    }
+  }
+}
+
+.course-card__category {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tech-color);
+}
+
+.course-card__title {
+  margin-top: $space-2;
+  font-size: $font-size-xl;
+}
+
+.course-card__description {
+  margin-top: $space-3;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.course-card__details {
+  padding-top: $space-5;
+  border-top: $border-width solid $color-border-soft;
+}
+
+.course-card__details-title {
+  margin-bottom: $space-3;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.course-card__topics {
+  display: grid;
+  gap: $space-2;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  app-icon {
+    color: $color-accent-light;
+  }
+}
+
+.course-card__note {
+  margin-top: $space-4;
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.course-card__action {
+  margin-top: auto;
+}
+
+// Espaço mínimo entre o conteúdo e o botão, mantendo os botões alinhados.
+.course-card__description,
+.course-card__details {
+  margin-bottom: $space-6;
+}
+
+.course-card__chevron {
+  transition: transform $transition-base;
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}

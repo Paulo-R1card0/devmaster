@@ -1,0 +1,30 @@
+<article class="path-card" [attr.aria-labelledby]="'trilha-' + path().id">
+  <header class="path-card__header">
+    <span class="path-card__index" aria-hidden="true">{{
+      position().toString().padStart(2, '0')
+    }}</span>
+    <span class="path-card__level">{{ levelLabel() }}</span>
+  </header>
+
+  <h3 class="path-card__title" [id]="'trilha-' + path().id">{{ path().title }}</h3>
+  <p class="path-card__objective">{{ path().objective }}</p>
+  <p class="path-card__description">{{ path().description }}</p>
+
+  <ol class="path-card__steps" role="list" aria-label="Etapas da trilha">
+    @for (step of path().steps; track step) {
+      <li class="path-card__step">
+        <span class="path-card__step-marker" aria-hidden="true"></span>
+        {{ step }}
+      </li>
+    }
+  </ol>
+
+  <footer class="path-card__footer">
+    <span class="path-card__footer-label">Cursos:</span>
+    <ul class="path-card__courses" role="list">
+      @for (course of courses(); track course.id) {
+        <li class="path-card__course">{{ course.name }}</li>
+      }
+    </ul>
+  </footer>
+</article>

@@ -1,0 +1,20 @@
+<section class="section" id="sobre" aria-labelledby="sobre-titulo">
+  <div class="container">
+    <app-section-header
+      eyebrow="Sobre o DevMaster"
+      title="Por que aprender com o DevMaster"
+      description="Uma plataforma criada para tornar o ensino de programação acessível, estruturado e conectado à prática profissional."
+      titleId="sobre-titulo"
+    />
+
+    <ul class="differentials" role="list">
+      @for (item of items; track item.title) {
+        <li class="differential">
+          <span class="differential__icon"><app-icon [name]="item.icon" [size]="22" /></span>
+          <h3 class="differential__title">{{ item.title }}</h3>
+          <p class="differential__description">{{ item.description }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

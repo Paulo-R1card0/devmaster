@@ -1,0 +1,121 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.path-card {
+  @include card-surface;
+  @include card-hover;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $space-6;
+  background: $color-surface;
+}
+
+.path-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-5;
+}
+
+.path-card__index {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  color: $color-accent-light;
+}
+
+.path-card__level {
+  padding: 2px $space-3;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.path-card__title {
+  font-size: $font-size-xl;
+}
+
+.path-card__objective {
+  margin-top: $space-3;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+}
+
+.path-card__description {
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.path-card__steps {
+  display: grid;
+  gap: $space-3;
+  margin-block: $space-6;
+  padding-left: 0;
+}
+
+.path-card__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  // Linha conectando as etapas.
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: calc(50% + 7px);
+    height: calc(100% - 2px);
+    width: 1px;
+    background: $color-border;
+  }
+}
+
+.path-card__step-marker {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid $color-accent;
+  border-radius: 50%;
+  background: $color-surface;
+}
+
+.path-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  margin-top: auto;
+  padding-top: $space-5;
+  border-top: $border-width solid $color-border-soft;
+}
+
+.path-card__footer-label {
+  font-size: $font-size-xs;
+  color: $color-text-subtle;
+}
+
+.path-card__courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.path-card__course {
+  padding: 2px $space-2;
+  border-radius: $radius-sm;
+  background: $color-primary-soft;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-accent-light;
+}

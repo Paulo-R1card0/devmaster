@@ -1,0 +1,33 @@
+@use 'tokens' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: $space-2;
+  left: $space-2;
+  z-index: $z-header + 1;
+  padding: $space-2 $space-4;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: $color-text;
+  font-size: $font-size-sm;
+  transform: translateY(-200%);
+  transition: transform $transition-fast;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}

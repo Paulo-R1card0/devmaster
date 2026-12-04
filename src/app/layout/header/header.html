@@ -1,0 +1,94 @@
+<header class="header" [class.header--scrolled]="scrolled() || menuOpen()">
+  <div class="container header__bar">
+    <a
+      class="header__brand"
+      routerLink="/"
+      fragment="inicio"
+      aria-label="DevMaster — página inicial"
+      (click)="closeMenu()"
+    >
+      <app-logo />
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <ul class="header__links" role="list">
+        @for (link of links; track link.label) {
+          <li>
+            <a
+              class="header__link"
+              [class.header__link--active]="isActive(link)"
+              [routerLink]="link.path"
+              [fragment]="link.fragment"
+              [attr.aria-current]="isActive(link) ? 'location' : null"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <button
+        class="btn btn--ghost"
+        type="button"
+        aria-disabled="true"
+        title="Área do aluno disponível em breve"
+      >
+        Entrar
+      </button>
+      <a class="btn btn--primary" routerLink="/" fragment="trilhas">Começar agora</a>
+    </div>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-controls="menu-mobile"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="22" />
+    </button>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="mobile-menu" id="menu-mobile">
+      <nav class="container" aria-label="Navegação móvel">
+        <ul class="mobile-menu__links" role="list">
+          @for (link of links; track link.label) {
+            <li>
+              <a
+                class="mobile-menu__link"
+                [class.mobile-menu__link--active]="isActive(link)"
+                [routerLink]="link.path"
+                [fragment]="link.fragment"
+                [attr.aria-current]="isActive(link) ? 'location' : null"
+                (click)="closeMenu()"
+              >
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+        <div class="mobile-menu__actions">
+          <button
+            class="btn btn--secondary btn--block"
+            type="button"
+            aria-disabled="true"
+            title="Área do aluno disponível em breve"
+          >
+            Entrar
+          </button>
+          <a
+            class="btn btn--primary btn--block"
+            routerLink="/"
+            fragment="trilhas"
+            (click)="closeMenu()"
+            >Começar agora</a
+          >
+        </div>
+      </nav>
+    </div>
+  }
+</header>

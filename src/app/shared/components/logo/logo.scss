@@ -1,0 +1,22 @@
+@use 'tokens' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.logo__mark {
+  flex-shrink: 0;
+}
+
+.logo__text {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.02em;
+  color: $color-text;
+}
+
+.logo__accent {
+  color: $color-accent-light;
+}

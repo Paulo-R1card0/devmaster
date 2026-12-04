@@ -1,0 +1,53 @@
+<article
+  class="course-card"
+  [attr.data-tech]="course().id"
+  [attr.aria-labelledby]="'curso-' + course().id"
+>
+  <div class="course-card__top">
+    <span class="course-card__badge" aria-hidden="true">{{ course().badge }}</span>
+    <span class="course-card__level">
+      <span class="course-card__level-bars" aria-hidden="true">
+        @for (level of levels; track level) {
+          <i [class.is-filled]="$index < levelIndex()"></i>
+        }
+      </span>
+      <span class="sr-only">Nível:</span>
+      {{ course().level }}
+    </span>
+  </div>
+
+  <p class="course-card__category">{{ course().category }}</p>
+  <h3 class="course-card__title" [id]="'curso-' + course().id">{{ course().name }}</h3>
+  <p class="course-card__description">{{ course().description }}</p>
+
+  @if (expanded()) {
+    <div class="course-card__details" [id]="detailsId()">
+      <p class="course-card__details-title">O que você vai aprender</p>
+      <ul class="course-card__topics" role="list">
+        @for (topic of course().topics; track topic) {
+          <li>
+            <app-icon name="check" [size]="16" />
+            {{ topic }}
+          </li>
+        }
+      </ul>
+      <p class="course-card__note">Página completa do curso disponível em breve.</p>
+    </div>
+  }
+
+  <button
+    class="btn btn--secondary btn--block course-card__action"
+    type="button"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="detailsId()"
+    (click)="toggleDetails()"
+  >
+    {{ expanded() ? 'Ocultar detalhes' : 'Conhecer o curso' }}
+    <app-icon
+      class="course-card__chevron"
+      [class.is-open]="expanded()"
+      name="chevron-down"
+      [size]="16"
+    />
+  </button>
+</article>
