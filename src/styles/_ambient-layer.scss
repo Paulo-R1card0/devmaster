@@ -1,0 +1,65 @@
+@use 'tokens' as *;
+@use 'ambient' as *;
+
+// Camada global de iluminação ambiente (carregada só em styles.scss).
+
+// Os pseudo-elementos ficam presos à janela: a luz não "rola" com o
+// texto, o que reforça a sensação de ambiente e evita repintura.
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+// Luz difusa: três focos em intensidades diferentes.
+body::before {
+  background:
+    radial-gradient(60vmax 45vmax at 88% -8%, glow($glow-primary, 0.19), transparent 62%),
+    radial-gradient(48vmax 38vmax at -6% 38%, glow($glow-accent, 0.08), transparent 65%),
+    radial-gradient(55vmax 40vmax at 70% 108%, glow($glow-primary, 0.07), transparent 60%),
+    linear-gradient(180deg, transparent 0%, glow($color-bg-alt, 0.35) 100%);
+}
+
+// Formas geométricas: dois anéis concêntricos e feixes diagonais,
+// quase imperceptíveis, esmaecidos nas bordas por máscara.
+body::after {
+  background:
+    radial-gradient(
+      circle at 86% 4%,
+      transparent 0 17vmax,
+      glow($glow-light, 0.07) 17vmax calc(17vmax + 1px),
+      transparent calc(17vmax + 1px) 27vmax,
+      glow($glow-light, 0.045) 27vmax calc(27vmax + 1px),
+      transparent calc(27vmax + 1px)
+    ),
+    repeating-linear-gradient(
+      125deg,
+      transparent 0 64px,
+      glow($glow-accent, 0.035) 64px 65px,
+      transparent 65px 180px
+    );
+  mask-image: radial-gradient(75vmax 60vmax at 80% 0%, #000 0%, transparent 70%);
+}
+
+@media (max-width: 767.98px) {
+  // Telas pequenas: a luz se concentra no topo e fica mais suave.
+  body::before {
+    background:
+      radial-gradient(90vmax 55vmax at 100% -10%, glow($glow-primary, 0.14), transparent 62%),
+      radial-gradient(70vmax 45vmax at -20% 55%, glow($glow-accent, 0.06), transparent 65%);
+  }
+
+  body::after {
+    opacity: 0.7;
+  }
+}
+
+@media (forced-colors: active) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}

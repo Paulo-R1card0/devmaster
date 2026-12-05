@@ -1,11 +1,13 @@
 @use 'tokens' as *;
 @use 'mixins' as *;
+@use 'ambient';
 
 :host {
   display: block;
 }
 
 .catalog-hero {
+  @include ambient.surface-glow(right);
   padding-block: $space-12 $space-10;
   border-bottom: $border-width solid $color-border-soft;
   background: $color-bg-alt;

@@ -1,0 +1,70 @@
+@use 'sass:color';
+@use 'tokens' as *;
+
+// =============================================================
+// Iluminação ambiente (marca-d'água luminosa abstrata)
+// -------------------------------------------------------------
+// Só gradientes e máscaras: sem imagens, textos ou logotipos.
+// As camadas não recebem cliques (pointer-events: none), ficam
+// atrás do conteúdo (z-index negativo) e não são animadas.
+//
+// Este arquivo só tem variáveis, função e mixin (não gera CSS).
+// A camada global fica em _ambient-layer.scss.
+//
+// Camadas (de trás para frente):
+//   html (fundo #080D18)
+//   body::before  luz difusa fixa na janela
+//   body::after   formas geométricas discretas, também fixas
+//   conteúdo      seções, cards, editores (z-index >= 0)
+// =============================================================
+
+// Cores da luz derivadas da paleta (#2563EB, #3B82F6, #60A5FA).
+$glow-primary: $color-primary;
+$glow-accent: $color-accent;
+$glow-light: $color-accent-light;
+
+@function glow($color, $alpha) {
+  @return color.change($color, $alpha: $alpha);
+}
+
+// -------------------------------------------------------------
+// Luz local para superfícies opacas (cabeçalhos de página, seções
+// alternadas). Uso: @include ambient.surface-glow(right);
+// O elemento vira um contexto de empilhamento isolado, e a luz fica
+// entre o fundo dele e o conteúdo.
+// -------------------------------------------------------------
+// $fade: esmaece a luz na base, para superfícies sem borda inferior.
+@mixin surface-glow($side: right, $strength: 1, $fade: false) {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    @if $fade {
+      mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    }
+    @if $side == right {
+      background:
+        radial-gradient(
+          70% 120% at 100% 0%,
+          glow($glow-primary, 0.16 * $strength),
+          transparent 60%
+        ),
+        radial-gradient(40% 80% at 78% 100%, glow($glow-light, 0.06 * $strength), transparent 70%);
+    } @else if $side == left {
+      background:
+        radial-gradient(60% 120% at 0% 0%, glow($glow-accent, 0.12 * $strength), transparent 60%),
+        radial-gradient(40% 80% at 25% 100%, glow($glow-light, 0.05 * $strength), transparent 70%);
+    } @else {
+      background: radial-gradient(
+        60% 90% at 50% 0%,
+        glow($glow-primary, 0.12 * $strength),
+        transparent 65%
+      );
+    }
+  }
+}

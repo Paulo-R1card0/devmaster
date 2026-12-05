@@ -1,12 +1,14 @@
 @use 'tokens' as *;
 @use 'mixins' as *;
+@use 'ambient';
 
 :host {
   display: block;
 }
 
 .hero {
-  position: relative;
+  // Luz difusa sobre a grade, mais intensa à direita (lado da prévia de código).
+  @include ambient.surface-glow(right, 1.15, $fade: true);
   padding-block: $space-12 $space-16;
   overflow: hidden;
 

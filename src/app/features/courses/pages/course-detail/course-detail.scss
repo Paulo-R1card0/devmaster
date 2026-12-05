@@ -1,5 +1,6 @@
 @use 'tokens' as *;
 @use 'mixins' as *;
+@use 'ambient';
 
 :host {
   display: block;
@@ -25,6 +26,7 @@
   --tech-color: #{$color-accent-light};
   --tech-bg: #{$color-primary-soft};
 
+  @include ambient.surface-glow(left);
   padding-block: $space-8 $space-10;
   border-bottom: $border-width solid $color-border-soft;
   background: $color-bg-alt;

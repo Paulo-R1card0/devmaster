@@ -1,5 +1,6 @@
 @use 'tokens' as *;
 @use 'mixins' as *;
+@use 'ambient';
 
 .container {
   width: 100%;
@@ -20,6 +21,7 @@
   }
 
   &--alt {
+    @include ambient.surface-glow(center, 0.8);
     background: $color-bg-alt;
     border-block: $border-width solid $color-border-soft;
   }

@@ -55,6 +55,10 @@
   border: $border-width solid $color-border;
   border-radius: $radius-lg;
   background: $color-surface;
+  // Halo de luz azul ao redor da área de trabalho.
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.06),
+    0 24px 80px -32px rgba(37, 99, 235, 0.45);
 
   @include bp-up(lg) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
