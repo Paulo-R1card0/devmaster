@@ -1,5 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { COURSE_RECORDS } from '../data/courses.data';
+import { isAvatarId } from '../identity/avatars';
 import { ProfileData, ProfilesState } from '../models/progress.model';
 import { LoadIssue, migrateProfileData } from './progress-migration';
 
@@ -84,6 +85,7 @@ export class LocalStorageProgressStore implements ProgressStore {
         id: p.id,
         name: p.name,
         createdAt: typeof p.createdAt === 'string' ? p.createdAt : '',
+        ...(isAvatarId(p.avatar) ? { avatar: p.avatar } : {}),
       }));
     const activeId = profiles.some((p) => p.id === value.activeId) ? value.activeId : null;
     return { activeId, profiles };

@@ -31,14 +31,21 @@
           maxlength="40"
           autocomplete="off"
           [value]="name()"
-          (input)="name.set($any($event.target).value)"
+          [attr.aria-invalid]="error() ? 'true' : null"
+          aria-describedby="perfil-local-erro"
+          (input)="name.set($any($event.target).value); error.set(null)"
         />
         <button type="submit" class="btn btn--primary">Criar</button>
         <button type="button" class="btn btn--ghost" (click)="creating.set(false)">Cancelar</button>
       </div>
+      <p class="profile__error" id="perfil-local-erro" aria-live="polite">{{ error() }}</p>
     </form>
   } @else {
-    <button type="button" class="btn btn--ghost profile__new" (click)="creating.set(true)">
+    <button
+      type="button"
+      class="btn btn--ghost profile__new"
+      (click)="creating.set(true); error.set(null)"
+    >
       Novo perfil
     </button>
   }

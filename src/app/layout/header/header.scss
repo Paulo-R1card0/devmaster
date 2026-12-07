@@ -9,7 +9,7 @@
 }
 
 .header {
-  background: rgba(8, 13, 24, 0.85);
+  background: $color-bg-overlay;
   backdrop-filter: blur(10px);
   border-bottom: $border-width solid transparent;
   transition: border-color $transition-base;
@@ -58,7 +58,7 @@
 
   &:hover {
     color: $color-text;
-    background: rgba(255, 255, 255, 0.04);
+    background: $color-hover;
   }
 
   &--active {
@@ -130,14 +130,27 @@
   }
 }
 
+.mobile-menu__group {
+  margin-top: $space-4;
+  padding: $space-4 $space-4 $space-2;
+  border-top: $border-width solid $color-border-soft;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-text-subtle;
+}
+
+.mobile-menu__link--student {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
 .mobile-menu__actions {
   display: grid;
   gap: $space-3;
   margin-top: $space-5;
   padding-top: $space-5;
   border-top: $border-width solid $color-border-soft;
-
-  @include bp-up(sm) {
-    grid-template-columns: 1fr 1fr;
-  }
 }

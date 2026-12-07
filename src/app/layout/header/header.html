@@ -29,13 +29,7 @@
     </nav>
 
     <div class="header__actions">
-      <a
-        class="btn btn--ghost"
-        routerLink="/dashboard"
-        [attr.aria-current]="isDashboard() ? 'page' : null"
-      >
-        <app-icon name="progress" [size]="16" /> Meu painel
-      </a>
+      <app-student-menu [currentPath]="location().path" />
       <a class="btn btn--primary" routerLink="/" fragment="trilhas">Começar agora</a>
     </div>
 
@@ -70,15 +64,23 @@
             </li>
           }
         </ul>
+        <p class="mobile-menu__group" id="menu-mobile-aluno">Minha área</p>
+        <ul class="mobile-menu__links" role="list" aria-labelledby="menu-mobile-aluno">
+          @for (link of studentLinks; track link.path) {
+            <li>
+              <a
+                class="mobile-menu__link mobile-menu__link--student"
+                [class.mobile-menu__link--active]="location().path === link.path"
+                [routerLink]="link.path"
+                [attr.aria-current]="location().path === link.path ? 'page' : null"
+                (click)="closeMenu()"
+              >
+                <app-icon [name]="link.icon" [size]="18" /> {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
         <div class="mobile-menu__actions">
-          <a
-            class="btn btn--secondary btn--block"
-            routerLink="/dashboard"
-            [attr.aria-current]="isDashboard() ? 'page' : null"
-            (click)="closeMenu()"
-          >
-            <app-icon name="progress" [size]="16" /> Meu painel
-          </a>
           <a
             class="btn btn--primary btn--block"
             routerLink="/"

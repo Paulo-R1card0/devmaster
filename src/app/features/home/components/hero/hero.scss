@@ -18,8 +18,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(38, 52, 73, 0.35) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(38, 52, 73, 0.35) 1px, transparent 1px);
+      linear-gradient(fade($color-border, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, fade($color-border, 0.35) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
     pointer-events: none;

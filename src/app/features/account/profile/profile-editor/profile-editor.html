@@ -1,0 +1,65 @@
+<section class="editor" aria-labelledby="editar-titulo">
+  <h2 class="editor__title" id="editar-titulo">Editar perfil</h2>
+  <form class="editor__form" novalidate (submit)="save($event)">
+    <div class="field">
+      <label class="field__label" for="perfil-nome-editar">Nome de exibição</label>
+      <input
+        id="perfil-nome-editar"
+        class="field__input"
+        autocomplete="nickname"
+        [attr.maxlength]="maxLength + 10"
+        [value]="draftName()"
+        [attr.aria-invalid]="visibleError() ? 'true' : null"
+        aria-describedby="perfil-nome-ajuda perfil-nome-erro"
+        (input)="onName($event)"
+      />
+      <p class="field__help" id="perfil-nome-ajuda">
+        De 2 a {{ maxLength }} caracteres. Aparece no painel e na troca de perfis. Não use dados
+        pessoais como documento ou telefone.
+      </p>
+      <p class="field__error" id="perfil-nome-erro" aria-live="polite">
+        @if (visibleError(); as message) {
+          <app-icon name="alert" [size]="16" /> {{ message }}
+        }
+      </p>
+    </div>
+
+    <fieldset class="avatars">
+      <legend class="field__label">Avatar</legend>
+      <div class="avatars__grid">
+        @for (option of avatars; track option.id) {
+          <label class="avatars__option" [class.is-selected]="draftAvatar() === option.id">
+            <input
+              type="radio"
+              name="perfil-avatar"
+              class="avatars__radio"
+              [value]="option.id"
+              [checked]="draftAvatar() === option.id"
+              (change)="draftAvatar.set(option.id)"
+            />
+            <app-avatar [name]="draftName() || name()" [avatar]="option.id" [size]="44" />
+            <span class="avatars__label">{{ option.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="field__label" for="perfil-id">Identificador do perfil</label>
+      <input
+        id="perfil-id"
+        class="field__input field__input--readonly"
+        readonly
+        [value]="profileId()"
+      />
+      <p class="field__help">Gerado automaticamente. Não muda quando você edita o nome.</p>
+    </div>
+
+    <div class="editor__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="!changed()">
+        Salvar alterações
+      </button>
+      <button type="button" class="btn btn--secondary" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+</section>

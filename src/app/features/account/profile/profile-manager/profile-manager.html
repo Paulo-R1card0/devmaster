@@ -1,0 +1,88 @@
+<section class="manager" aria-labelledby="perfis-titulo">
+  <div class="manager__head">
+    <h2 class="manager__title" id="perfis-titulo" tabindex="-1">Perfis neste navegador</h2>
+    <p class="manager__note">Cada perfil tem o próprio progresso, histórico, rascunhos e tema.</p>
+  </div>
+
+  @if (session.profiles().length) {
+    <ul class="profiles" role="list">
+      @for (p of session.profiles(); track p.id) {
+        <li
+          class="profile"
+          [class.profile--active]="p.id === activeId()"
+          [attr.aria-current]="p.id === activeId() ? 'true' : null"
+        >
+          <app-avatar [name]="p.name" [avatar]="p.avatar" [size]="40" />
+          <div class="profile__text">
+            <p class="profile__name">
+              {{ p.name }}
+              @if (p.id === activeId()) {
+                <span class="profile__badge">Ativo</span>
+              }
+            </p>
+            <p class="profile__meta">
+              {{
+                p.createdAt
+                  ? 'Criado em ' + (p.createdAt | dataBr)
+                  : 'Data de criação não registrada'
+              }}
+            </p>
+          </div>
+          <div class="profile__actions">
+            @if (p.id !== activeId()) {
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm profile__use"
+                (click)="use(p)"
+              >
+                Usar este perfil<span class="sr-only">: {{ p.name }}</span>
+              </button>
+            }
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm profile__delete"
+              (click)="remove(p)"
+            >
+              <app-icon name="trash" [size]="14" /> Excluir<span class="sr-only">
+                o perfil {{ p.name }}</span
+              >
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="manager__empty">Nenhum perfil criado ainda.</p>
+  }
+
+  @if (creating()) {
+    <form class="create" novalidate (submit)="create($event)">
+      <label class="create__label" for="perfil-novo-nome">Nome do novo perfil</label>
+      <input
+        id="perfil-novo-nome"
+        class="create__input"
+        autocomplete="off"
+        [value]="newName()"
+        [attr.aria-invalid]="createError() ? 'true' : null"
+        aria-describedby="perfil-novo-erro"
+        (input)="newName.set($any($event.target).value)"
+        (keydown.escape)="closeCreate()"
+      />
+      <p class="create__error" id="perfil-novo-erro" aria-live="polite">
+        @if (createError(); as message) {
+          <app-icon name="alert" [size]="16" /> {{ message }}
+        }
+      </p>
+      <div class="create__actions">
+        <button type="submit" class="btn btn--primary btn--sm">Criar e ativar</button>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="closeCreate()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  } @else {
+    <button type="button" class="btn btn--secondary" id="perfil-novo" (click)="openCreate()">
+      <app-icon name="plus" [size]="16" /> Novo perfil
+    </button>
+  }
+</section>

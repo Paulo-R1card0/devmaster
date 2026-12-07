@@ -196,7 +196,7 @@
 .lesson__link {
   color: $color-text;
   text-decoration: underline;
-  text-decoration-color: rgba(96, 165, 250, 0.5);
+  text-decoration-color: fade($color-accent-light, 0.5);
   text-underline-offset: 3px;
 
   &:hover {

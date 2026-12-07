@@ -1,0 +1,55 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+// H. Projetos
+.projects {
+  display: grid;
+  gap: $space-4;
+
+  @include bp-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  padding: $space-6;
+}
+
+.project__module {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-accent-light;
+}
+
+.project__title {
+  margin-top: $space-2;
+  font-size: $font-size-lg;
+}
+
+.project__description {
+  margin-block: $space-3 $space-5;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.project__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: auto;
+
+  li {
+    padding: 2px $space-2;
+    border-radius: $radius-sm;
+    background: $color-primary-soft;
+    font-size: $font-size-xs;
+    color: $color-accent-light;
+  }
+}

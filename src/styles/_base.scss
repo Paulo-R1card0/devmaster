@@ -10,16 +10,46 @@
 // Sem `scroll-behavior: smooth`: o Router rola até o topo a cada troca de
 // página, e a animação faria a nova página aparecer deslizando.
 html {
+  color-scheme: dark;
+  background: $color-bg;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(#{$header-height} + #{$space-4});
 }
 
-@media (prefers-reduced-motion: reduce) {
+// Menos movimento: preferência do sistema ou a escolhida em
+// Configurações (data-motion="reduce" no <html>, aplicado pelo ThemeService).
+@mixin reduced-motion {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @include reduced-motion;
+}
+
+:root[data-motion='reduce'] {
+  @include reduced-motion;
+}
+
+// Troca de tema: transição curta de cores (só quando o movimento não é
+// reduzido; a classe fica no <html> por ~300 ms).
+:root.theme-switching:not([data-motion='reduce']) {
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+      transition:
+        background-color 250ms ease,
+        border-color 250ms ease,
+        color 250ms ease,
+        fill 250ms ease,
+        stroke 250ms ease !important;
+    }
   }
 }
 
@@ -85,7 +115,7 @@ button {
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.35);
+  background: $color-selection;
   color: $color-text;
 }
 

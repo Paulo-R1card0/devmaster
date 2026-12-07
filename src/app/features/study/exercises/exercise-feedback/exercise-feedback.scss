@@ -15,16 +15,16 @@
   background: $color-bg-alt;
 
   &[data-status='passed'] {
-    border-left-color: #4ade80;
+    border-left-color: $color-success;
   }
 
   &[data-status='partial'] {
-    border-left-color: #fbbf24;
+    border-left-color: $color-warning;
   }
 
   &[data-status='failed'],
   &[data-status='error'] {
-    border-left-color: #f87171;
+    border-left-color: $color-danger;
   }
 }
 
@@ -39,7 +39,7 @@
   }
 
   [data-status='passed'] & {
-    color: #86efac;
+    color: $color-success-text;
   }
 }
 
@@ -70,7 +70,7 @@
 .feedback__error {
   padding: $space-3;
   border-radius: $radius-sm;
-  background: rgba(248, 113, 113, 0.08);
+  background: fade($color-danger, 0.08);
   overflow-wrap: anywhere;
 }
 
@@ -81,17 +81,17 @@
 
 .criterion__icon {
   margin-top: 2px;
-  color: #f87171;
+  color: $color-danger;
 
   [data-passed='true'] & {
-    color: #4ade80;
+    color: $color-success;
   }
 }
 
 .criterion__detail {
   font-family: $font-mono;
   font-size: $font-size-xs;
-  color: #fecaca;
+  color: $color-danger-strong;
   overflow-wrap: anywhere;
 }
 

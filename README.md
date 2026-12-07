@@ -15,6 +15,8 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 
 - **Etapa 6 — Painel do aluno e progresso (concluída):** painel em `/dashboard` com visão geral, retomada dos estudos, meus cursos (filtros e ordenação), histórico de atividades, desempenho em exercícios e perfil local. As aulas podem ser marcadas como concluídas, e o progresso aparece no currículo, nos cards do catálogo e na página de cada curso. Os dados da Etapa 5 são migrados automaticamente.
 
+- **Etapa 7 — Perfil, personalização e temas (concluída):** sistema central de temas com DevMaster Blue (original) e Monochrome (preto, branco e cinzas), aplicado em toda a plataforma, no editor Monaco e na iluminação de fundo, sem recarregar. Página de perfil em `/perfil` (nome, avatar, resumo e gerenciamento dos perfis locais, com exclusão confirmada) e central de configurações em `/configuracoes` (tema, confirmações, movimento). As preferências são salvas por perfil. Contratos de identidade, sessão e preferências preparados para a futura autenticação.
+
 Ainda não há backend nem autenticação. O progresso fica apenas no navegador (LocalStorage) e não é uma conta. A preparação para a API REST está em [docs/BACKEND.md](docs/BACKEND.md).
 
 ## Páginas
@@ -30,13 +32,15 @@ Ainda não há backend nem autenticação. O progresso fica apenas no navegador 
 | `.../aula-N/exercicios/:id`       | Um exercício, ex.: `.../modulo-1/aula-4/exercicios/html-basico-primeiro-documento` |
 | `.../aula-N/laboratorio`          | Laboratório da aula (rascunho salvo por aula)                                      |
 | `/dashboard`                      | Painel do aluno (progresso do perfil local ativo)                                  |
+| `/perfil`                         | Perfil local: dados, resumo, edição e gerenciamento de perfis                      |
+| `/configuracoes`                  | Configurações: tema, experiência de aprendizagem, acessibilidade e perfil          |
 | `/estudar/:slug`                  | Endereço antigo, redireciona para `/aprender/:slug`                                |
 
 ## Tecnologias
 
 - Angular 22 (componentes standalone, Signals, Router)
 - TypeScript
-- SCSS (sistema de design com variáveis em `src/styles/_tokens.scss`)
+- SCSS (tokens em `src/styles/_tokens.scss`, ligados às variáveis CSS do tema ativo)
 - Monaco Editor 0.58 (carregado sob demanda, só no laboratório e nos exercícios de código)
 - Vitest para testes unitários
 
@@ -72,16 +76,20 @@ src/
     │   │   ├── courses/    # Currículo dos cursos, um arquivo por tecnologia
     │   │   ├── lessons/    # Conteúdo das aulas, um arquivo por curso (carregado sob demanda)
     │   │   └── exercises/  # Exercícios, um arquivo por curso (carregado sob demanda)
+    │   ├── theme/     # Temas: paletas tipadas, ThemeService, tema do Monaco
+    │   ├── preferences/ # Preferências por perfil: modelo, armazenamento, serviço
+    │   ├── identity/  # Sessão, identidade local, avatares, validação de nome
     │   ├── sandbox/   # Execução isolada: documento do iframe, runtime, protocolo de mensagens
     │   └── services/  # Cursos, aulas, exercícios, avaliação automática, progresso local,
     │                  # migração e regras de cálculo do progresso
     ├── shared/        # Componentes reutilizáveis (logo, ícones, bloco de código, editor,
     │                  # resultado em iframe, área de trabalho de código, barra de progresso,
-    │                  # seletor de perfil)
-    ├── layout/        # Cabeçalho e rodapé
+    │                  # seletor de perfil, avatar, diálogo de confirmação)
+    ├── layout/        # Cabeçalho, menu do aluno e rodapé
     └── features/
         ├── home/      # Página inicial, hero e diferenciais
         ├── courses/   # Catálogo, página do curso, módulos, card e regras de busca
+        ├── account/   # Páginas de perfil e configurações (seletor de temas)
         ├── dashboard/ # Painel do aluno e suas seções
         ├── learning/  # Cards e seção de trilhas
         └── study/     # Ambiente de aprendizagem: página da aula, currículo, navegação,
@@ -154,3 +162,13 @@ Percentuais e estados são calculados, nunca salvos: o progresso de um curso é 
 Ao publicar novas aulas, acrescente o slug em `src/app/core/data/lessons/published-lessons.ts`. O teste `lessons.data.spec.ts` confere se essa lista corresponde ao conteúdo, e os indicadores são recalculados.
 
 A persistência fica atrás do token `PROGRESS_STORE` (`progress-store.ts`): para usar uma API REST, basta fornecer outra implementação, sem mudar serviços nem componentes.
+
+## Temas e personalização
+
+Em `/configuracoes`, o aluno escolhe entre **DevMaster Blue** (padrão) e **Monochrome**. A troca vale na hora em todas as páginas, no editor de código e na iluminação de fundo. Também é possível reduzir animações (a preferência do sistema operacional é sempre respeitada) e desligar a confirmação antes de limpar ou restaurar código.
+
+As preferências ficam em `devmaster.preferencias.<perfil>`: cada perfil tem as suas, e trocar de perfil aplica o tema daquele perfil. Os componentes nunca leem o LocalStorage: usam o `PreferencesService` e o `ThemeService`. Arquitetura, tokens, marca-d'água e como adicionar um tema: [docs/TEMAS.md](docs/TEMAS.md). Contratos de identidade, sessão e preferências para a futura API: [docs/BACKEND.md](docs/BACKEND.md), seção 8.
+
+## Perfis locais
+
+Em `/perfil`, o aluno vê o nome, o identificador, a data de criação, o último acesso e o resumo da aprendizagem; edita o nome e o avatar (o identificador nunca muda); cria, troca e exclui perfis. A exclusão sempre pede confirmação, explica que os dados locais daquele perfil serão perdidos e não afeta os outros perfis. O menu "Minha área" do cabeçalho (e o menu mobile) leva ao painel, ao perfil e às configurações.

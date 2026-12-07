@@ -1,0 +1,107 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../../account-ui' as ui;
+
+:host {
+  display: block;
+}
+
+.manager {
+  @include ui.panel;
+}
+
+.manager__head {
+  display: grid;
+  gap: $space-1;
+}
+
+.manager__title {
+  @include ui.section-title;
+}
+
+.manager__note,
+.manager__empty {
+  @include ui.muted;
+}
+
+.profiles {
+  display: grid;
+  gap: $space-2;
+  margin: 0;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  &--active {
+    border-color: $color-border-highlight;
+    background: $color-primary-soft;
+  }
+}
+
+.profile__text {
+  min-width: 0;
+}
+
+.profile__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  font-weight: $font-weight-semibold;
+  overflow-wrap: anywhere;
+}
+
+.profile__badge {
+  @include ui.badge;
+}
+
+.profile__meta {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.profile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: $space-2;
+
+  .profile__delete:hover {
+    color: $color-danger-text;
+  }
+}
+
+.create {
+  display: grid;
+  gap: $space-2;
+}
+
+.create__label {
+  @include ui.label;
+}
+
+.create__input {
+  @include ui.input;
+}
+
+.create__error {
+  @include ui.field-error;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.create__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}

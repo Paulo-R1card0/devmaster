@@ -29,10 +29,10 @@
   gap: $space-2;
   padding: $space-1 $space-3;
   border-radius: $radius-full;
-  background: rgba(251, 191, 36, 0.12);
+  background: fade($color-warning, 0.12);
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
-  color: #fcd34d;
+  color: $color-warning-text;
 }
 
 .lesson-pending__subtitle {

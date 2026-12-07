@@ -207,3 +207,108 @@ No Spring Boot, cada tabela vira uma entidade JPA com chave composta (`@Embedded
 5. Remover o seletor de perfis locais, ou mantê-lo apenas para uso sem conta.
 
 Os componentes não mudam: eles dependem só do `ProgressService` e do `ProgressSummaryService`.
+
+## 8. Identidade, sessão e preferências
+
+A Etapa 7 separou três conceitos que antes estavam juntos no perfil local:
+
+| Conceito        | Hoje (frontend)                                           | Futuro (backend)                            |
+| --------------- | --------------------------------------------------------- | ------------------------------------------- |
+| Identidade      | `LocalIdentity` (perfil deste navegador)                  | `AuthenticatedIdentity` (usuário com login) |
+| Sessão          | `StudentSession` com `status: 'none' \| 'local'`          | `status: 'authenticated'`, com expiração    |
+| Perfil (edição) | `ProfileUpdate` (nome de exibição, avatar)                | `PATCH /api/me`                             |
+| Preferências    | `StudentPreferences`, por perfil, via `PREFERENCES_STORE` | `GET` / `PUT /api/me/preferencias`          |
+
+Arquivos:
+
+| Arquivo                                   | Papel                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| `core/identity/identity.model.ts`         | `LocalIdentity`, `AuthenticatedIdentity` (só contrato), `StudentSession` |
+| `core/identity/session.service.ts`        | Sessão atual e operações de perfil (criar, editar, trocar, excluir)      |
+| `core/identity/profile-validation.ts`     | Regras do nome de exibição                                               |
+| `core/identity/avatars.ts`                | Avatares predefinidos (`AvatarId`)                                       |
+| `core/preferences/preferences.model.ts`   | `StudentPreferences`, padrões, validação e migração                      |
+| `core/preferences/preferences-store.ts`   | Contrato `PreferencesStore` e implementação com LocalStorage             |
+| `core/preferences/preferences.service.ts` | Fonte única das preferências do perfil ativo                             |
+
+O perfil local **não é uma conta**: não tem senha, e-mail nem servidor. A interface diz isso no perfil, nas configurações e no menu do aluno. O tipo `AuthenticatedIdentity` existe só como contrato; nenhum código cria uma sessão autenticada, não há tela de login e nenhuma senha é guardada.
+
+### Modelos
+
+```ts
+interface LocalProfile {
+  // salvo em devmaster.perfis
+  id: string; // interno, nunca muda (renomear não cria perfil)
+  name: string; // nome de exibição, 2 a 40 caracteres, único no navegador
+  createdAt: string; // ISO 8601
+  avatar?: AvatarId; // ausente = iniciais do nome
+}
+
+interface StudentPreferences {
+  // salvo em devmaster.preferencias.<perfil>
+  version: 1;
+  theme: 'devmaster-blue' | 'monochrome';
+  motion: 'system' | 'reduce';
+  confirmDestructive: boolean; // limpar/restaurar código; excluir perfil sempre confirma
+  updatedAt?: string;
+}
+```
+
+### Chaves de armazenamento
+
+| Chave                                          | Conteúdo                                        |
+| ---------------------------------------------- | ----------------------------------------------- |
+| `devmaster.perfis`                             | `{ activeId, profiles: LocalProfile[] }`        |
+| `devmaster.progresso.<perfil>`                 | `ProfileData` (progresso, histórico, rascunhos) |
+| `devmaster.progresso.<perfil>.copia-seguranca` | Original guardado antes de migrar ou reparar    |
+| `devmaster.preferencias.<perfil>`              | `StudentPreferences`                            |
+
+Excluir um perfil (sempre com confirmação explícita) remove as três chaves daquele perfil e nada mais.
+
+### Migração das preferências
+
+- Perfis criados antes da Etapa 7 não têm `devmaster.preferencias.<perfil>`: recebem os padrões (DevMaster Blue, movimento do sistema, confirmações ligadas), gravados na primeira leitura. Nenhum dado de progresso é alterado.
+- Valores inválidos voltam ao padrão um a um (um tema desconhecido não apaga a preferência de movimento), e a página de configurações avisa.
+- JSON ilegível vira o padrão.
+- Versão mais nova que a aplicação: os valores válidos são usados, mas nada é gravado por cima; alterações valem só na sessão, com aviso.
+- Falha ao gravar (cota cheia): a alteração vale na memória até fechar a página, com aviso.
+
+### Contrato para a API REST (proposta)
+
+| Operação no frontend                          | Proposta de endpoint                                  |
+| --------------------------------------------- | ----------------------------------------------------- |
+| `SessionService.session()`                    | `GET /api/me` → `AuthenticatedIdentity`               |
+| `SessionService.updateProfile(id, mudanças)`  | `PATCH /api/me` com `ProfileUpdate`                   |
+| `PreferencesStore.load(perfil)`               | `GET /api/me/preferencias` → `StudentPreferences`     |
+| `PreferencesStore.save(perfil, preferências)` | `PUT /api/me/preferencias`                            |
+| `SessionService.deleteProfile(id)`            | `DELETE /api/me` (exclusão da conta, com confirmação) |
+
+```sql
+CREATE TABLE usuario (
+  id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+  email         VARCHAR(255) NOT NULL UNIQUE,
+  senha_hash    VARCHAR(100) NOT NULL,          -- BCrypt no Spring Security; nunca no frontend
+  nome_exibicao VARCHAR(40)  NOT NULL,
+  avatar        VARCHAR(20)  NULL,
+  criado_em     DATETIME(3)  NOT NULL
+);
+
+CREATE TABLE usuario_preferencias (
+  usuario_id          BIGINT      PRIMARY KEY,
+  versao              INT         NOT NULL,
+  tema                VARCHAR(30) NOT NULL DEFAULT 'devmaster-blue',
+  movimento           VARCHAR(10) NOT NULL DEFAULT 'system',
+  confirmar_destrutivas BOOLEAN   NOT NULL DEFAULT TRUE,
+  atualizado_em       DATETIME(3) NOT NULL,
+  FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+);
+```
+
+O servidor valida `tema` e `movimento` com as mesmas listas do frontend (`THEMES`, `MotionPreference`) e a mesma regra de nome (`profile-validation.ts`).
+
+### Como ligar a autenticação
+
+1. Criar um `AuthService` (login com Spring Security, sessão por cookie `HttpOnly` ou token de curta duração; nada de senha no LocalStorage).
+2. No `SessionService`, preencher `status: 'authenticated'` com a resposta de `GET /api/me`; sem login, manter o perfil local como hoje.
+3. Fornecer `HttpPreferencesStore implements PreferencesStore` (e `HttpProgressStore`, seção 7) quando houver sessão autenticada. O `PreferencesService`, o `ThemeService` e as páginas não mudam.
+4. No primeiro login, oferecer a importação do perfil local escolhido: progresso (`POST /api/me/progresso/importacao`) e preferências (`PUT /api/me/preferencias`).

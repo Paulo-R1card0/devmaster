@@ -5,13 +5,14 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Footer } from './layout/footer/footer';
 import { HEADER_HEIGHT, Header } from './layout/header/header';
+import { ConfirmDialog } from './shared/components/confirm-dialog/confirm-dialog';
 
 /** Rotas que usam o layout de foco, sem o cabeçalho e o rodapé do site. */
 const FOCUS_PREFIX = '/aprender';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer],
+  imports: [RouterOutlet, Header, Footer, ConfirmDialog],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -36,13 +36,13 @@
   }
 
   &[data-tech='html'] {
-    --tech-color: #fb923c;
-    --tech-bg: rgba(251, 146, 60, 0.1);
+    --tech-color: $color-tech-html;
+    --tech-bg: fade($color-tech-html, 0.1);
   }
 
   &[data-tech='javascript'] {
-    --tech-color: #facc15;
-    --tech-bg: rgba(250, 204, 21, 0.1);
+    --tech-color: $color-tech-javascript;
+    --tech-bg: fade($color-tech-javascript, 0.1);
   }
 }
 
@@ -228,7 +228,7 @@
   font-weight: $font-weight-semibold;
   color: $color-accent-light;
   text-decoration: underline;
-  text-decoration-color: rgba(96, 165, 250, 0.4);
+  text-decoration-color: fade($color-accent-light, 0.4);
   text-underline-offset: 3px;
 
   &:hover {
@@ -279,60 +279,11 @@
 .notice {
   margin-top: $space-5;
   padding: $space-3 $space-4;
-  border: $border-width solid rgba(59, 130, 246, 0.35);
+  border: $border-width solid $color-border-highlight;
   border-radius: $radius-md;
   background: $color-primary-soft;
   font-size: $font-size-sm;
   color: $color-accent-light;
-}
-
-// H. Projetos
-.projects {
-  display: grid;
-  gap: $space-4;
-
-  @include bp-up(md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.project {
-  @include card-surface;
-  display: flex;
-  flex-direction: column;
-  padding: $space-6;
-}
-
-.project__module {
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-accent-light;
-}
-
-.project__title {
-  margin-top: $space-2;
-  font-size: $font-size-lg;
-}
-
-.project__description {
-  margin-block: $space-3 $space-5;
-  font-size: $font-size-sm;
-  color: $color-text-muted;
-}
-
-.project__skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-2;
-  margin-top: auto;
-
-  li {
-    padding: 2px $space-2;
-    border-radius: $radius-sm;
-    background: $color-primary-soft;
-    font-size: $font-size-xs;
-    color: $color-accent-light;
-  }
 }
 
 // Lateral

@@ -22,7 +22,7 @@ main {
   padding: $space-2 $space-4;
   border-radius: $radius-sm;
   background: $color-primary;
-  color: $color-text;
+  color: $color-on-primary;
   font-size: $font-size-sm;
   transform: translateY(-200%);
   transition: transform $transition-fast;

@@ -3,9 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { MAIN_NAV_LINKS } from '../../core/data/navigation.data';
+import { STUDENT_LINKS } from '../../core/data/student-links';
 import { NavLink } from '../../core/models/nav-link.model';
 import { Icon } from '../../shared/components/icon/icon';
 import { Logo } from '../../shared/components/logo/logo';
+import { StudentMenu } from '../student-menu/student-menu';
 
 /** Altura do cabeçalho fixo em px (manter igual a `$header-height` em _tokens.scss). */
 export const HEADER_HEIGHT = 68;
@@ -15,7 +17,7 @@ const DESKTOP_MIN_WIDTH = 992;
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, Logo, Icon],
+  imports: [RouterLink, Logo, Icon, StudentMenu],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   host: {
@@ -29,11 +31,12 @@ export class Header {
   private readonly router = inject(Router);
 
   protected readonly links = MAIN_NAV_LINKS;
+  protected readonly studentLinks = STUDENT_LINKS;
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
 
   /** Caminho e âncora atuais, usados para destacar o link ativo. */
-  private readonly location = toSignal(
+  protected readonly location = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       map(() => this.readLocation()),
@@ -47,10 +50,6 @@ export class Header {
       return path === link.path && (fragment ?? 'inicio') === link.fragment;
     }
     return path === link.path || path.startsWith(`${link.path}/`);
-  }
-
-  protected isDashboard(): boolean {
-    return this.location().path === '/dashboard';
   }
 
   private readLocation(): { path: string; fragment: string | null } {

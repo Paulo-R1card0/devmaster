@@ -56,11 +56,11 @@
   }
 
   &[data-mark='right'] {
-    border-color: rgba(74, 222, 128, 0.6);
+    border-color: fade($color-success, 0.6);
   }
 
   &[data-mark='wrong'] {
-    border-color: rgba(248, 113, 113, 0.6);
+    border-color: fade($color-danger, 0.6);
   }
 }
 
@@ -84,11 +84,11 @@
 .option__mark {
   font-size: $font-size-xs;
   font-weight: $font-weight-semibold;
-  color: #fca5a5;
+  color: $color-danger-text;
 
   [data-mark='right'] > &,
   &[data-mark='right'] {
-    color: #86efac;
+    color: $color-success-text;
   }
 }
 
@@ -103,11 +103,11 @@
   background: $color-bg-alt;
 
   &[data-mark='right'] {
-    border-color: rgba(74, 222, 128, 0.5);
+    border-color: fade($color-success, 0.5);
   }
 
   &[data-mark='wrong'] {
-    border-color: rgba(248, 113, 113, 0.5);
+    border-color: fade($color-danger, 0.5);
   }
 }
 

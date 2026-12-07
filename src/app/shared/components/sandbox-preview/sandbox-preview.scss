@@ -111,20 +111,20 @@
   overflow-wrap: anywhere;
 
   &[data-level='warn'] {
-    color: #fcd34d;
+    color: $color-warning-text;
   }
 
   &[data-level='error'] {
-    color: #fca5a5;
+    color: $color-danger-text;
   }
 }
 
 .preview__error {
   margin-bottom: $space-2;
   padding: $space-2 $space-3;
-  border-left: 3px solid #f87171;
+  border-left: 3px solid $color-danger;
   border-radius: $radius-sm;
-  background: rgba(248, 113, 113, 0.08);
+  background: fade($color-danger, 0.08);
   font-family: $font-sans;
   font-size: $font-size-sm;
 }
@@ -134,7 +134,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: $space-1;
-  color: #fecaca;
+  color: $color-danger-strong;
   overflow-wrap: anywhere;
 
   app-icon {

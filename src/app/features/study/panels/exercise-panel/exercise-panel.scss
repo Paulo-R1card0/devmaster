@@ -57,13 +57,13 @@
   color: $color-accent-light;
 
   &--muted {
-    background: rgba(148, 163, 184, 0.12);
+    background: fade($color-text-muted, 0.12);
     color: $color-text-muted;
   }
 
   &--done {
-    background: rgba(74, 222, 128, 0.12);
-    color: #86efac;
+    background: $color-success-soft;
+    color: $color-success-text;
   }
 }
 
@@ -112,8 +112,8 @@
 .ex__validation {
   padding: $space-3 $space-4;
   border-radius: $radius-md;
-  background: rgba(251, 191, 36, 0.1);
-  color: #fcd34d;
+  background: fade($color-warning, 0.1);
+  color: $color-warning-text;
 }
 
 .ex__actions {

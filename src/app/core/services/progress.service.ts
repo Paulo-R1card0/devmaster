@@ -1,5 +1,11 @@
 import { computed, DestroyRef, inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { PUBLISHED_LESSONS_SOURCE } from '../data/lessons/published-lessons';
+import { AvatarId, DEFAULT_AVATAR, isAvatarId } from '../identity/avatars';
+import {
+  normalizeProfileName,
+  PROFILE_NAME_MAX,
+  validateProfileName,
+} from '../identity/profile-validation';
 import { CodeFiles, EvaluationResult, Exercise, ExerciseAnswer } from '../models/exercise.model';
 import {
   ActivityEvent,
@@ -129,19 +135,55 @@ export class ProgressService {
   // -----------------------------------------------------------
 
   /** Garante um perfil ativo, criando "Meu perfil" no primeiro uso. */
-  private ensureProfile(): LocalProfile {
+  ensureActiveProfile(): LocalProfile {
     return this.activeProfile() ?? this.createProfile(DEFAULT_PROFILE_NAME);
   }
 
-  createProfile(name: string): LocalProfile {
+  createProfile(name: string, avatar?: AvatarId): LocalProfile {
     const profile: LocalProfile = {
       id: newId(),
-      name: name.trim().slice(0, 40) || DEFAULT_PROFILE_NAME,
+      name:
+        [...normalizeProfileName(name)].slice(0, PROFILE_NAME_MAX).join('') || DEFAULT_PROFILE_NAME,
       createdAt: this.now(),
+      ...(avatar && avatar !== DEFAULT_AVATAR && isAvatarId(avatar) ? { avatar } : {}),
     };
     this.setProfiles({ activeId: profile.id, profiles: [...this.profiles(), profile] });
     this.loadActiveData();
     return profile;
+  }
+
+  /** Valida o nome de um novo perfil (mensagem de erro, ou null). */
+  validateNewProfileName(name: string): string | null {
+    return validateProfileName(name, this.profiles());
+  }
+
+  /**
+   * Edita nome e avatar de um perfil. O identificador interno e todo o
+   * progresso permanecem os mesmos: renomear nunca cria um perfil novo.
+   * Retorna a mensagem de erro de validação, ou null se salvou.
+   */
+  updateProfile(profileId: string, changes: { name?: string; avatar?: AvatarId }): string | null {
+    const current = this.profiles().find((p) => p.id === profileId);
+    if (!current) return 'Perfil não encontrado.';
+    let name = current.name;
+    if (changes.name !== undefined) {
+      const error = validateProfileName(changes.name, this.profiles(), profileId);
+      if (error) return error;
+      name = normalizeProfileName(changes.name);
+    }
+    if (changes.avatar !== undefined && !isAvatarId(changes.avatar)) return 'Avatar inválido.';
+    const avatar = changes.avatar ?? current.avatar;
+    const { avatar: _old, ...rest } = current;
+    const updated: LocalProfile = {
+      ...rest,
+      name,
+      ...(avatar && avatar !== DEFAULT_AVATAR ? { avatar } : {}),
+    };
+    this.setProfiles({
+      ...this.profilesState(),
+      profiles: this.profiles().map((p) => (p.id === profileId ? updated : p)),
+    });
+    return null;
   }
 
   selectProfile(profileId: string): void {
@@ -151,6 +193,7 @@ export class ProgressService {
   }
 
   removeProfile(profileId: string): void {
+    if (!this.profiles().some((p) => p.id === profileId)) return;
     const profiles = this.profiles().filter((p) => p.id !== profileId);
     this.store.removeProfileData(profileId);
     const activeId =
@@ -175,7 +218,7 @@ export class ProgressService {
   }
 
   private update(change: (data: ProfileData, profile: LocalProfile) => ProfileData): void {
-    const profile = this.ensureProfile();
+    const profile = this.ensureActiveProfile();
     const current = this.data();
     const next = change(current, profile);
     if (next === current) return;

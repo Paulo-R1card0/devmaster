@@ -16,7 +16,7 @@
 }
 
 @mixin focus-ring {
-  outline: 2px solid $color-accent-light;
+  outline: 2px solid $color-focus;
   outline-offset: 2px;
 }
 

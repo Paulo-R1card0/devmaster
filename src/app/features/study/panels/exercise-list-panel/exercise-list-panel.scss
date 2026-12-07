@@ -40,7 +40,7 @@
   }
 
   &[data-state='completed'] {
-    border-color: rgba(74, 222, 128, 0.35);
+    border-color: fade($color-success, 0.35);
   }
 }
 
@@ -117,7 +117,7 @@
   }
 
   [data-state='completed'] & {
-    color: #86efac;
+    color: $color-success-text;
   }
 }
 

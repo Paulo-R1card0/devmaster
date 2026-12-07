@@ -1,0 +1,46 @@
+<fieldset class="picker">
+  <legend class="sr-only">Tema</legend>
+  <div class="picker__grid">
+    @for (theme of themes.themes; track theme.id) {
+      @let selected = themes.theme().id === theme.id;
+      <label class="card" [class.card--selected]="selected" [attr.data-theme-option]="theme.id">
+        <input
+          type="radio"
+          name="tema"
+          class="card__radio"
+          [value]="theme.id"
+          [checked]="selected"
+          [attr.aria-describedby]="'tema-desc-' + theme.id"
+          (change)="select(theme.id)"
+        />
+        <span class="preview" [style]="preview(theme)" aria-hidden="true">
+          <span class="preview__glow"></span>
+          <span class="preview__bar"><i></i><i></i><i></i></span>
+          <span class="preview__body">
+            <span class="preview__line preview__line--title"></span>
+            <span class="preview__line"></span>
+            <span class="preview__line preview__line--short"></span>
+            <span class="preview__card">
+              <span class="preview__line preview__line--accent"></span>
+              <span class="preview__button"></span>
+            </span>
+          </span>
+        </span>
+        <span class="card__info">
+          <span class="card__head">
+            <span class="card__name">{{ theme.name }}</span>
+            @if (selected) {
+              <span class="card__selected"><app-icon name="check" [size]="14" /> Selecionado</span>
+            }
+          </span>
+          <span class="card__desc" [id]="'tema-desc-' + theme.id">{{ theme.description }}</span>
+          <span class="swatches" aria-hidden="true">
+            @for (s of swatches(theme); track s.label) {
+              <span class="swatch" [style.background]="s.color" [title]="s.label"></span>
+            }
+          </span>
+        </span>
+      </label>
+    }
+  </div>
+</fieldset>

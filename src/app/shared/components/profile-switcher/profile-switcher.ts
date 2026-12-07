@@ -17,6 +17,7 @@ export class ProfileSwitcher {
   protected readonly progress = inject(ProgressService);
   protected readonly creating = signal(false);
   protected readonly name = signal('');
+  protected readonly error = signal<string | null>(null);
 
   protected select(event: Event): void {
     this.progress.selectProfile((event.target as HTMLSelectElement).value);
@@ -24,7 +25,9 @@ export class ProfileSwitcher {
 
   protected create(event: Event): void {
     event.preventDefault();
-    if (!this.name().trim()) return;
+    const error = this.progress.validateNewProfileName(this.name());
+    this.error.set(error);
+    if (error) return;
     this.progress.createProfile(this.name());
     this.name.set('');
     this.creating.set(false);

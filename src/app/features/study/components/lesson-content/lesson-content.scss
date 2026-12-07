@@ -8,7 +8,7 @@
   gap: $space-10;
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: #cbd5e1;
+  color: $color-text-prose;
 
   :is(h2, h3) {
     color: $color-text;
@@ -31,10 +31,10 @@
   ::ng-deep .inline-code {
     padding: 0.1em 0.35em;
     border-radius: $radius-sm;
-    background: #16233a;
+    background: $color-surface-raised;
     font-family: $font-mono;
     font-size: 0.875em;
-    color: #bfdbfe;
+    color: $color-secondary-text;
     overflow-wrap: anywhere;
   }
 }
@@ -48,7 +48,7 @@
 
 .lesson-goals {
   padding: $space-5 $space-6;
-  border: $border-width solid rgba(59, 130, 246, 0.35);
+  border: $border-width solid $color-border-highlight;
   border-radius: $radius-md;
   background: $color-primary-soft;
 }
@@ -143,13 +143,13 @@
   }
 
   &--atencao {
-    border-left-color: #fbbf24;
-    --callout-color: #fbbf24;
+    border-left-color: $color-warning;
+    --callout-color: $color-warning;
   }
 
   &--dica {
-    border-left-color: #4ade80;
-    --callout-color: #4ade80;
+    border-left-color: $color-success;
+    --callout-color: $color-success;
   }
 }
 
@@ -219,7 +219,7 @@
 
   app-icon {
     margin-top: 0.2em;
-    color: #fbbf24;
+    color: $color-warning;
   }
 }
 

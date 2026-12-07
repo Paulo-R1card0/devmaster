@@ -1,0 +1,119 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use 'ambient';
+
+// =============================================================
+// Peças visuais comuns às páginas de perfil e configurações.
+// Só mixins (não gera CSS): cada componente inclui o que usa.
+// =============================================================
+
+@mixin page-head {
+  @include ambient.surface-glow(right, 0.9);
+  border-bottom: $border-width solid $color-border-soft;
+  background: $color-bg-alt;
+}
+
+@mixin page-head-inner {
+  display: grid;
+  gap: $space-3;
+  padding-block: $space-12 $space-10;
+
+  @include bp-down(md) {
+    padding-block: $space-8;
+  }
+}
+
+@mixin eyebrow {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-accent-light;
+}
+
+@mixin page-title {
+  font-size: clamp(1.75rem, 4vw, $font-size-3xl);
+  line-height: $line-height-tight;
+  overflow-wrap: anywhere;
+}
+
+@mixin panel {
+  display: grid;
+  gap: $space-5;
+  min-width: 0;
+  padding: $space-6;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: fade($color-bg-alt, 0.72);
+
+  @include bp-down(sm) {
+    padding: $space-4;
+  }
+}
+
+@mixin section-title {
+  font-size: $font-size-lg;
+  line-height: $line-height-snug;
+}
+
+@mixin muted {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+@mixin label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+@mixin input {
+  width: 100%;
+  min-height: 44px;
+  padding: $space-2 $space-3;
+  border: $border-width solid $color-border-strong;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-text;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px $color-ring;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-danger;
+  }
+}
+
+@mixin field-error {
+  display: flex;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  color: $color-danger-text;
+}
+
+@mixin badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px $space-3;
+  border: $border-width solid $color-border-highlight;
+  border-radius: $radius-full;
+  background: $color-primary-soft;
+  color: $color-accent-light;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+@mixin status-message {
+  font-size: $font-size-sm;
+  color: $color-success-text;
+
+  &:empty {
+    display: none;
+  }
+}

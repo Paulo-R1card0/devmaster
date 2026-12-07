@@ -1,0 +1,39 @@
+<dialog
+  #dialog
+  class="confirm"
+  [class.confirm--danger]="confirm.pending()?.tone === 'danger'"
+  aria-labelledby="confirm-titulo"
+  aria-describedby="confirm-mensagem"
+  (cancel)="onCancel($event)"
+  (click)="onBackdrop($event)"
+>
+  @if (confirm.pending(); as request) {
+    <div class="confirm__body">
+      <span class="confirm__icon">
+        <app-icon [name]="request.tone === 'danger' ? 'alert' : 'info'" [size]="22" />
+      </span>
+      <div class="confirm__text">
+        <h2 class="confirm__title" id="confirm-titulo">{{ request.title }}</h2>
+        <p class="confirm__message" id="confirm-mensagem">{{ request.message }}</p>
+      </div>
+    </div>
+    <div class="confirm__actions">
+      <button
+        type="button"
+        class="btn btn--secondary confirm__cancel"
+        (click)="confirm.answer(false)"
+      >
+        {{ request.cancelLabel ?? 'Cancelar' }}
+      </button>
+      <button
+        type="button"
+        class="btn confirm__ok"
+        [class.btn--primary]="request.tone !== 'danger'"
+        [class.btn--danger]="request.tone === 'danger'"
+        (click)="confirm.answer(true)"
+      >
+        {{ request.confirmLabel }}
+      </button>
+    </div>
+  }
+</dialog>

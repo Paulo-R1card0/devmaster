@@ -40,7 +40,7 @@
 
   &[aria-pressed='true'] {
     background: $color-primary;
-    color: $color-text;
+    color: $color-on-primary;
   }
 
   &:focus-visible {
@@ -57,8 +57,8 @@
   background: $color-surface;
   // Halo de luz azul ao redor da área de trabalho.
   box-shadow:
-    0 0 0 1px rgba(59, 130, 246, 0.06),
-    0 24px 80px -32px rgba(37, 99, 235, 0.45);
+    0 0 0 1px fade($color-accent, 0.06),
+    0 24px 80px -32px $glow-shadow;
 
   @include bp-up(lg) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -186,7 +186,7 @@
 
   &:hover {
     color: $color-text;
-    background: rgba(255, 255, 255, 0.05);
+    background: $color-hover;
   }
 
   &:focus-visible {

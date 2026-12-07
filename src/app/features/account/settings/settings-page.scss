@@ -1,0 +1,262 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../account-ui' as ui;
+
+:host {
+  display: block;
+  padding-bottom: $space-20;
+}
+
+.head {
+  @include ui.page-head;
+}
+
+.head__inner {
+  @include ui.page-head-inner;
+}
+
+.head__eyebrow {
+  @include ui.eyebrow;
+}
+
+.head__title {
+  @include ui.page-title;
+}
+
+.head__lead {
+  max-width: 68ch;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-2;
+}
+
+.toc__link {
+  padding: $space-1 $space-3;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  &:hover {
+    border-color: $color-border-strong;
+    color: $color-text;
+  }
+}
+
+.page {
+  display: grid;
+  gap: $space-6;
+  max-width: 960px;
+  padding-top: $space-8;
+}
+
+.status {
+  @include ui.status-message;
+}
+
+.notice {
+  display: flex;
+  gap: $space-3;
+  padding: $space-4;
+  border: $border-width solid fade($color-warning, 0.4);
+  border-radius: $radius-md;
+  background: fade($color-warning, 0.08);
+  font-size: $font-size-sm;
+
+  app-icon {
+    flex-shrink: 0;
+    color: $color-warning-text;
+  }
+}
+
+.panel {
+  @include ui.panel;
+  scroll-margin-top: calc(#{$header-height} + #{$space-4});
+}
+
+.panel__head {
+  display: grid;
+  gap: $space-2;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  @include ui.section-title;
+
+  app-icon {
+    color: $color-accent-light;
+  }
+}
+
+.muted {
+  @include ui.muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.option__text {
+  display: grid;
+  flex: 1 1 320px;
+  gap: $space-1;
+}
+
+.option__label {
+  @include ui.label;
+  font-size: $font-size-base;
+}
+
+.option__help {
+  @include ui.muted;
+}
+
+// Interruptor acessível (role="switch").
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  min-height: 44px;
+  padding: $space-1 $space-2;
+  border: 0;
+  border-radius: $radius-md;
+  background: transparent;
+  cursor: pointer;
+}
+
+.switch__track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border: $border-width solid $color-border-strong;
+  border-radius: $radius-full;
+  background: $color-surface-alt;
+  transition: background-color $transition-fast;
+
+  [aria-checked='true'] & {
+    border-color: $color-primary;
+    background: $color-primary;
+  }
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $color-text-muted;
+  transition: transform $transition-fast;
+
+  [aria-checked='true'] & {
+    background: $color-on-primary;
+    transform: translateX(20px);
+  }
+}
+
+.switch__state {
+  min-width: 5.5em;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  text-align: left;
+}
+
+.choices {
+  display: grid;
+  gap: $space-3;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: $space-3;
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-4;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: $color-primary;
+    background: $color-primary-soft;
+  }
+
+  input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: $color-primary;
+  }
+
+  > span {
+    display: grid;
+    gap: 2px;
+  }
+}
+
+.choice__title {
+  font-weight: $font-weight-semibold;
+}
+
+.choice__help {
+  @include ui.muted;
+}
+
+.system-note {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  min-width: 0;
+}
+
+.who__name {
+  font-weight: $font-weight-bold;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+
+  @include bp-down(sm) {
+    .btn {
+      flex: 1 1 100%;
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { Icon } from '../../../../shared/components/icon/icon';
 import { IconName } from '../../../../shared/components/icon/icons';
 import { CourseProgress } from '../../../../shared/components/course-progress/course-progress';
 import { CourseCard } from '../../components/course-card/course-card';
+import { ProjectList } from '../../components/project-list/project-list';
 import { ModuleList } from '../../components/module-list/module-list';
 import { countLessons } from '../../utils/course-filters';
 
@@ -32,7 +33,7 @@ const METHODOLOGY_ICONS: readonly IconName[] = ['book', 'code', 'terminal', 'tar
 
 @Component({
   selector: 'app-course-detail',
-  imports: [RouterLink, Icon, CourseCard, ModuleList, CourseProgress],
+  imports: [RouterLink, Icon, CourseCard, ModuleList, CourseProgress, ProjectList],
   templateUrl: './course-detail.html',
   styleUrl: './course-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

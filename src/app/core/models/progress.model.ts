@@ -1,3 +1,4 @@
+import type { AvatarId } from '../identity/avatars';
 import { CodeFiles, EvaluationStatus, ExerciseAnswer } from './exercise.model';
 
 // =============================================================
@@ -20,9 +21,13 @@ export const PROGRESS_SCHEMA_VERSION = 2;
  * Não é uma conta: não tem senha e fica apenas neste dispositivo.
  */
 export interface LocalProfile {
+  /** Identificador interno: nunca muda, nem quando o nome é editado. */
   id: string;
+  /** Nome de exibição. */
   name: string;
   createdAt: string;
+  /** Avatar predefinido (ausente = iniciais do nome). */
+  avatar?: AvatarId;
 }
 
 export interface AttemptSummary {

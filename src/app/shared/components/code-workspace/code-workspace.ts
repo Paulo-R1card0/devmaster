@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CodeFileKey, CodeFiles, ExecutionEnvironment } from '../../../core/models/exercise.model';
+import { ConfirmService } from '../../../core/services/confirm.service';
 import { CodeEditor, LANGUAGE_LABELS } from '../code-editor/code-editor';
 import { Icon } from '../icon/icon';
 import { SandboxPreview } from '../sandbox-preview/sandbox-preview';
@@ -46,6 +47,8 @@ export class CodeWorkspace {
   readonly editable = input<readonly CodeFileKey[]>(FILE_ORDER);
   readonly environment = input<ExecutionEnvironment>('dom');
   readonly label = input('Laboratório');
+
+  private readonly confirmService = inject(ConfirmService);
 
   protected readonly id = `workspace-${++nextId}`;
   protected readonly labels = LANGUAGE_LABELS;
@@ -143,10 +146,16 @@ export class CodeWorkspace {
     this.expanded.update((value) => !value);
   }
 
-  protected clear(): void {
+  protected async clear(): Promise<void> {
     const editable = this.editable().filter((key) => this.keys().includes(key));
     if (editable.every((key) => !this.value(key))) return;
-    if (!this.confirm('Apagar todo o código dos arquivos editáveis?')) return;
+    const confirmed = await this.confirmService.ask({
+      title: 'Limpar código?',
+      message: 'Todo o código dos arquivos editáveis será apagado.',
+      confirmLabel: 'Limpar código',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     this.files.update((files) => {
       const next = { ...files };
       for (const key of editable) next[key] = '';
@@ -156,21 +165,23 @@ export class CodeWorkspace {
     this.editor()?.focus();
   }
 
-  protected restore(): void {
+  protected async restore(): Promise<void> {
     const initial = this.initial();
     const changed = this.keys().some((key) => (initial[key] ?? '') !== this.value(key));
     if (!changed) {
       this.announce('O código já está igual ao inicial.');
       return;
     }
-    if (!this.confirm('Restaurar o código inicial? Suas alterações serão descartadas.')) return;
+    const confirmed = await this.confirmService.ask({
+      title: 'Restaurar o código inicial?',
+      message: 'Suas alterações neste código serão descartadas.',
+      confirmLabel: 'Restaurar',
+      tone: 'danger',
+    });
+    if (!confirmed) return;
     this.files.set({ ...initial });
     this.run();
     this.announce('Código inicial restaurado.');
-  }
-
-  private confirm(message: string): boolean {
-    return typeof window.confirm !== 'function' || window.confirm(message);
   }
 
   private announce(message: string): void {

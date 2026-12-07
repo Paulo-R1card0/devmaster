@@ -1,0 +1,129 @@
+<section class="head" aria-labelledby="perfil-titulo">
+  <div class="container head__inner">
+    <p class="head__eyebrow">Meu perfil</p>
+    @if (identity(); as me) {
+      <div class="head__identity">
+        <app-avatar [name]="me.displayName" [avatar]="me.avatar" [size]="72" />
+        <div class="head__text">
+          <h1 class="head__title" id="perfil-titulo">{{ me.displayName }}</h1>
+          <p class="head__kind">
+            <span class="badge"><app-icon name="user" [size]="14" /> Perfil local</span>
+            <span>Somente neste navegador</span>
+          </p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>Identificador do perfil</dt>
+          <dd>
+            <code class="fact__id">{{ me.profileId }}</code>
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Criado em</dt>
+          <dd>{{ me.createdAt ? (me.createdAt | dataBr) : 'Data não registrada' }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Último acesso</dt>
+          <dd>
+            @if (progress.lastActivityAt(); as last) {
+              {{ last | dataBr: 'relative' }}
+            } @else {
+              Nenhuma atividade registrada
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <div class="head__actions">
+        @if (!editing()) {
+          <button
+            type="button"
+            class="btn btn--primary"
+            id="perfil-editar"
+            (click)="startEditing()"
+          >
+            <app-icon name="edit" [size]="16" /> Editar perfil
+          </button>
+        }
+        <a class="btn btn--secondary" routerLink="/configuracoes">
+          <app-icon name="settings" [size]="16" /> Configurações
+        </a>
+        <a class="btn btn--ghost" routerLink="/dashboard">
+          <app-icon name="progress" [size]="16" /> Meu painel
+        </a>
+      </div>
+    } @else {
+      <h1 class="head__title" id="perfil-titulo">Nenhum perfil criado</h1>
+      <p class="head__lead">
+        O perfil local é criado na sua primeira atividade (abrir uma aula, resolver um exercício ou
+        mudar uma configuração). Você também pode criá-lo agora.
+      </p>
+      <div class="head__actions">
+        <button type="button" class="btn btn--primary" (click)="createFirst()">
+          <app-icon name="plus" [size]="16" /> Criar meu perfil
+        </button>
+      </div>
+    }
+    <p class="status" role="status" aria-live="polite">{{ status() }}</p>
+  </div>
+</section>
+
+<div class="container page">
+  <p class="local-note">
+    <app-icon name="info" [size]="18" />
+    <span>
+      Este não é uma conta online: não há senha, e nada é enviado a servidores. O progresso, o
+      histórico, os rascunhos e as preferências de cada perfil ficam salvos apenas neste navegador.
+    </span>
+  </p>
+
+  <div class="page__grid">
+    <div class="page__main">
+      @if (editing() && identity(); as me) {
+        <app-profile-editor
+          [profileId]="me.profileId"
+          [name]="me.displayName"
+          [avatar]="me.avatar"
+          (saved)="onSaved()"
+          (cancelled)="onCancelled()"
+        />
+      }
+
+      <section class="panel" aria-labelledby="resumo-titulo">
+        <div class="panel__head">
+          <h2 class="section-title" id="resumo-titulo">Resumo da aprendizagem</h2>
+          <a class="panel__link" routerLink="/dashboard">
+            Ver painel completo <app-icon name="arrow-right" [size]="14" />
+          </a>
+        </div>
+        <dl class="stats">
+          @for (stat of stats(); track stat.label) {
+            <div class="stat">
+              <dt class="stat__label">{{ stat.label }}</dt>
+              <dd class="stat__value">{{ stat.value }}</dd>
+            </div>
+          }
+        </dl>
+        @if (overall().percent !== null) {
+          <p class="muted">
+            Progresso geral nos cursos iniciados: <strong>{{ overall().percent }}%</strong> ({{
+              overall().lessonsCompleted
+            }}
+            de {{ overall().lessonsAvailableInStarted }} aulas disponíveis).
+          </p>
+        } @else {
+          <p class="muted">
+            Nenhum curso iniciado ainda.
+            <a class="inline-link" routerLink="/cursos">Escolha um curso</a> para começar.
+          </p>
+        }
+      </section>
+    </div>
+
+    <aside class="page__side">
+      <app-profile-manager (announce)="announce($event)" />
+    </aside>
+  </div>
+</div>

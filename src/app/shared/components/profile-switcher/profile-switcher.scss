@@ -61,3 +61,12 @@
   flex-wrap: wrap;
   gap: $space-2;
 }
+
+.profile__error {
+  font-size: $font-size-sm;
+  color: $color-danger-text;
+
+  &:empty {
+    display: none;
+  }
+}

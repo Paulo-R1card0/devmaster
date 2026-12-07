@@ -22,7 +22,7 @@
 
   &--primary {
     background: $color-primary;
-    color: $color-text;
+    color: $color-on-primary;
 
     &:hover {
       background: $color-primary-hover;
@@ -40,13 +40,23 @@
     }
   }
 
+  // Ação irreversível (excluir).
+  &--danger {
+    background: $color-danger;
+    color: $color-bg;
+
+    &:hover {
+      background: $color-danger-text;
+    }
+  }
+
   &--ghost {
     background: transparent;
     color: $color-text-muted;
 
     &:hover {
       color: $color-text;
-      background: rgba(255, 255, 255, 0.04);
+      background: $color-hover;
     }
   }
 

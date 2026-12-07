@@ -3,42 +3,104 @@
 // Fonte única de cores, tipografia, espaçamentos e medidas.
 // =============================================================
 
-// Cores — fundos
-$color-bg: #080d18;
-$color-bg-alt: #101a2c;
-$color-surface: #0c1424;
-$color-surface-hover: #132036;
+// Cores
+// -------------------------------------------------------------
+// As cores vêm do tema ativo: cada token aponta para uma variável CSS
+// definida no <html> pelo ThemeService a partir das paletas em
+// src/app/core/theme/themes.ts. Trocar de tema atualiza toda a
+// interface sem recompilar e sem alterar componentes.
+// Para transparências, use fade($token, 0.12) (color-mix).
+// -------------------------------------------------------------
 
-// Cores — marca
-$color-primary: #2563eb;
-$color-primary-hover: #1d4ed8;
-$color-accent: #3b82f6;
-$color-accent-light: #60a5fa;
-$color-primary-soft: rgba(37, 99, 235, 0.12);
+// Fundos
+$color-bg: var(--dm-background-base, #080d18);
+$color-bg-alt: var(--dm-background-alt);
+$color-bg-overlay: var(--dm-background-overlay);
+$color-scrim: var(--dm-background-scrim);
 
-// Cores — texto
-$color-text: #f8fafc;
-$color-text-muted: #94a3b8;
-// Contraste mínimo de 5:1 sobre todos os fundos (WCAG AA).
-$color-text-subtle: #8091a7;
+// Superfícies
+$color-surface: var(--dm-surface-base);
+$color-surface-hover: var(--dm-surface-hover);
+$color-surface-raised: var(--dm-surface-raised);
+$color-surface-alt: var(--dm-surface-alt);
+$color-surface-sunken: var(--dm-surface-sunken);
 
-// Cores — estados (concluído)
-$color-success: #4ade80;
-$color-success-text: #86efac;
-$color-success-soft: rgba(74, 222, 128, 0.12);
+// Marca (principal, secundária e destaque)
+$color-primary: var(--dm-primary-base);
+$color-primary-hover: var(--dm-primary-hover);
+$color-on-primary: var(--dm-primary-contrast);
+$color-primary-soft: var(--dm-primary-soft);
+$color-secondary: var(--dm-secondary-base);
+$color-secondary-hover: var(--dm-secondary-hover);
+$color-secondary-text: var(--dm-secondary-text);
+$color-accent: var(--dm-accent-base);
+$color-accent-light: var(--dm-accent-light);
 
-// Cores — bordas
-$color-border: #263449;
-$color-border-soft: #1a2638;
-$color-border-strong: #33445e;
+// Texto
+$color-text: var(--dm-text-base);
+$color-text-muted: var(--dm-text-muted);
+// Contraste mínimo de 4,5:1 sobre todos os fundos (WCAG AA).
+$color-text-subtle: var(--dm-text-subtle);
+$color-text-prose: var(--dm-text-prose);
+$color-text-code: var(--dm-text-code);
 
-// Cores — sintaxe (visual de código)
-$syntax-keyword: #60a5fa;
-$syntax-string: #a5d6a7;
-$syntax-function: #93c5fd;
-$syntax-property: #cbd5e1;
-$syntax-comment: #7a8ba3;
-$syntax-punctuation: #94a3b8;
+// Bordas
+$color-border: var(--dm-border-base);
+$color-border-soft: var(--dm-border-soft);
+$color-border-strong: var(--dm-border-strong);
+$color-border-highlight: var(--dm-border-highlight);
+
+// Interação
+$color-focus: var(--dm-interaction-focus);
+$color-hover: var(--dm-interaction-hover);
+$color-active: var(--dm-interaction-active);
+$color-selection: var(--dm-interaction-selection);
+$color-ring: var(--dm-interaction-ring);
+
+// Estados semânticos
+$color-success: var(--dm-status-success);
+$color-success-text: var(--dm-status-success-text);
+$color-success-soft: color-mix(in srgb, var(--dm-status-success) 12%, transparent);
+$color-warning: var(--dm-status-warning);
+$color-warning-text: var(--dm-status-warning-text);
+$color-danger: var(--dm-status-danger);
+$color-danger-text: var(--dm-status-danger-text);
+$color-danger-strong: var(--dm-status-danger-strong);
+
+// Tecnologias
+$color-tech-html: var(--dm-tech-html);
+$color-tech-css: var(--dm-tech-css);
+$color-tech-javascript: var(--dm-tech-javascript);
+
+// Iluminação ambiente
+$glow-primary: var(--dm-glow-primary);
+$glow-accent: var(--dm-glow-accent);
+$glow-light: var(--dm-glow-light);
+$glow-shadow: var(--dm-glow-shadow);
+
+// Sintaxe — blocos de código das aulas
+$code-comment: var(--dm-syntax-comment);
+$code-keyword: var(--dm-syntax-keyword);
+$code-string: var(--dm-syntax-string);
+$code-number: var(--dm-syntax-number);
+$code-function: var(--dm-syntax-function);
+$code-punctuation: var(--dm-syntax-punctuation);
+$code-tag: var(--dm-syntax-tag);
+$code-attribute: var(--dm-syntax-attribute);
+$code-selector: var(--dm-syntax-selector);
+
+// Sintaxe — editor e prévia da página inicial
+$syntax-keyword: var(--dm-editor-keyword);
+$syntax-string: var(--dm-editor-string);
+$syntax-function: var(--dm-editor-function);
+$syntax-property: var(--dm-editor-property);
+$syntax-comment: var(--dm-editor-comment);
+$syntax-punctuation: var(--dm-editor-punctuation);
+
+// Transparência de um token de cor: fade($color-primary, 0.12).
+@function fade($color, $amount) {
+  @return color-mix(in srgb, #{$color} #{$amount * 100%}, transparent);
+}
 
 // Tipografia
 $font-sans:

@@ -10,7 +10,7 @@
   overflow: hidden;
   border: $border-width solid $color-border;
   border-radius: $radius-md;
-  background: #0b1220;
+  background: $color-surface-sunken;
 }
 
 .code__header {
@@ -63,7 +63,7 @@
   }
 
   &.is-copied {
-    color: #4ade80;
+    color: $color-success;
   }
 }
 
@@ -74,7 +74,7 @@
   font-family: $font-mono;
   font-size: 0.875rem;
   line-height: 1.7;
-  color: #e2e8f0;
+  color: $color-text-code;
   tab-size: 2;
 
   &:focus-visible {
@@ -87,38 +87,38 @@
   padding: $space-2 $space-4;
   border-top: $border-width solid $color-border-soft;
   font-size: $font-size-xs;
-  color: #fca5a5;
+  color: $color-danger-text;
 }
 
 // Cores com contraste mínimo de 4.5:1 sobre o fundo do bloco.
 .tk-comment {
-  color: #8b9bb4;
+  color: $code-comment;
   font-style: italic;
 }
 .tk-keyword,
 .tk-at-rule {
-  color: #c4a5fd;
+  color: $code-keyword;
 }
 .tk-string {
-  color: #86efac;
+  color: $code-string;
 }
 .tk-number {
-  color: #fdba74;
+  color: $code-number;
 }
 .tk-function {
-  color: #7dd3fc;
+  color: $code-function;
 }
 .tk-operator,
 .tk-punctuation {
-  color: #94a3b8;
+  color: $code-punctuation;
 }
 .tk-tag {
-  color: #93c5fd;
+  color: $code-tag;
 }
 .tk-attribute,
 .tk-property {
-  color: #fcd34d;
+  color: $code-attribute;
 }
 .tk-selector {
-  color: #93c5fd;
+  color: $code-selector;
 }

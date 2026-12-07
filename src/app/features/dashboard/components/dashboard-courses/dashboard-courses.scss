@@ -53,7 +53,7 @@
 
   &[aria-pressed='true'] {
     background: $color-primary;
-    color: $color-text;
+    color: $color-on-primary;
   }
 
   &:focus-visible {

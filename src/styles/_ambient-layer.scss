@@ -57,6 +57,42 @@ body::after {
   }
 }
 
+// -------------------------------------------------------------
+// Monochrome: mesma estrutura, outra composição. Um foco de luz branca
+// difusa no alto (como iluminação de estúdio), reflexos prateados nas
+// laterais e um único anel fino; os feixes diagonais viram um brilho
+// suave em "folha de prata". As cores continuam vindo dos tokens.
+// -------------------------------------------------------------
+:root[data-theme='monochrome'] {
+  body::before {
+    background:
+      radial-gradient(70vmax 38vmax at 50% -14%, glow($glow-primary, 0.15), transparent 64%),
+      radial-gradient(40vmax 34vmax at 104% 30%, glow($glow-light, 0.045), transparent 66%),
+      radial-gradient(44vmax 36vmax at -8% 70%, glow($glow-accent, 0.07), transparent 66%),
+      linear-gradient(180deg, transparent 0%, glow($color-bg-alt, 0.4) 100%);
+  }
+
+  body::after {
+    background:
+      radial-gradient(
+        ellipse 60vmax 22vmax at 50% -2%,
+        transparent 0 calc(100% - 1px),
+        glow($glow-light, 0.06) calc(100% - 1px) 100%,
+        transparent 100%
+      ),
+      linear-gradient(115deg, transparent 0 38%, glow($glow-light, 0.025) 46%, transparent 54% 100%);
+    mask-image: radial-gradient(80vmax 55vmax at 50% 0%, #000 0%, transparent 72%);
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root[data-theme='monochrome'] body::before {
+    background:
+      radial-gradient(90vmax 50vmax at 50% -12%, glow($glow-primary, 0.12), transparent 62%),
+      radial-gradient(60vmax 40vmax at -20% 60%, glow($glow-accent, 0.05), transparent 65%);
+  }
+}
+
 @media (forced-colors: active) {
   body::before,
   body::after {

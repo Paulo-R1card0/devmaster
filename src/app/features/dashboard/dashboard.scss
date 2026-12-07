@@ -91,14 +91,14 @@
   gap: $space-3;
   margin-top: $space-6;
   padding: $space-4;
-  border: $border-width solid rgba(251, 191, 36, 0.4);
+  border: $border-width solid fade($color-warning, 0.4);
   border-radius: $radius-md;
-  background: rgba(251, 191, 36, 0.08);
+  background: fade($color-warning, 0.08);
   font-size: $font-size-sm;
 
   app-icon {
     flex-shrink: 0;
-    color: #fcd34d;
+    color: $color-warning-text;
   }
 }
 
@@ -250,4 +250,22 @@
 .profile-info {
   font-size: $font-size-sm;
   color: $color-text-muted;
+}
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-5;
+  font-size: $font-size-sm;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    font-weight: $font-weight-semibold;
+    color: $color-accent-light;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }

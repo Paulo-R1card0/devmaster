@@ -14,6 +14,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { CodeFileKey } from '../../../core/models/exercise.model';
+import { monacoThemeData, monacoThemeName } from '../../../core/theme/monaco-theme';
+import { ThemeDefinition } from '../../../core/theme/theme.model';
+import { ThemeService } from '../../../core/theme/theme.service';
 
 type Monaco = typeof import('./monaco').monaco;
 type Editor = ReturnType<Monaco['editor']['create']>;
@@ -26,8 +29,35 @@ type ViewState = ReturnType<Editor['saveViewState']>;
  */
 export const CODE_EDITOR_LOADER = new InjectionToken<() => Promise<Monaco>>('CODE_EDITOR_LOADER', {
   providedIn: 'root',
-  factory: () => () => import('./monaco').then((m) => m.monaco),
+  factory: () => () =>
+    Promise.all([loadMonacoStyles(), import('./monaco')]).then(([, m]) => m.monaco),
 });
+
+/** Folha de estilos do Monaco (bundle "monaco-editor" em angular.json, carregado sob demanda). */
+const MONACO_STYLES = 'monaco-editor.css';
+let stylesLoading: Promise<void> | undefined;
+
+/**
+ * Liga o CSS do Monaco antes de criar o editor. Sem ele, o editor perde
+ * a margem com os números de linha e mostra o campo de entrada interno.
+ * Uma falha no CSS não impede o editor de abrir.
+ */
+function loadMonacoStyles(): Promise<void> {
+  if (stylesLoading) return stylesLoading;
+  stylesLoading = new Promise<void>((resolve) => {
+    if (typeof document === 'undefined') return resolve();
+    const existing = document.querySelector(`link[data-monaco-styles]`);
+    if (existing) return resolve();
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = MONACO_STYLES;
+    link.dataset['monacoStyles'] = '';
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.append(link);
+  });
+  return stylesLoading;
+}
 
 export const LANGUAGE_LABELS: Record<CodeFileKey, string> = {
   html: 'HTML',
@@ -35,35 +65,18 @@ export const LANGUAGE_LABELS: Record<CodeFileKey, string> = {
   javascript: 'JavaScript',
 };
 
-let themeDefined = false;
+const definedThemes = new WeakMap<object, Set<string>>();
 
-function defineTheme(monaco: Monaco): void {
-  if (themeDefined) return;
-  themeDefined = true;
-  monaco.editor.defineTheme('devmaster', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [
-      { token: 'comment', foreground: '6b7c94', fontStyle: 'italic' },
-      { token: 'keyword', foreground: '60a5fa' },
-      { token: 'string', foreground: 'a5d6a7' },
-      { token: 'tag', foreground: '93c5fd' },
-      { token: 'attribute.name', foreground: 'cbd5e1' },
-    ],
-    colors: {
-      'editor.background': '#0c1424',
-      'editor.foreground': '#f8fafc',
-      'editorLineNumber.foreground': '#4b5b73',
-      'editorLineNumber.activeForeground': '#94a3b8',
-      'editor.lineHighlightBackground': '#132036',
-      'editor.selectionBackground': '#2563eb55',
-      'editorCursor.foreground': '#60a5fa',
-      'editorIndentGuide.background1': '#1a2638',
-      'editorWidget.background': '#101a2c',
-      'editorWidget.border': '#263449',
-      focusBorder: '#3b82f6',
-    },
-  });
+/** Registra no Monaco o tema gerado a partir da paleta (uma vez por tema). */
+function useTheme(monaco: Monaco, theme: ThemeDefinition): string {
+  const name = monacoThemeName(theme);
+  const defined = definedThemes.get(monaco) ?? new Set<string>();
+  definedThemes.set(monaco, defined);
+  if (!defined.has(name)) {
+    monaco.editor.defineTheme(name, monacoThemeData(theme));
+    defined.add(name);
+  }
+  return name;
 }
 
 /**
@@ -91,6 +104,7 @@ export class CodeEditor {
 
   private readonly host = viewChild<ElementRef<HTMLElement>>('host');
   private readonly loader = inject(CODE_EDITOR_LOADER);
+  private readonly themeService = inject(ThemeService);
 
   private monaco?: Monaco;
   private editor?: Editor;
@@ -119,6 +133,14 @@ export class CodeEditor {
           if (!this.destroyed) this.create(monaco);
         })
         .catch(() => this.mode.set('fallback'));
+    });
+
+    // O editor acompanha o tema ativo (troca imediata, sem recriar o editor).
+    effect(() => {
+      const theme = this.themeService.theme();
+      untracked(() => {
+        if (this.monaco && this.editor) this.monaco.editor.setTheme(useTheme(this.monaco, theme));
+      });
     });
 
     // Troca de linguagem (aba) ou valor alterado por fora (restaurar, limpar).
@@ -160,9 +182,8 @@ export class CodeEditor {
     const element = this.host()?.nativeElement.querySelector<HTMLElement>('.code-editor__monaco');
     if (!element) return;
     this.monaco = monaco;
-    defineTheme(monaco);
     this.editor = monaco.editor.create(element, {
-      theme: 'devmaster',
+      theme: useTheme(monaco, this.themeService.theme()),
       automaticLayout: true,
       minimap: { enabled: false },
       wordWrap: 'on',

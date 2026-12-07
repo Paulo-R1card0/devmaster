@@ -1,0 +1,42 @@
+<button
+  type="button"
+  class="menu__button"
+  aria-controls="menu-aluno"
+  [attr.aria-expanded]="open()"
+  (click)="toggle()"
+>
+  @if (session.identity(); as me) {
+    <app-avatar [name]="me.displayName" [avatar]="me.avatar" [size]="28" />
+  } @else {
+    <span class="menu__icon"><app-icon name="user" [size]="16" /></span>
+  }
+  <span class="menu__label">Minha área</span>
+  <app-icon name="chevron-down" [size]="16" class="menu__chevron" />
+</button>
+
+@if (open()) {
+  <div class="menu__panel" id="menu-aluno">
+    <p class="menu__who">
+      @if (session.identity(); as me) {
+        <span class="menu__kind">Perfil local</span>
+        <strong class="menu__name">{{ me.displayName }}</strong>
+      } @else {
+        <span class="menu__kind">Nenhum perfil criado ainda</span>
+      }
+    </p>
+    <ul class="menu__list" role="list">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            class="menu__link"
+            [routerLink]="link.path"
+            [attr.aria-current]="currentPath() === link.path ? 'page' : null"
+            (click)="close()"
+          >
+            <app-icon [name]="link.icon" [size]="16" /> {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+}

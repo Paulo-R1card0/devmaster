@@ -1,4 +1,3 @@
-@use 'sass:color';
 @use 'tokens' as *;
 
 // =============================================================
@@ -12,19 +11,17 @@
 // A camada global fica em _ambient-layer.scss.
 //
 // Camadas (de trás para frente):
-//   html (fundo #080D18)
+//   html (fundo do tema)
 //   body::before  luz difusa fixa na janela
 //   body::after   formas geométricas discretas, também fixas
 //   conteúdo      seções, cards, editores (z-index >= 0)
 // =============================================================
 
-// Cores da luz derivadas da paleta (#2563EB, #3B82F6, #60A5FA).
-$glow-primary: $color-primary;
-$glow-accent: $color-accent;
-$glow-light: $color-accent-light;
-
+// As cores da luz vêm do tema ativo (tokens $glow-*, ligados às
+// variáveis --dm-glow-*): azul elétrico no DevMaster Blue, branco
+// difuso e prata no Monochrome. A intensidade de cada camada fica aqui.
 @function glow($color, $alpha) {
-  @return color.change($color, $alpha: $alpha);
+  @return fade($color, $alpha);
 }
 
 // -------------------------------------------------------------

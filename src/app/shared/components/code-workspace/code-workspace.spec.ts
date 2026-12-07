@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { CodeFileKey, CodeFiles } from '../../../core/models/exercise.model';
+import { ConfirmService } from '../../../core/services/confirm.service';
 import { CodeWorkspace } from './code-workspace';
 
 const INITIAL: CodeFiles = { html: '<h1>Oi</h1>', css: 'h1 { color: red; }', javascript: '' };
@@ -22,8 +23,14 @@ class Host {
 }
 
 describe('CodeWorkspace', () => {
-  const originalConfirm = window.confirm;
-  afterEach(() => (window.confirm = originalConfirm));
+  // Resposta do diálogo de confirmação (ConfirmService) nos testes.
+  let answer = true;
+  beforeEach(() => {
+    answer = true;
+    TestBed.configureTestingModule({
+      providers: [{ provide: ConfirmService, useValue: { ask: () => Promise.resolve(answer) } }],
+    });
+  });
 
   async function setup() {
     const fixture = TestBed.createComponent(Host);
@@ -89,7 +96,7 @@ describe('CodeWorkspace', () => {
 
   it('should clear editable files and restore the initial code after confirmation', async () => {
     const { el, host, fixture, type } = await setup();
-    window.confirm = () => true;
+    answer = true;
     await type('<p>alterado</p>');
     (el.querySelector('.workspace__restore') as HTMLElement).click();
     await fixture.whenStable();
@@ -101,7 +108,7 @@ describe('CodeWorkspace', () => {
 
   it('should keep the code when the confirmation is cancelled', async () => {
     const { el, host, fixture } = await setup();
-    window.confirm = () => false;
+    answer = false;
     (el.querySelector('.workspace__clear') as HTMLElement).click();
     await fixture.whenStable();
     expect(host.files()).toEqual(INITIAL);
@@ -109,7 +116,7 @@ describe('CodeWorkspace', () => {
 
   it('should show only the requested files and protect read-only ones', async () => {
     const { el, host, fixture, q } = await setup();
-    window.confirm = () => true;
+    answer = true;
     host.keys.set(['html', 'javascript']);
     host.editable.set(['html']);
     await fixture.whenStable();

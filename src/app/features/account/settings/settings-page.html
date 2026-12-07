@@ -1,0 +1,161 @@
+<section class="head" aria-labelledby="config-titulo">
+  <div class="container head__inner">
+    <p class="head__eyebrow">Configurações</p>
+    <h1 class="head__title" id="config-titulo">Personalize o DevMaster</h1>
+    <p class="head__lead">
+      As escolhas valem na hora, em todas as páginas, e ficam salvas no perfil local ativo
+      @if (session.identity(); as me) {
+        (<strong>{{ me.displayName }}</strong
+        >).
+      } @else {
+        (criado automaticamente na primeira alteração).
+      }
+      Cada perfil tem as próprias preferências.
+    </p>
+    <nav class="toc" aria-label="Seções das configurações">
+      <a routerLink="/configuracoes" fragment="aparencia" class="toc__link">Aparência</a>
+      <a routerLink="/configuracoes" fragment="aprendizagem" class="toc__link"
+        >Experiência de aprendizagem</a
+      >
+      <a routerLink="/configuracoes" fragment="acessibilidade" class="toc__link">Acessibilidade</a>
+      <a routerLink="/configuracoes" fragment="perfil" class="toc__link">Perfil</a>
+    </nav>
+  </div>
+</section>
+
+<div class="container page">
+  <p class="status" role="status" aria-live="polite">{{ status() }}</p>
+
+  @if (preferences.issue() === 'unsupported-version') {
+    <p class="notice" role="alert">
+      <app-icon name="alert" [size]="18" />
+      As preferências deste perfil foram salvas por uma versão mais nova do DevMaster e não serão
+      sobrescritas. Alterações feitas aqui valem só nesta sessão.
+    </p>
+  } @else if (preferences.lastSaveFailed()) {
+    <p class="notice" role="alert">
+      <app-icon name="alert" [size]="18" />
+      Não foi possível salvar neste navegador (armazenamento cheio ou bloqueado). A alteração vale
+      até você fechar a página.
+    </p>
+  } @else if (preferences.issue()) {
+    <p class="notice" role="status">
+      <app-icon name="info" [size]="18" />
+      Algumas preferências salvas eram inválidas e voltaram ao padrão.
+    </p>
+  }
+
+  <section class="panel" id="aparencia" aria-labelledby="aparencia-titulo">
+    <div class="panel__head">
+      <h2 class="section-title" id="aparencia-titulo">
+        <app-icon name="palette" [size]="20" /> Aparência
+      </h2>
+      <p class="muted">
+        Tema ativo: <strong>{{ themes.theme().name }}</strong>. A troca atualiza toda a plataforma,
+        inclusive o editor de código e a iluminação de fundo.
+      </p>
+    </div>
+    <app-theme-picker (changed)="onThemeChanged($event)" />
+  </section>
+
+  <section class="panel" id="aprendizagem" aria-labelledby="aprendizagem-titulo">
+    <h2 class="section-title" id="aprendizagem-titulo">
+      <app-icon name="book" [size]="20" /> Experiência de aprendizagem
+    </h2>
+    <div class="option">
+      <div class="option__text">
+        <p class="option__label" id="confirmar-rotulo">Confirmar antes de ações destrutivas</p>
+        <p class="option__help" id="confirmar-ajuda">
+          Pede confirmação antes de limpar o código ou restaurar o código inicial nos exercícios e
+          no laboratório. A exclusão de um perfil sempre pede confirmação.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="switch"
+        role="switch"
+        id="config-confirmar"
+        [attr.aria-checked]="preferences.confirmDestructive()"
+        aria-labelledby="confirmar-rotulo"
+        aria-describedby="confirmar-ajuda"
+        (click)="toggleConfirm()"
+      >
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+        <span class="switch__state">{{
+          preferences.confirmDestructive() ? 'Ligado' : 'Desligado'
+        }}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel" id="acessibilidade" aria-labelledby="acessibilidade-titulo">
+    <h2 class="section-title" id="acessibilidade-titulo">
+      <app-icon name="target" [size]="20" /> Acessibilidade
+    </h2>
+    <fieldset class="choices">
+      <legend class="option__label">Animações e movimento</legend>
+      <label class="choice">
+        <input
+          type="radio"
+          name="movimento"
+          value="system"
+          [checked]="preferences.motion() === 'system'"
+          (change)="setMotion('system')"
+        />
+        <span>
+          <span class="choice__title">Seguir o sistema</span>
+          <span class="choice__help"
+            >Usa a configuração de movimento do seu sistema operacional.</span
+          >
+        </span>
+      </label>
+      <label class="choice">
+        <input
+          type="radio"
+          name="movimento"
+          value="reduce"
+          [checked]="preferences.motion() === 'reduce'"
+          (change)="setMotion('reduce')"
+        />
+        <span>
+          <span class="choice__title">Reduzir animações</span>
+          <span class="choice__help">
+            Remove transições e efeitos de movimento em todas as páginas, mesmo que o sistema não
+            peça.
+          </span>
+        </span>
+      </label>
+    </fieldset>
+    @if (themes.systemPrefersReducedMotion()) {
+      <p class="muted system-note">
+        <app-icon name="info" [size]="16" /> Seu sistema já pede menos movimento, e essa preferência
+        é sempre respeitada.
+      </p>
+    }
+  </section>
+
+  <section class="panel" id="perfil" aria-labelledby="perfil-config-titulo">
+    <h2 class="section-title" id="perfil-config-titulo">
+      <app-icon name="user" [size]="20" /> Perfil
+    </h2>
+    @if (session.identity(); as me) {
+      <div class="who">
+        <app-avatar [name]="me.displayName" [avatar]="me.avatar" [size]="48" />
+        <div>
+          <p class="who__name">{{ me.displayName }}</p>
+          <p class="muted">Perfil local · as preferências acima pertencem a este perfil.</p>
+        </div>
+      </div>
+    } @else {
+      <p class="muted">Nenhum perfil criado ainda. Ele é criado na primeira alteração.</p>
+    }
+    <div class="actions">
+      <a class="btn btn--secondary" routerLink="/perfil">
+        <app-icon name="edit" [size]="16" /> Editar ou trocar perfil
+      </a>
+      <button type="button" class="btn btn--ghost" (click)="reset()">
+        <app-icon name="undo" [size]="16" /> Restaurar preferências padrão
+      </button>
+    </div>
+  </section>
+</div>

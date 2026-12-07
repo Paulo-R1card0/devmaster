@@ -19,18 +19,18 @@
 
   // Identificação discreta de cada tecnologia.
   &[data-tech='html'] {
-    --tech-color: #fb923c;
-    --tech-bg: rgba(251, 146, 60, 0.1);
+    --tech-color: $color-tech-html;
+    --tech-bg: fade($color-tech-html, 0.1);
   }
 
   &[data-tech='css'] {
-    --tech-color: #60a5fa;
-    --tech-bg: rgba(96, 165, 250, 0.12);
+    --tech-color: $color-tech-css;
+    --tech-bg: fade($color-tech-css, 0.12);
   }
 
   &[data-tech='javascript'] {
-    --tech-color: #facc15;
-    --tech-bg: rgba(250, 204, 21, 0.1);
+    --tech-color: $color-tech-javascript;
+    --tech-bg: fade($color-tech-javascript, 0.1);
   }
 }
 

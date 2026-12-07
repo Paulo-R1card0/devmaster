@@ -1,0 +1,127 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../../account-ui' as ui;
+
+:host {
+  display: block;
+}
+
+.editor {
+  @include ui.panel;
+  border-color: $color-border-highlight;
+}
+
+.editor__title {
+  @include ui.section-title;
+}
+
+.editor__form {
+  display: grid;
+  gap: $space-6;
+}
+
+.field {
+  display: grid;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.field__label {
+  @include ui.label;
+}
+
+.field__input {
+  @include ui.input;
+
+  &--readonly {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    background: $color-bg-alt;
+  }
+}
+
+.field__help {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.field__error {
+  @include ui.field-error;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.avatars {
+  display: grid;
+  gap: $space-3;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.avatars__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: $space-2;
+}
+
+.avatars__option {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-2;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+  cursor: pointer;
+  transition:
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    border-color: $color-border-strong;
+    background: $color-surface-hover;
+  }
+
+  &.is-selected {
+    border-color: $color-primary;
+    background: $color-primary-soft;
+    box-shadow: inset 0 0 0 1px $color-primary;
+  }
+
+  &:has(.avatars__radio:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+.avatars__radio {
+  @include visually-hidden;
+}
+
+.avatars__label {
+  font-size: $font-size-xs;
+  text-align: center;
+  color: $color-text-muted;
+
+  .is-selected & {
+    color: $color-text;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+
+  @include bp-down(sm) {
+    .btn {
+      flex: 1 1 100%;
+    }
+  }
+}

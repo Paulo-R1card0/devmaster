@@ -19,6 +19,18 @@ export const routes: Routes = [
     title: 'Meu painel | DevMaster',
     loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
   },
+  {
+    path: 'perfil',
+    title: 'Meu perfil | DevMaster',
+    loadComponent: () =>
+      import('./features/account/profile/profile-page').then((m) => m.ProfilePage),
+  },
+  {
+    path: 'configuracoes',
+    title: 'Configurações | DevMaster',
+    loadComponent: () =>
+      import('./features/account/settings/settings-page').then((m) => m.SettingsPage),
+  },
   // Endereço usado na Etapa 3, mantido para links antigos.
   { path: 'estudar/:courseSlug', redirectTo: '/aprender/:courseSlug' },
   { path: '**', redirectTo: '' },

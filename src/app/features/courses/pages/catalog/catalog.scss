@@ -117,7 +117,7 @@
   max-width: 240px;
   min-height: 32px;
   padding: $space-1 $space-2 $space-1 $space-3;
-  border: $border-width solid rgba(59, 130, 246, 0.4);
+  border: $border-width solid fade($color-accent, 0.4);
   border-radius: $radius-full;
   background: $color-primary-soft;
   color: $color-accent-light;
