@@ -14,6 +14,11 @@ export const routes: Routes = [
     path: 'aprender',
     loadChildren: () => import('./features/study/study.routes').then((m) => m.STUDY_ROUTES),
   },
+  {
+    path: 'dashboard',
+    title: 'Meu painel | DevMaster',
+    loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+  },
   // Endereço usado na Etapa 3, mantido para links antigos.
   { path: 'estudar/:courseSlug', redirectTo: '/aprender/:courseSlug' },
   { path: '**', redirectTo: '' },

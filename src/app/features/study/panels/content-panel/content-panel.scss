@@ -55,10 +55,64 @@
   }
 }
 
+.completion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4 $space-6;
+  margin-top: $space-12;
+  padding: $space-6;
+  border: $border-width solid $color-border;
+  border-left: 3px solid $color-accent;
+  border-radius: $radius-lg;
+  background: $color-surface;
+
+  &:has(.completion__title--done) {
+    border-left-color: $color-success;
+  }
+}
+
+.completion__body {
+  display: grid;
+  flex: 1 1 320px;
+  gap: $space-2;
+}
+
+.completion__title {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-lg;
+
+  &--done {
+    color: $color-success-text;
+  }
+}
+
+.completion__text {
+  color: $color-text-muted;
+}
+
+.completion__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+
+  @include bp-down(sm) {
+    width: 100%;
+
+    .btn {
+      flex: 1 1 100%;
+      white-space: normal;
+    }
+  }
+}
+
 .practice {
   display: grid;
   gap: $space-3;
-  margin-top: $space-12;
+  margin-top: $space-8;
   padding: $space-6;
   border: $border-width solid $color-border;
   border-radius: $radius-lg;

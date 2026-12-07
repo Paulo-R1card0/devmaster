@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { defer, map, Observable, of, shareReplay } from 'rxjs';
 import { LESSON_CONTENT_LOADERS } from '../data/lessons';
+import { PUBLISHED_LESSONS_SOURCE } from '../data/lessons/published-lessons';
 import { CourseLessonContent, LessonContent } from '../models/lesson-content.model';
 
 const EMPTY: CourseLessonContent = {};
@@ -15,6 +16,7 @@ const EMPTY: CourseLessonContent = {};
 @Injectable({ providedIn: 'root' })
 export class LessonService {
   private readonly cache = new Map<string, Observable<CourseLessonContent>>();
+  private readonly published = inject(PUBLISHED_LESSONS_SOURCE);
 
   getCourseContent(courseSlug: string): Observable<CourseLessonContent> {
     const loader = LESSON_CONTENT_LOADERS[courseSlug];
@@ -32,8 +34,11 @@ export class LessonService {
     return this.getCourseContent(courseSlug).pipe(map((content) => content[lessonSlug]));
   }
 
-  /** Slugs das aulas que já têm conteúdo publicado. */
+  /**
+   * Slugs das aulas que já têm conteúdo publicado. Vem do índice leve
+   * (PUBLISHED_LESSONS), sem carregar o texto das aulas.
+   */
   getAvailableLessons(courseSlug: string): Observable<ReadonlySet<string>> {
-    return this.getCourseContent(courseSlug).pipe(map((content) => new Set(Object.keys(content))));
+    return of(this.published(courseSlug));
   }
 }

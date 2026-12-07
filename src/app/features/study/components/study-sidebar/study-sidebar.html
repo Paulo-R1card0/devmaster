@@ -7,6 +7,21 @@
           {{ availableCount() }} de {{ totalLessons() }} aulas disponíveis
         </p>
       }
+      @if (summary(); as s) {
+        @if (s.availableLessons) {
+          <div class="sidebar__progress">
+            <p class="sidebar__progress-text">
+              <strong>{{ s.percent }}%</strong> · {{ s.completedLessons }} de
+              {{ s.availableLessons }}
+              {{ s.availableLessons === 1 ? 'aula concluída' : 'aulas concluídas' }}
+            </p>
+            <app-progress-bar
+              [value]="s.percent"
+              [label]="'Progresso no curso: ' + s.percent + '%'"
+            />
+          </div>
+        }
+      }
     </div>
     <button
       class="sidebar__close"
@@ -35,6 +50,9 @@
               <span class="sidebar-module__name">{{ module.title }}</span>
               <span class="sidebar-module__count">
                 {{ module.lessons.length }} {{ module.lessons.length === 1 ? 'aula' : 'aulas' }}
+                @if (completedIn(module); as done) {
+                  · {{ done }} {{ done === 1 ? 'concluída' : 'concluídas' }}
+                }
               </span>
             </span>
             <app-icon class="sidebar-module__chevron" name="chevron-down" [size]="18" />
@@ -50,10 +68,12 @@
           @for (lesson of module.lessons; track lesson.slug) {
             @let current = isCurrent(module, lesson.number);
             @let pending = isPending(lesson.slug);
+            @let state = stateOf(lesson.slug);
             <li>
               <a
                 class="sidebar-lesson"
                 [class.is-current]="current"
+                [class.is-completed]="state === 'completed'"
                 [class.is-pending]="pending"
                 [routerLink]="pathFor(module, lesson.number)"
                 [attr.aria-current]="current ? 'page' : null"
@@ -64,6 +84,13 @@
                   <span class="sidebar-lesson__title">{{ lesson.title }}</span>
                   @if (pending) {
                     <span class="sidebar-lesson__status">Em preparação</span>
+                  }
+                  @if (state === 'completed') {
+                    <span class="sidebar-lesson__done"
+                      ><app-icon name="check" [size]="12" /> Concluída</span
+                    >
+                  } @else if (state === 'started') {
+                    <span class="sidebar-lesson__started">Iniciada</span>
                   }
                   @if (exerciseCounts()?.get(lesson.slug); as count) {
                     <span class="sidebar-lesson__exercises">

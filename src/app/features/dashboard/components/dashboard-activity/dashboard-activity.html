@@ -1,0 +1,56 @@
+<section class="panel" aria-labelledby="atividade-titulo">
+  <h2 class="section-title" id="atividade-titulo">
+    {{ showAllActivity() ? 'Histórico completo' : 'Atividade recente' }}
+  </h2>
+  @if (activityTotal()) {
+    <ol class="timeline" role="list">
+      @for (item of activity(); track item.id) {
+        <li class="timeline__item" [attr.data-type]="item.type">
+          <span class="timeline__icon" aria-hidden="true"
+            ><app-icon [name]="item.icon" [size]="14"
+          /></span>
+          <div class="timeline__body">
+            @if (item.link) {
+              <a class="timeline__text" [routerLink]="item.link">{{ item.text }}</a>
+            } @else {
+              <p class="timeline__text">{{ item.text }}</p>
+            }
+            <p class="timeline__meta">
+              {{ item.context }} ·
+              <time [attr.datetime]="item.at">{{ item.at | dataBr: 'relative' }}</time>
+            </p>
+          </div>
+        </li>
+      }
+    </ol>
+    <div class="timeline__actions">
+      @if (showAllActivity() && activity().length < activityTotal()) {
+        <button type="button" class="btn btn--ghost btn--sm" (click)="moreActivity()">
+          Mostrar mais
+        </button>
+      }
+      @if (activityTotal() > activity().length || showAllActivity()) {
+        <button
+          type="button"
+          class="btn btn--secondary btn--sm"
+          [attr.aria-expanded]="showAllActivity()"
+          (click)="toggleActivity()"
+        >
+          {{
+            showAllActivity()
+              ? 'Mostrar só as recentes'
+              : 'Ver histórico completo (' + activityTotal() + ')'
+          }}
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="empty empty--compact">
+      <p class="empty__title">Nenhuma atividade registrada</p>
+      <p class="empty__text">
+        Abrir aulas, concluí-las, resolver exercícios e praticar no laboratório gera o seu
+        histórico.
+      </p>
+    </div>
+  }
+</section>

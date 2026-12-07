@@ -29,14 +29,13 @@
     </nav>
 
     <div class="header__actions">
-      <button
+      <a
         class="btn btn--ghost"
-        type="button"
-        aria-disabled="true"
-        title="Área do aluno disponível em breve"
+        routerLink="/dashboard"
+        [attr.aria-current]="isDashboard() ? 'page' : null"
       >
-        Entrar
-      </button>
+        <app-icon name="progress" [size]="16" /> Meu painel
+      </a>
       <a class="btn btn--primary" routerLink="/" fragment="trilhas">Começar agora</a>
     </div>
 
@@ -72,14 +71,14 @@
           }
         </ul>
         <div class="mobile-menu__actions">
-          <button
+          <a
             class="btn btn--secondary btn--block"
-            type="button"
-            aria-disabled="true"
-            title="Área do aluno disponível em breve"
+            routerLink="/dashboard"
+            [attr.aria-current]="isDashboard() ? 'page' : null"
+            (click)="closeMenu()"
           >
-            Entrar
-          </button>
+            <app-icon name="progress" [size]="16" /> Meu painel
+          </a>
           <a
             class="btn btn--primary btn--block"
             routerLink="/"

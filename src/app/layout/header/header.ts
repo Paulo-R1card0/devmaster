@@ -49,6 +49,10 @@ export class Header {
     return path === link.path || path.startsWith(`${link.path}/`);
   }
 
+  protected isDashboard(): boolean {
+    return this.location().path === '/dashboard';
+  }
+
   private readLocation(): { path: string; fragment: string | null } {
     const tree = this.router.parseUrl(this.router.url);
     const segments = tree.root.children['primary']?.segments.map((s) => s.path) ?? [];

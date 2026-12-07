@@ -46,9 +46,16 @@
           <div class="study__main" [inert]="drawerOpen()">
             <article class="lesson" [class.is-wide]="context.wide()" aria-labelledby="aula-titulo">
               <header class="lesson__header">
-                <p class="lesson__eyebrow">
-                  Módulo {{ loc.current.module.number }} · {{ loc.current.module.title }}
-                </p>
+                <div class="lesson__eyebrow-row">
+                  <p class="lesson__eyebrow">
+                    Módulo {{ loc.current.module.number }} · {{ loc.current.module.title }}
+                  </p>
+                  @if (lessonState() === 'completed') {
+                    <p class="lesson-state lesson-state--done">
+                      <app-icon name="check" [size]="14" /> Aula concluída
+                    </p>
+                  }
+                </div>
                 <h1 class="lesson__title" id="aula-titulo" tabindex="-1">
                   <span class="lesson__code">Aula {{ loc.current.lesson.code }}</span>
                   {{ loc.current.lesson.title }}

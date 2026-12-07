@@ -5,6 +5,8 @@ import { Course } from '../../core/models/course.model';
 import { CourseService } from '../../core/services/course.service';
 import { ExerciseService } from '../../core/services/exercise.service';
 import { LessonService } from '../../core/services/lesson.service';
+import { lessonState } from '../../core/services/progress-summary';
+import { ProgressService } from '../../core/services/progress.service';
 import { flattenLessons, locateLesson } from './utils/lesson-navigation';
 
 type CoursesState = { status: 'loading' | 'ready' | 'error'; courses: readonly Course[] };
@@ -98,6 +100,39 @@ export class LessonContext {
         }),
       ),
   });
+
+  private readonly progress = inject(ProgressService);
+
+  /** Situação da aula aberta para o perfil ativo: não iniciada, iniciada ou concluída. */
+  readonly lessonProgress = computed(() => {
+    const course = this.course();
+    const location = this.location();
+    return course && location
+      ? this.progress.lessonProgress(course.slug, location.current.lesson.slug)
+      : undefined;
+  });
+  readonly lessonState = computed(() => lessonState(this.lessonProgress()));
+
+  /** A aula tem conteúdo publicado e pode ser concluída. */
+  readonly canComplete = computed(() => {
+    const course = this.course();
+    const location = this.location();
+    return (
+      !!course && !!location && this.progress.canComplete(course.slug, location.current.lesson.slug)
+    );
+  });
+
+  completeLesson(): void {
+    const course = this.course();
+    const location = this.location();
+    if (course && location) this.progress.completeLesson(course.slug, location.current.lesson.slug);
+  }
+
+  reopenLesson(): void {
+    const course = this.course();
+    const location = this.location();
+    if (course && location) this.progress.reopenLesson(course.slug, location.current.lesson.slug);
+  }
 
   readonly exerciseCount = computed(() => this.exercises.value()?.length ?? 0);
 

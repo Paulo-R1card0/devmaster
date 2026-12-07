@@ -4,6 +4,7 @@ import { ContentBlock, LessonContent } from '../../models/lesson-content.model';
 import { COURSE_RECORDS } from '../courses.data';
 import { toCourse } from '../../services/course.service';
 import { LESSON_CONTENT_LOADERS } from './index';
+import { PUBLISHED_LESSONS } from './published-lessons';
 
 /** Todos os trechos de código de uma aula. */
 function samplesOf(content: LessonContent) {
@@ -44,6 +45,10 @@ describe('Conteúdo das aulas', () => {
 
     beforeAll(async () => {
       content = await LESSON_CONTENT_LOADERS[slug]();
+    });
+
+    it('should list exactly the published lessons in PUBLISHED_LESSONS', () => {
+      expect([...(PUBLISHED_LESSONS[slug] ?? [])].sort()).toEqual(Object.keys(content).sort());
     });
 
     it('should only have content for lessons that exist in the curriculum', () => {

@@ -41,6 +41,57 @@
     </div>
   }
 
+  @if (content.value() && context.canComplete()) {
+    <section class="completion" aria-labelledby="conclusao-titulo">
+      @if (context.lessonProgress()?.completedAt; as completedAt) {
+        <div class="completion__body">
+          <h2 class="completion__title completion__title--done" id="conclusao-titulo">
+            <app-icon name="check" [size]="18" /> Aula concluída
+          </h2>
+          <p class="completion__text">
+            Você concluiu esta aula em {{ completedAt | dataBr }}. Ela continua aberta para revisão
+            sempre que precisar.
+          </p>
+        </div>
+        <div class="completion__actions">
+          @if (loc.next; as next) {
+            <a class="btn btn--primary" [routerLink]="next.path">
+              Próxima aula: {{ next.lesson.code }}
+              <app-icon name="arrow-right" [size]="16" />
+            </a>
+          }
+          <button
+            type="button"
+            class="btn btn--ghost completion__undo"
+            (click)="context.reopenLesson()"
+          >
+            <app-icon name="undo" [size]="16" /> Desmarcar conclusão
+          </button>
+        </div>
+      } @else {
+        <div class="completion__body">
+          <h2 class="completion__title" id="conclusao-titulo">Terminou de estudar esta aula?</h2>
+          <p class="completion__text">
+            Marque a aula como concluída quando tiver lido o conteúdo e entendido os exemplos. Isso
+            atualiza o seu progresso no curso e no painel.
+          </p>
+        </div>
+        <div class="completion__actions">
+          <button
+            type="button"
+            class="btn btn--primary completion__done"
+            (click)="context.completeLesson()"
+          >
+            <app-icon name="check" [size]="16" /> Marcar aula como concluída
+          </button>
+        </div>
+      }
+      <p class="sr-only" role="status">
+        {{ context.lessonProgress()?.completedAt ? 'Aula marcada como concluída.' : '' }}
+      </p>
+    </section>
+  }
+
   @if (!content.isLoading()) {
     <aside class="practice" aria-labelledby="praticar-titulo">
       <h2 class="practice__title" id="praticar-titulo">Pratique esta aula</h2>

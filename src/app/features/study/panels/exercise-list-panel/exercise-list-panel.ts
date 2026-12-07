@@ -8,7 +8,7 @@ import {
   progressState,
   TYPE_LABELS,
 } from '../../exercises/exercise-labels';
-import { ProfileSwitcher } from '../../exercises/profile-switcher/profile-switcher';
+import { ProfileSwitcher } from '../../../../shared/components/profile-switcher/profile-switcher';
 import { LessonContext } from '../../lesson-context';
 
 /** Aba "Exercícios": lista dos exercícios da aula com o progresso local. */

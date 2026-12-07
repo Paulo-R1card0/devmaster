@@ -1,0 +1,137 @@
+<section class="panel" aria-labelledby="meus-cursos-titulo">
+  <div class="panel__head">
+    <h2 class="section-title" id="meus-cursos-titulo">Meus cursos</h2>
+    @if (counts().all) {
+      <div class="courses-tools">
+        <div class="segmented" role="group" aria-label="Filtrar cursos">
+          @for (f of filters; track f.id) {
+            <button
+              type="button"
+              class="segmented__btn"
+              [attr.aria-pressed]="filter() === f.id"
+              (click)="filter.set(f.id)"
+            >
+              {{ f.label }} <span class="segmented__count">{{ counts()[f.id] }}</span>
+            </button>
+          }
+        </div>
+        <label class="sort">
+          <span class="sort__label">Ordenar por</span>
+          <select class="sort__select" [value]="sort()" (change)="setSort($event)">
+            @for (s of sorts; track s.id) {
+              <option [value]="s.id" [selected]="sort() === s.id">{{ s.label }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    }
+  </div>
+
+  @if (!counts().all) {
+    <div class="empty">
+      <p class="empty__title">Nenhum curso iniciado</p>
+      <p class="empty__text">
+        Um curso entra aqui quando você abre uma aula ou tenta um exercício dele.
+      </p>
+      <div class="empty__actions">
+        <a class="btn btn--primary" routerLink="/cursos">Explorar cursos</a>
+      </div>
+    </div>
+  } @else {
+    <p class="sr-only" role="status" aria-live="polite">
+      {{ myCourses().length }}
+      {{ myCourses().length === 1 ? 'curso exibido' : 'cursos exibidos' }}
+    </p>
+    @if (myCourses().length) {
+      <ul class="my-courses" role="list">
+        @for (s of myCourses(); track s.course.slug) {
+          <li class="course-row" [attr.data-tech]="s.course.technology.id">
+            <div class="course-row__head">
+              <span class="tech-badge" aria-hidden="true">{{ s.course.technology.badge }}</span>
+              <div>
+                <h3 class="course-row__title">
+                  <a [routerLink]="['/cursos', s.course.slug]">{{ s.course.title }}</a>
+                </h3>
+                <p class="course-row__meta">
+                  {{ s.course.technology.name }} · {{ s.course.level.label }}
+                </p>
+              </div>
+              <span
+                class="state"
+                [class.state--done]="s.status === 'completed'"
+                [class.state--started]="s.status !== 'completed'"
+              >
+                @if (s.status === 'completed') {
+                  <app-icon name="check" [size]="12" />
+                }
+                {{ statusLabels[s.status] }}
+              </span>
+            </div>
+            <div class="course-row__progress">
+              <p class="course-row__numbers">
+                <strong>{{ s.percent }}%</strong>
+                <span
+                  >{{ s.completedLessons }} de {{ s.availableLessons }} aulas disponíveis concluídas
+                  · {{ s.registeredLessons }} cadastradas</span
+                >
+              </p>
+              <app-progress-bar
+                [value]="s.percent"
+                [label]="'Progresso em ' + s.course.title + ': ' + s.percent + '%'"
+              />
+            </div>
+            <div class="course-row__foot">
+              <p class="course-row__when">
+                Última atividade {{ s.lastActivityAt | dataBr: 'relative' }}
+              </p>
+              @if (s.continueAt; as next) {
+                <a
+                  class="btn btn--secondary btn--sm"
+                  [routerLink]="next.path"
+                  [attr.aria-label]="
+                    (s.status === 'completed' ? 'Revisar ' : 'Continuar ') +
+                    s.course.title +
+                    ', aula ' +
+                    next.lesson.code
+                  "
+                >
+                  {{ s.status === 'completed' ? 'Revisar' : 'Continuar' }}
+                  <app-icon name="arrow-right" [size]="14" />
+                </a>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="empty empty--compact">
+        <p class="empty__title">
+          {{
+            filter() === 'completed' ? 'Nenhum curso concluído ainda' : 'Nenhum curso em andamento'
+          }}
+        </p>
+        <p class="empty__text">
+          {{
+            filter() === 'completed'
+              ? 'Um curso é concluído quando todas as aulas disponíveis dele são marcadas como concluídas.'
+              : 'Os cursos iniciados estão todos concluídos.'
+          }}
+        </p>
+        <div class="empty__actions">
+          <button type="button" class="btn btn--secondary btn--sm" (click)="filter.set('all')">
+            Ver todos os cursos
+          </button>
+        </div>
+      </div>
+    }
+    @if (notStarted()) {
+      <p class="more-courses">
+        <a routerLink="/cursos"
+          >Explorar {{ notStarted() }}
+          {{ notStarted() === 1 ? 'curso ainda não iniciado' : 'cursos ainda não iniciados' }}
+          no catálogo <app-icon name="arrow-right" [size]="14"
+        /></a>
+      </p>
+    }
+  }
+</section>

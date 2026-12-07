@@ -2,19 +2,24 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
   linkedSignal,
   output,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Course, CourseModule } from '../../../../core/models/course.model';
+import { lessonKey } from '../../../../core/models/progress.model';
+import { ProgressSummaryService } from '../../../../core/services/progress-summary.service';
+import { ProgressService } from '../../../../core/services/progress.service';
 import { Icon } from '../../../../shared/components/icon/icon';
+import { ProgressBar } from '../../../../shared/components/progress-bar/progress-bar';
 import { LessonRef, lessonPath } from '../../utils/lesson-navigation';
 
 /** Currículo completo do curso, com a aula atual destacada. */
 @Component({
   selector: 'app-study-sidebar',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, ProgressBar],
   templateUrl: './study-sidebar.html',
   styleUrl: './study-sidebar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +31,24 @@ export class StudySidebar {
   readonly available = input<ReadonlySet<string>>();
   /** Quantidade de exercícios por aula (slug). */
   readonly exerciseCounts = input<ReadonlyMap<string, number>>();
+
+  private readonly progress = inject(ProgressService);
+  private readonly summaries = inject(ProgressSummaryService);
+
+  /** Progresso do perfil ativo neste curso (atualiza ao concluir aulas). */
+  protected readonly summary = computed(() => this.summaries.summaryOf(this.course().slug));
+
+  /** Situação de cada aula: concluída, iniciada ou não iniciada. */
+  protected stateOf(slug: string): 'completed' | 'started' | null {
+    const record = this.progress.lessons()[lessonKey(this.course().slug, slug)];
+    if (!record) return null;
+    return record.completedAt ? 'completed' : 'started';
+  }
+
+  /** Aulas concluídas em um módulo. */
+  protected completedIn(module: CourseModule): number {
+    return module.lessons.filter((l) => this.stateOf(l.slug) === 'completed').length;
+  }
 
   readonly lessonSelected = output<void>();
   readonly closed = output<void>();

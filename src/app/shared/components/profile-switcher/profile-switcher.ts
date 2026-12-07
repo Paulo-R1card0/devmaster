@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ProgressService } from '../../../../core/services/progress.service';
-import { Icon } from '../../../../shared/components/icon/icon';
+import { ProgressService } from '../../../core/services/progress.service';
+import { Icon } from '../icon/icon';
 
 /**
  * Perfil local de progresso. Não é uma conta: os dados ficam apenas neste

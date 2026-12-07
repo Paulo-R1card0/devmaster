@@ -1,0 +1,98 @@
+<section class="panel resume" aria-labelledby="continuar-titulo">
+  <h2 class="section-title" id="continuar-titulo">Continuar aprendendo</h2>
+  @if (resume(); as item) {
+    <div class="resume__card" [attr.data-tech]="item.summary.course.technology.id">
+      <div class="resume__info">
+        <p class="resume__course">
+          <span class="tech-badge" aria-hidden="true">{{
+            item.summary.course.technology.badge
+          }}</span>
+          {{ item.summary.course.title }}
+        </p>
+        <p class="resume__module">
+          Módulo {{ item.lesson.module.number }} · {{ item.lesson.module.title }}
+        </p>
+        <h3 class="resume__lesson">
+          Aula {{ item.lesson.lesson.code }}: {{ item.lesson.lesson.title }}
+        </h3>
+        <p class="resume__meta">
+          @if (item.lesson.state === 'completed') {
+            <span class="state state--done"><app-icon name="check" [size]="12" /> Concluída</span>
+          } @else {
+            <span class="state state--started">Iniciada</span>
+          }
+          <span>Último acesso {{ item.lesson.lastAccessAt | dataBr: 'relative' }}</span>
+        </p>
+        @if (!item.lesson.available) {
+          <p class="resume__note">
+            O conteúdo desta aula ainda está em preparação.
+            @if (item.target) {
+              Você pode seguir pela aula {{ item.target.lesson.code }}, que já está disponível.
+            }
+          </p>
+        }
+      </div>
+      <div class="resume__actions">
+        @if (item.target; as target) {
+          <a class="btn btn--primary" [routerLink]="target.path">
+            @if (target === item.lesson) {
+              {{ target.state === 'completed' ? 'Revisar aula' : 'Continuar aula' }}
+              {{ target.lesson.code }}
+            } @else {
+              Ir para a aula {{ target.lesson.code }}
+            }
+            <app-icon name="arrow-right" [size]="16" />
+          </a>
+        } @else {
+          <a class="btn btn--primary" [routerLink]="['/cursos', item.summary.course.slug]">
+            Ver página do curso
+          </a>
+        }
+      </div>
+    </div>
+
+    @if (otherResume().length) {
+      <h3 class="subsection-title">Outros cursos recentes</h3>
+      <ul class="resume-list" role="list">
+        @for (other of otherResume(); track other.summary.course.slug) {
+          <li class="resume-list__item">
+            <div>
+              <p class="resume-list__course">{{ other.summary.course.title }}</p>
+              <p class="resume-list__lesson">
+                Aula {{ other.lesson.lesson.code }} · {{ other.lesson.lesson.title }}
+                <span class="resume-list__when">
+                  · {{ other.lesson.lastAccessAt | dataBr: 'relative' }}</span
+                >
+              </p>
+            </div>
+            @if (other.target; as target) {
+              <a
+                class="btn btn--ghost btn--sm"
+                [routerLink]="target.path"
+                [attr.aria-label]="
+                  'Continuar ' + other.summary.course.title + ', aula ' + target.lesson.code
+                "
+                >Continuar</a
+              >
+            }
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <div class="empty">
+      <p class="empty__title">Você ainda não abriu nenhuma aula</p>
+      <p class="empty__text">
+        Assim que você abrir uma aula, ela aparece aqui para você retomar de onde parou.
+      </p>
+      <div class="empty__actions">
+        @if (firstCourse(); as course) {
+          <a class="btn btn--primary" [routerLink]="['/aprender', course.slug]">
+            Começar por {{ course.title }}
+          </a>
+        }
+        <a class="btn btn--secondary" routerLink="/cursos">Escolher outro curso</a>
+      </div>
+    </div>
+  }
+</section>

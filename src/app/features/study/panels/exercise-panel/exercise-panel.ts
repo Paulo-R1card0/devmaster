@@ -181,6 +181,8 @@ export class ExercisePanel {
     this.blanks.set({});
     this.files.set({});
     if (!exercise) return;
+    // Abrir o exercício conta como visualização, nunca como tentativa ou conclusão.
+    this.progress.recordExerciseView(exercise);
     const last = this.progress.progressOf(exercise.id)?.lastAnswer;
     switch (exercise.type) {
       case 'multiple-choice':
@@ -248,7 +250,7 @@ export class ExercisePanel {
     try {
       const result = await this.evaluation.evaluate(exercise, answer);
       if (this.exercise()?.id !== exercise.id) return;
-      this.progress.recordAttempt(answer, result);
+      this.progress.recordAttempt(exercise, answer, result);
       this.result.set(result);
       afterNextRender(() => this.focus('#feedback-titulo'), { injector: this.injector });
     } finally {

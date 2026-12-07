@@ -1,0 +1,63 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../../dashboard-ui' as ui;
+
+@include ui.section-base;
+@include ui.empty;
+
+// ---------- Histórico ----------
+.timeline {
+  display: grid;
+  gap: $space-1;
+}
+
+.timeline__item {
+  display: flex;
+  gap: $space-3;
+  padding: $space-2 0;
+}
+
+.timeline__icon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-full;
+  background: $color-primary-soft;
+  color: $color-accent-light;
+
+  [data-type='lesson-completed'] &,
+  [data-type='exercise-completed'] &,
+  [data-type='course-completed'] & {
+    background: $color-success-soft;
+    color: $color-success-text;
+  }
+}
+
+.timeline__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.timeline__text {
+  font-size: $font-size-sm;
+  color: $color-text;
+  overflow-wrap: anywhere;
+
+  &:is(a):hover {
+    color: $color-accent-light;
+  }
+}
+
+.timeline__meta {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.timeline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}

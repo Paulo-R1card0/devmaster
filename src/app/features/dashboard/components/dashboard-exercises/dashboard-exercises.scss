@@ -1,0 +1,199 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../../dashboard-ui' as ui;
+
+@include ui.section-base;
+@include ui.empty;
+
+// ---------- Exercícios ----------
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-3;
+
+  @include bp-down(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > div {
+    display: grid;
+    gap: 2px;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    background: $color-surface;
+  }
+
+  dt {
+    order: 2;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  dd {
+    order: 1;
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.mini-note {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.ex-grid {
+  display: grid;
+  gap: $space-6;
+
+  @include bp-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ex-block {
+  min-width: 0;
+}
+
+.attempts {
+  display: grid;
+  gap: $space-2;
+}
+
+.attempt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-2 0;
+  border-bottom: $border-width solid $color-border-soft;
+}
+
+.attempt__text {
+  display: grid;
+  min-width: 0;
+}
+
+.attempt__title {
+  font-size: $font-size-sm;
+  overflow-wrap: anywhere;
+
+  &:is(a) {
+    color: $color-text;
+
+    &:hover {
+      color: $color-accent-light;
+    }
+  }
+}
+
+.attempt__meta {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.attempt__score {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: end;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+
+  &[data-status='passed'] {
+    color: $color-success-text;
+  }
+}
+
+.attempt__status {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
+}
+
+.bars {
+  display: grid;
+  gap: $space-3;
+}
+
+.bars__item {
+  display: grid;
+  gap: 4px;
+}
+
+.bars__label {
+  font-size: $font-size-sm;
+}
+
+.bars__track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: $radius-full;
+  background: $color-border-soft;
+}
+
+.bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: $color-accent;
+}
+
+.bars__value {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.trend {
+  display: grid;
+  gap: $space-2;
+}
+
+.trend__chart {
+  display: flex;
+  align-items: stretch;
+  gap: $space-2;
+  height: 160px;
+  overflow-x: auto;
+}
+
+.trend__col {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  flex: 1 0 32px;
+  justify-items: center;
+  gap: 4px;
+  min-width: 32px;
+}
+
+.trend__value {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+}
+
+.trend__bar-area {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 28px;
+  border-radius: $radius-sm $radius-sm 0 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.trend__bar {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  border-radius: $radius-sm $radius-sm 0 0;
+  background: linear-gradient(180deg, $color-accent-light, $color-primary);
+}
+
+.trend__day {
+  font-size: 0.6875rem;
+  color: $color-text-muted;
+}
+
+.trend__caption {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

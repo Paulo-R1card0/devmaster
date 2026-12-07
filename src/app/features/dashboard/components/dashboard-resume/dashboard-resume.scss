@@ -1,0 +1,102 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../../dashboard-ui' as ui;
+
+@include ui.section-base;
+@include ui.state;
+@include ui.tech-badge;
+@include ui.empty;
+
+// ---------- Continuar aprendendo ----------
+.resume__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-5;
+  padding: $space-5;
+  border: $border-width solid $color-border;
+  border-left: 3px solid var(--tech-color, #{$color-accent});
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.resume__info {
+  display: grid;
+  flex: 1 1 320px;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.resume__course {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-weight: $font-weight-semibold;
+}
+
+.resume__module {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.resume__lesson {
+  font-size: $font-size-md;
+  line-height: $line-height-snug;
+  overflow-wrap: anywhere;
+}
+
+.resume__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2 $space-3;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.resume__note {
+  font-size: $font-size-sm;
+  color: #fcd34d;
+}
+
+.resume__actions {
+  @include bp-down(sm) {
+    width: 100%;
+
+    .btn {
+      width: 100%;
+      white-space: normal;
+    }
+  }
+}
+
+.resume-list {
+  display: grid;
+  gap: $space-2;
+}
+
+.resume-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border: $border-width solid $color-border-soft;
+  border-radius: $radius-md;
+
+  > div {
+    min-width: 0;
+  }
+}
+
+.resume-list__course {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.resume-list__lesson,
+.resume-list__when {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

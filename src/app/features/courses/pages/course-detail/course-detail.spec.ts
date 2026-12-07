@@ -5,6 +5,9 @@ import { COURSE_RECORDS } from '../../../../core/data/courses.data';
 import { CourseDetail } from './course-detail';
 
 describe('CourseDetail page', () => {
+  // Visitante sem progresso salvo (outros arquivos de teste usam o mesmo LocalStorage).
+  beforeEach(() => localStorage.clear());
+
   async function setup(url: string) {
     TestBed.configureTestingModule({
       providers: [

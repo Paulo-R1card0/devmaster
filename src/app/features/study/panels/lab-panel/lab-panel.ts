@@ -93,6 +93,9 @@ export class LabPanel {
     } else {
       this.progress.saveLabDraft(key, this.files());
       this.saved.set(true);
+      // Registro de uso: só ao salvar (com atraso), no máximo um evento por aula por dia.
+      const [course, lesson] = key.split('/');
+      this.progress.recordLabUse(course, lesson);
     }
   }
 }

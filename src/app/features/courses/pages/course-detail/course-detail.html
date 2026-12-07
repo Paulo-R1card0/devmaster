@@ -61,11 +61,23 @@
             </div>
           </dl>
 
+          @if (progress(); as p) {
+            <app-course-progress class="detail-progress is-large" [summary]="p" />
+          }
+
           <div class="detail-hero__actions">
-            <a class="btn btn--primary btn--lg" [routerLink]="['/aprender', course.slug]">
-              Começar a estudar
-              <app-icon name="arrow-right" [size]="18" />
-            </a>
+            @if (progress()?.continueAt; as next) {
+              <a class="btn btn--primary btn--lg" [routerLink]="next.path">
+                {{ progress()!.status === 'completed' ? 'Revisar' : 'Continuar' }}: aula
+                {{ next.lesson.code }}
+                <app-icon name="arrow-right" [size]="18" />
+              </a>
+            } @else {
+              <a class="btn btn--primary btn--lg" [routerLink]="['/aprender', course.slug]">
+                Começar a estudar
+                <app-icon name="arrow-right" [size]="18" />
+              </a>
+            }
             <a class="btn btn--secondary btn--lg" [routerLink]="[]" fragment="conteudo-programatico"
               >Ver conteúdo</a
             >

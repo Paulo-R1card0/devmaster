@@ -8,6 +8,7 @@ import {
 } from './progress-store';
 import { ProgressService } from './progress.service';
 
+const exercise = { id: 'ex-1', courseSlug: 'html-basico' };
 const answer: ExerciseAnswer = { type: 'multiple-choice', optionId: 'a' };
 const result = (status: EvaluationResult['status'], score: number): EvaluationResult => ({
   exerciseId: 'ex-1',
@@ -49,22 +50,22 @@ describe('ProgressService', () => {
     const service = create();
     expect(service.profiles()).toEqual([]);
     expect(service.progressOf('ex-1')).toBeUndefined();
-    service.recordAttempt(answer, result('failed', 0));
+    service.recordAttempt(exercise, answer, result('failed', 0));
     expect(service.activeProfile()?.name).toBe('Meu perfil');
     expect(storage.getItem(PROFILES_KEY)).not.toBeNull();
   });
 
   it('should track attempts, last result, best score and completion', () => {
     const service = create();
-    service.recordAttempt(answer, result('partial', 50));
-    service.recordAttempt(answer, result('failed', 0));
+    service.recordAttempt(exercise, answer, result('partial', 50));
+    service.recordAttempt(exercise, answer, result('failed', 0));
     let entry = service.progressOf('ex-1')!;
     expect(entry.attempts).toBe(2);
     expect(entry.lastAttempt.status).toBe('failed');
     expect(entry.bestScore).toBe(50);
     expect(entry.completed).toBe(false);
-    service.recordAttempt(answer, result('passed', 100));
-    service.recordAttempt(answer, result('failed', 0));
+    service.recordAttempt(exercise, answer, result('passed', 100));
+    service.recordAttempt(exercise, answer, result('failed', 0));
     entry = service.progressOf('ex-1')!;
     expect(entry.completed).toBe(true);
     expect(entry.completedAt).toBe('2026-01-01T10:00:00.000Z');
@@ -73,7 +74,7 @@ describe('ProgressService', () => {
   });
 
   it('should survive a reload (new service instance reading the same storage)', () => {
-    create().recordAttempt(answer, result('passed', 100));
+    create().recordAttempt(exercise, answer, result('passed', 100));
     const reloaded = create();
     expect(reloaded.progressOf('ex-1')?.completed).toBe(true);
     expect(reloaded.activeProfile()?.name).toBe('Meu perfil');
@@ -81,7 +82,7 @@ describe('ProgressService', () => {
 
   it('should keep progress separated per local profile', () => {
     const service = create();
-    service.recordAttempt(answer, result('passed', 100));
+    service.recordAttempt(exercise, answer, result('passed', 100));
     const first = service.activeProfile()!.id;
     const second = service.createProfile('Bia').id;
     expect(service.progressOf('ex-1')).toBeUndefined();

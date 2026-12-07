@@ -13,6 +13,7 @@ import {
   untracked,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ProgressService } from '../../../../core/services/progress.service';
 import { Icon } from '../../../../shared/components/icon/icon';
 import { LessonNav } from '../../components/lesson-nav/lesson-nav';
 import { StudyHeader } from '../../components/study-header/study-header';
@@ -49,6 +50,7 @@ export class LessonPage {
   protected readonly course = this.context.course;
   protected readonly location = this.context.location;
   protected readonly available = this.context.available;
+  protected readonly lessonState = this.context.lessonState;
 
   // Barra lateral: recolhível no desktop, painel deslizante no celular/tablet.
   protected readonly isDesktop = signal(true);
@@ -66,6 +68,14 @@ export class LessonPage {
         lessonId: this.lessonId(),
       }),
     );
+
+    // Registra o acesso à aula (início, último acesso). Abrir não conclui a aula.
+    const progress = inject(ProgressService);
+    effect(() => {
+      const course = this.course()?.slug;
+      const lesson = this.location()?.current.lesson.slug;
+      if (course && lesson) untracked(() => progress.recordLessonAccess(course, lesson));
+    });
 
     const media = typeof window.matchMedia === 'function' ? window.matchMedia(DESKTOP_QUERY) : null;
     if (media) {

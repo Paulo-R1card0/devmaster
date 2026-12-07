@@ -39,6 +39,10 @@
     }
   </ul>
 
+  @if (progress(); as p) {
+    <app-course-progress class="course-card__progress" [summary]="p" />
+  }
+
   <a
     class="btn btn--secondary btn--block course-card__action"
     [routerLink]="['/cursos', course().slug]"

@@ -1,0 +1,253 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use 'ambient';
+@use 'dashboard-ui' as ui;
+
+:host {
+  display: block;
+  padding-bottom: $space-20;
+}
+
+// ---------- Boas-vindas ----------
+.welcome {
+  @include ambient.surface-glow(right, 0.9);
+  border-bottom: $border-width solid $color-border-soft;
+  background: $color-bg-alt;
+}
+
+.welcome__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-6;
+  padding-block: $space-12 $space-10;
+
+  @include bp-down(md) {
+    padding-block: $space-8;
+  }
+}
+
+.welcome__text {
+  display: grid;
+  flex: 1 1 420px;
+  gap: $space-3;
+  min-width: 0;
+}
+
+.welcome__eyebrow {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-accent-light;
+}
+
+.welcome__title {
+  font-size: clamp(1.75rem, 4vw, $font-size-3xl);
+  line-height: $line-height-tight;
+  overflow-wrap: anywhere;
+}
+
+.welcome__message {
+  max-width: 62ch;
+  color: $color-text-muted;
+}
+
+.welcome__profile {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  app-icon {
+    flex-shrink: 0;
+    margin-top: 0.15em;
+    color: $color-accent-light;
+  }
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+
+  @include bp-down(sm) {
+    width: 100%;
+
+    .btn {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+.notice {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-6;
+  padding: $space-4;
+  border: $border-width solid rgba(251, 191, 36, 0.4);
+  border-radius: $radius-md;
+  background: rgba(251, 191, 36, 0.08);
+  font-size: $font-size-sm;
+
+  app-icon {
+    flex-shrink: 0;
+    color: #fcd34d;
+  }
+}
+
+.dashboard-status {
+  padding-block: $space-12;
+  color: $color-text-muted;
+}
+
+// ---------- Estrutura ----------
+.dashboard {
+  display: grid;
+  gap: $space-8;
+  padding-top: $space-8;
+}
+
+.dashboard__grid {
+  display: grid;
+  gap: $space-8;
+
+  @include bp-up(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    align-items: start;
+  }
+}
+
+.dashboard__main,
+.dashboard__side {
+  display: grid;
+  gap: $space-8;
+  min-width: 0;
+}
+
+.section-title {
+  @include ui.section-title;
+}
+
+.panel {
+  @include ui.panel;
+}
+
+// ---------- Visão geral ----------
+.overview {
+  display: grid;
+  gap: $space-4;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: $space-3;
+
+  @include bp-down(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: $space-1;
+  min-width: 0;
+  padding: $space-4 $space-5;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  @include bp-down(sm) {
+    padding: $space-3;
+
+    &:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.stat dd {
+  margin: 0;
+}
+
+.stat__label {
+  order: 2;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.stat__value {
+  order: 1;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  line-height: 1.1;
+  color: $color-text;
+
+  &--empty {
+    color: $color-text-subtle;
+  }
+}
+
+.stat__hint {
+  order: 3;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.overall {
+  display: grid;
+  gap: $space-3;
+  padding: $space-5;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.overall__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.overall__title {
+  font-size: $font-size-base;
+}
+
+.overall__value {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+}
+
+.overall__text {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.overall__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-6;
+  padding-top: $space-3;
+  border-top: $border-width solid $color-border-soft;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
+.profile-info {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

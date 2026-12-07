@@ -5,9 +5,11 @@ import { catchError, map, of } from 'rxjs';
 import { METHODOLOGY } from '../../../../core/data/methodology.data';
 import { Course } from '../../../../core/models/course.model';
 import { CourseService } from '../../../../core/services/course.service';
+import { ProgressSummaryService } from '../../../../core/services/progress-summary.service';
 import { LessonService } from '../../../../core/services/lesson.service';
 import { Icon } from '../../../../shared/components/icon/icon';
 import { IconName } from '../../../../shared/components/icon/icons';
+import { CourseProgress } from '../../../../shared/components/course-progress/course-progress';
 import { CourseCard } from '../../components/course-card/course-card';
 import { ModuleList } from '../../components/module-list/module-list';
 import { countLessons } from '../../utils/course-filters';
@@ -30,7 +32,7 @@ const METHODOLOGY_ICONS: readonly IconName[] = ['book', 'code', 'terminal', 'tar
 
 @Component({
   selector: 'app-course-detail',
-  imports: [RouterLink, Icon, CourseCard, ModuleList],
+  imports: [RouterLink, Icon, CourseCard, ModuleList, CourseProgress],
   templateUrl: './course-detail.html',
   styleUrl: './course-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -82,6 +84,14 @@ export class CourseDetail {
   });
 
   private readonly lessonService = inject(LessonService);
+  private readonly summaries = inject(ProgressSummaryService);
+
+  /** Progresso do perfil ativo neste curso. */
+  protected readonly progress = computed(() => {
+    const course = this.course();
+    const summary = course ? this.summaries.summaryOf(course.slug) : undefined;
+    return summary && summary.status !== 'not-started' ? summary : undefined;
+  });
 
   /** Aulas que já têm conteúdo na área de aprendizagem. */
   protected readonly available = rxResource({

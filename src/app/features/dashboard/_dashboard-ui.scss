@@ -1,0 +1,149 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// =============================================================
+// Peças visuais comuns às seções do painel. Só mixins (não gera CSS):
+// cada componente inclui apenas o que usa.
+// =============================================================
+
+@mixin panel {
+  display: grid;
+  gap: $space-5;
+  min-width: 0;
+  padding: $space-6;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: rgba(16, 26, 44, 0.72);
+
+  @include bp-down(sm) {
+    padding: $space-4;
+  }
+}
+
+@mixin section-title {
+  font-size: $font-size-lg;
+  line-height: $line-height-snug;
+}
+
+@mixin subsection-title {
+  margin-bottom: $space-3;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-muted;
+}
+
+@mixin state {
+  .state {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 2px $space-3;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+
+    &--done {
+      background: $color-success-soft;
+      color: $color-success-text;
+    }
+
+    &--started {
+      background: $color-primary-soft;
+      color: $color-accent-light;
+    }
+  }
+}
+
+@mixin tech-badge {
+  .tech-badge {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding-inline: $space-1;
+    border-radius: $radius-sm;
+    background: var(--tech-bg, #{$color-primary-soft});
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: var(--tech-color, #{$color-accent-light});
+  }
+
+  [data-tech='html'] {
+    --tech-color: #fb923c;
+    --tech-bg: rgba(251, 146, 60, 0.1);
+  }
+
+  [data-tech='css'] {
+    --tech-color: #60a5fa;
+    --tech-bg: rgba(96, 165, 250, 0.12);
+  }
+
+  [data-tech='javascript'] {
+    --tech-color: #facc15;
+    --tech-bg: rgba(250, 204, 21, 0.1);
+  }
+}
+
+@mixin empty {
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: $space-2;
+    padding: $space-6;
+    border: $border-width dashed $color-border-strong;
+    border-radius: $radius-md;
+
+    &--compact {
+      padding: $space-4;
+    }
+  }
+
+  .empty__title {
+    font-weight: $font-weight-semibold;
+  }
+
+  .empty__text {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  .empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: $space-2;
+
+    @include bp-down(sm) {
+      width: 100%;
+
+      .btn {
+        flex: 1 1 100%;
+        white-space: normal;
+      }
+    }
+  }
+}
+
+/** Estilos básicos de uma seção do painel (host + painel + títulos). */
+@mixin section-base {
+  :host {
+    display: block;
+    min-width: 0;
+  }
+
+  .panel {
+    @include panel;
+  }
+
+  .section-title {
+    @include section-title;
+  }
+
+  .subsection-title {
+    @include subsection-title;
+  }
+}

@@ -1,0 +1,30 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: $radius-full;
+  background: $color-border-soft;
+  // Contorno discreto para a trilha continuar visível em modo de alto contraste.
+  outline: 1px solid transparent;
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, $color-primary, $color-accent-light);
+
+  .is-complete & {
+    background: $color-success;
+  }
+
+  @media (forced-colors: active) {
+    background: Highlight;
+  }
+}

@@ -1,0 +1,167 @@
+<!-- Boas-vindas -->
+<section class="welcome" aria-labelledby="painel-titulo">
+  <div class="container welcome__inner">
+    <div class="welcome__text">
+      <p class="welcome__eyebrow">Meu painel</p>
+      <h1 class="welcome__title" id="painel-titulo">
+        {{ greeting }}{{ profile() ? ', ' + profile()!.name : '' }}
+      </h1>
+      <p class="welcome__message">{{ message() }}</p>
+      <p class="welcome__profile">
+        <app-icon name="user" [size]="16" />
+        @if (profile(); as p) {
+          <span
+            >Perfil local <strong>{{ p.name }}</strong>
+            @if (progress.lastActivityAt(); as last) {
+              · última atividade {{ last | dataBr: 'relative' }}
+            }
+          </span>
+        } @else {
+          <span>Nenhum perfil criado ainda. Ele é criado na sua primeira atividade.</span>
+        }
+      </p>
+    </div>
+    <div class="welcome__actions">
+      <a class="btn btn--primary" routerLink="/cursos">
+        <app-icon name="book" [size]="16" /> Ver catálogo de cursos
+      </a>
+      <a class="btn btn--secondary" routerLink="/dashboard" fragment="perfil">
+        <app-icon name="user" [size]="16" /> Trocar perfil
+      </a>
+    </div>
+  </div>
+</section>
+
+@if (progress.storageNotice(); as notice) {
+  <div class="container">
+    <div class="notice" role="alert">
+      <app-icon name="alert" [size]="18" />
+      <p>
+        @switch (notice) {
+          @case ('repaired') {
+            Parte do progresso salvo estava danificada e foi descartada. O restante foi recuperado,
+            e uma cópia do conteúdo original foi guardada neste navegador.
+          }
+          @case ('corrupted') {
+            O progresso salvo deste perfil não pôde ser lido. Uma cópia do conteúdo original foi
+            guardada neste navegador, e o perfil recomeçou do zero.
+          }
+          @case ('unsupported-version') {
+            O progresso deste perfil foi salvo por uma versão mais nova do DevMaster. Ele não foi
+            alterado; nesta versão, o que você fizer agora não será salvo.
+          }
+          @default {
+            Não foi possível guardar uma cópia de segurança do progresso salvo. Para não apagá-lo,
+            as novas atividades ficam apenas nesta aba, sem salvar.
+          }
+        }
+      </p>
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <p class="container dashboard-status" role="status">Carregando seu painel…</p>
+} @else {
+  <div class="container dashboard">
+    <!-- Visão geral -->
+    <section class="overview" aria-labelledby="visao-geral-titulo">
+      <h2 class="section-title" id="visao-geral-titulo">Visão geral</h2>
+      <dl class="stats">
+        <div class="stat">
+          <dt class="stat__label">Cursos iniciados</dt>
+          <dd class="stat__value">{{ overall().coursesStarted }}</dd>
+          <dd class="stat__hint">de {{ summary.courseSummaries().length }} cursos do catálogo</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Cursos concluídos</dt>
+          <dd class="stat__value">{{ overall().coursesCompleted }}</dd>
+          <dd class="stat__hint">todas as aulas disponíveis concluídas</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Aulas concluídas</dt>
+          <dd class="stat__value">{{ overall().lessonsCompleted }}</dd>
+          <dd class="stat__hint">marcadas por você como concluídas</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Exercícios concluídos</dt>
+          <dd class="stat__value">{{ exercises().completed }}</dd>
+          <dd class="stat__hint">
+            @if (exercises().attempted) {
+              de {{ exercises().attempted }} tentados
+            } @else {
+              nenhum exercício tentado
+            }
+          </dd>
+        </div>
+        <div class="stat">
+          <dt class="stat__label">Aproveitamento médio</dt>
+          @if (exercises().averageBest !== null) {
+            <dd class="stat__value">{{ exercises().averageBest }}%</dd>
+            <dd class="stat__hint">média do melhor resultado em cada exercício</dd>
+          } @else {
+            <dd class="stat__value stat__value--empty">—</dd>
+            <dd class="stat__hint">aparece a partir de {{ minForAverage }} exercícios tentados</dd>
+          }
+        </div>
+      </dl>
+
+      <div class="overall">
+        <div class="overall__head">
+          <h3 class="overall__title">Progresso geral</h3>
+          @if (overall().percent !== null) {
+            <p class="overall__value">{{ overall().percent }}%</p>
+          }
+        </div>
+        @if (overall().percent !== null) {
+          <app-progress-bar
+            [value]="overall().percent!"
+            [label]="'Progresso geral: ' + overall().percent + '%'"
+          />
+          <p class="overall__text">
+            {{ overall().lessonsCompleted }} de {{ overall().lessonsAvailableInStarted }} aulas
+            disponíveis nos cursos que você iniciou.
+          </p>
+        } @else {
+          <p class="overall__text">Inicie um curso para acompanhar seu progresso geral.</p>
+        }
+        <ul class="overall__facts" role="list">
+          <li>
+            <strong>{{ overall().registeredLessons }}</strong> aulas cadastradas na plataforma
+          </li>
+          <li>
+            <strong>{{ overall().availableLessons }}</strong> com conteúdo disponível
+          </li>
+          <li>
+            <strong>{{ overall().lessonsCompleted }}</strong> concluídas por você
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="dashboard__grid">
+      <div class="dashboard__main">
+        <app-dashboard-resume />
+        <app-dashboard-courses />
+        <app-dashboard-exercises />
+      </div>
+
+      <aside class="dashboard__side">
+        <app-dashboard-activity />
+        <!-- Perfil -->
+        <section class="panel" id="perfil" aria-labelledby="perfil-titulo">
+          <h2 class="section-title" id="perfil-titulo">Perfil local</h2>
+          @if (profile(); as p) {
+            <p class="profile-info">
+              @if (p.createdAt) {
+                Criado em {{ p.createdAt | dataBr }}.
+              }
+              Cada perfil tem o próprio progresso, histórico e rascunhos.
+            </p>
+          }
+          <app-profile-switcher />
+        </section>
+      </aside>
+    </div>
+  </div>
+}

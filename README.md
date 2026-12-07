@@ -13,21 +13,24 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 
 - **Etapa 5 — Exercícios e laboratório (concluída):** cada aula ganhou as abas Conteúdo, Exercícios e Laboratório. O laboratório tem editor Monaco (HTML, CSS e JavaScript) e resultado em tempo real em um iframe isolado. São 42 exercícios de cinco tipos, com correção automática, retorno detalhado, dicas, novas tentativas, solução comentada e progresso salvo no navegador por perfil local.
 
-Ainda não há backend nem autenticação. O progresso fica apenas no navegador (LocalStorage) e não é uma conta.
+- **Etapa 6 — Painel do aluno e progresso (concluída):** painel em `/dashboard` com visão geral, retomada dos estudos, meus cursos (filtros e ordenação), histórico de atividades, desempenho em exercícios e perfil local. As aulas podem ser marcadas como concluídas, e o progresso aparece no currículo, nos cards do catálogo e na página de cada curso. Os dados da Etapa 5 são migrados automaticamente.
+
+Ainda não há backend nem autenticação. O progresso fica apenas no navegador (LocalStorage) e não é uma conta. A preparação para a API REST está em [docs/BACKEND.md](docs/BACKEND.md).
 
 ## Páginas
 
-| Rota | Conteúdo |
-| --- | --- |
-| `/` | Página inicial |
-| `/cursos` | Catálogo (aceita `?tecnologia=html` e `?nivel=basico`) |
-| `/cursos/:slug` | Página do curso, ex.: `/cursos/css-intermediario` |
-| `/aprender/:slug` | Abre a primeira aula do curso |
-| `/aprender/:slug/modulo-N/aula-N` | Aula, ex.: `/aprender/html-basico/modulo-1/aula-2` |
-| `.../aula-N/exercicios` | Exercícios da aula, com o progresso local |
-| `.../aula-N/exercicios/:id` | Um exercício, ex.: `.../modulo-1/aula-4/exercicios/html-basico-primeiro-documento` |
-| `.../aula-N/laboratorio` | Laboratório da aula (rascunho salvo por aula) |
-| `/estudar/:slug` | Endereço antigo, redireciona para `/aprender/:slug` |
+| Rota                              | Conteúdo                                                                           |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| `/`                               | Página inicial                                                                     |
+| `/cursos`                         | Catálogo (aceita `?tecnologia=html` e `?nivel=basico`)                             |
+| `/cursos/:slug`                   | Página do curso, ex.: `/cursos/css-intermediario`                                  |
+| `/aprender/:slug`                 | Abre a primeira aula do curso                                                      |
+| `/aprender/:slug/modulo-N/aula-N` | Aula, ex.: `/aprender/html-basico/modulo-1/aula-2`                                 |
+| `.../aula-N/exercicios`           | Exercícios da aula, com o progresso local                                          |
+| `.../aula-N/exercicios/:id`       | Um exercício, ex.: `.../modulo-1/aula-4/exercicios/html-basico-primeiro-documento` |
+| `.../aula-N/laboratorio`          | Laboratório da aula (rascunho salvo por aula)                                      |
+| `/dashboard`                      | Painel do aluno (progresso do perfil local ativo)                                  |
+| `/estudar/:slug`                  | Endereço antigo, redireciona para `/aprender/:slug`                                |
 
 ## Tecnologias
 
@@ -50,10 +53,12 @@ Acesse `http://localhost:4200`.
 
 ## Outros comandos
 
-| Comando | O que faz |
-| --- | --- |
-| `npx ng test --watch=false` | Executa os testes unitários |
-| `npm run build` | Gera o build de produção em `dist/` |
+| Comando                     | O que faz                                            |
+| --------------------------- | ---------------------------------------------------- |
+| `npx ng test --watch=false` | Executa os testes unitários                          |
+| `npm run build`             | Gera o build de produção em `dist/devmaster/browser` |
+
+Ao publicar o build, configure o servidor para responder com `index.html` em qualquer endereço que não seja um arquivo (ex.: `/dashboard`, `/aprender/...`). Assim, o acesso direto e a atualização da página funcionam em todas as rotas.
 
 ## Estrutura
 
@@ -68,13 +73,16 @@ src/
     │   │   ├── lessons/    # Conteúdo das aulas, um arquivo por curso (carregado sob demanda)
     │   │   └── exercises/  # Exercícios, um arquivo por curso (carregado sob demanda)
     │   ├── sandbox/   # Execução isolada: documento do iframe, runtime, protocolo de mensagens
-    │   └── services/  # Cursos, aulas, exercícios, avaliação automática e progresso local
+    │   └── services/  # Cursos, aulas, exercícios, avaliação automática, progresso local,
+    │                  # migração e regras de cálculo do progresso
     ├── shared/        # Componentes reutilizáveis (logo, ícones, bloco de código, editor,
-    │                  # resultado em iframe, área de trabalho de código)
+    │                  # resultado em iframe, área de trabalho de código, barra de progresso,
+    │                  # seletor de perfil)
     ├── layout/        # Cabeçalho e rodapé
     └── features/
         ├── home/      # Página inicial, hero e diferenciais
         ├── courses/   # Catálogo, página do curso, módulos, card e regras de busca
+        ├── dashboard/ # Painel do aluno e suas seções
         ├── learning/  # Cards e seção de trilhas
         └── study/     # Ambiente de aprendizagem: página da aula, currículo, navegação,
                        # abas (conteúdo, exercícios, laboratório) e componentes de exercício
@@ -103,6 +111,7 @@ O código do aluno nunca roda no contexto da aplicação Angular: não há `eval
 - **Avaliação:** os critérios automáticos rodam em outro iframe isolado e invisível. Os critérios `source` (expressões regulares sobre o texto do código) rodam na aplicação, sem executar nada.
 
 **Limitações conhecidas:**
+
 - O iframe compartilha o processo e a thread da página. A proteção cobre laços, mas código pesado sem laços (ex.: recursão longa) ainda pode deixar a aba lenta por alguns instantes.
 - A avaliação roda no mesmo ambiente que o código do aluno. Quem conhece o funcionamento interno pode enganar os critérios, por exemplo sobrescrevendo funções do DOM. Isso não afeta a segurança da aplicação: o progresso é só local e não vale como certificação.
 - Links externos não navegam a partir do resultado (o clique é registrado no console), e formulários não são enviados.
@@ -114,15 +123,15 @@ Tipos: múltipla escolha, verdadeiro ou falso, completar código, escrever códi
 
 A avaliação (`EvaluationService`) nunca compara com uma resposta fixa. Exercícios de código usam critérios declarativos executados no iframe:
 
-| Critério | Verifica |
-| --- | --- |
-| `element`, `attribute`, `text` | DOM resultante: elementos, quantidade, atributos e textos |
-| `style` | Estilo calculado (`getComputedStyle`), ex.: cor final em `rgb(...)` |
-| `css-rule` | Regras escritas (CSSOM), ex.: se o negrito veio de um seletor de classe |
-| `layout` | Posição real dos elementos (lado a lado ou empilhados) |
-| `test` | Teste em JavaScript com `assert` e `equal`, para comportamento e resultados |
-| `console`, `no-errors` | Saída no console e ausência de erros de execução |
-| `source` | Padrão no texto do código, sem executá-lo (ex.: uso de `for` ou de `rem`) |
+| Critério                       | Verifica                                                                    |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `element`, `attribute`, `text` | DOM resultante: elementos, quantidade, atributos e textos                   |
+| `style`                        | Estilo calculado (`getComputedStyle`), ex.: cor final em `rgb(...)`         |
+| `css-rule`                     | Regras escritas (CSSOM), ex.: se o negrito veio de um seletor de classe     |
+| `layout`                       | Posição real dos elementos (lado a lado ou empilhados)                      |
+| `test`                         | Teste em JavaScript com `assert` e `equal`, para comportamento e resultados |
+| `console`, `no-errors`         | Saída no console e ausência de erros de execução                            |
+| `source`                       | Padrão no texto do código, sem executá-lo (ex.: uso de `for` ou de `rem`)   |
 
 O retorno mostra os critérios atendidos e os pendentes, com uma dica para cada pendente. Os erros de execução aparecem explicados em português, com sugestões para a próxima tentativa. As tentativas são ilimitadas. As dicas ficam sempre disponíveis. A solução comentada é liberada depois que o exercício é concluído ou depois de 2 tentativas (`ATTEMPTS_TO_UNLOCK_SOLUTION`).
 
@@ -130,4 +139,18 @@ O retorno mostra os critérios atendidos e os pendentes, com uma dica para cada 
 
 ## Progresso local
 
-O progresso fica no LocalStorage, separado por perfil local (`devmaster.perfis` e `devmaster.progresso.<perfil>`). Para cada exercício são salvos: tentativas, última resposta, último resultado, melhor resultado e conclusão. Os rascunhos do laboratório também ficam salvos, um por aula. O perfil "Meu perfil" é criado na primeira resposta, e é possível criar outros para quem divide o computador. Não é autenticação. A persistência fica atrás do token `PROGRESS_STORE` (`progress-store.ts`): para usar uma API REST, basta fornecer outra implementação, sem mudar serviços nem componentes.
+O progresso fica no LocalStorage, separado por perfil local (`devmaster.perfis` e `devmaster.progresso.<perfil>`). Não é autenticação: o perfil "Meu perfil" é criado na primeira atividade, e é possível criar outros para quem divide o computador. Cada perfil tem as próprias aulas, cursos, exercícios, histórico e rascunhos.
+
+O que é registrado:
+
+- **Aulas:** início, último acesso e conclusão. Abrir uma aula não a conclui: o aluno usa o botão "Marcar aula como concluída" no fim do conteúdo, e pode desmarcar depois. Só aulas publicadas podem ser concluídas.
+- **Cursos:** início (primeira aula aberta ou primeiro exercício tentado), última atividade e conclusão.
+- **Exercícios:** visualização, tentativas, último e melhor resultado e conclusão.
+- **Laboratório:** rascunho por aula e um registro de uso por aula por dia.
+- **Histórico:** os últimos 300 eventos, sem duplicações.
+
+Percentuais e estados são calculados, nunca salvos: o progresso de um curso é aulas concluídas ÷ aulas publicadas, então aulas em preparação não reduzem o percentual. As regras completas, a migração dos dados da Etapa 5 (com cópia de segurança do original) e o tratamento de dados corrompidos estão em [docs/BACKEND.md](docs/BACKEND.md).
+
+Ao publicar novas aulas, acrescente o slug em `src/app/core/data/lessons/published-lessons.ts`. O teste `lessons.data.spec.ts` confere se essa lista corresponde ao conteúdo, e os indicadores são recalculados.
+
+A persistência fica atrás do token `PROGRESS_STORE` (`progress-store.ts`): para usar uma API REST, basta fornecer outra implementação, sem mudar serviços nem componentes.

@@ -1,0 +1,155 @@
+<section class="panel" aria-labelledby="exercicios-titulo">
+  <h2 class="section-title" id="exercicios-titulo">Desempenho em exercícios</h2>
+  @let ex = exercises();
+  @if (!ex.attempted) {
+    <div class="empty">
+      <p class="empty__title">Nenhum exercício realizado</p>
+      <p class="empty__text">
+        Os exercícios ficam na aba "Exercícios" das aulas, com correção automática e dicas.
+        @if (ex.viewedOnly) {
+          Você já abriu {{ ex.viewedOnly }} {{ ex.viewedOnly === 1 ? 'exercício' : 'exercícios' }};
+          envie uma resposta para registrar a primeira tentativa.
+        }
+      </p>
+      <div class="empty__actions">
+        @if (resume()?.target; as target) {
+          <a class="btn btn--primary" [routerLink]="exercisesOf(target.path)"
+            >Ver exercícios da aula {{ target.lesson.code }}</a
+          >
+        } @else if (firstCourse(); as course) {
+          <a class="btn btn--primary" [routerLink]="['/aprender', course.slug]"
+            >Abrir a primeira aula</a
+          >
+        }
+      </div>
+    </div>
+  } @else {
+    <dl class="mini-stats">
+      <div>
+        <dt>Concluídos</dt>
+        <dd>{{ ex.completed }}</dd>
+      </div>
+      <div>
+        <dt>Em andamento</dt>
+        <dd>{{ ex.inProgress }}</dd>
+      </div>
+      <div>
+        <dt>Pendentes nos seus cursos</dt>
+        <dd>{{ ex.pending ?? '…' }}</dd>
+      </div>
+      <div>
+        <dt>Tentativas</dt>
+        <dd>{{ ex.totalAttempts }}</dd>
+      </div>
+    </dl>
+    @if (ex.availableInStarted !== null) {
+      <p class="mini-note">
+        Os cursos que você iniciou têm {{ ex.availableInStarted }} exercícios no total. Abertos sem
+        tentativa: {{ ex.viewedOnly }}.
+      </p>
+    }
+
+    <div class="ex-grid">
+      <div class="ex-block">
+        <h3 class="subsection-title">Últimas tentativas</h3>
+        <ol class="attempts" role="list">
+          @for (r of ex.recent; track r.exerciseId) {
+            <li class="attempt">
+              <div class="attempt__text">
+                @if (exerciseLink(r); as link) {
+                  <a class="attempt__title" [routerLink]="link">{{ exerciseTitle(r) }}</a>
+                } @else {
+                  <span class="attempt__title">{{ exerciseTitle(r) }}</span>
+                }
+                <span class="attempt__meta"
+                  >{{ courseTitle(r.courseSlug) }} ·
+                  {{ r.lastAttempt.at | dataBr: 'relative' }}</span
+                >
+              </div>
+              <span class="attempt__score" [attr.data-status]="r.lastAttempt.status">
+                {{ r.lastAttempt.score }}%
+                <span class="attempt__status">{{ attemptStatus[r.lastAttempt.status] }}</span>
+              </span>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div class="ex-block">
+        <h3 class="subsection-title">Melhores resultados</h3>
+        <ol class="attempts" role="list">
+          @for (r of ex.best; track r.exerciseId) {
+            <li class="attempt">
+              <div class="attempt__text">
+                <span class="attempt__title">{{ exerciseTitle(r) }}</span>
+                <span class="attempt__meta"
+                  >{{ r.attempts }} {{ r.attempts === 1 ? 'tentativa' : 'tentativas' }}
+                  @if (r.completed) {
+                    · concluído
+                  }
+                </span>
+              </div>
+              <span class="attempt__score">{{ r.bestScore }}%</span>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+
+    <div class="ex-grid">
+      <div class="ex-block">
+        <h3 class="subsection-title">Cursos com mais atividade</h3>
+        <ul class="bars" role="list">
+          @for (c of ex.byCourse; track c.courseSlug) {
+            <li class="bars__item">
+              <span class="bars__label">{{ courseTitle(c.courseSlug) }}</span>
+              <span class="bars__track" aria-hidden="true"
+                ><span
+                  class="bars__fill"
+                  [style.width.%]="(c.attempts / maxCourseAttempts()) * 100"
+                ></span
+              ></span>
+              <span class="bars__value"
+                >{{ c.attempts }} {{ c.attempts === 1 ? 'tentativa' : 'tentativas' }} ·
+                {{ c.completed }}
+                {{ c.completed === 1 ? 'concluído' : 'concluídos' }}</span
+              >
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="ex-block">
+        <h3 class="subsection-title" id="evolucao-titulo">Evolução do desempenho</h3>
+        @if (ex.trend; as trend) {
+          <figure class="trend" aria-labelledby="evolucao-titulo">
+            <ol class="trend__chart" role="list">
+              @for (point of trend; track point.day) {
+                <li class="trend__col">
+                  <span class="trend__value">{{ point.average }}%</span>
+                  <span class="trend__bar-area" aria-hidden="true"
+                    ><span class="trend__bar" [style.height.%]="point.average"></span
+                  ></span>
+                  <span class="trend__day">{{ shortDay(point.day) }}</span>
+                  <span class="sr-only"
+                    >: média de {{ point.average }}% em {{ point.attempts }}
+                    {{ point.attempts === 1 ? 'tentativa' : 'tentativas' }}</span
+                  >
+                </li>
+              }
+            </ol>
+            <figcaption class="trend__caption">
+              Média dos resultados das tentativas em cada dia com atividade.
+            </figcaption>
+          </figure>
+        } @else {
+          <p class="empty__text">
+            O gráfico aparece quando houver tentativas em pelo menos
+            {{ minDaysForTrend }} dias diferentes. Ele usa só o histórico registrado a partir desta
+            versão do DevMaster.
+          </p>
+        }
+      </div>
+    </div>
+  }
+</section>

@@ -28,6 +28,21 @@
   color: $color-text-muted;
 }
 
+.sidebar__progress {
+  display: grid;
+  gap: $space-2;
+  margin-top: $space-3;
+}
+
+.sidebar__progress-text {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+  }
+}
+
 .sidebar__close {
   display: inline-flex;
   flex-shrink: 0;
@@ -159,6 +174,10 @@
   .is-pending & {
     color: $color-text-subtle;
   }
+
+  .is-completed & {
+    color: $color-success-text;
+  }
 }
 
 .sidebar-lesson__text {
@@ -169,6 +188,20 @@
 .sidebar-lesson__status {
   font-size: $font-size-xs;
   color: $color-text-subtle;
+}
+
+.sidebar-lesson__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-success-text;
+}
+
+.sidebar-lesson__started {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
 }
 
 .sidebar-lesson__exercises {
