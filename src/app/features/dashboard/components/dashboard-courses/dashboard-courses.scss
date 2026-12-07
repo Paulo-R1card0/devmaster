@@ -65,7 +65,7 @@
   min-width: 1.4em;
   padding: 0 5px;
   border-radius: $radius-full;
-  background: rgba(255, 255, 255, 0.08);
+  background: fade($color-text, 0.08);
   text-align: center;
 }
 
@@ -94,11 +94,13 @@
 
 .my-courses {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-3;
 }
 
 .course-row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-4;
   padding: $space-5;
   border: $border-width solid $color-border;

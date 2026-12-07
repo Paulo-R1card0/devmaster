@@ -8,6 +8,9 @@
 
 @mixin panel {
   display: grid;
+  // minmax(0, 1fr): o conteúdo quebra dentro do painel em vez de alargá-lo
+  // (a 320 px a barra de filtros de "Meus cursos" criava rolagem lateral).
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-5;
   min-width: 0;
   padding: $space-6;

@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, input, model } from '@ang
 import { CodeSample } from '../../../../core/models/lesson-content.model';
 import { MultipleChoiceExercise } from '../../../../core/models/exercise.model';
 import { CodeBlock } from '../../../../shared/components/code-block/code-block';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 
 /** Pergunta de múltipla escolha: um grupo de opções nativas (radio). */
 @Component({
   selector: 'app-choice-question',
-  imports: [CodeBlock],
+  imports: [CodeBlock, RichText],
   templateUrl: './choice-question.html',
   styleUrl: '../question.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

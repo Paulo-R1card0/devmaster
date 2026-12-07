@@ -27,16 +27,6 @@
     color: $color-text;
     font-weight: $font-weight-semibold;
   }
-
-  ::ng-deep .inline-code {
-    padding: 0.1em 0.35em;
-    border-radius: $radius-sm;
-    background: $color-surface-raised;
-    font-family: $font-mono;
-    font-size: 0.875em;
-    color: $color-secondary-text;
-    overflow-wrap: anywhere;
-  }
 }
 
 .lesson-intro {

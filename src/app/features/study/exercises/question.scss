@@ -7,6 +7,8 @@
 
 .question {
   display: grid;
+  // minmax(0, 1fr): código longo rola dentro do bloco em vez de alargar a página.
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-4;
   min-width: 0;
   margin: 0;
@@ -27,6 +29,7 @@
 
 .question__options {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: $space-2;
 }
 
@@ -79,6 +82,8 @@
 
 .option__text {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .option__mark {

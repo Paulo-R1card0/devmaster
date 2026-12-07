@@ -211,6 +211,19 @@ $sidebar-width: 320px;
   &:focus-visible {
     @include focus-ring;
   }
+
+  // Celulares estreitos: as três abas precisam caber sem rolagem lateral
+  // (a 375 px a aba "Laboratório" ficava cortada).
+  @media (max-width: 399.98px) {
+    gap: $space-1;
+    padding-inline: $space-1;
+  }
+
+  @media (max-width: 359.98px) {
+    app-icon {
+      display: none;
+    }
+  }
 }
 
 .lesson-tabs__count {

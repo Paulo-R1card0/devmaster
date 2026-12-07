@@ -10,11 +10,12 @@ import {
 } from '../../exercises/exercise-labels';
 import { ProfileSwitcher } from '../../../../shared/components/profile-switcher/profile-switcher';
 import { LessonContext } from '../../lesson-context';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 
 /** Aba "Exercícios": lista dos exercícios da aula com o progresso local. */
 @Component({
   selector: 'app-exercise-list-panel',
-  imports: [RouterLink, Icon, ProfileSwitcher],
+  imports: [RouterLink, Icon, ProfileSwitcher, RichText],
   templateUrl: './exercise-list-panel.html',
   styleUrl: './exercise-list-panel.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

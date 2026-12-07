@@ -30,7 +30,7 @@
             <span aria-hidden="true">·</span>
             <span>{{ difficultyLabels[item.exercise.difficulty] }}</span>
           </p>
-          <p class="card__desc">{{ item.exercise.description }}</p>
+          <p class="card__desc" [appRichText]="item.exercise.description"></p>
         </div>
         <p class="card__state">
           @if (item.state === 'completed') {

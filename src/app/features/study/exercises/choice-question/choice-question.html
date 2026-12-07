@@ -1,5 +1,5 @@
 <fieldset class="question" [disabled]="disabled()">
-  <legend class="question__legend">{{ exercise().question }}</legend>
+  <legend class="question__legend" [appRichText]="exercise().question"></legend>
   @if (sample(); as s) {
     <app-code-block class="question__code" [sample]="s" />
   }

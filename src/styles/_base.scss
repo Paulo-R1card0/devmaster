@@ -130,3 +130,16 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+// Código no meio do texto (componente RichText): aulas, exercícios e
+// enunciados usam o mesmo estilo. Quebra em qualquer ponto para não
+// criar rolagem lateral em telas estreitas.
+.inline-code {
+  padding: 0.1em 0.35em;
+  border-radius: $radius-sm;
+  background: $color-surface-raised;
+  font-family: $font-mono;
+  font-size: 0.875em;
+  color: $color-secondary-text;
+  overflow-wrap: anywhere;
+}
