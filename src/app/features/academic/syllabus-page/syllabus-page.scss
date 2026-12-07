@@ -1,0 +1,214 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../academic-ui' as ui;
+
+.head {
+  @include ui.head;
+}
+
+.page {
+  @include ui.page;
+}
+
+.section {
+  @include ui.section;
+  scroll-margin-top: 5rem;
+}
+
+.section__title {
+  @include ui.section-title;
+}
+
+.section__subtitle,
+.module__subtitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+}
+
+.module__title {
+  font-size: $font-size-lg;
+  line-height: $line-height-snug;
+}
+
+.crumbs {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  a {
+    color: $color-accent-light;
+  }
+}
+
+.ident {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: $space-3;
+
+  dt {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.ident__detail {
+  display: block;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-4;
+  font-size: $font-size-sm;
+
+  a {
+    color: $color-accent-light;
+  }
+}
+
+.muted {
+  max-width: 75ch;
+  color: $color-text-muted;
+
+  a {
+    color: $color-accent-light;
+    text-decoration: underline;
+  }
+}
+
+.small {
+  font-size: $font-size-sm;
+}
+
+.general {
+  max-width: 75ch;
+}
+
+.list {
+  @include ui.list;
+}
+
+.chip {
+  @include ui.chip;
+  margin-left: $space-1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  .chip {
+    margin: 0;
+  }
+}
+
+.chip--bloom {
+  margin: 0;
+  color: $color-accent-light;
+  border-color: fade($color-accent, 0.4);
+}
+
+.objectives {
+  display: grid;
+  gap: $space-2;
+
+  li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: $space-3;
+    align-items: start;
+
+    @include bp-down(sm) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $space-1;
+    }
+  }
+
+  .chip {
+    justify-self: start;
+  }
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: $space-6;
+  min-width: 0;
+
+  > div {
+    display: grid;
+    align-content: start;
+    gap: $space-3;
+    min-width: 0;
+  }
+}
+
+.module,
+.project {
+  @include ui.card;
+}
+
+.lessons,
+.competencies,
+.refs {
+  display: grid;
+  gap: $space-2;
+  font-size: $font-size-sm;
+}
+
+.lessons a,
+.refs a {
+  color: $color-accent-light;
+  overflow-wrap: anywhere;
+}
+
+.lessons__code {
+  margin-right: $space-2;
+  font-family: $font-mono;
+  color: $color-text-muted;
+}
+
+.competencies li,
+.refs li {
+  display: grid;
+  gap: $space-1;
+}
+
+.state {
+  justify-self: start;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-text-muted;
+
+  &[data-state='demonstrada'] {
+    color: $color-success-text;
+  }
+
+  &[data-state='em-andamento'] {
+    color: $color-warning-text;
+  }
+}
+
+.consolidation {
+  display: grid;
+  gap: $space-2;
+  padding: $space-4;
+  border-radius: $radius-md;
+  background: $color-surface;
+
+  a {
+    color: $color-accent-light;
+  }
+}
+
+.notice {
+  @include ui.notice;
+}

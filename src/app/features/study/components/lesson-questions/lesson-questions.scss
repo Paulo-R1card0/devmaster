@@ -1,0 +1,61 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-4;
+  min-width: 0;
+  padding-top: $space-8;
+  border-top: $border-width solid $color-border-soft;
+}
+
+.questions__lead {
+  font-size: $font-size-base;
+  color: $color-text-muted;
+}
+
+.questions__list {
+  display: grid;
+  gap: $space-4;
+  padding-left: $space-6;
+  list-style: decimal;
+
+  li::marker {
+    font-weight: $font-weight-semibold;
+    color: $color-accent-light;
+  }
+}
+
+.question {
+  display: grid;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.question__text {
+  color: $color-text;
+}
+
+.question__answer {
+  padding: $space-3 $space-4;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg-alt;
+  font-size: $font-size-base;
+
+  summary {
+    cursor: pointer;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-accent-light;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  p {
+    margin-top: $space-2;
+  }
+}

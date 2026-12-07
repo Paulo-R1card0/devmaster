@@ -1,0 +1,25 @@
+<table class="rubric">
+  <caption class="rubric__caption">
+    {{
+      caption()
+    }}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Critério</th>
+      @for (level of levels; track level.id) {
+        <th scope="col">{{ level.label }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of criteria(); track c.criterion) {
+      <tr>
+        <th scope="row">{{ c.criterion }}</th>
+        @for (level of levels; track level.id) {
+          <td [attr.data-level]="level.label">{{ c.levels[level.id] }}</td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

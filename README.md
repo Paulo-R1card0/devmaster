@@ -8,7 +8,7 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 
 - **Etapa 1 — Fundação visual (concluída):** página inicial com cabeçalho e menu mobile, hero, cursos em destaque, trilhas de aprendizagem, diferenciais e rodapé.
 - **Etapa 2 — Catálogo de cursos (concluída):** página `/cursos` com pesquisa, filtros por tecnologia e dificuldade, ordenação e 9 cursos de Front-end; página de visão geral de cada curso em `/cursos/:slug`.
-- **Etapa 3 — Páginas dos cursos (concluída):** página completa de cada curso com objetivos, pré-requisitos, público-alvo, metodologia, conteúdo programático em módulos expansíveis e projetos práticos. São 9 cursos, 36 módulos, 177 aulas e 18 projetos.
+- **Etapa 3 — Páginas dos cursos (concluída):** página completa de cada curso com objetivos, pré-requisitos, público-alvo, metodologia, conteúdo programático em módulos expansíveis e projetos práticos. São 9 cursos, 36 módulos, 177 aulas e 18 projetos (178 aulas a partir da Etapa 8).
 - **Etapa 4 — Ambiente de aprendizagem (concluída):** área de estudo em `/aprender` com cabeçalho do curso, currículo lateral recolhível (painel deslizante no celular), aula com conteúdo didático, blocos de código com destaque de sintaxe e botão copiar, e navegação entre aulas. O módulo 1 de cada curso está completo (42 aulas); as demais aulas aparecem como "em preparação".
 
 - **Etapa 5 — Exercícios e laboratório (concluída):** cada aula ganhou as abas Conteúdo, Exercícios e Laboratório. O laboratório tem editor Monaco (HTML, CSS e JavaScript) e resultado em tempo real em um iframe isolado. São 42 exercícios de cinco tipos, com correção automática, retorno detalhado, dicas, novas tentativas, solução comentada e progresso salvo no navegador por perfil local.
@@ -16,6 +16,8 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 - **Etapa 6 — Painel do aluno e progresso (concluída):** painel em `/dashboard` com visão geral, retomada dos estudos, meus cursos (filtros e ordenação), histórico de atividades, desempenho em exercícios e perfil local. As aulas podem ser marcadas como concluídas, e o progresso aparece no currículo, nos cards do catálogo e na página de cada curso. Os dados da Etapa 5 são migrados automaticamente.
 
 - **Etapa 7 — Perfil, personalização e temas (concluída):** sistema central de temas com DevMaster Blue (original) e Monochrome (preto, branco e cinzas), aplicado em toda a plataforma, no editor Monaco e na iluminação de fundo, sem recarregar. Página de perfil em `/perfil` (nome, avatar, resumo e gerenciamento dos perfis locais, com exclusão confirmada) e central de configurações em `/configuracoes` (tema, confirmações, movimento). As preferências são salvas por perfil. Contratos de identidade, sessão e preferências preparados para a futura autenticação.
+
+- **Etapa 8 — Estrutura acadêmica e qualidade didática (concluída):** metodologia institucional em `/metodologia`, mapa curricular em `/curriculo` e plano de ensino de cada curso em `/cursos/:slug/plano-de-ensino` (ementa, objetivos classificados pela Taxonomia de Bloom, competências, conteúdo programático por módulo, critérios de domínio, projetos com rubricas e bibliografia). Novo padrão de aula (conhecimentos prévios, comparação de implementações, prática orientada, reflexão, vocabulário, autoavaliação e tempo estimado), aplicado às 42 aulas já publicadas, e 5 novas aulas no módulo 2 de JavaScript Básico (47 publicadas de 178). O painel mostra as competências demonstradas. Documentação em [docs/pedagogia](docs/pedagogia/METODOLOGIA.md). O DevMaster não é uma instituição de ensino superior: os cursos são livres, sem reconhecimento oficial, créditos ou certificados.
 
 Ainda não há backend nem autenticação. O progresso fica apenas no navegador (LocalStorage) e não é uma conta. A preparação para a API REST está em [docs/BACKEND.md](docs/BACKEND.md).
 
@@ -26,6 +28,9 @@ Ainda não há backend nem autenticação. O progresso fica apenas no navegador 
 | `/`                               | Página inicial                                                                     |
 | `/cursos`                         | Catálogo (aceita `?tecnologia=html` e `?nivel=basico`)                             |
 | `/cursos/:slug`                   | Página do curso, ex.: `/cursos/css-intermediario`                                  |
+| `/cursos/:slug/plano-de-ensino`   | Plano de ensino do curso (ementa, objetivos, competências, rubricas, bibliografia) |
+| `/metodologia`                    | Metodologia de ensino, níveis, padrão das aulas e avaliação                        |
+| `/curriculo`                      | Mapa curricular, projetos integradores e lacunas                                   |
 | `/aprender/:slug`                 | Abre a primeira aula do curso                                                      |
 | `/aprender/:slug/modulo-N/aula-N` | Aula, ex.: `/aprender/html-basico/modulo-1/aula-2`                                 |
 | `.../aula-N/exercicios`           | Exercícios da aula, com o progresso local                                          |
@@ -104,9 +109,9 @@ Para usar uma API REST, troque a origem dos dados em `CourseService` (`src/app/c
 
 ## Adicionando conteúdo às aulas
 
-O conteúdo fica em `src/app/core/data/lessons/<curso>.lessons.ts`, separado da interface. Cada arquivo exporta `CONTENT`, um objeto indexado pelo identificador (slug) da aula, gerado a partir do título no currículo. Uma aula (`LessonContent`, em `src/app/core/models/lesson-content.model.ts`) tem introdução, objetivos, corpo, erros comuns, resumo e referências. O corpo é uma lista de blocos: `heading`, `paragraph`, `list`, `code` (com explicação opcional), `callout` (`importante`, `atencao` ou `dica`) e `example`. Nos textos, use `` `código` `` e `**destaque**`. Os trechos de código são criados com `html()`, `css()`, `js()` ou `text()` de `helpers.ts`.
+O conteúdo fica em `src/app/core/data/lessons/<curso>.lessons.ts`, separado da interface. Cada arquivo exporta `CONTENT`, um objeto indexado pelo identificador (slug) da aula, gerado a partir do título no currículo. Uma aula (`LessonContent`, em `src/app/core/models/lesson-content.model.ts`) tem introdução, objetivos, conhecimentos prévios, corpo, erros comuns, reflexão, síntese, vocabulário, relação com a próxima aula, autoavaliação, tempo estimado e referências. O corpo é uma lista de blocos: `heading`, `paragraph`, `list`, `code` (com explicação opcional), `callout` (`importante`, `atencao` ou `dica`), `example`, `comparison` (inadequada, correta e melhor) e `practice` (prática orientada). O padrão completo e os critérios de publicação estão em [docs/pedagogia/MODELOS.md](docs/pedagogia/MODELOS.md) e [docs/pedagogia/PUBLICACAO.md](docs/pedagogia/PUBLICACAO.md). Nos textos, use `` `código` `` e `**destaque**`. Os trechos de código são criados com `html()`, `css()`, `js()` ou `text()` de `helpers.ts`.
 
-Basta acrescentar a aula ao objeto: ela passa a aparecer como disponível no currículo e na página do curso. O teste `lessons.data.spec.ts` verifica se cada aula pertence ao currículo e segue a estrutura mínima. Com o backend, o `LessonService` pode passar a buscar o conteúdo por HTTP sem mudanças nos componentes.
+Acrescente a aula ao objeto e o slug a `PUBLISHED_LESSONS`: ela passa a aparecer como disponível no currículo e na página do curso. O teste `lessons.data.spec.ts` verifica se cada aula pertence ao currículo e segue o padrão acadêmico; uma aula incompleta não passa nos testes. Os dados acadêmicos de cada curso (plano de ensino) ficam em `src/app/core/data/academic/`. Com o backend, o `LessonService` pode passar a buscar o conteúdo por HTTP sem mudanças nos componentes.
 
 ## Laboratório e segurança
 

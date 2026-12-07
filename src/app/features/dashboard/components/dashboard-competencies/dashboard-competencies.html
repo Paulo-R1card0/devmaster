@@ -1,0 +1,39 @@
+<section class="panel" aria-labelledby="competencias-titulo">
+  <h2 class="section-title" id="competencias-titulo">Competências</h2>
+  @if (!courses().length) {
+    <div class="empty">
+      <p class="empty__title">Nenhuma competência em andamento</p>
+      <p class="empty__text">
+        Cada curso define competências comprovadas por exercícios. Uma competência é demonstrada
+        quando todos os exercícios que a comprovam são concluídos; abrir ou tentar não basta.
+      </p>
+      <div class="empty__actions">
+        <a class="btn btn--secondary" routerLink="/curriculo">Ver o mapa curricular</a>
+      </div>
+    </div>
+  } @else {
+    <p class="lead">
+      {{ totals().demonstrated }} demonstrada{{ totals().demonstrated === 1 ? '' : 's' }} e
+      {{ totals().inProgress }} em andamento. Concluir exercícios é o que demonstra uma competência;
+      abrir ou tentar só registra o andamento.
+    </p>
+    <ul class="rows" role="list">
+      @for (c of courses(); track c.slug) {
+        <li class="row">
+          <div class="row__text">
+            <a class="row__title" [routerLink]="['/cursos', c.slug, 'plano-de-ensino']">{{
+              c.title
+            }}</a>
+            <span class="row__meta"
+              >{{ c.demonstrated }} de {{ c.verifiable }} demonstradas · {{ c.inProgress }} em
+              andamento · {{ c.selfAssessed }} por autoavaliação</span
+            >
+          </div>
+          <span class="row__track" aria-hidden="true"
+            ><span class="row__fill" [style.width.%]="(c.demonstrated / c.verifiable) * 100"></span
+          ></span>
+        </li>
+      }
+    </ul>
+  }
+</section>

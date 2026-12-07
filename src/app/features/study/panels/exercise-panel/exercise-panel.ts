@@ -42,6 +42,7 @@ import {
 import { ExerciseFeedback } from '../../exercises/exercise-feedback/exercise-feedback';
 import { TrueFalseQuestion } from '../../exercises/true-false-question/true-false-question';
 import { LessonContext } from '../../lesson-context';
+import { PendingLessonNotice } from '../../components/pending-lesson-notice/pending-lesson-notice';
 
 const FILE_ORDER: readonly CodeFileKey[] = ['html', 'css', 'javascript'];
 
@@ -54,6 +55,7 @@ const FILE_ORDER: readonly CodeFileKey[] = ['html', 'css', 'javascript'];
 @Component({
   selector: 'app-exercise-panel',
   imports: [
+    PendingLessonNotice,
     RouterLink,
     Icon,
     RichText,

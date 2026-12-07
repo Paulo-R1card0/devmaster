@@ -72,6 +72,15 @@ export class LessonContext {
     stream: ({ params }) => this.lessons.getLessonContent(params.course, params.lesson),
   });
 
+  /**
+   * A aula ainda não tem texto publicado. Os exercícios ligados a ela
+   * continuam acessíveis, mas o aluno é avisado de que a fundamentação
+   * ainda não está disponível na plataforma.
+   */
+  readonly contentPending = computed(
+    () => !this.content.isLoading() && !this.content.error() && !this.content.value(),
+  );
+
   readonly available = rxResource({
     params: () => this.course()?.slug,
     stream: ({ params }) => this.lessons.getAvailableLessons(params),

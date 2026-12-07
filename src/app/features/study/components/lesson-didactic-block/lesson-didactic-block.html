@@ -1,0 +1,48 @@
+@let b = block();
+@switch (b.type) {
+  @case ('comparison') {
+    <section class="box" [attr.aria-label]="'Comparação: ' + b.title">
+      <p class="box__label">Comparação de implementações</p>
+      <h3 class="box__title" [appRichText]="b.title"></h3>
+      @if (b.text) {
+        <p [appRichText]="b.text"></p>
+      }
+      <div class="versions">
+        @for (v of b.versions; track $index) {
+          <div class="version" [attr.data-verdict]="v.verdict">
+            <p class="version__verdict">{{ verdicts[v.verdict] }}</p>
+            <app-code-block [sample]="v.sample" />
+            <p class="version__comment" [appRichText]="v.comment"></p>
+          </div>
+        }
+      </div>
+    </section>
+  }
+  @case ('practice') {
+    <section class="box box--practice" [attr.aria-label]="'Prática orientada: ' + b.title">
+      <p class="box__label">Prática orientada</p>
+      <h3 class="box__title" [appRichText]="b.title"></h3>
+      @if (b.text) {
+        <p [appRichText]="b.text"></p>
+      }
+      <ol class="steps">
+        @for (step of b.steps; track $index) {
+          <li [appRichText]="step"></li>
+        }
+      </ol>
+      @if (b.sample; as sample) {
+        <app-code-block [sample]="sample" />
+      }
+      @if (b.hint) {
+        <details class="reveal">
+          <summary>Preciso de uma dica</summary>
+          <p [appRichText]="b.hint"></p>
+        </details>
+      }
+      <details class="reveal">
+        <summary>Conferir o resultado esperado</summary>
+        <p [appRichText]="b.expected"></p>
+      </details>
+    </section>
+  }
+}

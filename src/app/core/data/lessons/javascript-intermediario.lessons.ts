@@ -18,6 +18,10 @@ export const CONTENT: CourseLessonContent = {
       'Adicionar e remover itens com `push`, `pop`, `unshift`, `shift` e `splice`',
       'Diferenciar métodos que modificam o array de métodos que retornam um novo',
     ],
+    priorKnowledge: [
+      'Variáveis com `let` e `const` e tipos primitivos (JavaScript Básico, módulo 2).',
+      'Laços de repetição e funções (JavaScript Básico, módulos 3 e 4).',
+    ],
     body: [
       { type: 'heading', text: 'Criando e acessando' },
       {
@@ -151,6 +155,68 @@ export const CONTENT: CourseLessonContent = {
           '`includes` diferencia maiúsculas e minúsculas: `includes("café")` devolveria `false`.',
         ],
       },
+      {
+        type: 'comparison',
+        title: 'Ordenando sem estragar a lista original',
+        text: 'Uma lista de preços precisa ser exibida em ordem crescente, mas a ordem original também é usada em outra parte da página.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const precos = [100, 25, 9, 40];
+            const ordenados = precos.sort();
+
+            console.log(ordenados); // [100, 25, 40, 9]
+            console.log(precos);    // [100, 25, 40, 9]
+          `,
+            ),
+            comment:
+              'Dois problemas: sem função de comparação, `sort` compara os valores como texto ("100" vem antes de "25"); e `sort` modifica o array original, então `precos` também foi alterado.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            const precos = [100, 25, 9, 40];
+            const ordenados = [...precos].sort((a, b) => a - b);
+
+            console.log(ordenados); // [9, 25, 40, 100]
+            console.log(precos);    // [100, 25, 9, 40]
+          `,
+            ),
+            comment:
+              'A função `(a, b) => a - b` ordena numericamente, e a cópia com spread protege o original. Funciona, mas a intenção "ordenar sem modificar" fica implícita na cópia.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            const precos = [100, 25, 9, 40];
+            const ordenados = precos.toSorted((a, b) => a - b);
+
+            console.log(ordenados); // [9, 25, 40, 100]
+            console.log(precos);    // [100, 25, 9, 40]
+          `,
+            ),
+            comment:
+              '`toSorted` devolve um novo array ordenado e deixa o original intacto, deixando a intenção explícita no nome do método. É suportado pelos navegadores atuais; em ambientes antigos, a versão com cópia continua válida.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Gerenciando uma fila de atendimento',
+        steps: [
+          'Crie um array `fila` com três nomes.',
+          'Adicione uma pessoa ao fim da fila e outra, com prioridade, ao início.',
+          'Atenda (remova) a primeira pessoa e guarde o nome em uma variável.',
+          'Remova a pessoa que está na posição 2 com `splice` e exiba a fila e o seu tamanho.',
+        ],
+        expected:
+          'Usa `push` para o fim, `unshift` para o início, `shift` para atender (devolvendo o nome removido) e `splice(2, 1)` para remover a terceira posição. Ao final, `fila.length` reflete as operações e `console.log(fila)` mostra a ordem resultante.',
+        hint: '`splice(inicio, quantidade)` remove `quantidade` elementos a partir de `inicio` e devolve um array com os removidos.',
+      },
     ],
     mistakes: [
       {
@@ -177,6 +243,59 @@ export const CONTENT: CourseLessonContent = {
       '`push`/`pop` atuam no fim, `unshift`/`shift` no início e `splice` em qualquer posição.',
       'Métodos como `sort` e `splice` modificam o original; `slice`, `concat` e `toSorted` criam um novo array.',
     ],
+    reflection: [
+      {
+        question: 'Por que é importante saber se um método modifica o array ou devolve um novo?',
+        answer:
+          'Porque arrays são compartilhados por referência: se uma função modifica um array recebido, todas as partes do programa que usam aquele array veem a mudança. Saber qual método altera o original evita efeitos colaterais difíceis de rastrear.',
+      },
+      {
+        question:
+          'Por que `const lista = []` permite `lista.push(1)`, se `const` não permite reatribuição?',
+        answer:
+          'Porque `const` impede apenas que a variável passe a apontar para outro valor. O array em si continua mutável: adicionar ou remover elementos altera o conteúdo, não a referência guardada na variável.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Array',
+        definition: 'Lista ordenada de valores, acessados por índice.',
+      },
+      {
+        term: 'Índice',
+        definition: 'Posição de um elemento no array, começando em `0`.',
+      },
+      {
+        term: '`length`',
+        definition: 'Propriedade com a quantidade de elementos do array.',
+      },
+      {
+        term: 'Método mutável',
+        definition: 'Método que altera o próprio array, como `push`, `splice` e `sort`.',
+      },
+      {
+        term: 'Método não mutável',
+        definition:
+          'Método que devolve um novo array sem alterar o original, como `slice` e `toSorted`.',
+      },
+    ],
+    nextStep:
+      'Com arrays criados e modificados, a próxima aula mostra como percorrê-los para processar cada elemento.',
+    selfCheck: [
+      {
+        question: 'Qual é o índice do último elemento de um array com 5 elementos?',
+        answer: '`4` (ou acesse com `at(-1)`).',
+      },
+      {
+        question: 'Qual método remove o primeiro elemento?',
+        answer: '`shift`.',
+      },
+      {
+        question: '`slice` modifica o array original?',
+        answer: 'Não. Ele devolve uma cópia da parte selecionada.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'Array',
@@ -201,6 +320,10 @@ export const CONTENT: CourseLessonContent = {
       'Obter o índice durante a iteração quando ele for necessário',
       'Interromper uma iteração com `break` e saber por que `forEach` não permite isso',
       'Acumular resultados ao percorrer um array',
+    ],
+    priorKnowledge: [
+      'Criação e acesso a arrays (aula 1.1).',
+      'Laço `for` e funções (JavaScript Básico, módulos 3 e 4).',
     ],
     body: [
       { type: 'heading', text: 'O `for` clássico' },
@@ -329,6 +452,19 @@ export const CONTENT: CourseLessonContent = {
           'Na aula 1.3 você vai ver como `filter` e `reduce` expressam esses cálculos de forma mais declarativa.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Analisando as notas de uma turma',
+        steps: [
+          'Crie um array `notas` com oito valores entre 0 e 10.',
+          'Com `for...of`, calcule a soma e a média das notas.',
+          'Com `forEach`, exiba cada nota com sua posição, no formato `Aluno 1: 7.5`.',
+          'Com `for...of` e `break`, encontre a primeira nota abaixo de 5 e pare a busca.',
+        ],
+        expected:
+          'A soma usa um acumulador iniciado em `0` (`soma += nota`), e a média é `soma / notas.length`. O `forEach` recebe `(nota, indice)` e exibe `indice + 1`. A busca com `for...of` interrompe o laço com `break` assim que encontra a nota, o que o `forEach` não permite.',
+        hint: 'Declare o acumulador **antes** do laço; se ele for declarado dentro, volta a zero a cada repetição.',
+      },
     ],
     mistakes: [
       {
@@ -356,6 +492,58 @@ export const CONTENT: CourseLessonContent = {
       'O `for` clássico oferece controle total de passo e direção.',
       'Acumuladores (`soma += valor`) e contadores combinam dados durante a iteração.',
     ],
+    reflection: [
+      {
+        question:
+          'Se `forEach` é mais curto, por que ainda escolher `for...of` em algumas situações?',
+        answer:
+          'Porque `for...of` permite interromper a iteração com `break`, pular elementos com `continue` e usar `await` dentro do laço de forma sequencial. O `forEach` sempre percorre todos os elementos e ignora o valor devolvido pela função.',
+      },
+      {
+        question: 'Por que `for...in` não é recomendado para percorrer arrays?',
+        answer:
+          'Porque `for...in` percorre os nomes das propriedades enumeráveis, que chegam como textos ("0", "1"...), e pode incluir propriedades herdadas ou acrescentadas ao array. Para os valores, `for...of` é o laço adequado.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Iteração',
+        definition: 'Cada passagem de um laço; também o ato de percorrer uma coleção.',
+      },
+      {
+        term: '`for...of`',
+        definition: 'Laço que percorre os valores de um iterável, como um array.',
+      },
+      {
+        term: '`forEach`',
+        definition: 'Método que executa uma função para cada elemento do array.',
+      },
+      {
+        term: 'Acumulador',
+        definition: 'Variável que reúne um resultado ao longo da iteração, como uma soma.',
+      },
+      {
+        term: 'Callback',
+        definition: 'Função passada como argumento para ser chamada por outra função.',
+      },
+    ],
+    nextStep:
+      'Percorrer o array e acumular resultados manualmente é a base dos métodos da próxima aula: `map`, `filter`, `find` e `reduce`.',
+    selfCheck: [
+      {
+        question: 'É possível usar `break` dentro de um `forEach`?',
+        answer: 'Não. Para interromper, use `for...of` ou um `for` clássico.',
+      },
+      {
+        question: 'O que `forEach` devolve?',
+        answer: '`undefined`.',
+      },
+      {
+        question: 'Qual condição evita acessar um índice inexistente no `for` clássico?',
+        answer: '`i < array.length` (e não `<=`).',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: 'for...of',
@@ -385,6 +573,10 @@ export const CONTENT: CourseLessonContent = {
       'Selecionar elementos com `filter` e encontrar um elemento com `find`',
       'Combinar elementos em um único valor com `reduce`',
       'Encadear métodos para resolver problemas reais',
+    ],
+    priorKnowledge: [
+      'Percorrer arrays com `for...of` e `forEach`, acumuladores e callbacks (aula 1.2).',
+      'Arrow functions (JavaScript Básico, módulo 4).',
     ],
     body: [
       {
@@ -515,6 +707,31 @@ export const CONTENT: CourseLessonContent = {
         variant: 'importante',
         text: 'Escolha o método pela intenção: transformar (`map`), selecionar (`filter`), encontrar (`find`), combinar (`reduce`) ou apenas executar uma ação (`forEach`). Quem lê o código entende o objetivo só pelo nome do método.',
       },
+      {
+        type: 'practice',
+        title: 'Relatório de vendas com métodos encadeados',
+        text: 'Use o array abaixo e resolva cada item com um método de array, sem laços explícitos.',
+        steps: [
+          'Crie um array só com os nomes dos produtos (`map`).',
+          'Crie um array com os produtos que têm estoque menor que 5 (`filter`).',
+          'Encontre o produto com o código `"B2"` (`find`).',
+          'Calcule o valor total do estoque, somando `preco * estoque` de cada produto (`reduce`).',
+          'Encadeie métodos para obter os nomes dos produtos com preço acima de 50.',
+        ],
+        sample: js(
+          `
+        const produtos = [
+          { codigo: 'A1', nome: 'Caderno', preco: 25, estoque: 10 },
+          { codigo: 'B2', nome: 'Mochila', preco: 120, estoque: 3 },
+          { codigo: 'C3', nome: 'Caneta', preco: 4, estoque: 50 },
+          { codigo: 'D4', nome: 'Estojo', preco: 55, estoque: 2 },
+        ];
+      `,
+        ),
+        expected:
+          'Nomes: `["Caderno", "Mochila", "Caneta", "Estojo"]`. Estoque baixo: Mochila e Estojo. O `find` devolve o objeto da Mochila. O total é 25×10 + 120×3 + 4×50 + 55×2 = 920, com `reduce((total, p) => total + p.preco * p.estoque, 0)`. O encadeamento `filter((p) => p.preco > 50).map((p) => p.nome)` devolve `["Mochila", "Estojo"]`.',
+        hint: 'No `reduce`, o segundo argumento (`0`) é o valor inicial do acumulador; sem ele, o primeiro produto (um objeto) seria usado como valor inicial.',
+      },
     ],
     mistakes: [
       {
@@ -543,6 +760,60 @@ export const CONTENT: CourseLessonContent = {
       '`reduce` combina todos os elementos em um único valor, a partir de um valor inicial.',
       'Os métodos não modificam o original e podem ser encadeados.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que preferir `map` e `filter` a laços com `push` para transformar e selecionar dados?',
+        answer:
+          'Porque eles expressam a intenção no nome do método ("transformar", "filtrar"), devolvem um novo array sem modificar o original e reduzem a chance de erros com índices e acumuladores. O código fica mais curto e mais fácil de ler e de testar.',
+      },
+      {
+        question: 'Quando `find` é mais adequado do que `filter`?',
+        answer:
+          'Quando se procura um único elemento. `find` para no primeiro que satisfaz a condição e devolve o elemento (ou `undefined`); `filter` percorre tudo e devolve sempre um array, que precisaria ser acessado com `[0]`.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`map`',
+        definition: 'Devolve um novo array com o resultado da função aplicada a cada elemento.',
+      },
+      {
+        term: '`filter`',
+        definition:
+          'Devolve um novo array com os elementos para os quais a função retorna verdadeiro.',
+      },
+      {
+        term: '`find`',
+        definition: 'Devolve o primeiro elemento que satisfaz a condição, ou `undefined`.',
+      },
+      {
+        term: '`reduce`',
+        definition: 'Combina os elementos em um único valor, a partir de um valor inicial.',
+      },
+      {
+        term: 'Encadeamento',
+        definition: 'Chamada de métodos em sequência, cada um sobre o resultado do anterior.',
+      },
+    ],
+    nextStep:
+      'Os exemplos desta aula já usaram arrays de objetos. A próxima aula estuda os objetos em detalhe: propriedades, métodos e referências.',
+    selfCheck: [
+      {
+        question: 'Qual método devolve um array do mesmo tamanho do original?',
+        answer: '`map`.',
+      },
+      {
+        question: 'O que `find` devolve quando nenhum elemento satisfaz a condição?',
+        answer: '`undefined`.',
+      },
+      {
+        question: 'Por que uma arrow function com chaves precisa de `return`?',
+        answer:
+          'Porque, com chaves, o corpo é um bloco e não devolve automaticamente o valor da expressão.',
+      },
+    ],
+    estimatedMinutes: 65,
     references: [
       {
         title: 'Array.prototype.map()',
@@ -572,6 +843,10 @@ export const CONTENT: CourseLessonContent = {
       'Adicionar, alterar e remover propriedades',
       'Percorrer objetos com `Object.keys`, `Object.values` e `Object.entries`',
       'Criar métodos e entender a cópia por referência',
+    ],
+    priorKnowledge: [
+      'Arrays e métodos de array (aulas 1.1 a 1.3).',
+      'Funções (JavaScript Básico, módulo 4).',
     ],
     body: [
       { type: 'heading', text: 'Criando e acessando' },
@@ -718,6 +993,20 @@ export const CONTENT: CourseLessonContent = {
           `,
         ),
       },
+      {
+        type: 'practice',
+        title: 'Modelando um perfil de aluno',
+        steps: [
+          'Crie um objeto `aluno` com `nome`, `curso` e `notas` (um array).',
+          'Adicione a propriedade `matriculado: true` depois da criação e remova o `curso`.',
+          'Crie um método `media()` que calcule a média das notas usando `this.notas`.',
+          'Percorra o objeto com `Object.entries` e exiba cada par `chave: valor`.',
+          'Faça `const copia = aluno;`, altere `copia.nome` e observe `aluno.nome`.',
+        ],
+        expected:
+          'O objeto ganha e perde propriedades com atribuição e `delete`. O método usa `this.notas.reduce(...) / this.notas.length`. `Object.entries` devolve pares `[chave, valor]`. Ao alterar `copia.nome`, `aluno.nome` também muda, porque as duas variáveis apontam para o mesmo objeto.',
+        hint: 'Para que `this` funcione no método, declare-o com a sintaxe `media() { ... }`, e não como arrow function.',
+      },
     ],
     mistakes: [
       {
@@ -743,6 +1032,61 @@ export const CONTENT: CourseLessonContent = {
       'Métodos são funções guardadas em propriedades; `this` aponta para o objeto que os chamou.',
       'Variáveis guardam referências: atribuir não copia o objeto.',
     ],
+    reflection: [
+      {
+        question:
+          'Quando é obrigatório usar colchetes em vez do ponto para acessar uma propriedade?',
+        answer:
+          'Quando o nome da propriedade está em uma variável ou é calculado durante a execução, como em `objeto[campo]`, e quando o nome não é um identificador válido, como `"data-de-nascimento"`. Com ponto, o JavaScript procuraria literalmente uma propriedade chamada `campo`.',
+      },
+      {
+        question:
+          'Por que alterar um objeto recebido por uma função pode causar problemas em outras partes do programa?',
+        answer:
+          'Porque a função recebe uma referência ao mesmo objeto, não uma cópia. Uma alteração feita dentro dela aparece em todos os lugares que usam aquele objeto, o que gera efeitos colaterais inesperados. Criar uma cópia antes de alterar evita isso.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Objeto',
+        definition: 'Estrutura que agrupa dados relacionados em pares chave: valor.',
+      },
+      {
+        term: 'Propriedade',
+        definition: 'Par chave: valor de um objeto.',
+      },
+      {
+        term: 'Método',
+        definition: 'Propriedade cujo valor é uma função.',
+      },
+      {
+        term: 'Referência',
+        definition:
+          'Endereço que uma variável guarda para chegar a um objeto; atribuir copia a referência, não o objeto.',
+      },
+      {
+        term: 'Encadeamento opcional (`?.`)',
+        definition:
+          'Operador que acessa uma propriedade apenas se o valor anterior não for `null` ou `undefined`.',
+      },
+    ],
+    nextStep:
+      'A última aula do módulo apresenta formas compactas de extrair valores de objetos e arrays e de criar cópias: a desestruturação e o spread.',
+    selfCheck: [
+      {
+        question: 'Como acessar a propriedade cujo nome está na variável `chave`?',
+        answer: '`objeto[chave]`.',
+      },
+      {
+        question: 'O que `Object.keys(obj)` devolve?',
+        answer: 'Um array com os nomes das propriedades.',
+      },
+      {
+        question: '`const b = a;` cria uma cópia do objeto `a`?',
+        answer: 'Não. As duas variáveis passam a referenciar o mesmo objeto.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Working with objects',
@@ -773,6 +1117,7 @@ export const CONTENT: CourseLessonContent = {
       'Copiar e combinar arrays e objetos com o operador spread',
       'Diferenciar cópia rasa de cópia profunda',
     ],
+    priorKnowledge: ['Objetos, referências e métodos de array (aulas 1.1 a 1.4).'],
     body: [
       { type: 'heading', text: 'Desestruturando arrays' },
       {
@@ -909,6 +1254,29 @@ export const CONTENT: CourseLessonContent = {
           `,
         ),
       },
+      {
+        type: 'practice',
+        title: 'Atualizando um item sem modificar o original',
+        text: 'Use o array de tarefas abaixo.',
+        steps: [
+          'Extraia o título e o status da primeira tarefa com desestruturação, renomeando `feita` para `concluida`.',
+          'Crie uma função `exibir({ titulo, prioridade = "normal" })` que use desestruturação de parâmetros com valor padrão.',
+          'Crie um novo array em que a tarefa de `id` 2 está marcada como feita, sem modificar o array original.',
+          'Confirme, com `console.log`, que o array original permanece igual.',
+        ],
+        sample: js(
+          `
+        const tarefas = [
+          { id: 1, titulo: 'Estudar arrays', feita: true },
+          { id: 2, titulo: 'Revisar objetos', feita: false },
+          { id: 3, titulo: 'Praticar spread', feita: false, prioridade: 'alta' },
+        ];
+      `,
+        ),
+        expected:
+          '`const { titulo, feita: concluida } = tarefas[0];`. A função exibe "normal" para tarefas sem prioridade. A atualização usa `tarefas.map((t) => (t.id === 2 ? { ...t, feita: true } : t))`, que cria um novo array e um novo objeto só para a tarefa alterada; `tarefas[1].feita` continua `false`.',
+        hint: 'No objeto `{ ...t, feita: true }`, a ordem importa: a propriedade escrita depois do spread sobrescreve a copiada.',
+      },
     ],
     mistakes: [
       {
@@ -933,6 +1301,62 @@ export const CONTENT: CourseLessonContent = {
       'O rest (`...`) reúne valores; o spread (`...`) espalha arrays e objetos.',
       'O spread cria cópias rasas; `structuredClone` cria cópias profundas.',
     ],
+    reflection: [
+      {
+        question: 'Por que o spread cria apenas uma cópia rasa, e quando isso é um problema?',
+        answer:
+          'Porque copia as propriedades do primeiro nível; se uma delas for um objeto ou array, a cópia guarda a mesma referência. Alterar esse objeto interno na cópia altera também o original. Para estruturas aninhadas que serão modificadas, use `structuredClone` ou copie cada nível.',
+      },
+      {
+        question:
+          'Os três pontos (`...`) significam rest em alguns lugares e spread em outros. Como distinguir?',
+        answer:
+          'Pela posição: do lado esquerdo de uma atribuição ou na lista de parâmetros, `...` reúne os valores restantes (rest). Em chamadas de função e em literais de array ou objeto, `...` espalha os valores (spread).',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Desestruturação',
+        definition:
+          'Sintaxe que extrai valores de arrays (pela posição) e de objetos (pelo nome) para variáveis.',
+      },
+      {
+        term: 'Valor padrão',
+        definition:
+          'Valor usado na desestruturação ou nos parâmetros quando o valor original é `undefined`.',
+      },
+      {
+        term: 'Spread',
+        definition:
+          'Operador `...` que espalha os elementos de um array ou as propriedades de um objeto.',
+      },
+      {
+        term: 'Rest',
+        definition: 'Operador `...` que reúne os valores restantes em um array ou objeto.',
+      },
+      {
+        term: 'Cópia rasa',
+        definition:
+          'Cópia que duplica apenas o primeiro nível, mantendo referências para objetos internos.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **Manipulação do DOM**, usa arrays e objetos para gerar interfaces: listas de dados que viram elementos na página.',
+    selfCheck: [
+      {
+        question: 'Em `const [a, , c] = [1, 2, 3];`, quanto vale `c`?',
+        answer: '`3`.',
+      },
+      {
+        question: 'Como copiar um array `lista` com spread?',
+        answer: '`[...lista]`.',
+      },
+      {
+        question: '`structuredClone` cria uma cópia rasa ou profunda?',
+        answer: 'Profunda.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'Destructuring',

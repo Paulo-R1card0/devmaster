@@ -1,0 +1,99 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../account/account-ui' as account;
+
+// =============================================================
+// Peças comuns às páginas de metodologia, currículo e plano de
+// ensino. Só mixins: cada componente inclui o que usa.
+// =============================================================
+
+@mixin head {
+  @include account.page-head;
+
+  .head__inner {
+    @include account.page-head-inner;
+  }
+
+  .head__eyebrow {
+    @include account.eyebrow;
+  }
+
+  .head__title {
+    @include account.page-title;
+  }
+
+  .head__lead {
+    max-width: 70ch;
+    color: $color-text-muted;
+  }
+}
+
+@mixin page {
+  display: grid;
+  gap: $space-10;
+  padding-block: $space-10 $space-16;
+
+  @include bp-down(md) {
+    gap: $space-8;
+    padding-block: $space-8 $space-12;
+  }
+}
+
+@mixin section {
+  display: grid;
+  gap: $space-4;
+  min-width: 0;
+}
+
+@mixin section-title {
+  font-size: $font-size-xl;
+  line-height: $line-height-snug;
+}
+
+@mixin card {
+  display: grid;
+  gap: $space-3;
+  min-width: 0;
+  padding: $space-5;
+  border: $border-width solid $color-border;
+  border-radius: $radius-lg;
+  background: fade($color-bg-alt, 0.72);
+
+  @include bp-down(sm) {
+    padding: $space-4;
+  }
+}
+
+@mixin chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 $space-2;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-text-muted;
+  white-space: nowrap;
+}
+
+@mixin list {
+  display: grid;
+  gap: $space-2;
+  padding-left: 1.25rem;
+  color: $color-text-muted;
+
+  li::marker {
+    color: $color-accent-light;
+  }
+}
+
+@mixin notice {
+  padding: $space-4;
+  border: $border-width solid $color-border;
+  border-left: 3px solid $color-accent;
+  border-radius: $radius-md;
+  background: $color-surface;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

@@ -105,6 +105,7 @@ describe('Painel do aluno (/dashboard)', () => {
       'Você ainda não abriu nenhuma aula',
       'Nenhum curso iniciado',
       'Nenhum exercício realizado',
+      'Nenhuma competência em andamento',
       'Nenhuma atividade registrada',
     ]);
     const start = el().querySelector<HTMLAnchorElement>('app-dashboard-resume .btn--primary');
@@ -242,6 +243,34 @@ describe('Painel do aluno (/dashboard)', () => {
     expect(stat(el(), 'Aproveitamento médio')).toBe('50%');
     expect(el().querySelectorAll('.trend__col').length).toBe(3);
     expect(text(el().querySelector('.mini-stats'))).toContain('Tentativas');
+  });
+
+  it('should demonstrate a competency only when all its evidence is completed', async () => {
+    const { el, open, progress } = await setup();
+    const exercise = (id: string) => ({ id, courseSlug: 'html-basico' });
+    const answer = { type: 'multiple-choice', optionId: 'a' } as const;
+    // Competência com dois exercícios de evidência: um concluído não basta.
+    progress.recordAttempt(
+      exercise('html-basico-primeiro-documento'),
+      answer,
+      result('html-basico-primeiro-documento', 'passed', 100, '2026-12-01T10:00:00.000Z'),
+    );
+    await open();
+    const panel = () => text(el().querySelector('[aria-labelledby="competencias-titulo"]'));
+    expect(panel()).toContain('0 demonstradas e 1 em andamento');
+    progress.recordAttempt(
+      exercise('html-basico-estrutura-verdadeiro-ou-falso'),
+      answer,
+      result(
+        'html-basico-estrutura-verdadeiro-ou-falso',
+        'passed',
+        100,
+        '2026-12-01T11:00:00.000Z',
+      ),
+    );
+    await open();
+    expect(panel()).toContain('1 demonstrada e 0 em andamento');
+    expect(panel()).toContain('HTML Básico');
   });
 
   it('should switch profiles without mixing progress', async () => {

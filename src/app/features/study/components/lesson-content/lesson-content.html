@@ -1,5 +1,13 @@
 @let lesson = content();
 
+@if (lesson.estimatedMinutes) {
+  <p class="lesson-meta">
+    <app-icon name="clock" [size]="16" />
+    Tempo estimado de estudo: cerca de {{ lesson.estimatedMinutes }} minutos, com a prática
+    orientada.
+  </p>
+}
+
 <div class="lesson-intro">
   @for (paragraph of lesson.introduction; track $index) {
     <p [appRichText]="paragraph"></p>
@@ -13,13 +21,30 @@
   </h2>
   <ul class="lesson-goals__list" role="list">
     @for (objective of lesson.objectives; track $index) {
+      @let level = bloom(objective);
       <li>
         <app-icon name="check" [size]="16" />
-        <span [appRichText]="objective"></span>
+        <span>
+          <span [appRichText]="objective"></span>
+          @if (level) {
+            <span class="bloom" [attr.title]="'Nível de Bloom: ' + level">{{ level }}</span>
+          }
+        </span>
       </li>
     }
   </ul>
 </section>
+
+@if (lesson.priorKnowledge?.length) {
+  <section class="prior" aria-labelledby="conhecimentos-previos">
+    <h2 class="prior__title" id="conhecimentos-previos">Antes de começar, você precisa saber</h2>
+    <ul class="lesson-list">
+      @for (item of lesson.priorKnowledge; track $index) {
+        <li [appRichText]="item"></li>
+      }
+    </ul>
+  </section>
+}
 
 <div class="lesson-body">
   @for (block of lesson.body; track $index) {
@@ -77,6 +102,12 @@
           </div>
         </aside>
       }
+      @case ('comparison') {
+        <app-lesson-didactic-block [block]="block" />
+      }
+      @case ('practice') {
+        <app-lesson-didactic-block [block]="block" />
+      }
       @case ('example') {
         <section class="example" [attr.aria-label]="'Exemplo prático: ' + block.title">
           <p class="example__label">Exemplo prático</p>
@@ -116,8 +147,17 @@
   </div>
 </section>
 
+@if (lesson.reflection?.length) {
+  <app-lesson-questions
+    [items]="lesson.reflection!"
+    heading="Questões de reflexão"
+    headingId="reflexao"
+    lead="Responda com suas palavras antes de abrir a resposta comentada. O objetivo é explicar o porquê, não repetir a definição."
+  />
+}
+
 <section class="lesson-section summary" aria-labelledby="resumo">
-  <h2 id="resumo">Resumo</h2>
+  <h2 id="resumo">Síntese</h2>
   <ul class="summary__list" role="list">
     @for (item of lesson.summary; track $index) {
       <li>
@@ -126,17 +166,30 @@
       </li>
     }
   </ul>
+  @if (lesson.glossary?.length || lesson.nextStep) {
+    <app-lesson-glossary [glossary]="lesson.glossary ?? []" [nextStep]="lesson.nextStep" />
+  }
 </section>
 
+@if (lesson.selfCheck?.length) {
+  <app-lesson-questions
+    [items]="lesson.selfCheck!"
+    heading="Avaliação de compreensão"
+    headingId="autoavaliacao"
+    lead="Perguntas curtas para conferir o que ficou da aula. Se errar alguma, volte à seção correspondente antes de seguir."
+    answerLabel="Conferir resposta"
+  />
+}
+
 <section class="lesson-section" aria-labelledby="referencias">
-  <h2 id="referencias">Referências complementares</h2>
+  <h2 id="referencias">Referências</h2>
   <ul class="references" role="list">
     @for (reference of lesson.references; track reference.url) {
       <li>
         <a class="reference" [href]="reference.url" target="_blank" rel="noopener noreferrer">
           <span class="reference__title">{{ reference.title }}</span>
           <span class="reference__source">
-            {{ reference.source }}
+            {{ reference.source }} · {{ kind(reference.url) }}
             <app-icon name="external" [size]="14" />
             <span class="sr-only">(abre em nova aba)</span>
           </span>
@@ -144,4 +197,5 @@
       </li>
     }
   </ul>
+  <p class="lesson-meta">{{ checkNote }}</p>
 </section>

@@ -1,0 +1,178 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../academic-ui' as ui;
+
+.head {
+  @include ui.head;
+}
+
+.page {
+  @include ui.page;
+}
+
+.section {
+  @include ui.section;
+}
+
+.section__title {
+  @include ui.section-title;
+}
+
+.muted {
+  max-width: 75ch;
+  color: $color-text-muted;
+
+  a {
+    color: $color-accent-light;
+    text-decoration: underline;
+  }
+}
+
+.notice {
+  @include ui.notice;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: $space-3;
+
+  div {
+    @include ui.card;
+    gap: $space-1;
+  }
+
+  dt {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  dd {
+    order: -1;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: $space-5;
+  align-items: start;
+}
+
+.track {
+  display: grid;
+  gap: $space-3;
+  min-width: 0;
+}
+
+.track__title {
+  font-size: $font-size-lg;
+  color: $color-accent-light;
+}
+
+.track__list {
+  display: grid;
+  gap: $space-3;
+}
+
+.course {
+  @include ui.card;
+  position: relative;
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * #{$space-3});
+    left: $space-6;
+    height: $space-3;
+    border-left: 2px dashed $color-border-strong;
+  }
+}
+
+.course__level {
+  @include ui.chip;
+  justify-self: start;
+  color: $color-accent-light;
+}
+
+.course__title {
+  font-size: $font-size-md;
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: $color-accent-light;
+    }
+  }
+}
+
+.course__area,
+.course__requires {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  a {
+    color: $color-accent-light;
+  }
+}
+
+.course__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-2;
+  font-size: $font-size-sm;
+
+  dt {
+    color: $color-text-muted;
+  }
+
+  dd {
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.bar {
+  height: 6px;
+  border-radius: $radius-full;
+  background: $color-surface-raised;
+  overflow: hidden;
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  background: $color-accent;
+}
+
+.course__competencies {
+  @include ui.list;
+  font-size: $font-size-sm;
+}
+
+.card {
+  @include ui.card;
+  color: $color-text-muted;
+}
+
+.card__title {
+  font-size: $font-size-md;
+  color: $color-text;
+}
+
+.card__subtitle {
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.list {
+  @include ui.list;
+}
+
+.gaps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: $space-4;
+}

@@ -1,5 +1,6 @@
 import { highlight } from '../../../shared/components/code-block/highlight';
 import { parseRichText } from '../../../shared/components/rich-text/rich-text';
+import { bloomLevelOf } from '../../academic/bloom';
 import { ContentBlock, LessonContent } from '../../models/lesson-content.model';
 import { COURSE_RECORDS } from '../courses.data';
 import { toCourse } from '../../services/course.service';
@@ -11,9 +12,11 @@ function samplesOf(content: LessonContent) {
   const fromBlocks = content.body.flatMap((block: ContentBlock) =>
     block.type === 'code'
       ? [block.sample]
-      : block.type === 'example' && block.sample
+      : (block.type === 'example' || block.type === 'practice') && block.sample
         ? [block.sample]
-        : [],
+        : block.type === 'comparison'
+          ? block.versions.map((v) => v.sample)
+          : [],
   );
   const fromMistakes = content.mistakes.flatMap((m) => (m.sample ? [m.sample] : []));
   return [...fromBlocks, ...fromMistakes];
@@ -21,13 +24,31 @@ function samplesOf(content: LessonContent) {
 
 /** Todos os textos com formatação simples (`código` e **destaque**). */
 function richTextsOf(content: LessonContent): string[] {
-  const texts: string[] = [...content.introduction, ...content.objectives, ...content.summary];
+  const texts: string[] = [
+    ...content.introduction,
+    ...content.objectives,
+    ...content.summary,
+    ...(content.priorKnowledge ?? []),
+    ...(content.nextStep ? [content.nextStep] : []),
+  ];
+  for (const qa of [...(content.reflection ?? []), ...(content.selfCheck ?? [])]) {
+    texts.push(qa.question, qa.answer);
+  }
+  for (const entry of content.glossary ?? []) texts.push(entry.term, entry.definition);
   for (const block of content.body) {
     if (block.type === 'paragraph' || block.type === 'heading') texts.push(block.text);
     if (block.type === 'list') texts.push(...block.items);
     if (block.type === 'callout') texts.push(block.text);
     if (block.type === 'code') texts.push(...(block.explanation ?? []));
     if (block.type === 'example') texts.push(block.text, ...(block.explanation ?? []));
+    if (block.type === 'comparison') {
+      texts.push(block.title, ...(block.text ? [block.text] : []));
+      texts.push(...block.versions.map((v) => v.comment));
+    }
+    if (block.type === 'practice') {
+      texts.push(block.title, block.expected, ...block.steps);
+      texts.push(...[block.text, block.hint].filter((t): t is string => !!t));
+    }
   }
   for (const mistake of content.mistakes) texts.push(mistake.title, mistake.description);
   return texts;
@@ -80,6 +101,50 @@ describe('Conteúdo das aulas', () => {
           expect(ref.source.trim(), lesson).not.toBe('');
         }
       }
+    });
+
+    // Padrão didático da Etapa 8 (docs/pedagogia/MODELOS.md): toda aula
+    // publicada precisa dele. Uma aula sem estes elementos não é publicada.
+    it('should follow the academic lesson standard', () => {
+      for (const [lesson, c] of Object.entries(content)) {
+        for (const objective of c.objectives) {
+          expect(bloomLevelOf(objective), `${lesson}: ${objective}`).not.toBeNull();
+        }
+        expect(c.priorKnowledge?.length, lesson).toBeGreaterThanOrEqual(1);
+        expect(c.reflection?.length, lesson).toBeGreaterThanOrEqual(2);
+        expect(c.glossary?.length, lesson).toBeGreaterThanOrEqual(3);
+        expect(c.selfCheck?.length, lesson).toBeGreaterThanOrEqual(2);
+        expect(c.nextStep?.trim(), lesson).toBeTruthy();
+        expect(c.estimatedMinutes, lesson).toBeGreaterThanOrEqual(20);
+        expect(c.estimatedMinutes, lesson).toBeLessThanOrEqual(120);
+        expect(
+          c.body.filter((b) => b.type === 'practice').length,
+          `${lesson}: prática orientada`,
+        ).toBeGreaterThanOrEqual(1);
+        expect(c.references.length, lesson).toBeGreaterThanOrEqual(2);
+        const terms = (c.glossary ?? []).map((g) => g.term.toLowerCase());
+        expect(new Set(terms).size, lesson).toBe(terms.length);
+        for (const block of c.body) {
+          if (block.type === 'practice') {
+            expect(block.steps.length, lesson).toBeGreaterThanOrEqual(2);
+            expect(block.expected.trim(), lesson).not.toBe('');
+          }
+          if (block.type === 'comparison') {
+            expect(block.versions.map((v) => v.verdict)).toEqual([
+              'inadequada',
+              'correta',
+              'melhor',
+            ]);
+          }
+        }
+      }
+    });
+
+    it('should compare implementations in at least one lesson of the course', () => {
+      const comparisons = Object.values(content).flatMap((c) =>
+        c.body.filter((b) => b.type === 'comparison'),
+      );
+      expect(comparisons.length).toBeGreaterThanOrEqual(1);
     });
 
     it('should highlight every code sample without losing characters', () => {

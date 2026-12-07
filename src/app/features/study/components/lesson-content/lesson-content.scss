@@ -29,6 +29,40 @@
   }
 }
 
+.lesson-meta {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.bloom {
+  display: inline-block;
+  margin-left: $space-2;
+  padding: 0 $space-2;
+  border: $border-width solid $color-border;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  line-height: 1.6;
+  color: $color-text-muted;
+  vertical-align: middle;
+}
+
+.prior {
+  display: grid;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+}
+
+.prior__title {
+  font-size: $font-size-base !important;
+}
+
 .lesson-intro {
   display: grid;
   gap: $space-4;

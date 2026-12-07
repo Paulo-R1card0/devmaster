@@ -9,6 +9,18 @@ const courseTitle: ResolveFn<string> = (route) =>
     .getCourseBySlug(route.paramMap.get('slug') ?? '')
     .pipe(map((course) => `${course?.title ?? 'Curso não encontrado'} | DevMaster`));
 
+/** Título da aba no plano de ensino de um curso. */
+const syllabusTitle: ResolveFn<string> = (route) =>
+  inject(CourseService)
+    .getCourseBySlug(route.paramMap.get('slug') ?? '')
+    .pipe(
+      map((course) =>
+        course
+          ? `Plano de ensino: ${course.title} | DevMaster`
+          : 'Plano não encontrado | DevMaster',
+      ),
+    );
+
 export const COURSES_ROUTES: Routes = [
   {
     path: '',
@@ -19,5 +31,11 @@ export const COURSES_ROUTES: Routes = [
     path: ':slug',
     title: courseTitle,
     loadComponent: () => import('./pages/course-detail/course-detail').then((m) => m.CourseDetail),
+  },
+  {
+    path: ':slug/plano-de-ensino',
+    title: syllabusTitle,
+    loadComponent: () =>
+      import('../academic/syllabus-page/syllabus-page').then((m) => m.SyllabusPage),
   },
 ];

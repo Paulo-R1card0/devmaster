@@ -1,0 +1,19 @@
+@if (glossary().length) {
+  <div class="block">
+    <h3 id="vocabulario">Vocabulário técnico</h3>
+    <dl class="terms" aria-labelledby="vocabulario">
+      @for (entry of glossary(); track entry.term) {
+        <div class="term">
+          <dt [appRichText]="entry.term"></dt>
+          <dd [appRichText]="entry.definition"></dd>
+        </div>
+      }
+    </dl>
+  </div>
+}
+@if (nextStep(); as next) {
+  <div class="block next">
+    <h3>Relação com a próxima aula</h3>
+    <p [appRichText]="next"></p>
+  </div>
+}

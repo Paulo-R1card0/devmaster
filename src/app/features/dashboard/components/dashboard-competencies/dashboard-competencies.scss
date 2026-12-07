@@ -1,0 +1,60 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use '../../dashboard-ui' as ui;
+
+@include ui.section-base;
+@include ui.empty;
+
+.lead {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.rows {
+  display: grid;
+  gap: $space-3;
+}
+
+.row {
+  display: grid;
+  gap: $space-2;
+  min-width: 0;
+  padding-bottom: $space-3;
+  border-bottom: $border-width solid $color-border-soft;
+}
+
+.row__text {
+  display: grid;
+  min-width: 0;
+}
+
+.row__title {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: $color-accent-light;
+  }
+}
+
+.row__meta {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.row__track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: $radius-full;
+  background: $color-border-soft;
+}
+
+.row__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: $color-success;
+}

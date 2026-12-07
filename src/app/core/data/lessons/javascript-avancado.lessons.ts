@@ -17,6 +17,10 @@ export const CONTENT: CourseLessonContent = {
       'Prever o efeito do hoisting em `var`, `let`, `const`, funções e classes',
       'Explicar a zona morta temporal (TDZ)',
     ],
+    priorKnowledge: [
+      'Funções, `var`, `let` e `const` (JavaScript Básico, módulos 2 e 4).',
+      'Arrays, objetos e callbacks (JavaScript Intermediário, módulo 1).',
+    ],
     body: [
       { type: 'heading', text: 'Contextos e a pilha de chamadas' },
       {
@@ -140,6 +144,20 @@ export const CONTENT: CourseLessonContent = {
           'Última linha: `"object"`, pois a atribuição já aconteceu na fase de execução.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Prevendo a saída antes de executar',
+        text: 'Para cada trecho, escreva a saída prevista e a justificativa. Só então execute no console (um trecho de cada vez, recarregando a página entre eles).',
+        steps: [
+          'Trecho 1: `console.log(a); var a = 1;`',
+          'Trecho 2: `console.log(b); let b = 2;`',
+          'Trecho 3: `saudar(); function saudar() { console.log("oi"); }`',
+          'Trecho 4: `falar(); const falar = () => console.log("olá");`',
+        ],
+        expected:
+          '1: `undefined`, porque `var` é içada e inicializada com `undefined`. 2: `ReferenceError`, porque `b` está na zona morta temporal. 3: `oi`, porque declarações de função são içadas com o corpo. 4: `ReferenceError`, porque `falar` é uma constante na zona morta temporal; a arrow function é uma expressão atribuída, não uma declaração de função.',
+        hint: 'Separe declarações de função (`function nome() {}`) de expressões de função atribuídas a variáveis: só as primeiras sobem com o corpo.',
+      },
     ],
     mistakes: [
       {
@@ -164,6 +182,57 @@ export const CONTENT: CourseLessonContent = {
       'Funções declaradas são içadas com o corpo; `var` é inicializada com `undefined`.',
       '`let`, `const` e `class` ficam na zona morta temporal até a linha da declaração.',
     ],
+    reflection: [
+      {
+        question:
+          'Se `let` e `const` também sofrem hoisting, por que acessá-las antes da declaração gera erro?',
+        answer:
+          'Porque, na fase de criação, o nome é registrado no escopo, mas não é inicializado. Até a execução chegar à linha da declaração, a variável fica na zona morta temporal, e qualquer acesso lança `ReferenceError`. Isso torna os erros visíveis, ao contrário de `var`, que devolve `undefined` silenciosamente.',
+      },
+      {
+        question: 'Como a pilha de chamadas ajuda a ler uma mensagem de erro?',
+        answer:
+          'O rastro da pilha (stack trace) lista as funções que estavam em execução quando o erro aconteceu, da mais recente para a mais antiga. Ele mostra o caminho que levou ao erro, e não só a linha final, o que ajuda a encontrar a chamada que passou o valor inválido.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Contexto de execução',
+        definition:
+          'Ambiente criado para executar um trecho de código, com suas variáveis e o valor de `this`.',
+      },
+      {
+        term: 'Pilha de chamadas',
+        definition: 'Estrutura que registra os contextos de execução ativos, um sobre o outro.',
+      },
+      {
+        term: 'Hoisting (içamento)',
+        definition: 'Registro das declarações no início do escopo, durante a fase de criação.',
+      },
+      {
+        term: 'Zona morta temporal (TDZ)',
+        definition:
+          'Período entre o início do escopo e a declaração de `let`, `const` ou `class`, em que o acesso gera erro.',
+      },
+    ],
+    nextStep:
+      'O registro das declarações acontece em escopos. A próxima aula estuda como esses escopos se organizam e como o motor encontra cada nome.',
+    selfCheck: [
+      {
+        question: 'Qual é o valor de uma variável `var` acessada antes da declaração?',
+        answer: '`undefined`.',
+      },
+      {
+        question:
+          'Uma função declarada com `function` pode ser chamada antes da linha da declaração?',
+        answer: 'Sim, porque é içada com o corpo.',
+      },
+      {
+        question: 'Que erro ocorre ao acessar uma `const` na zona morta temporal?',
+        answer: '`ReferenceError`.',
+      },
+    ],
+    estimatedMinutes: 65,
     references: [
       {
         title: 'Hoisting',
@@ -194,6 +263,7 @@ export const CONTENT: CourseLessonContent = {
       'Prever o resultado de variáveis sombreadas',
       'Comparar o comportamento de `var` e `let` em blocos e laços',
     ],
+    priorKnowledge: ['Contexto de execução, pilha de chamadas e hoisting (aula 1.1).'],
     body: [
       { type: 'heading', text: 'Níveis de escopo' },
       {
@@ -320,6 +390,42 @@ export const CONTENT: CourseLessonContent = {
           'Você vai estudar módulos em detalhes no módulo 3 deste curso.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Rastreando a cadeia de escopos',
+        text: 'Analise o código abaixo antes de executá-lo.',
+        steps: [
+          'Desenhe os escopos (global, função `externa`, função `interna`, bloco do `if`) como caixas aninhadas.',
+          'Para cada `console.log`, indique o valor exibido e em qual escopo o nome foi encontrado.',
+          'Execute e confira.',
+          'Troque `let nivel` dentro do `if` por `var nivel` e explique o que muda.',
+        ],
+        sample: js(
+          `
+        const nivel = 'global';
+
+        function externa() {
+          const nivel = 'externa';
+
+          function interna() {
+            if (true) {
+              let nivel = 'bloco';
+              console.log(nivel);
+            }
+            console.log(nivel);
+          }
+
+          interna();
+        }
+
+        externa();
+        console.log(nivel);
+      `,
+        ),
+        expected:
+          'Saída: `bloco`, `externa` e `global`. O primeiro `nivel` é encontrado no próprio bloco; o segundo sobe de `interna` para `externa`; o terceiro está no escopo global. Com `var nivel` dentro do `if`, a declaração pertence à função `interna`, e o segundo `console.log` passa a exibir `bloco`.',
+        hint: 'Cada nome é procurado de dentro para fora, a partir do local onde está escrito, e a busca para no primeiro escopo que o contém.',
+      },
     ],
     mistakes: [
       {
@@ -344,6 +450,59 @@ export const CONTENT: CourseLessonContent = {
       'Escopo léxico significa que o local da escrita importa, e não o local da chamada.',
       '`let` e `const` respeitam blocos; `var` pertence à função ou ao escopo global.',
     ],
+    reflection: [
+      {
+        question: 'O que significa dizer que o escopo do JavaScript é léxico, e não dinâmico?',
+        answer:
+          'Significa que o escopo de uma função é definido pelo lugar onde ela foi escrita no código, e não pelo lugar de onde é chamada. Uma função chamada dentro de outra não enxerga as variáveis de quem a chamou, a menos que tenha sido escrita dentro dela.',
+      },
+      {
+        question: 'Por que variáveis globais criadas sem querer são perigosas?',
+        answer:
+          'Porque podem ser lidas e alteradas por qualquer parte do programa e por outros scripts da página, causando colisões de nomes e comportamentos difíceis de rastrear. Usar `const`/`let`, módulos e o modo estrito evita a criação acidental.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Escopo',
+        definition: 'Região do código em que um nome é visível.',
+      },
+      {
+        term: 'Escopo léxico',
+        definition: 'Escopo determinado pela posição em que o código foi escrito.',
+      },
+      {
+        term: 'Cadeia de escopos',
+        definition:
+          'Sequência de escopos aninhados percorrida, de dentro para fora, para resolver um nome.',
+      },
+      {
+        term: 'Sombreamento',
+        definition:
+          'Declaração de um nome em um escopo interno que esconde o mesmo nome de um escopo externo.',
+      },
+      {
+        term: 'Escopo de módulo',
+        definition: 'Escopo próprio de cada arquivo carregado como módulo ES.',
+      },
+    ],
+    nextStep:
+      'A próxima aula mostra a consequência mais poderosa do escopo léxico: funções que continuam acessando o escopo em que nasceram, os closures.',
+    selfCheck: [
+      {
+        question: '`let` declarado dentro de um `if` é visível fora do bloco?',
+        answer: 'Não. `let` e `const` têm escopo de bloco.',
+      },
+      {
+        question: 'Em que direção a cadeia de escopos é percorrida?',
+        answer: 'De dentro para fora, do escopo atual até o global.',
+      },
+      {
+        question: 'Uma função consegue ler as variáveis locais de quem a chamou?',
+        answer: 'Não, a menos que tenha sido escrita dentro dessa função.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Scope',
@@ -373,6 +532,10 @@ export const CONTENT: CourseLessonContent = {
       'Encapsular estado privado com closures',
       'Criar fábricas de funções configuráveis',
       'Implementar um `debounce` e reconhecer cuidados de memória',
+    ],
+    priorKnowledge: [
+      'Escopo léxico e cadeia de escopos (aula 1.2).',
+      'Funções que recebem e devolvem funções (JavaScript Intermediário, módulo 1).',
     ],
     body: [
       { type: 'heading', text: 'A função lembra onde nasceu' },
@@ -529,6 +692,80 @@ export const CONTENT: CourseLessonContent = {
           `,
         ),
       },
+      {
+        type: 'comparison',
+        title: 'Um contador com estado',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            let contagem = 0;
+
+            function incrementar() {
+              contagem += 1;
+              return contagem;
+            }
+          `,
+            ),
+            comment:
+              'O estado fica em uma variável global: qualquer código pode alterá-la (`contagem = -50`), e só é possível ter um contador por página.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            function criarContador() {
+              let contagem = 0;
+              return function () {
+                contagem += 1;
+                return contagem;
+              };
+            }
+
+            const proximo = criarContador();
+          `,
+            ),
+            comment:
+              'O closure torna `contagem` privada e permite criar vários contadores independentes. Mas só há uma operação; reiniciar ou consultar exigiria outras funções soltas.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            function criarContador(inicio = 0) {
+              let contagem = inicio;
+              return {
+                incrementar: () => ++contagem,
+                reiniciar: () => {
+                  contagem = inicio;
+                },
+                valor: () => contagem,
+              };
+            }
+
+            const visitas = criarContador();
+          `,
+            ),
+            comment:
+              'O estado continua privado, e o objeto devolvido define uma interface clara com as operações permitidas. O valor inicial é configurável, e cada contador criado tem o próprio ambiente.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Implementando `limitarChamadas`',
+        text: 'Crie a função `limitarChamadas(fn, limite)`, que devolve uma nova função que só executa `fn` até `limite` vezes; depois disso, devolve o último resultado obtido.',
+        steps: [
+          'Declare dentro de `limitarChamadas` as variáveis que guardam o número de chamadas e o último resultado.',
+          'Devolva uma função que receba os argumentos com `...args` e repasse-os para `fn`.',
+          'Teste com `const saudar = limitarChamadas((nome) => "Olá, " + nome, 2);` chamando três vezes com nomes diferentes.',
+          'Crie uma segunda função limitada e verifique que as contagens são independentes.',
+        ],
+        expected:
+          'As duas primeiras chamadas devolvem "Olá, Ana" e "Olá, Bia"; a terceira devolve novamente "Olá, Bia", sem executar `fn`. Cada função criada tem seu próprio contador, porque cada chamada de `limitarChamadas` cria um novo ambiente léxico.',
+        hint: 'A estrutura é parecida com a da função `once` da aula: um contador e um resultado guardados no escopo da função externa.',
+      },
     ],
     mistakes: [
       {
@@ -553,6 +790,61 @@ export const CONTENT: CourseLessonContent = {
       'Closures permitem estado privado, fábricas de funções e utilitários como `debounce` e `once`.',
       'O closure captura a variável, não o valor do momento.',
     ],
+    reflection: [
+      {
+        question: 'Por que se diz que o closure captura a variável, e não o valor?',
+        answer:
+          'Porque a função interna mantém uma ligação com o ambiente onde a variável vive. Se a variável mudar depois da criação da função, a função enxerga o valor novo. É por isso que vários closures criados no mesmo escopo compartilham as mesmas variáveis.',
+      },
+      {
+        question: 'Que cuidado de memória os closures exigem?',
+        answer:
+          'Enquanto a função existir, as variáveis que ela captura não podem ser liberadas. Um closure guardado por muito tempo, como um ouvinte de evento nunca removido, mantém na memória tudo o que referencia. Remover ouvintes e evitar capturar estruturas grandes sem necessidade previne vazamentos.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Closure',
+        definition: 'Função junto com o ambiente léxico em que foi criada.',
+      },
+      {
+        term: 'Ambiente léxico',
+        definition:
+          'Estrutura que guarda as variáveis de um escopo e a ligação com o escopo externo.',
+      },
+      {
+        term: 'Estado privado',
+        definition:
+          'Dados acessíveis apenas por funções específicas, protegidos de alterações externas.',
+      },
+      {
+        term: 'Fábrica de funções',
+        definition: 'Função que cria e devolve outras funções configuradas.',
+      },
+      {
+        term: 'Debounce',
+        definition: 'Técnica que adia a execução até que as chamadas parem por um intervalo.',
+      },
+    ],
+    nextStep:
+      'Closures resolvem o acesso a variáveis. A próxima aula trata de outra forma de uma função chegar a dados: o valor de `this`.',
+    selfCheck: [
+      {
+        question:
+          'Uma função interna continua acessando as variáveis da externa depois que a externa terminou?',
+        answer: 'Sim, por causa do closure.',
+      },
+      {
+        question: 'Duas chamadas de `criarContador()` compartilham a mesma contagem?',
+        answer: 'Não. Cada chamada cria um novo ambiente.',
+      },
+      {
+        question: 'Cite um uso prático de closures em interfaces.',
+        answer:
+          'Debounce em campos de busca (também `once`, fábricas de funções e estado privado).',
+      },
+    ],
+    estimatedMinutes: 65,
     references: [
       {
         title: 'Closures',
@@ -582,6 +874,10 @@ export const CONTENT: CourseLessonContent = {
       'Reconhecer a perda de `this` ao passar métodos como callback',
       'Explicar por que arrow functions herdam o `this` do escopo léxico',
       'Escolher entre função comum e arrow function em métodos e callbacks',
+    ],
+    priorKnowledge: [
+      'Objetos e métodos (JavaScript Intermediário, aula 1.4).',
+      'Escopo léxico e closures (aulas 1.2 e 1.3).',
     ],
     body: [
       { type: 'heading', text: 'Regra 1: chamada como método' },
@@ -705,6 +1001,33 @@ export const CONTENT: CourseLessonContent = {
           'Resumo das regras',
         ),
       },
+      {
+        type: 'practice',
+        title: 'Determinando o `this` em cada chamada',
+        text: 'Para cada chamada, identifique a regra aplicada e o valor de `this`. Considere o código em modo estrito (por exemplo, dentro de um módulo).',
+        steps: [
+          'Analise `relogio.mostrar()`.',
+          'Analise `const f = relogio.mostrar; f();`.',
+          'Analise `setTimeout(relogio.mostrar, 0)`.',
+          'Analise `relogio.mostrarDepois()` e explique por que a arrow function resolve o problema.',
+        ],
+        sample: js(
+          `
+        const relogio = {
+          hora: '10:00',
+          mostrar() {
+            console.log(this?.hora);
+          },
+          mostrarDepois() {
+            setTimeout(() => this.mostrar(), 0);
+          },
+        };
+      `,
+        ),
+        expected:
+          '1: chamada como método, `this` é `relogio` e exibe `10:00`. 2: chamada simples, `this` é `undefined` em modo estrito, e o `?.` faz exibir `undefined`. 3: o método é passado solto como callback e perde o `this`, exibindo `undefined`. 4: a arrow function não tem `this` próprio e herda o de `mostrarDepois`, que é `relogio`.',
+        hint: 'O que importa é como a função é chamada no momento da execução, não onde ela foi definida (exceto nas arrow functions).',
+      },
     ],
     mistakes: [
       {
@@ -729,6 +1052,60 @@ export const CONTENT: CourseLessonContent = {
       'Em chamadas simples em modo estrito, `this` é `undefined`.',
       'Arrow functions não têm `this` próprio e herdam o do escopo léxico.',
     ],
+    reflection: [
+      {
+        question: 'Por que passar `objeto.metodo` como callback faz o método perder o `this`?',
+        answer:
+          'Porque o que é passado é apenas a função, sem o objeto. Quando o código que recebeu o callback a executa, faz uma chamada simples, sem `objeto.` antes, e a regra da chamada simples se aplica: `this` fica `undefined` em modo estrito.',
+      },
+      {
+        question:
+          'Por que uma arrow function não é uma boa escolha para os métodos de um objeto literal?',
+        answer:
+          'Porque a arrow function não tem `this` próprio: ela herda o do escopo em que o objeto foi escrito, que não é o objeto. Assim, `this` dentro do método não aponta para o objeto que o chamou.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`this`',
+        definition:
+          'Referência definida no momento da chamada de uma função comum, conforme a forma da chamada.',
+      },
+      {
+        term: 'Chamada como método',
+        definition: 'Chamada no formato `objeto.metodo()`, em que `this` é o objeto.',
+      },
+      {
+        term: 'Chamada simples',
+        definition: 'Chamada no formato `funcao()`, em que `this` é `undefined` em modo estrito.',
+      },
+      {
+        term: 'Modo estrito',
+        definition: 'Modo do JavaScript com regras mais rigorosas, ativo em módulos e classes.',
+      },
+      {
+        term: '`this` léxico',
+        definition:
+          'Comportamento das arrow functions, que herdam o `this` do escopo em que foram escritas.',
+      },
+    ],
+    nextStep:
+      'A regra 4, a definição explícita do `this`, é o tema da próxima aula: os métodos `call`, `apply` e `bind`.',
+    selfCheck: [
+      {
+        question: 'Qual regra tem prioridade: chamada com `new` ou chamada como método?',
+        answer: 'A chamada com `new`.',
+      },
+      {
+        question: 'As arrow functions têm `this` próprio?',
+        answer: 'Não. Elas herdam o `this` do escopo léxico.',
+      },
+      {
+        question: 'Em modo estrito, qual é o `this` de uma chamada simples?',
+        answer: '`undefined`.',
+      },
+    ],
+    estimatedMinutes: 65,
     references: [
       {
         title: 'this',
@@ -758,6 +1135,10 @@ export const CONTENT: CourseLessonContent = {
       'Criar funções vinculadas com `bind`',
       'Aplicar parcialmente argumentos com `bind`',
       'Escolher entre `bind`, arrow functions e as alternativas modernas',
+    ],
+    priorKnowledge: [
+      'As regras do `this` (aula 1.4).',
+      'Parâmetros rest e spread (JavaScript Intermediário, aula 1.5).',
     ],
     body: [
       { type: 'heading', text: '`call`: executar agora, argumentos separados' },
@@ -896,6 +1277,30 @@ export const CONTENT: CourseLessonContent = {
           'Em código novo, parâmetros rest e `Array.from` tornam esse empréstimo desnecessário.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Escolhendo entre `call`, `apply` e `bind`',
+        steps: [
+          'Use `call` para executar `apresentar` com `this` igual a `ana` e a saudação `"Oi"`.',
+          'Use `apply` para fazer o mesmo com os argumentos guardados no array `args`.',
+          'Use `bind` para criar `apresentarBia`, com `this` fixo em `bia` e a saudação fixa em `"Olá"`.',
+          'Passe `apresentarBia` para `setTimeout` e confirme que o `this` se mantém.',
+        ],
+        sample: js(
+          `
+        function apresentar(saudacao, pontuacao = '.') {
+          return \`\${saudacao}, eu sou \${this.nome}\${pontuacao}\`;
+        }
+
+        const ana = { nome: 'Ana' };
+        const bia = { nome: 'Bia' };
+        const args = ['Bom dia', '!'];
+      `,
+        ),
+        expected:
+          '`apresentar.call(ana, "Oi")` devolve "Oi, eu sou Ana."; `apresentar.apply(ana, args)` devolve "Bom dia, eu sou Ana!"; `const apresentarBia = apresentar.bind(bia, "Olá")` cria uma função que devolve "Olá, eu sou Bia." sempre que chamada, inclusive pelo `setTimeout` (exiba o resultado com `console.log` dentro do callback).',
+        hint: '`call` e `apply` executam na hora; `bind` só cria uma nova função.',
+      },
     ],
     mistakes: [
       {
@@ -923,6 +1328,59 @@ export const CONTENT: CourseLessonContent = {
       '`bind` devolve uma nova função com `this` (e, opcionalmente, argumentos) fixados.',
       'Arrow functions e campos de classe são alternativas modernas ao `bind` para callbacks.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que `removeEventListener` não funciona quando o ouvinte foi registrado com `objeto.metodo.bind(objeto)` direto na chamada?',
+        answer:
+          'Porque cada chamada a `bind` cria uma nova função. A função passada para `removeEventListener` é diferente da registrada, e o navegador não encontra o ouvinte. É preciso guardar a função vinculada em uma variável e usar a mesma referência nas duas chamadas.',
+      },
+      {
+        question: 'Com arrow functions e campos de classe, `bind` ainda tem utilidade?',
+        answer:
+          'Sim, embora menos frequente. `bind` continua útil para aplicação parcial de argumentos, para fixar o `this` de funções que você não escreveu e em código que precisa funcionar como função comum. Para callbacks no próprio código, arrow functions costumam ser mais claras.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`call`',
+        definition:
+          'Executa a função com o `this` informado e os argumentos separados por vírgula.',
+      },
+      {
+        term: '`apply`',
+        definition: 'Executa a função com o `this` informado e os argumentos em um array.',
+      },
+      {
+        term: '`bind`',
+        definition: 'Cria uma nova função com o `this` (e, opcionalmente, argumentos) fixados.',
+      },
+      {
+        term: 'Função vinculada',
+        definition: 'Função criada por `bind`, cujo `this` não muda conforme a chamada.',
+      },
+      {
+        term: 'Aplicação parcial',
+        definition: 'Criação de uma função com alguns argumentos já preenchidos.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **Protótipos e classes**, mostra onde os métodos realmente moram e como `this` e `new` funcionam na criação de objetos.',
+    selfCheck: [
+      {
+        question: 'Qual dos três métodos não executa a função imediatamente?',
+        answer: '`bind`.',
+      },
+      {
+        question: 'É possível mudar o `this` de uma arrow function com `call`?',
+        answer: 'Não. Arrow functions ignoram o `this` passado.',
+      },
+      {
+        question: 'Qual a diferença entre `call` e `apply`?',
+        answer: 'A forma de passar os argumentos: separados em `call`, em um array em `apply`.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'Function.prototype.bind()',

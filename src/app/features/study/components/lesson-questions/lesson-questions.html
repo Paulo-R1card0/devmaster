@@ -1,0 +1,17 @@
+<section class="questions" [attr.aria-labelledby]="headingId()">
+  <h2 [id]="headingId()">{{ heading() }}</h2>
+  @if (lead()) {
+    <p class="questions__lead">{{ lead() }}</p>
+  }
+  <ol class="questions__list">
+    @for (item of items(); track $index) {
+      <li class="question">
+        <p class="question__text" [appRichText]="item.question"></p>
+        <details class="question__answer">
+          <summary>{{ answerLabel() }}</summary>
+          <p [appRichText]="item.answer"></p>
+        </details>
+      </li>
+    }
+  </ol>
+</section>

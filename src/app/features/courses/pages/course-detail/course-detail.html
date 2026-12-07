@@ -177,6 +177,14 @@
                 na área de aprendizagem.
               }
             </p>
+            <p class="detail-section__lead">
+              Objetivos classificados, competências, critérios de domínio, rubricas e bibliografia
+              estão no
+              <a class="text-link" [routerLink]="['/cursos', course.slug, 'plano-de-ensino']"
+                >plano de ensino do curso</a
+              >. Os princípios comuns a todos os cursos estão na página de
+              <a class="text-link" routerLink="/metodologia">metodologia</a>.
+            </p>
           </section>
 
           <!-- G. Conteúdo programático -->
@@ -223,6 +231,11 @@
 
             <a class="btn btn--primary btn--block" [routerLink]="['/aprender', course.slug]"
               >Começar a estudar</a
+            >
+            <a
+              class="btn btn--secondary btn--block"
+              [routerLink]="['/cursos', course.slug, 'plano-de-ensino']"
+              >Plano de ensino</a
             >
 
             <div class="aside-card__item">

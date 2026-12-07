@@ -82,12 +82,13 @@ export const CSS_COURSES: readonly CourseRecord[] = [
         ],
       },
       {
-        title: 'Box model',
+        title: 'Box model e posicionamento',
         description:
-          'Domine o modelo de caixas que define o tamanho e o espaçamento de todos os elementos.',
+          'Domine o modelo de caixas que define o tamanho e o espaçamento de todos os elementos e controle a posição deles na página.',
         objectives: [
           'Calcular o tamanho final de um elemento',
           'Controlar espaçamentos internos e externos',
+          'Posicionar elementos com position e z-index',
         ],
         lessons: [
           'Conteúdo, padding, border e margin',
@@ -95,6 +96,7 @@ export const CSS_COURSES: readonly CourseRecord[] = [
           'Elementos de bloco, inline e inline-block',
           'Largura, altura e overflow',
           'Colapso de margens',
+          'Posicionamento: relative, absolute, fixed e sticky',
         ],
       },
     ],

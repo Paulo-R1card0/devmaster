@@ -168,8 +168,9 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
         ],
       },
       {
-        title: 'Eventos',
-        description: 'Faça a página responder a cliques, digitação e envio de formulários.',
+        title: 'Eventos e persistência local',
+        description:
+          'Faça a página responder a cliques, digitação e envio de formulários, e guarde os dados no navegador.',
         objectives: [
           'Registrar e tratar eventos',
           'Validar formulários e guardar dados no navegador',
@@ -278,16 +279,16 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
         ],
       },
       {
-        title: 'Módulos e organização de código',
+        title: 'Módulos, execução assíncrona e robustez',
         description:
-          'Divida aplicações em partes independentes e entenda como o código assíncrono é executado.',
+          'Divida aplicações em módulos, entenda a ordem em que o código assíncrono é executado e trate falhas de forma previsível.',
         objectives: ['Organizar o código em módulos ES', 'Descrever o funcionamento do event loop'],
         lessons: [
           'Módulos ES: import e export',
           'Organização de pastas e responsabilidades',
+          'Gerenciamento de pacotes com npm',
           'O event loop: pilha, tarefas e microtarefas',
           'Tratamento avançado de erros',
-          'Gerenciamento de pacotes com npm',
         ],
       },
       {

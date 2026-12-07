@@ -1,0 +1,149 @@
+<section class="head" aria-labelledby="curriculo-titulo">
+  <div class="container head__inner">
+    <p class="head__eyebrow">Percurso formativo</p>
+    <h1 class="head__title" id="curriculo-titulo">Mapa curricular</h1>
+    <p class="head__lead">
+      Os {{ totals.courses }} cursos, seus níveis, as dependências entre eles, as competências
+      desenvolvidas e a situação real da produção do conteúdo.
+    </p>
+  </div>
+</section>
+
+<div class="container page">
+  <dl class="totals">
+    <div>
+      <dt>Cursos</dt>
+      <dd>{{ totals.courses }}</dd>
+    </div>
+    <div>
+      <dt>Módulos</dt>
+      <dd>{{ totals.modules }}</dd>
+    </div>
+    <div>
+      <dt>Aulas cadastradas</dt>
+      <dd>{{ totals.lessons }}</dd>
+    </div>
+    <div>
+      <dt>Aulas publicadas</dt>
+      <dd>{{ totals.published }}</dd>
+    </div>
+    <div>
+      <dt>Competências</dt>
+      <dd>{{ totals.competencies }}</dd>
+    </div>
+  </dl>
+
+  <section class="section" aria-labelledby="trilhas-titulo">
+    <h2 class="section__title" id="trilhas-titulo">Cursos por tecnologia e nível</h2>
+    <p class="muted">
+      Os pré-requisitos orientam a preparação recomendada; nenhum curso fica bloqueado. A carga
+      horária é uma estimativa pedagógica (veja a
+      <a routerLink="/metodologia" fragment="carga">metodologia</a>).
+    </p>
+    <div class="tracks">
+      @for (track of tracks; track track.tech) {
+        <section class="track" [attr.aria-labelledby]="'trilha-' + track.tech">
+          <h3 class="track__title" [id]="'trilha-' + track.tech">{{ track.name }}</h3>
+          <ol class="track__list" role="list">
+            @for (c of track.courses; track c.course.slug) {
+              <li class="course">
+                <p class="course__level">{{ c.course.level.label }}</p>
+                <h4 class="course__title">
+                  <a [routerLink]="['/cursos', c.course.slug, 'plano-de-ensino']">{{
+                    c.course.title
+                  }}</a>
+                </h4>
+                <p class="course__area">{{ c.academic.area }}</p>
+                <dl class="course__facts">
+                  <div>
+                    <dt>Módulos</dt>
+                    <dd>{{ c.course.modules.length }}</dd>
+                  </div>
+                  <div>
+                    <dt>Aulas publicadas</dt>
+                    <dd>{{ c.publishedLessons }} de {{ c.totalLessons }}</dd>
+                  </div>
+                  <div>
+                    <dt>Competências</dt>
+                    <dd>{{ c.verifiableCompetencies + c.selfAssessedCompetencies }}</dd>
+                  </div>
+                  <div>
+                    <dt>Carga estimada</dt>
+                    <dd>{{ c.workload.totalHours }} h</dd>
+                  </div>
+                </dl>
+                <div
+                  class="bar"
+                  role="img"
+                  [attr.aria-label]="percent(c) + '% das aulas publicadas'"
+                >
+                  <span class="bar__fill" [style.width.%]="percent(c)"></span>
+                </div>
+                @if (c.requires.length) {
+                  <p class="course__requires">
+                    Preparação:
+                    @for (r of c.requires; track r.slug; let last = $last) {
+                      <a [routerLink]="['/cursos', r.slug, 'plano-de-ensino']">{{
+                        title(r.slug)
+                      }}</a>{{ r.recommended ? ' (recomendado)' : '' }}{{ last ? '' : ', ' }}
+                    }
+                  </p>
+                } @else {
+                  <p class="course__requires">Sem pré-requisitos da plataforma.</p>
+                }
+                <ul class="course__competencies">
+                  @for (comp of c.academic.competencies; track $index) {
+                    <li>{{ comp }}</li>
+                  }
+                </ul>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="integradores-titulo">
+    <h2 class="section__title" id="integradores-titulo">Projetos integradores</h2>
+    <p class="muted">
+      Projetos que conectam conhecimentos de mais de um curso. São avaliados por autoavaliação, com
+      a rubrica de cada um.
+    </p>
+    @for (p of projects; track p.id) {
+      <article class="card">
+        <h3 class="card__title">{{ p.title }}</h3>
+        <p>{{ p.goal }}</p>
+        <p class="muted">
+          Integra:
+          @for (slug of p.courses; track slug; let last = $last) {
+            <a [routerLink]="['/cursos', slug]">{{ title(slug) }}</a>{{ last ? '' : ', ' }}
+          }
+          · cerca de {{ p.estimatedHours }} h
+        </p>
+        <h4 class="card__subtitle">Requisitos</h4>
+        <ul class="list">
+          @for (r of p.requirements; track $index) {
+            <li>{{ r }}</li>
+          }
+        </ul>
+        <app-rubric-table [criteria]="p.rubric" [caption]="'Rubrica: ' + p.title" />
+      </article>
+    }
+  </section>
+
+  <section class="section" aria-labelledby="lacunas-titulo">
+    <h2 class="section__title" id="lacunas-titulo">Lacunas e produção futura</h2>
+    <ul class="gaps" role="list">
+      @for (g of gaps; track g.topic) {
+        <li class="card">
+          <h3 class="card__title">{{ g.topic }}</h3>
+          <p>{{ g.situation }}</p>
+          <p class="muted"><strong>Encaminhamento:</strong> {{ g.plan }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <p class="notice">{{ disclaimer }}</p>
+</div>

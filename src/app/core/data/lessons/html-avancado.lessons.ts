@@ -17,6 +17,10 @@ export const CONTENT: CourseLessonContent = {
       'Diferenciar os níveis de conformidade A, AA e AAA',
       'Relacionar critérios da WCAG a decisões concretas de HTML e CSS',
     ],
+    priorKnowledge: [
+      'HTML semântico, pontos de referência e hierarquia de títulos (HTML Intermediário, módulo 1).',
+      'Formulários com rótulos associados (HTML Intermediário, módulo 2).',
+    ],
     body: [
       { type: 'heading', text: 'Os quatro princípios: POUR' },
       {
@@ -127,6 +131,20 @@ export const CONTENT: CourseLessonContent = {
         title: 'Lendo um critério na referência rápida',
         text: 'Abra a "How to Meet WCAG (Quick Reference)" nas referências desta aula. Filtre pelo nível AA e procure o critério 1.4.10 Reflow. Leia a descrição, abra o link "Understanding" e anote o que ele exige: conteúdo utilizável em 320px de largura sem rolagem horizontal. Esse é o mesmo requisito que o DevMaster verifica nos testes de responsividade.',
       },
+      {
+        type: 'practice',
+        title: 'Do critério à decisão de código',
+        text: 'Use a referência rápida da WCAG (*How to Meet WCAG*) para os três critérios abaixo.',
+        steps: [
+          'Localize os critérios 1.1.1 (Conteúdo não textual), 1.4.3 (Contraste mínimo) e 2.4.7 (Foco visível).',
+          'Para cada um, anote o princípio a que pertence e o nível de conformidade.',
+          'Escreva uma decisão concreta de HTML ou CSS que atende ao critério.',
+          'Escreva também um exemplo de código que o viola.',
+        ],
+        expected:
+          '1.1.1 pertence a Perceptível, nível A: imagens informativas precisam de `alt` descritivo. 1.4.3 pertence a Perceptível, nível AA: texto comum precisa de contraste de pelo menos 4,5:1. 2.4.7 pertence a Operável, nível AA: não remova o contorno de foco (`outline: none`) sem oferecer outro indicador visível.',
+        hint: 'O primeiro número do critério indica o princípio: 1 é Perceptível, 2 é Operável, 3 é Compreensível e 4 é Robusto.',
+      },
     ],
     mistakes: [
       {
@@ -151,6 +169,57 @@ export const CONTENT: CourseLessonContent = {
       'O nível AA é a meta prática de projetos profissionais e inclui todos os critérios A.',
       'A WCAG define objetivos; o desenvolvedor os traduz em HTML semântico, CSS e comportamento.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que a WCAG descreve resultados ("o foco deve ser visível") em vez de prescrever código?',
+        answer:
+          'Porque as tecnologias mudam e o mesmo resultado pode ser obtido de muitas formas. Ao definir critérios verificáveis e independentes de tecnologia, a diretriz continua válida para HTML, aplicativos e formatos que ainda nem existem. Traduzir o resultado em código é responsabilidade de quem desenvolve.',
+      },
+      {
+        question:
+          'Uma ferramenta automática não encontrou problemas em uma página. Por que isso não garante conformidade com o nível AA?',
+        answer:
+          'Porque muitos critérios dependem de julgamento humano: se um texto alternativo descreve bem a imagem, se a ordem de foco faz sentido ou se as instruções são compreensíveis. Ferramentas detectam apenas parte dos problemas; testes manuais são indispensáveis.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'WCAG',
+        definition: 'Diretrizes de Acessibilidade para Conteúdo Web, publicadas pelo W3C.',
+      },
+      {
+        term: 'POUR',
+        definition:
+          'Iniciais dos quatro princípios da WCAG em inglês: perceptível, operável, compreensível e robusto.',
+      },
+      {
+        term: 'Critério de sucesso',
+        definition: 'Requisito verificável da WCAG, numerado (como 1.4.3) e associado a um nível.',
+      },
+      {
+        term: 'Nível de conformidade',
+        definition:
+          'Grau de exigência dos critérios: A (mínimo), AA (meta usual) e AAA (mais exigente).',
+      },
+    ],
+    nextStep:
+      'O princípio **Operável** começa pelo teclado: a próxima aula mostra como garantir que tudo funcione sem mouse e com foco visível.',
+    selfCheck: [
+      {
+        question: 'A qual princípio pertence o critério 2.1.1 (Teclado)?',
+        answer: 'Operável, indicado pelo primeiro número, 2.',
+      },
+      {
+        question: 'Atender ao nível AA inclui atender aos critérios de nível A?',
+        answer: 'Sim. Cada nível inclui todos os critérios dos níveis anteriores.',
+      },
+      {
+        question: 'Contraste mínimo de texto comum no nível AA?',
+        answer: '4,5:1 (3:1 para texto grande).',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'WCAG 2 Overview',
@@ -180,6 +249,10 @@ export const CONTENT: CourseLessonContent = {
       'Usar `tabindex="0"` e `tabindex="-1"` e evitar valores positivos',
       'Mover o foco programaticamente em componentes dinâmicos',
       'Garantir foco visível e ausência de armadilhas de teclado',
+    ],
+    priorKnowledge: [
+      'Princípios da WCAG, em especial o princípio Operável (aula 1.1).',
+      'Seleção de elementos e eventos de clique em JavaScript (JavaScript Intermediário, módulos 2 e 3), para o gerenciamento de foco.',
     ],
     body: [
       { type: 'heading', text: 'Teclas e elementos focáveis' },
@@ -299,6 +372,68 @@ export const CONTENT: CourseLessonContent = {
         title: 'Teste de teclado em cinco minutos',
         text: 'Escolha uma página e, sem tocar no mouse, percorra tudo com `Tab`. Anote: todos os controles foram alcançados? O foco sempre esteve visível? A ordem fez sentido? Menus e diálogos abriram, fecharam com `Esc` e devolveram o foco? Em algum momento o foco ficou preso? Esse roteiro simples encontra boa parte dos problemas operacionais de uma interface.',
       },
+      {
+        type: 'comparison',
+        title: 'Mantendo o foco visível',
+        text: 'O contorno de foco padrão nem sempre combina com o design. Veja três formas de lidar com isso.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            *:focus {
+              outline: none;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Remove o indicador de foco de todos os elementos. Quem navega por teclado deixa de saber onde está, o que viola o critério 2.4.7 (Foco visível).',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            a:focus,
+            button:focus {
+              outline: 3px solid #1a56db;
+              outline-offset: 2px;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Substitui o contorno padrão por um visível e coerente com a identidade visual. Porém, `:focus` também aparece em cliques com o mouse, o que leva algumas equipes a remover o estilo.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            :focus-visible {
+              outline: 3px solid #1a56db;
+              outline-offset: 2px;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              '`:focus-visible` mostra o indicador quando o navegador julga que ele é útil, como na navegação por teclado, e o omite em cliques comuns de botões. Vale para todos os elementos focáveis, inclusive os criados no futuro.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Auditoria de teclado de uma página',
+        steps: [
+          'Escolha uma página com menu, links e um formulário. Afaste o mouse.',
+          'Percorra a página com `Tab` e `Shift + Tab` e anote a sequência dos elementos que recebem foco.',
+          'Ative botões com `Enter` e `Espaço`; feche menus e diálogos com `Esc`.',
+          'Anote três situações: foco invisível, ordem de foco diferente da ordem visual e qualquer elemento que não possa ser alcançado ou abandonado.',
+        ],
+        expected:
+          'Uma lista com a sequência de foco e os problemas encontrados, cada um associado a um critério: 2.1.1 (Teclado), 2.1.2 (Sem armadilha de teclado), 2.4.3 (Ordem do foco) ou 2.4.7 (Foco visível).',
+        hint: 'Se o foco "sumir", observe o canto da tela: ele pode estar em um elemento escondido ou atrás de um cabeçalho fixo.',
+      },
     ],
     mistakes: [
       {
@@ -324,6 +459,62 @@ export const CONTENT: CourseLessonContent = {
       'Use `tabindex="0"` para incluir e `tabindex="-1"` para focar por script; evite valores positivos.',
       'Em interfaces dinâmicas, mova o foco ao abrir conteúdo e devolva-o ao fechar.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que valores positivos de `tabindex` costumam causar mais problemas do que resolvem?',
+        answer:
+          'Porque eles colocam o elemento na frente de todos os outros na ordem de foco, independentemente da posição no HTML. A ordem passa a depender de números espalhados pelo código, difíceis de manter, e deixa de corresponder à ordem visual. Corrigir a ordem no próprio HTML é a solução sustentável.',
+      },
+      {
+        question: 'Ao fechar um diálogo, por que devolver o foco ao botão que o abriu?',
+        answer:
+          'Porque, se o foco voltar ao início da página ou se perder, a pessoa que usa teclado ou leitor de tela perde o lugar onde estava e precisa percorrer tudo de novo. Devolver o foco preserva o contexto da tarefa.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Foco',
+        definition: 'Indicação do elemento que receberá as ações do teclado.',
+      },
+      {
+        term: 'Ordem de foco',
+        definition: 'Sequência em que os elementos recebem foco com `Tab`; segue a ordem do DOM.',
+      },
+      {
+        term: '`tabindex`',
+        definition:
+          'Atributo que inclui um elemento na ordem de foco (`0`) ou o torna focável apenas por script (`-1`).',
+      },
+      {
+        term: 'Armadilha de teclado',
+        definition:
+          'Situação em que o foco entra em um componente e não consegue sair usando o teclado.',
+      },
+      {
+        term: '`:focus-visible`',
+        definition:
+          'Pseudoclasse CSS que se aplica quando o navegador considera útil mostrar o indicador de foco.',
+      },
+    ],
+    nextStep:
+      'O teclado é uma forma de operar a página; a próxima aula mostra como os leitores de tela a **percebem**, por meio da árvore de acessibilidade.',
+    selfCheck: [
+      {
+        question: 'Qual valor de `tabindex` permite focar um elemento só por script?',
+        answer: '`tabindex="-1"`.',
+      },
+      {
+        question: 'O que define a ordem de foco por padrão?',
+        answer: 'A ordem dos elementos no DOM.',
+      },
+      {
+        question: 'Por que preferir `:focus-visible` a remover o `outline`?',
+        answer:
+          'Porque mantém o indicador para quem navega por teclado, atendendo ao critério 2.4.7.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Keyboard-navigable JavaScript widgets',
@@ -353,6 +544,10 @@ export const CONTENT: CourseLessonContent = {
       'Identificar papel, nome, estado e valor de um elemento',
       'Prever o nome acessível de controles e imagens',
       'Inspecionar a árvore no DevTools e fazer testes básicos com um leitor de tela',
+    ],
+    priorKnowledge: [
+      'Navegação por teclado e foco (aula 1.2).',
+      'Rótulos de formulários e texto alternativo de imagens (HTML Básico e HTML Intermediário).',
     ],
     body: [
       { type: 'heading', text: 'Do DOM à árvore de acessibilidade' },
@@ -464,6 +659,32 @@ export const CONTENT: CourseLessonContent = {
           'Leitores de tela têm modos diferentes de navegação, por isso o atalho `H` não digita a letra: ele salta para o próximo título.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Calculando nomes acessíveis',
+        text: 'Preveja o nome acessível de cada controle antes de conferir no DevTools.',
+        steps: [
+          'Copie os quatro controles abaixo para uma página de teste.',
+          'Para cada um, escreva qual será o nome acessível e de onde ele vem.',
+          'No DevTools, selecione cada controle e confira o **Name** no painel **Accessibility**.',
+          'Corrija o controle que ficou sem nome.',
+        ],
+        sample: html(
+          `
+        <button>Enviar</button>
+
+        <button aria-label="Fechar">×</button>
+
+        <label for="busca">Buscar no site</label>
+        <input id="busca" type="search">
+
+        <button><img src="lixeira.svg" alt=""></button>
+      `,
+        ),
+        expected:
+          '"Enviar" vem do conteúdo; "Fechar" vem de `aria-label`, que substitui o conteúdo "×"; "Buscar no site" vem do `<label>` associado. O último botão fica sem nome, porque a imagem tem `alt` vazio: a correção é dar à imagem um texto alternativo, como `alt="Excluir"`, ou um `aria-label` ao botão.',
+        hint: 'Siga a ordem de cálculo vista na aula: `aria-labelledby`, `aria-label`, rótulo nativo, conteúdo e, por último, `title`.',
+      },
     ],
     mistakes: [
       {
@@ -489,6 +710,63 @@ export const CONTENT: CourseLessonContent = {
       '`hidden` esconde de todos, `aria-hidden` esconde só da árvore e `.sr-only` esconde só visualmente.',
       'Inspecione no DevTools e confirme com um leitor de tela real.',
     ],
+    reflection: [
+      {
+        question: 'Por que `aria-hidden="true"` em um elemento focável é um problema grave?',
+        answer:
+          'Porque o elemento continua recebendo foco pelo teclado, mas deixa de existir para o leitor de tela. A pessoa chega a um ponto da página em que nada é anunciado, sem saber o que está focado nem o que acontece se ativar.',
+      },
+      {
+        question:
+          'Se o DevTools mostra o nome acessível, por que ainda testar com um leitor de tela real?',
+        answer:
+          'O DevTools mostra o que é exposto, mas não como a experiência soa: a ordem de leitura, a verbosidade, os anúncios de mudanças e as diferenças entre leitores e navegadores. O teste real revela problemas de compreensão que a inspeção não mostra.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Árvore de acessibilidade',
+        definition:
+          'Representação da página, derivada do DOM, que o navegador entrega às tecnologias assistivas.',
+      },
+      {
+        term: 'Nome acessível',
+        definition:
+          'Texto que identifica um elemento para as tecnologias assistivas, como o rótulo de um botão.',
+      },
+      {
+        term: 'Papel (role)',
+        definition: 'Tipo do elemento na árvore de acessibilidade, como botão, link ou título.',
+      },
+      {
+        term: '`aria-hidden`',
+        definition:
+          'Atributo que remove um elemento e seus descendentes da árvore de acessibilidade, sem escondê-lo visualmente.',
+      },
+      {
+        term: '`.sr-only`',
+        definition:
+          'Padrão de CSS que esconde um conteúdo visualmente, mantendo-o disponível para leitores de tela.',
+      },
+    ],
+    nextStep:
+      'A próxima aula estuda o que fazer quando o HTML nativo não basta: roles, estados e propriedades ARIA.',
+    selfCheck: [
+      {
+        question: 'O que um leitor de tela lê: o DOM ou a árvore de acessibilidade?',
+        answer: 'A árvore de acessibilidade, derivada do DOM pelo navegador.',
+      },
+      {
+        question: 'Qual a diferença entre `hidden` e `aria-hidden="true"`?',
+        answer:
+          '`hidden` esconde de todos; `aria-hidden` esconde só da árvore de acessibilidade, mantendo o elemento visível.',
+      },
+      {
+        question: 'Cite as quatro informações que um nó da árvore pode expor.',
+        answer: 'Papel, nome, estado e valor.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Accessibility tree',
@@ -518,6 +796,10 @@ export const CONTENT: CourseLessonContent = {
       'Diferenciar roles, estados e propriedades',
       'Implementar um botão de expansão com `aria-expanded` e `aria-controls`',
       'Anunciar mudanças dinâmicas com regiões ao vivo',
+    ],
+    priorKnowledge: [
+      'Árvore de acessibilidade e cálculo do nome acessível (aula 1.3).',
+      'Manipulação do DOM e eventos (JavaScript Intermediário, módulos 2 e 3), para atualizar estados.',
     ],
     body: [
       { type: 'heading', text: 'A primeira regra de ARIA' },
@@ -631,6 +913,26 @@ export const CONTENT: CourseLessonContent = {
           'Não mude o texto do botão para "Ativar"/"Desativar" e use `aria-pressed` ao mesmo tempo: o estado seria comunicado duas vezes, de forma contraditória.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Implementando um padrão de expansão',
+        text: 'Transforme a pergunta frequente abaixo em um padrão de expansão acessível.',
+        steps: [
+          'Troque a `<div>` clicável por um `<button>` dentro do título.',
+          'Adicione `aria-expanded` ao botão e `aria-controls` apontando para o `id` da resposta.',
+          'Escreva o JavaScript que alterna `aria-expanded` e o atributo `hidden` da resposta.',
+          'Teste com teclado e confira no DevTools se o estado muda a cada ativação.',
+        ],
+        sample: html(
+          `
+        <h3><div class="pergunta">Posso trocar o produto?</div></h3>
+        <div class="resposta">Sim, em até 30 dias após a compra.</div>
+      `,
+        ),
+        expected:
+          'O título contém `<button aria-expanded="false" aria-controls="resposta-troca">`, e a resposta tem `id="resposta-troca"` e começa com `hidden`. Ao ativar o botão, o script inverte `aria-expanded` e o `hidden`; o leitor de tela anuncia "recolhido" ou "expandido".',
+        hint: 'Leia o estado atual com `botao.getAttribute("aria-expanded") === "true"` e grave o oposto. Não use `role="button"`: o `<button>` nativo já tem esse papel.',
+      },
     ],
     mistakes: [
       {
@@ -656,6 +958,57 @@ export const CONTENT: CourseLessonContent = {
       'Estados como `aria-expanded` precisam ser atualizados pelo JavaScript.',
       '`role="status"` e `role="alert"` anunciam mudanças dinâmicas sem mover o foco.',
     ],
+    reflection: [
+      {
+        question: 'Por que se diz que "nenhum ARIA é melhor do que ARIA ruim"?',
+        answer:
+          'Porque ARIA altera o que é anunciado, mas não acrescenta comportamento. Um `role` errado ou um estado desatualizado faz o leitor de tela prometer algo que a interface não cumpre, como anunciar uma aba que não responde às setas. Sem ARIA, ao menos a semântica nativa continua verdadeira.',
+      },
+      {
+        question: 'Quando usar `role="status"` e quando usar `role="alert"`?',
+        answer:
+          '`status` anuncia mudanças de forma educada, quando o leitor terminar o que estiver lendo, como "3 itens no carrinho". `alert` interrompe imediatamente e deve ser reservado para informações urgentes, como um erro que impede continuar. Usar `alert` para tudo torna a experiência cansativa.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'ARIA',
+        definition:
+          'Conjunto de atributos (WAI-ARIA) que complementa a semântica do HTML para tecnologias assistivas.',
+      },
+      {
+        term: 'Estado ARIA',
+        definition: 'Atributo que muda com a interação, como `aria-expanded` ou `aria-checked`.',
+      },
+      {
+        term: 'Propriedade ARIA',
+        definition:
+          'Atributo que descreve uma característica mais estável, como `aria-controls` ou `aria-label`.',
+      },
+      {
+        term: 'Região ao vivo',
+        definition:
+          'Área cujas mudanças são anunciadas automaticamente pelo leitor de tela, como `role="status"`.',
+      },
+    ],
+    nextStep:
+      'Com os fundamentos de teclado, árvore de acessibilidade e ARIA, a última aula do módulo organiza tudo em uma auditoria completa.',
+    selfCheck: [
+      {
+        question: 'Qual é a primeira regra de uso de ARIA?',
+        answer:
+          'Se existir um elemento HTML nativo com a semântica e o comportamento necessários, use-o em vez de ARIA.',
+      },
+      {
+        question: '`aria-expanded` muda sozinho quando o conteúdo abre?',
+        answer: 'Não. O JavaScript precisa atualizá-lo.',
+      },
+      {
+        question: 'Qual role anuncia uma mensagem sem mover o foco e sem interromper a leitura?',
+        answer: '`role="status"`.',
+      },
+    ],
+    estimatedMinutes: 65,
     references: [
       {
         title: 'ARIA',
@@ -685,6 +1038,9 @@ export const CONTENT: CourseLessonContent = {
       'Conduzir testes manuais de teclado, zoom, contraste e leitor de tela',
       'Registrar problemas com critério WCAG, impacto e sugestão de correção',
       'Priorizar correções pelo impacto no usuário',
+    ],
+    priorKnowledge: [
+      'Princípios da WCAG, teclado, árvore de acessibilidade e ARIA (aulas 1.1 a 1.4).',
     ],
     body: [
       { type: 'heading', text: 'Camada 1: verificação automática' },
@@ -776,6 +1132,27 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Inclua a verificação de acessibilidade no processo da equipe: testes automáticos rodando a cada alteração de código e um roteiro manual curto antes de cada publicação. Assim os problemas são evitados, e não apenas corrigidos.',
       },
+      {
+        type: 'practice',
+        title: 'Registrando problemas de forma útil',
+        text: 'Transforme as anotações vagas abaixo em registros de auditoria completos.',
+        steps: [
+          'Para cada anotação, identifique o local, o critério WCAG envolvido e o impacto para o usuário.',
+          'Escreva uma sugestão de correção concreta.',
+          'Classifique a prioridade: impede a tarefa, dificulta a tarefa ou causa incômodo.',
+          'Ordene os três registros pela prioridade.',
+        ],
+        sample: text(
+          `
+        1. "O botão do menu não funciona."
+        2. "Contraste ruim no rodapé."
+        3. "Foto sem descrição na página Sobre."
+      `,
+        ),
+        expected:
+          'Exemplo para o item 1: "Cabeçalho, botão de menu (ícone de três barras). Não recebe foco com Tab e não abre com Enter. Critério 2.1.1 (Teclado, nível A). Impacto: quem usa teclado não acessa a navegação. Correção: trocar a `<div>` por `<button>` com nome acessível. Prioridade: impede a tarefa." O item 1 vem primeiro; o contraste do rodapé (1.4.3) e a foto sem `alt` (1.1.1) são avaliados pelo conteúdo: se a foto for apenas decorativa, o problema muda de natureza.',
+        hint: 'Um bom registro permite que outra pessoa encontre e corrija o problema sem conversar com você.',
+      },
     ],
     mistakes: [
       {
@@ -800,6 +1177,59 @@ export const CONTENT: CourseLessonContent = {
       'Cada problema deve ser registrado com local, critério WCAG, impacto e sugestão de correção.',
       'Corrija primeiro o que impede tarefas, depois o que as dificulta.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que auditar apenas a página inicial costuma deixar os problemas mais graves de fora?',
+        answer:
+          'Porque as tarefas mais importantes, como cadastro, compra ou envio de formulários, ficam em outras páginas e envolvem componentes interativos, onde estão os problemas que impedem o uso. Uma amostra representativa cobre os fluxos e os tipos de página, não só a entrada do site.',
+      },
+      {
+        question:
+          'Por que priorizar pelo impacto no usuário, e não pelo nível do critério (A, AA, AAA)?',
+        answer:
+          'Porque um problema de nível AA em um botão de pagamento pode impedir uma compra, enquanto um problema de nível A em uma página pouco visitada pode ter efeito menor. O nível ajuda a definir a meta de conformidade; o impacto ajuda a decidir a ordem das correções.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Auditoria de acessibilidade',
+        definition:
+          'Avaliação sistemática de uma página ou fluxo em relação a critérios como os da WCAG.',
+      },
+      {
+        term: 'Verificação automática',
+        definition:
+          'Análise feita por ferramentas, como o Lighthouse, que detecta parte dos problemas.',
+      },
+      {
+        term: 'Teste manual',
+        definition:
+          'Verificação feita por uma pessoa, com teclado, zoom, leitor de tela e julgamento do conteúdo.',
+      },
+      {
+        term: 'Amostra representativa',
+        definition:
+          'Conjunto de páginas e fluxos escolhidos para cobrir os tipos de conteúdo e as tarefas principais.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **Imagens responsivas e performance**, passa da acessibilidade ao desempenho: como entregar a imagem certa para cada tela sem atrasar o carregamento, sem esquecer o texto alternativo estudado aqui.',
+    selfCheck: [
+      {
+        question: 'Quais são as três camadas de uma auditoria nesta aula?',
+        answer: 'Verificação automática, testes manuais e registro dos problemas.',
+      },
+      {
+        question: 'O que deve constar em um registro de problema?',
+        answer: 'Local, critério WCAG, impacto para o usuário e sugestão de correção.',
+      },
+      {
+        question: 'Qual problema corrigir primeiro: o que dificulta ou o que impede uma tarefa?',
+        answer: 'O que impede a tarefa.',
+      },
+    ],
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Easy Checks — A First Review of Web Accessibility',

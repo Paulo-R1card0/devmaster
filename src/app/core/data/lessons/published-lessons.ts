@@ -54,6 +54,11 @@ export const PUBLISHED_LESSONS: Readonly<Record<string, readonly string[]>> = {
     'conectando-javascript-a-uma-pagina-html',
     'entrada-e-saida-de-dados',
     'comentarios-e-organizacao-do-codigo',
+    'variaveis-com-let-e-const',
+    'numeros-e-operacoes-aritmeticas',
+    'textos-e-template-strings',
+    'booleanos-e-operadores-de-comparacao',
+    'conversao-de-tipos',
   ],
   'javascript-intermediario': [
     'arrays-criacao-acesso-e-modificacao',

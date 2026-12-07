@@ -8,6 +8,8 @@
   }
 </header>
 
+<app-pending-lesson-notice />
+
 @if (context.exercises.isLoading()) {
   <p class="list__status" role="status">Carregando exercícios…</p>
 } @else if (context.exercises.error()) {

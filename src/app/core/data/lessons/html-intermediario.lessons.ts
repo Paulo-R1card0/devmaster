@@ -13,7 +13,11 @@ export const CONTENT: CourseLessonContent = {
       'Definir HTML semântico e diferenciá-lo de marcação genérica',
       'Explicar como a semântica afeta acessibilidade, SEO e manutenção',
       'Reconhecer o problema da "sopa de divs"',
-      'Entender que o navegador oferece comportamentos nativos a elementos semânticos',
+      'Comparar o comportamento nativo de elementos semânticos com o de elementos genéricos',
+    ],
+    priorKnowledge: [
+      'Estrutura básica de um documento HTML e anatomia de um elemento (HTML Básico, módulo 1).',
+      'Títulos, parágrafos, links e listas (HTML Básico, módulos 3 e 4).',
     ],
     body: [
       { type: 'heading', text: 'O que muda quando escolhemos a tag certa' },
@@ -85,6 +89,59 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Uma forma rápida de avaliar a semântica de uma página é desativar o CSS. Se o conteúdo continua compreensível, com títulos, listas e links reconhecíveis, a estrutura está boa.',
       },
+      {
+        type: 'comparison',
+        title: 'Um botão, três implementações',
+        text: 'As três versões parecem iguais depois de estilizadas. Teste cada uma usando apenas o teclado.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(
+              `
+            <div class="botao" onclick="salvar()">Salvar</div>
+          `,
+              'Div clicável',
+            ),
+            comment:
+              'Funciona com o mouse e nada mais: não recebe foco com `Tab`, não reage a `Enter` nem a `Espaço` e é anunciado pelo leitor de tela como texto comum. Quem não usa mouse não consegue salvar.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(
+              `
+            <div class="botao" role="button" tabindex="0" onclick="salvar()">Salvar</div>
+          `,
+              'Div com ARIA',
+            ),
+            comment:
+              'Agora é anunciado como botão e recebe foco. Mas `Enter` e `Espaço` continuam sem efeito: seria preciso escrever JavaScript para isso, além de estilos de foco. Funciona, à custa de recriar o que já existe.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(
+              `
+            <button type="button" class="botao" onclick="salvar()">Salvar</button>
+          `,
+              'Elemento nativo',
+            ),
+            comment:
+              'O `<button>` já é focável, responde ao teclado, é anunciado como botão e pode ser desativado com `disabled`. Escolher o elemento pelo significado entrega todo esse comportamento sem código extra.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Encontrando a sopa de divs',
+        steps: [
+          'Abra uma página de sua escolha e, nas ferramentas do desenvolvedor, examine a aba **Elements**.',
+          'Localize três elementos interativos (botões, links, campos) e anote qual tag cada um usa.',
+          'Navegue pela página apenas com `Tab` e verifique se todos esses elementos recebem foco.',
+          'Para cada elemento construído com `<div>` ou `<span>`, escreva qual elemento semântico deveria ser usado.',
+        ],
+        expected:
+          'Você terá uma pequena tabela com elemento, tag usada, se recebe foco e a tag recomendada. Em geral, ações devem ser `<button>`, navegação para outro endereço deve ser `<a href>`, e campos devem ser `<input>`, `<select>` ou `<textarea>` com rótulo.',
+        hint: 'Uma regra prática: se clicar leva a outro endereço, é link; se executa uma ação na mesma página, é botão.',
+      },
     ],
     mistakes: [
       {
@@ -112,6 +169,60 @@ export const CONTENT: CourseLessonContent = {
       'Elementos nativos como `<button>`, `<a>` e `<nav>` já trazem comportamento e acessibilidade.',
       '`<div>` e `<span>` continuam úteis para agrupar elementos apenas por questões de estilo.',
     ],
+    reflection: [
+      {
+        question: 'A semântica não muda a aparência da página. Então, para quem ela faz diferença?',
+        answer:
+          'Para tudo o que lê a página sem olhar para ela: leitores de tela, que anunciam papéis e permitem saltar entre regiões; buscadores, que entendem a hierarquia do conteúdo; o próprio navegador, que oferece comportamento nativo; e outros desenvolvedores, que entendem a estrutura pelo código.',
+      },
+      {
+        question: 'Por que usar `<div>` não é um erro em si?',
+        answer:
+          'Porque `<div>` existe justamente para agrupar sem atribuir significado, por exemplo para fins de layout. O problema é usá-lo quando existe um elemento que descreve o conteúdo, como `<nav>`, `<button>` ou `<article>`.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'HTML semântico',
+        definition:
+          'Uso de elementos escolhidos pelo significado do conteúdo, e não pela aparência.',
+      },
+      {
+        term: 'Sopa de divs',
+        definition:
+          'Marcação formada quase só por `<div>` e `<span>`, sem informar o papel de cada parte.',
+      },
+      {
+        term: 'Comportamento nativo',
+        definition:
+          'Funcionalidade que o navegador fornece automaticamente a um elemento, como foco e ativação por teclado em `<button>`.',
+      },
+      {
+        term: 'Tecnologia assistiva',
+        definition:
+          'Software ou equipamento que ajuda pessoas com deficiência a usar o computador, como leitores de tela.',
+      },
+    ],
+    nextStep:
+      'A próxima aula aplica a semântica ao esqueleto da página: as grandes regiões `<header>`, `<nav>`, `<main>` e `<footer>`.',
+    selfCheck: [
+      {
+        question: 'Qual elemento usar para uma ação que abre um menu na mesma página?',
+        answer: '`<button>`, porque executa uma ação sem levar a outro endereço.',
+      },
+      {
+        question: 'Escolher `<h2>` porque o texto deve ficar maior é uma decisão semântica?',
+        answer:
+          'Não. O nível do título deve refletir a hierarquia do conteúdo; o tamanho é ajustado com CSS.',
+      },
+      {
+        question:
+          'Cite dois públicos beneficiados pela semântica além dos usuários de leitores de tela.',
+        answer:
+          'Buscadores e desenvolvedores que mantêm o código (também o próprio navegador, com o comportamento nativo).',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: 'Semantics in HTML',
@@ -135,8 +246,9 @@ export const CONTENT: CourseLessonContent = {
       'Montar o layout geral de uma página com `<header>`, `<nav>`, `<main>` e `<footer>`',
       'Aplicar a regra de um único `<main>` visível por página',
       'Decidir quais grupos de links merecem um `<nav>`',
-      'Entender o papel desses elementos como pontos de referência',
+      'Relacionar cada elemento de estrutura ao ponto de referência que ele expõe às tecnologias assistivas',
     ],
+    priorKnowledge: ['O que é HTML semântico e por que ele importa (aula 1.1).'],
     body: [
       { type: 'heading', text: 'O esqueleto de uma página' },
       {
@@ -230,6 +342,20 @@ export const CONTENT: CourseLessonContent = {
           'Dentro de `<article>` ou `<section>`, eles não criam esses pontos de referência, justamente para não poluir a navegação.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Do rascunho ao esqueleto',
+        text: 'Uma padaria quer um site com: logotipo e menu (Início, Produtos, Contato), uma área principal com a apresentação da padaria e, no fim, endereço, telefone e links para redes sociais.',
+        steps: [
+          'Escreva o esqueleto da página usando `<header>`, `<nav>`, `<main>` e `<footer>`, sem nenhuma `<div>`.',
+          'Os links das redes sociais no rodapé formam um segundo grupo de navegação? Decida e justifique.',
+          'Se usar dois `<nav>`, diferencie-os com `aria-label`.',
+          'Abra a página e, no DevTools, confira as regiões no painel **Accessibility** (Acessibilidade).',
+        ],
+        expected:
+          'O `<header>` contém o logotipo e o `<nav>` principal; o `<main>` aparece uma única vez, fora do cabeçalho e do rodapé; o `<footer>` reúne endereço e telefone. Os links de redes sociais podem ficar como uma lista simples, já que não navegam pelo site; se optar por um `<nav>`, ele precisa de um `aria-label` diferente do principal.',
+        hint: '`<main>` não deve ficar dentro de `<header>`, `<footer>`, `<nav>`, `<article>` ou `<aside>`. Ele é irmão do cabeçalho e do rodapé.',
+      },
     ],
     mistakes: [
       {
@@ -258,6 +384,58 @@ export const CONTENT: CourseLessonContent = {
       '`<header>` e `<footer>` se referem ao conteúdo em que estão: o site ou um artigo.',
       'Reserve `<nav>` para blocos de navegação importantes e nomeie-os com `aria-label` quando houver mais de um.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que a regra de um único `<main>` visível é importante para quem usa leitor de tela?',
+        answer:
+          'Porque os leitores de tela oferecem um atalho para "ir ao conteúdo principal". Se houver mais de um `<main>`, o atalho fica ambíguo e o usuário não sabe onde está o conteúdo que procura.',
+      },
+      {
+        question:
+          'Um `<header>` dentro de um `<article>` contradiz a ideia de que o cabeçalho fica no topo da página?',
+        answer:
+          'Não. O `<header>` representa a introdução do conteúdo em que está inserido. Dentro de um artigo, ele reúne o título, o autor e a data daquele artigo; não precisa ser o cabeçalho do site.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Ponto de referência (landmark)',
+        definition:
+          'Região da página exposta às tecnologias assistivas, que permite saltar diretamente para ela.',
+      },
+      {
+        term: '`<main>`',
+        definition: 'Elemento que envolve o conteúdo principal e exclusivo da página.',
+      },
+      {
+        term: '`<nav>`',
+        definition: 'Elemento para blocos importantes de links de navegação.',
+      },
+      {
+        term: '`aria-label`',
+        definition:
+          'Atributo que dá um nome acessível a um elemento, útil para diferenciar regiões do mesmo tipo.',
+      },
+    ],
+    nextStep:
+      'Com o esqueleto definido, a próxima aula organiza o que fica dentro do `<main>`: `<section>`, `<article>` e `<aside>`.',
+    selfCheck: [
+      {
+        question: 'Quantos `<main>` visíveis uma página deve ter?',
+        answer: 'Um.',
+      },
+      {
+        question: 'Todo grupo de links precisa de um `<nav>`?',
+        answer: 'Não. Apenas blocos de navegação importantes, como o menu principal ou um sumário.',
+      },
+      {
+        question: 'Onde fica o menu principal: dentro ou fora do `<main>`?',
+        answer:
+          'Fora. Normalmente dentro do `<header>` do site, já que se repete em todas as páginas.',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: '<main>: The Main element',
@@ -286,7 +464,11 @@ export const CONTENT: CourseLessonContent = {
       'Diferenciar `<section>`, `<article>` e `<aside>` pelo significado',
       'Aplicar o teste da distribuição independente para identificar um `<article>`',
       'Garantir que cada seção tenha um título',
-      'Saber quando usar `<div>` em vez de um elemento de seção',
+      'Escolher entre `<div>` e um elemento de seção conforme o agrupamento tenha ou não significado',
+    ],
+    priorKnowledge: [
+      'Elementos de estrutura `<header>`, `<nav>`, `<main>` e `<footer>` (aula 1.2).',
+      'Hierarquia de títulos `<h1>` a `<h6>` (HTML Básico).',
     ],
     body: [
       { type: 'heading', text: '`<article>`: conteúdo independente' },
@@ -404,6 +586,20 @@ export const CONTENT: CourseLessonContent = {
           'Nenhuma das anteriores e o agrupamento é só visual? Use `<div>`.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Classificando os blocos de um blog',
+        text: 'Uma página de blog contém: a lista dos três posts mais recentes, cada um com título, resumo e data; um bloco "Sobre a autora" na lateral; uma área "Posts populares" e um agrupamento usado apenas para criar duas colunas.',
+        steps: [
+          'Para cada bloco, escolha entre `<article>`, `<section>`, `<aside>` e `<div>`.',
+          'Aplique o teste da distribuição independente a cada post: ele faria sentido publicado sozinho?',
+          'Verifique se cada `<section>` escolhida tem um título.',
+          'Escreva a marcação de um dos posts.',
+        ],
+        expected:
+          'Cada post é um `<article>` (faria sentido sozinho), possivelmente dentro de uma `<section>` com o título "Posts recentes". "Sobre a autora" e "Posts populares" são `<aside>`, pois complementam o conteúdo principal. O agrupamento para colunas é uma `<div>`, porque não tem significado.',
+        hint: 'Pergunte: "se eu remover este bloco, o conteúdo principal perde sentido?" Se não perde, pode ser um `<aside>`.',
+      },
     ],
     mistakes: [
       {
@@ -428,6 +624,58 @@ export const CONTENT: CourseLessonContent = {
       '`<aside>` é conteúdo complementar, que pode ser removido sem prejudicar o principal.',
       '`<div>` continua sendo a escolha certa para agrupamentos apenas visuais.',
     ],
+    reflection: [
+      {
+        question: 'Um comentário de leitor dentro de um post pode ser um `<article>`? Por quê?',
+        answer:
+          'Sim. O comentário é uma unidade independente, com autor e data, que faria sentido isolado, por exemplo em uma lista de comentários recentes. `<article>` pode ser aninhado em outro `<article>` quando o conteúdo interno está relacionado ao externo.',
+      },
+      {
+        question: 'Por que uma `<section>` sem título costuma indicar uma escolha errada?',
+        answer:
+          'Porque `<section>` representa uma parte temática do documento, e todo tema pode ser nomeado. Se não há título possível, provavelmente o agrupamento é apenas visual e o elemento adequado é uma `<div>`.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`<article>`',
+        definition:
+          'Conteúdo independente e autocontido, como um post, uma notícia ou um comentário.',
+      },
+      {
+        term: '`<section>`',
+        definition: 'Agrupamento temático dentro de um todo maior, normalmente com um título.',
+      },
+      {
+        term: '`<aside>`',
+        definition:
+          'Conteúdo relacionado ao principal, mas secundário, que pode ser removido sem prejuízo.',
+      },
+      {
+        term: 'Teste da distribuição independente',
+        definition:
+          'Pergunta para identificar um `<article>`: o conteúdo faria sentido publicado sozinho, em outro lugar?',
+      },
+    ],
+    nextStep:
+      'A próxima aula desce para o nível do texto: elementos como `<time>`, `<mark>` e `<abbr>` dão significado a trechos dentro dos parágrafos.',
+    selfCheck: [
+      {
+        question:
+          'Um cartão de produto em uma loja virtual é melhor representado por qual elemento?',
+        answer:
+          '`<article>`: o produto faz sentido isolado, por exemplo compartilhado ou listado em outra página.',
+      },
+      {
+        question: 'Uma `<div>` usada só para criar duas colunas deve virar `<section>`?',
+        answer: 'Não. O agrupamento é apenas visual; `<div>` é o elemento certo.',
+      },
+      {
+        question: 'Qual elemento usar para um quadro de "Leia também" ao lado de uma notícia?',
+        answer: '`<aside>`, porque é complementar ao conteúdo principal.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: '<article>: The Article Contents element',
@@ -457,6 +705,10 @@ export const CONTENT: CourseLessonContent = {
       'Diferenciar `<strong>`, `<em>`, `<b>`, `<i>` e `<mark>`',
       'Explicar siglas com `<abbr>` e citações com `<blockquote>`, `<q>` e `<cite>`',
       'Representar código e teclas com `<code>` e `<kbd>`',
+    ],
+    priorKnowledge: [
+      'Parágrafos, títulos e o conceito de HTML semântico (aula 1.1).',
+      'Atributos e seus valores (HTML Básico, aula 1.4).',
     ],
     body: [
       { type: 'heading', text: 'Datas e horários com `<time>`' },
@@ -555,6 +807,27 @@ export const CONTENT: CourseLessonContent = {
         variant: 'importante',
         text: 'Elementos de texto não substituem a estrutura. Eles ficam **dentro** de parágrafos, itens de lista e títulos, refinando o significado de palavras e frases.',
       },
+      {
+        type: 'practice',
+        title: 'Marcando o texto de uma notícia',
+        text: 'Marque o parágrafo abaixo com os elementos semânticos adequados, sem usar `<b>`, `<i>` ou `<span>`.',
+        steps: [
+          'Marque a data com `<time>` e um `datetime` no formato AAAA-MM-DD.',
+          'Explique a sigla na primeira ocorrência com `<abbr title="...">`.',
+          'Marque o aviso essencial com `<strong>` e o título da obra citada com `<cite>`.',
+          'Marque o atalho de teclado com `<kbd>`.',
+        ],
+        sample: text(
+          `
+        Em 15 de março de 2026, a OMS publicou o relatório Saúde Digital.
+        Atenção: o arquivo só estará disponível até sexta-feira.
+        Para salvar o relatório, pressione Ctrl + S.
+      `,
+        ),
+        expected:
+          'A data fica como `<time datetime="2026-03-15">15 de março de 2026</time>`; a sigla, como `<abbr title="Organização Mundial da Saúde">OMS</abbr>`; o título do relatório, como `<cite>Saúde Digital</cite>`; o aviso, com `<strong>`; e as teclas, como `<kbd>Ctrl</kbd> + <kbd>S</kbd>`.',
+        hint: 'O `datetime` precisa estar em um formato que máquinas entendam (ano-mês-dia), mesmo que o texto visível esteja em português.',
+      },
     ],
     mistakes: [
       {
@@ -583,6 +856,63 @@ export const CONTENT: CourseLessonContent = {
       '`<abbr>`, `<blockquote>`, `<q>`, `<cite>` e `<dfn>` dão significado a siglas, citações e definições.',
       '`<code>`, `<pre>` e `<kbd>` representam código e entradas de teclado.',
     ],
+    reflection: [
+      {
+        question:
+          '`<strong>` e `<b>` aparecem em negrito por padrão. Por que, então, não são equivalentes?',
+        answer:
+          'Porque descrevem significados diferentes: `<strong>` indica que o trecho é importante, sério ou urgente; `<b>` apenas chama a atenção para palavras sem atribuir importância, como termos-chave de um resumo. A aparência pode ser mudada com CSS; o significado é o que as tecnologias assistivas e os programas usam.',
+      },
+      {
+        question:
+          'Qual problema o atributo `datetime` resolve, se a data já está escrita no texto?',
+        answer:
+          'O texto visível é escrito para pessoas e pode ter muitos formatos ("ontem", "15/03", "15 de março"). O `datetime` oferece a mesma informação em um formato padronizado, que calendários, buscadores e scripts conseguem interpretar sem ambiguidade.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`<time>`',
+        definition:
+          'Representa uma data ou um horário; o atributo `datetime` traz o valor legível por máquinas.',
+      },
+      {
+        term: '`<mark>`',
+        definition:
+          'Destaca um trecho pela relevância no contexto atual, como os termos de uma busca.',
+      },
+      {
+        term: '`<abbr>`',
+        definition:
+          'Marca uma abreviação ou sigla; o atributo `title` pode trazer a forma por extenso.',
+      },
+      {
+        term: '`<cite>`',
+        definition: 'Marca o título de uma obra citada, como um livro, um filme ou um artigo.',
+      },
+      {
+        term: '`<kbd>`',
+        definition:
+          'Representa uma entrada do usuário, normalmente uma tecla ou combinação de teclas.',
+      },
+    ],
+    nextStep:
+      'Com elementos de região, seção e texto à disposição, a última aula do módulo reúne tudo em um método para planejar a estrutura de uma página inteira.',
+    selfCheck: [
+      {
+        question: 'Qual elemento marca os termos pesquisados em uma página de resultados?',
+        answer: '`<mark>`.',
+      },
+      {
+        question: 'O `datetime` de 15 de março de 2026 é escrito como?',
+        answer: '`2026-03-15`.',
+      },
+      {
+        question: 'O nome do autor de um livro deve ir em `<cite>`?',
+        answer: 'Não. `<cite>` marca o título da obra; o nome do autor fica como texto comum.',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: '<time>: The (Date) Time element',
@@ -612,6 +942,10 @@ export const CONTENT: CourseLessonContent = {
       'Construir uma hierarquia de títulos coerente',
       'Escolher os elementos de região e de seção adequados para cada bloco',
       'Revisar a estrutura com o painel de acessibilidade e a página sem CSS',
+    ],
+    priorKnowledge: [
+      'Elementos de estrutura, de seção e de texto (aulas 1.2 a 1.4).',
+      'Uso do painel de acessibilidade do DevTools (aula 1.2).',
     ],
     body: [
       { type: 'heading', text: 'Passo 1: inventário de conteúdo' },
@@ -749,6 +1083,20 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Quando o design pedir uma ordem visual diferente da ordem do conteúdo (por exemplo, a imagem antes do título), resolva com CSS. A ordem no HTML deve seguir a lógica de leitura.',
       },
+      {
+        type: 'practice',
+        title: 'Planejando uma página de evento',
+        text: 'Planeje a página de um evento de tecnologia antes de escrever qualquer tag. O conteúdo é: nome do evento, data e local, programação com quatro palestras (título, palestrante e horário), uma seção de perguntas frequentes, um formulário de inscrição e um rodapé com contatos.',
+        steps: [
+          'Faça o inventário do conteúdo em uma lista, sem pensar em aparência.',
+          'Monte a hierarquia de títulos como um sumário: um `<h1>` e os níveis abaixo dele, sem pular níveis.',
+          'Ao lado de cada item, escreva o elemento escolhido e o motivo.',
+          'Escreva o HTML e revise-o com o painel de acessibilidade e com a página sem CSS.',
+        ],
+        expected:
+          'O `<h1>` é o nome do evento; "Programação", "Perguntas frequentes" e "Inscrição" são `<h2>`, cada um com uma `<section>`; cada palestra pode ser um `<article>` com `<h3>` e o horário em `<time>`. O cabeçalho do site, o `<main>` único e o `<footer>` com contatos completam a estrutura. Lida sem CSS, a página continua compreensível de cima a baixo.',
+        hint: 'Se você não consegue dar um título a um bloco, ele provavelmente não precisa de `<section>`.',
+      },
     ],
     mistakes: [
       {
@@ -773,6 +1121,52 @@ export const CONTENT: CourseLessonContent = {
       'Escolha cada elemento respondendo o que o conteúdo é, não onde ele aparece.',
       'Revise a estrutura com o painel de acessibilidade e a leitura sem CSS antes de estilizar.',
     ],
+    reflection: [
+      {
+        question: 'Por que começar pelo layout visual tende a produzir HTML pior?',
+        answer:
+          'Porque o layout leva a pensar em posições ("coluna da esquerda", "faixa azul"), e não no papel do conteúdo. O resultado costuma ser uma estrutura que só faz sentido com aquele CSS. Planejar pelo conteúdo produz uma estrutura que se mantém quando o layout muda, por exemplo no celular.',
+      },
+      {
+        question:
+          'Ler a página sem CSS é um bom teste de estrutura. O que você observa nessa leitura?',
+        answer:
+          'Se a ordem do conteúdo faz sentido, se os títulos formam um sumário coerente e se cada parte é identificável. É aproximadamente o que um leitor de tela ou um buscador percebe da página.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Inventário de conteúdo',
+        definition: 'Lista de tudo o que a página precisa conter, feita antes da marcação.',
+      },
+      {
+        term: 'Hierarquia de títulos',
+        definition:
+          'Organização de `<h1>` a `<h6>` como um sumário, refletindo a relação entre os assuntos.',
+      },
+      {
+        term: 'Ordem do documento',
+        definition:
+          'Sequência em que os elementos aparecem no HTML, seguida por leitores de tela e pela navegação por teclado.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **Formulários e validação nativa**, aplica o mesmo cuidado com o significado a elementos interativos: campos, rótulos, botões e validação.',
+    selfCheck: [
+      {
+        question: 'Uma página pode ter dois `<h1>`?',
+        answer: 'Recomenda-se um único `<h1>`, que descreve o assunto da página como um todo.',
+      },
+      {
+        question: 'Depois de um `<h2>`, é correto usar um `<h4>`?',
+        answer: 'Não. Pular níveis quebra a hierarquia; o próximo nível deve ser `<h3>`.',
+      },
+      {
+        question: 'Qual é o primeiro passo do método desta aula?',
+        answer: 'Fazer o inventário do conteúdo, antes de escolher elementos ou pensar no layout.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Document and website structure',

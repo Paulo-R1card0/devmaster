@@ -31,6 +31,20 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/account/settings/settings-page').then((m) => m.SettingsPage),
   },
+  {
+    path: 'metodologia',
+    title: 'Metodologia | DevMaster',
+    loadComponent: () =>
+      import('./features/academic/methodology-page/methodology-page').then(
+        (m) => m.MethodologyPage,
+      ),
+  },
+  {
+    path: 'curriculo',
+    title: 'Mapa curricular | DevMaster',
+    loadComponent: () =>
+      import('./features/academic/curriculum-page/curriculum-page').then((m) => m.CurriculumPage),
+  },
   // Endereço usado na Etapa 3, mantido para links antigos.
   { path: 'estudar/:courseSlug', redirectTo: '/aprender/:courseSlug' },
   { path: '**', redirectTo: '' },

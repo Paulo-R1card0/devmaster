@@ -15,6 +15,10 @@ export const CONTENT: CourseLessonContent = {
       'Usar o escopo para criar variações de componentes',
       'Diferenciar propriedades personalizadas de variáveis de pré-processadores',
     ],
+    priorKnowledge: [
+      'Cascata, especificidade e herança (CSS Básico, módulo 2).',
+      'Layouts com Flexbox e Grid (CSS Intermediário, módulos 1 e 2), usados nos exemplos de componentes.',
+    ],
     body: [
       { type: 'heading', text: 'Declarando e usando' },
       {
@@ -131,6 +135,87 @@ export const CONTENT: CourseLessonContent = {
           'Uma única chamada a `setProperty` atualiza todos os componentes que dependem da variável.',
         ],
       },
+      {
+        type: 'comparison',
+        title: 'Variações de um botão',
+        text: 'Um botão tem uma versão principal e uma de perigo. Compare três formas de escrever as variações.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            .botao {
+              background: #2563eb;
+              border: 2px solid #2563eb;
+              color: white;
+            }
+
+            .botao-perigo {
+              background: #dc2626;
+              border: 2px solid #dc2626;
+              color: white;
+            }
+          `,
+              'botao.css',
+            ),
+            comment:
+              'Cada variação repete todas as declarações. Mudar a espessura da borda exige editar todas as variantes, e é fácil esquecer uma.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            .botao {
+              --cor: #2563eb;
+              background: var(--cor);
+              border: 2px solid var(--cor);
+              color: white;
+            }
+
+            .botao-perigo {
+              --cor: #dc2626;
+            }
+          `,
+              'botao.css',
+            ),
+            comment:
+              'A estrutura do botão fica em um único lugar, e a variação redefine apenas a variável. O valor do perigo, porém, continua sendo uma cor solta, sem ligação com o restante do sistema.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            .botao {
+              --botao-cor: var(--cor-acao);
+              background: var(--botao-cor);
+              border: 2px solid var(--botao-cor);
+              color: var(--cor-sobre-acao);
+            }
+
+            .botao--perigo {
+              --botao-cor: var(--cor-perigo);
+            }
+          `,
+              'botao.css',
+            ),
+            comment:
+              'A variável do componente tem um nome com prefixo, que evita colisões, e aponta para tokens semânticos do tema. Trocar o tema ou a cor de perigo do sistema atualiza o botão sem tocar neste arquivo.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Um cartão com variações por escopo',
+        steps: [
+          'Crie um componente `.cartao` que use `--cartao-fundo`, `--cartao-borda` e `--cartao-espaco` em suas declarações, com valores padrão definidos no próprio `.cartao`.',
+          'Crie as variações `.cartao--destaque` e `.cartao--compacto` alterando somente as variáveis.',
+          'Coloque um cartão dentro de uma seção com a classe `.escuro` que redefina `--cartao-fundo` e observe o efeito.',
+          'No DevTools, selecione um cartão e localize de onde vem o valor de cada variável.',
+        ],
+        expected:
+          'As variações têm apenas uma ou duas declarações de variáveis cada, sem repetir `background`, `border` ou `padding`. Para que a seção `.escuro` mude o fundo dos cartões, o `.cartao` não pode redefinir `--cartao-fundo` diretamente; ele pode usar uma reserva, como `background: var(--cartao-fundo, white)`, deixando que o valor herdado da seção prevaleça.',
+        hint: 'Se o cartão define `--cartao-fundo` em si mesmo, esse valor vence o herdado da seção, porque a declaração no próprio elemento tem prioridade sobre a herança.',
+      },
     ],
     mistakes: [
       {
@@ -155,6 +240,57 @@ export const CONTENT: CourseLessonContent = {
       'O escopo permite criar variações de componentes trocando apenas os valores das variáveis.',
       'Ao contrário das variáveis do Sass, elas existem no navegador e podem mudar em tempo de execução.',
     ],
+    reflection: [
+      {
+        question: 'Por que se diz que as propriedades personalizadas "participam da cascata"?',
+        answer:
+          'Porque são propriedades CSS como quaisquer outras: podem ser declaradas em vários seletores, a regra mais forte vence e, se o elemento não tiver um valor próprio, ele herda o do pai. É isso que permite redefinir uma variável em um escopo e afetar apenas aquela parte da página.',
+      },
+      {
+        question:
+          'Em que situação uma variável do Sass não resolve e uma propriedade personalizada resolve?',
+        answer:
+          'Quando o valor precisa mudar depois que o CSS chegou ao navegador: por exemplo, ao trocar o tema, ao responder a uma media query ou ao ser alterado por JavaScript. As variáveis do Sass são substituídas na compilação e deixam de existir; as propriedades personalizadas continuam vivas no navegador.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Propriedade personalizada',
+        definition:
+          'Propriedade CSS criada pelo autor, com nome iniciado por `--`, também chamada de variável CSS.',
+      },
+      {
+        term: '`var()`',
+        definition:
+          'Função que lê o valor de uma propriedade personalizada, com uma reserva opcional.',
+      },
+      {
+        term: 'Escopo',
+        definition: 'Parte da árvore de elementos em que uma variável tem determinado valor.',
+      },
+      {
+        term: '`:root`',
+        definition:
+          'Pseudoclasse que representa o elemento raiz do documento, normalmente usada para variáveis globais.',
+      },
+    ],
+    nextStep:
+      'A próxima aula trata do que acontece quando uma variável não existe ou tem um valor inválido, e de como combinar variáveis em cálculos.',
+    selfCheck: [
+      {
+        question: 'Como se lê a variável `--espaco`?',
+        answer: 'Com `var(--espaco)`.',
+      },
+      {
+        question: 'Uma variável declarada em `.cartao` está disponível nos filhos do cartão?',
+        answer: 'Sim. Propriedades personalizadas são herdadas.',
+      },
+      {
+        question: 'É possível usar `var()` dentro de uma condição de media query?',
+        answer: 'Não. `var()` só funciona em valores de propriedades.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Using CSS custom properties (variables)',
@@ -176,9 +312,13 @@ export const CONTENT: CourseLessonContent = {
     ],
     objectives: [
       'Definir valores de reserva com o segundo argumento de `var()`',
-      'Entender o que acontece quando uma variável tem um valor inválido',
+      'Explicar o que acontece quando uma variável tem um valor inválido no momento do cálculo',
       'Combinar variáveis e unidades com `calc()`',
       'Criar escalas e medidas fluidas com `calc()` e `clamp()`',
+    ],
+    priorKnowledge: [
+      'Declaração e escopo de propriedades personalizadas (aula 1.1).',
+      'Unidades relativas e absolutas (CSS Básico, módulo 3).',
     ],
     body: [
       { type: 'heading', text: 'Valores de reserva' },
@@ -308,6 +448,19 @@ export const CONTENT: CourseLessonContent = {
           `,
         ),
       },
+      {
+        type: 'practice',
+        title: 'Uma escala de espaçamento a partir de uma base',
+        steps: [
+          'Declare `--base: 8` (um número sem unidade) no `:root`.',
+          'Crie `--espaco-1`, `--espaco-2` e `--espaco-4` multiplicando a base por `1px` e pelo fator correspondente.',
+          'Use a escala em `padding` e `gap` de um componente.',
+          'Mude `--base` para `10` e observe todos os espaços se ajustarem.',
+        ],
+        expected:
+          'As variáveis ficam como `--espaco-2: calc(var(--base) * 2 * 1px);`, resultando em 16px com base 8 e em 20px com base 10. Todos os espaçamentos mudam a partir de uma única alteração.',
+        hint: 'Escrever `var(--base)px` não funciona: não é possível juntar número e unidade como texto. Multiplique por `1px`.',
+      },
     ],
     mistakes: [
       {
@@ -334,6 +487,56 @@ export const CONTENT: CourseLessonContent = {
       '`calc()` mistura unidades e exige espaços em volta de `+` e `-`.',
       'Multiplique números puros por uma unidade para convertê-los; `clamp()` cria medidas fluidas.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que o valor de reserva de `var()` não corrige uma variável que existe, mas tem um valor errado?',
+        answer:
+          'Porque a reserva só é usada quando a variável não está definida. Se ela existe com um valor que não faz sentido para a propriedade, como `--cor: 20px` em `color`, a substituição acontece e o resultado é "inválido no momento do cálculo": a propriedade passa a usar o valor herdado ou o inicial, ignorando a reserva.',
+      },
+      {
+        question: 'Quando usar `clamp()` em vez de media queries para um tamanho de fonte?',
+        answer:
+          'Quando se quer uma variação contínua entre um mínimo e um máximo, acompanhando a largura da tela, sem saltos. `clamp(1.5rem, 1rem + 2vw, 3rem)` resolve em uma linha o que exigiria vários pontos de quebra, e os limites garantem legibilidade nos extremos.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Valor de reserva',
+        definition: 'Segundo argumento de `var()`, usado quando a variável não está definida.',
+      },
+      {
+        term: 'Inválido no momento do cálculo',
+        definition:
+          'Situação em que o valor substituído não serve para a propriedade, que então usa o valor herdado ou inicial.',
+      },
+      {
+        term: '`calc()`',
+        definition: 'Função que faz cálculos com valores e unidades diferentes.',
+      },
+      {
+        term: '`clamp()`',
+        definition:
+          'Função que limita um valor entre um mínimo e um máximo, com um valor preferido no meio.',
+      },
+    ],
+    nextStep:
+      'Com variáveis, reservas e cálculos, você tem as ferramentas técnicas. A próxima aula mostra como organizá-las em um sistema: os design tokens.',
+    selfCheck: [
+      {
+        question: '`calc(100% -16px)` é válido?',
+        answer: 'Não. Os operadores `+` e `-` exigem espaços dos dois lados: `calc(100% - 16px)`.',
+      },
+      {
+        question: 'Como transformar o número de uma variável em pixels?',
+        answer: 'Multiplicando por `1px`: `calc(var(--n) * 1px)`.',
+      },
+      {
+        question: 'Em `clamp(16px, 4vw, 24px)`, qual é o valor máximo?',
+        answer: '24px.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'var()',
@@ -364,6 +567,7 @@ export const CONTENT: CourseLessonContent = {
       'Nomear tokens pela função, e não pelo valor',
       'Implementar uma base de tokens com propriedades personalizadas',
     ],
+    priorKnowledge: ['Propriedades personalizadas, escopo e cálculos (aulas 1.1 e 1.2).'],
     body: [
       { type: 'heading', text: 'Por que tokens' },
       {
@@ -461,6 +665,30 @@ export const CONTENT: CourseLessonContent = {
         type: 'paragraph',
         text: 'O próprio DevMaster segue essa ideia: cores, espaçamentos, raios e breakpoints ficam centralizados em um arquivo de tokens (hoje com variáveis do Sass), e os componentes usam apenas esses nomes.',
       },
+      {
+        type: 'practice',
+        title: 'Refatorando valores soltos em tokens',
+        text: 'Um arquivo de estilos usa as cores abaixo espalhadas em vários componentes.',
+        steps: [
+          'Liste as cores repetidas e defina tokens primitivos para elas, como `--azul-600`.',
+          'Crie tokens semânticos que digam para que cada cor serve, como `--cor-acao` e `--cor-texto`.',
+          'Substitua os valores soltos nos componentes pelos tokens semânticos.',
+          'Teste a mudança da cor de ação do sistema alterando uma única linha.',
+        ],
+        sample: css(
+          `
+        .botao { background: #2563eb; color: #ffffff; }
+        .link { color: #2563eb; }
+        .titulo { color: #111827; }
+        .texto { color: #111827; }
+        .alerta { border-color: #dc2626; color: #dc2626; }
+      `,
+          'estilos.css',
+        ),
+        expected:
+          'Os primitivos guardam os valores (`--azul-600: #2563eb`, `--cinza-900: #111827`, `--vermelho-600: #dc2626`); os semânticos apontam para eles (`--cor-acao: var(--azul-600)`, `--cor-texto: var(--cinza-900)`, `--cor-perigo: var(--vermelho-600)`). Os componentes usam apenas os semânticos, e mudar `--cor-acao` atualiza o botão e o link juntos.',
+        hint: 'Pergunte "para que serve esta cor?" e não "que cor é esta?". O nome do token semântico vem da resposta à primeira pergunta.',
+      },
     ],
     mistakes: [
       {
@@ -485,6 +713,57 @@ export const CONTENT: CourseLessonContent = {
       'Nomeie tokens semânticos pela função para que continuem corretos quando os valores mudarem.',
       'Componentes devem usar tokens semânticos, o que torna possível trocar temas inteiros.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que um token chamado `--azul` se torna um problema quando a identidade visual muda?',
+        answer:
+          'Porque o nome descreve o valor, e não a função. Se a cor de ação passar a ser verde, ou o token muda de valor e o nome passa a mentir, ou é preciso renomear em todo o código. Um nome como `--cor-acao` continua correto qualquer que seja a cor.',
+      },
+      {
+        question: 'Criar um token para cada valor encontrado no código melhora o sistema?',
+        answer:
+          'Não. Tokens representam decisões de design reutilizáveis. Transformar cada valor isolado em token gera centenas de nomes sem critério, tão difíceis de manter quanto os valores soltos. Os valores excepcionais devem ser revistos e, quando possível, aproximados da escala existente.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Design token',
+        definition:
+          'Decisão visual nomeada (cor, espaço, tipografia) compartilhada entre design e código.',
+      },
+      {
+        term: 'Token primitivo',
+        definition: 'Token que guarda um valor bruto da paleta ou da escala, como `--azul-600`.',
+      },
+      {
+        term: 'Token semântico',
+        definition: 'Token nomeado pela função, que aponta para um primitivo, como `--cor-acao`.',
+      },
+      {
+        term: 'Token de componente',
+        definition:
+          'Token específico de um componente, derivado dos semânticos, como `--botao-cor`.',
+      },
+    ],
+    nextStep:
+      'Tokens semânticos tornam possível trocar o tema inteiro mudando apenas valores. A próxima aula aplica isso a um tema claro e escuro.',
+    selfCheck: [
+      {
+        question:
+          'Qual é mais adequado como token semântico: `--cinza-claro` ou `--cor-fundo-sutil`?',
+        answer: '`--cor-fundo-sutil`, que descreve a função.',
+      },
+      {
+        question: 'Componentes devem usar tokens primitivos diretamente?',
+        answer: 'Não. Devem usar tokens semânticos (ou de componente).',
+      },
+      {
+        question: 'Quais são as três camadas de tokens estudadas?',
+        answer: 'Primitivos, semânticos e de componente.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Design Tokens Community Group',
@@ -509,6 +788,11 @@ export const CONTENT: CourseLessonContent = {
       'Usar a propriedade `color-scheme` para ajustar elementos nativos',
       'Implementar a troca manual de tema com um atributo no `<html>`',
       'Projetar cores escuras com contraste adequado',
+    ],
+    priorKnowledge: [
+      'Design tokens semânticos (aula 1.3).',
+      'Contraste de cores e critério 1.4.3 da WCAG (HTML Avançado, módulo 1, recomendado).',
+      'Leitura e gravação no `localStorage` (JavaScript Intermediário, módulo 3), para a troca manual.',
     ],
     body: [
       { type: 'heading', text: 'Detectando a preferência do sistema' },
@@ -653,6 +937,19 @@ export const CONTENT: CourseLessonContent = {
         title: 'Testando sem trocar o tema do sistema',
         text: 'No Chrome DevTools, abra o menu de comandos (`Ctrl + Shift + P`), digite "Rendering" e abra o painel. Na opção **Emulate CSS media feature prefers-color-scheme**, alterne entre `light` e `dark` para ver a página reagir em tempo real, sem mudar as configurações do computador.',
       },
+      {
+        type: 'practice',
+        title: 'Tema escuro com preferência do sistema e escolha manual',
+        steps: [
+          'Defina os tokens semânticos do tema claro no `:root` e redefina-os dentro de `@media (prefers-color-scheme: dark)`.',
+          'Acrescente `color-scheme: light dark` ao `:root` e confira um campo de formulário e a barra de rolagem.',
+          'Crie seletores `[data-tema="claro"]` e `[data-tema="escuro"]` no `<html>` que tenham prioridade sobre a preferência do sistema.',
+          'Teste os dois temas no DevTools, em **Rendering > Emulate CSS media feature prefers-color-scheme**, e meça o contraste do texto principal em cada um.',
+        ],
+        expected:
+          'Sem atributo no `<html>`, a página segue o sistema; com `data-tema`, segue a escolha manual. Os controles nativos acompanham o tema por causa do `color-scheme`. O texto principal tem contraste de pelo menos 4,5:1 nos dois temas, verificado separadamente.',
+        hint: 'Para que a escolha manual vença a media query, a regra com `[data-tema]` precisa de especificidade igual ou maior e vir depois no arquivo, ou usar `:root[data-tema="escuro"]`.',
+      },
     ],
     mistakes: [
       {
@@ -678,6 +975,57 @@ export const CONTENT: CourseLessonContent = {
       'A troca manual usa um atributo no `<html>`, salvo em `localStorage`.',
       'Cada tema precisa ter contraste verificado de forma independente.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que inverter as cores automaticamente (por exemplo, com `filter: invert()`) não produz um bom tema escuro?',
+        answer:
+          'Porque inverte tudo, inclusive fotos e logotipos, e produz combinações de cor que não foram planejadas, muitas vezes com contraste inadequado ou cores saturadas demais em fundo escuro. Um tema escuro é um conjunto de decisões de design, expresso em tokens.',
+      },
+      {
+        question: 'Por que o contraste precisa ser verificado em cada tema separadamente?',
+        answer:
+          'Porque cada tema é uma combinação diferente de texto e fundo. Uma cor de destaque com bom contraste sobre branco pode ficar ilegível sobre cinza-escuro. Atender ao critério em um tema não diz nada sobre o outro.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`prefers-color-scheme`',
+        definition:
+          'Media feature que informa se o usuário prefere tema claro ou escuro no sistema.',
+      },
+      {
+        term: '`color-scheme`',
+        definition:
+          'Propriedade que informa ao navegador quais esquemas a página suporta, ajustando controles nativos.',
+      },
+      {
+        term: 'Atributo de dados',
+        definition:
+          'Atributo `data-*` usado para guardar informações, como o tema escolhido, e para seleção no CSS.',
+      },
+      {
+        term: 'Contraste',
+        definition: 'Relação de luminância entre texto e fundo, medida como uma razão, como 4,5:1.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **Arquitetura e metodologias**, trata da organização do CSS em projetos maiores: convenções de nomes, camadas e formas de evitar conflitos.',
+    selfCheck: [
+      {
+        question: 'Qual media feature detecta a preferência por tema escuro?',
+        answer: '`prefers-color-scheme: dark`.',
+      },
+      {
+        question: 'O que a propriedade `color-scheme` ajusta?',
+        answer: 'Controles nativos, como campos de formulário, e barras de rolagem.',
+      },
+      {
+        question: 'Onde a escolha manual de tema é guardada entre visitas?',
+        answer: 'No `localStorage`, aplicada como atributo no `<html>`.',
+      },
+    ],
+    estimatedMinutes: 65,
     references: [
       {
         title: 'prefers-color-scheme',

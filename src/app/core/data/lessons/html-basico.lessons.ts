@@ -15,6 +15,10 @@ export const CONTENT: CourseLessonContent = {
       'Descrever o ciclo de requisição e resposta HTTP',
       'Reconhecer que uma página é formada por vários arquivos baixados separadamente',
     ],
+    priorKnowledge: [
+      'Usar um navegador para abrir sites e digitar endereços na barra de endereços.',
+      'Nenhum conhecimento de programação é necessário: esta é a aula de abertura da trilha.',
+    ],
     body: [
       { type: 'heading', text: 'Cliente e servidor' },
       {
@@ -96,6 +100,20 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Você não precisa de um servidor para começar a estudar. O navegador também consegue abrir arquivos HTML direto do seu computador; nesse caso a URL começa com `file://` em vez de `https://`. É assim que você vai trabalhar nas próximas aulas.',
       },
+      {
+        type: 'practice',
+        title: 'Desmontando URLs reais',
+        text: 'Escolha três endereços que você usa no dia a dia (um site de notícias, uma busca e uma página com `#` no final, se encontrar).',
+        steps: [
+          'Copie cada URL da barra de endereços para um arquivo de texto.',
+          'Separe e nomeie as partes de cada uma: protocolo, domínio, caminho, query string e fragmento (algumas podem não existir).',
+          'Abra as ferramentas do desenvolvedor (`F12`), vá à aba **Network** (Rede) e recarregue uma das páginas.',
+          'Conte quantas requisições foram feitas e anote o tipo de três delas (documento, folha de estilo, script ou imagem).',
+        ],
+        expected:
+          'Cada URL foi separada em partes, com as opcionais marcadas como ausentes quando não existirem. Na aba Network você deve ver uma primeira requisição do tipo documento (o HTML) e várias outras disparadas depois dela, o que confirma que a página é montada a partir de muitos arquivos.',
+        hint: 'Na busca, o termo pesquisado aparece depois do `?`, em pares `nome=valor` separados por `&`. Se a lista da aba Network estiver vazia, mantenha a aba aberta e recarregue a página.',
+      },
     ],
     mistakes: [
       {
@@ -121,6 +139,69 @@ export const CONTENT: CourseLessonContent = {
       'Cada arquivo da página (HTML, CSS, JavaScript, imagens) é obtido por uma requisição HTTP separada.',
       'O navegador é responsável por montar e exibir a página a partir desses arquivos.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que o fragmento (`#secao`) não é enviado ao servidor, enquanto a query string (`?busca=html`) é?',
+        answer:
+          'Porque o fragmento serve ao próprio navegador: indica um ponto dentro de um documento que ele já recebeu. A query string, por outro lado, muda o que o servidor deve devolver, como os resultados de uma busca; por isso precisa fazer parte da requisição.',
+      },
+      {
+        question:
+          'Uma página carrega o HTML, mas aparece sem cores e sem imagens. Com base no ciclo de requisição e resposta, o que pode ter acontecido?',
+        answer:
+          'O documento HTML foi entregue, mas as requisições seguintes, feitas para o CSS e para as imagens, falharam (por exemplo, com `404` por causa de um caminho errado). Como cada arquivo é pedido separadamente, uma parte da página pode chegar enquanto outra não. A aba Network mostra quais requisições falharam.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Cliente',
+        definition: 'Programa que faz pedidos a um servidor. Na web, normalmente o navegador.',
+      },
+      {
+        term: 'Servidor',
+        definition:
+          'Computador com um programa que recebe requisições e devolve respostas, como arquivos HTML.',
+      },
+      {
+        term: 'URL',
+        definition:
+          'Endereço de um recurso na web, formado por protocolo, domínio, caminho e partes opcionais.',
+      },
+      {
+        term: 'HTTP',
+        definition:
+          'Protocolo que define o formato das requisições e respostas trocadas entre cliente e servidor; HTTPS é a versão criptografada.',
+      },
+      {
+        term: 'DNS',
+        definition: 'Sistema que traduz nomes de domínio em endereços IP.',
+      },
+      {
+        term: 'Código de status',
+        definition:
+          'Número que resume o resultado de uma resposta HTTP, como `200` (sucesso) e `404` (não encontrado).',
+      },
+    ],
+    nextStep:
+      'A próxima aula mostra **o que vem dentro** das respostas que você acabou de observar: o HTML, o CSS e o JavaScript, e a responsabilidade de cada um na página.',
+    selfCheck: [
+      {
+        question: 'Na URL `https://loja.com.br/produtos?cor=azul#avaliacoes`, qual é o caminho?',
+        answer:
+          '`/produtos`. O domínio é `loja.com.br`, a query string é `?cor=azul` e o fragmento é `#avaliacoes`.',
+      },
+      {
+        question: 'O que significa uma resposta com status `404`?',
+        answer:
+          'Que o servidor recebeu o pedido, mas não encontrou o recurso solicitado naquele caminho.',
+      },
+      {
+        question: 'Quem traduz `loja.com.br` para um endereço IP?',
+        answer: 'O DNS, antes de o navegador abrir a conexão com o servidor.',
+      },
+    ],
+    estimatedMinutes: 45,
     references: [
       {
         title: 'How the web works',
@@ -149,7 +230,10 @@ export const CONTENT: CourseLessonContent = {
       'Descrever a responsabilidade do HTML, do CSS e do JavaScript',
       'Reconhecer a qual camada pertence cada parte de uma interface',
       'Explicar como os três arquivos se ligam a uma mesma página',
-      'Entender o princípio da separação de responsabilidades',
+      'Justificar a separação de responsabilidades entre estrutura, apresentação e comportamento',
+    ],
+    priorKnowledge: [
+      'O ciclo de requisição e resposta e o fato de uma página ser formada por vários arquivos (aula 1.1).',
     ],
     body: [
       { type: 'heading', text: 'Três camadas, três responsabilidades' },
@@ -265,6 +349,19 @@ export const CONTENT: CourseLessonContent = {
         title: 'Separação de responsabilidades',
         text: 'Manter estrutura, aparência e comportamento em arquivos separados permite mudar o visual inteiro de um site sem tocar no HTML, ou corrigir um script sem risco de quebrar o layout. Equipes profissionais organizam o código assim para que cada parte possa evoluir de forma independente.',
       },
+      {
+        type: 'practice',
+        title: 'Classificando as camadas de uma interface',
+        text: 'Abra a página inicial de um site que você conhece e observe-a com atenção.',
+        steps: [
+          'Liste cinco partes que você vê: por exemplo, o título principal, o menu, a cor do fundo, um botão que abre algo e um campo de busca.',
+          'Para cada parte, escreva qual camada é responsável por ela: estrutura (HTML), aparência (CSS) ou comportamento (JavaScript). Algumas partes envolvem mais de uma camada.',
+          'Pressione `F12`, abra a aba **Elements** (Elementos) e procure no HTML um dos itens da sua lista.',
+        ],
+        expected:
+          'O título e o menu existem no HTML (estrutura); cores, tamanhos e posições vêm do CSS; ações como abrir um menu ou sugerir termos de busca dependem de JavaScript. Um botão, por exemplo, é estrutura (o elemento existe no HTML), aparência (cor e formato) e comportamento (o que acontece ao clicar).',
+        hint: 'Pergunte-se: "isso continuaria existindo se eu removesse o CSS?" Se sim, é conteúdo do HTML. "Isso muda quando eu interajo?" Então provavelmente há JavaScript envolvido.',
+      },
     ],
     mistakes: [
       {
@@ -298,6 +395,60 @@ export const CONTENT: CourseLessonContent = {
       'O HTML é o ponto de partida e carrega o CSS com `<link>` e o JavaScript com `<script>`.',
       'Separar as responsabilidades torna o código mais fácil de entender e manter.',
     ],
+    reflection: [
+      {
+        question:
+          'Se o CSS de um site não carregar, a página continua utilizável? Por que isso importa?',
+        answer:
+          'Em geral, sim: o conteúdo e os links continuam lá, apenas sem a aparência planejada. Isso acontece porque a estrutura está no HTML, separada da apresentação. Essa separação é o que permite que a página funcione em conexões ruins, em leitores de tela e em dispositivos diferentes.',
+      },
+      {
+        question:
+          'Por que não é uma boa ideia escrever a aparência diretamente no HTML, mesmo que funcione?',
+        answer:
+          'Porque mistura duas responsabilidades no mesmo lugar. Para mudar uma cor usada em vinte páginas, seria preciso editar as vinte. Com o CSS em um arquivo separado, a decisão fica em um único ponto, e o HTML continua descrevendo apenas o que o conteúdo é.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Estrutura',
+        definition:
+          'O conteúdo e o seu significado: títulos, parágrafos, listas, links. É a camada do HTML.',
+      },
+      {
+        term: 'Apresentação',
+        definition:
+          'A aparência do conteúdo: cores, fontes, espaçamentos e layout. É a camada do CSS.',
+      },
+      {
+        term: 'Comportamento',
+        definition: 'O que a página faz em resposta a ações ou eventos. É a camada do JavaScript.',
+      },
+      {
+        term: 'Separação de responsabilidades',
+        definition:
+          'Princípio de manter cada parte do sistema cuidando de uma única função, o que facilita entender e manter o código.',
+      },
+    ],
+    nextStep:
+      'Para escrever as três camadas você precisa de um ambiente de trabalho. A próxima aula prepara o editor de código, a pasta do projeto e o navegador.',
+    selfCheck: [
+      {
+        question: 'A cor de fundo de um botão é responsabilidade de qual camada?',
+        answer: 'Do CSS, que cuida da apresentação.',
+      },
+      {
+        question:
+          'Qual elemento do HTML carrega uma folha de estilos externa? E um arquivo JavaScript?',
+        answer:
+          '`<link rel="stylesheet" href="...">` para o CSS e `<script src="..."></script>` para o JavaScript.',
+      },
+      {
+        question: 'Uma página precisa de JavaScript para exibir um texto e um link?',
+        answer: 'Não. Texto e links são estrutura e funcionam apenas com HTML.',
+      },
+    ],
+    estimatedMinutes: 45,
     references: [
       {
         title: 'HTML: HyperText Markup Language',
@@ -326,7 +477,11 @@ export const CONTENT: CourseLessonContent = {
       'Instalar e configurar um editor de código',
       'Organizar uma pasta de projeto com nomes de arquivos adequados',
       'Abrir um arquivo HTML no navegador e ver as alterações',
-      'Conhecer as ferramentas do desenvolvedor do navegador',
+      'Localizar o HTML, os estilos, os erros e os arquivos carregados nas ferramentas do desenvolvedor',
+    ],
+    priorKnowledge: [
+      'Criar, renomear e mover arquivos e pastas no seu sistema operacional.',
+      'A ideia de que o navegador monta a página a partir de arquivos HTML, CSS e JavaScript (aulas 1.1 e 1.2).',
     ],
     body: [
       { type: 'heading', text: 'Por que usar um editor de código' },
@@ -417,6 +572,35 @@ export const CONTENT: CourseLessonContent = {
           'Se aparecer o texto com os sinais `<h1>` visíveis, o arquivo provavelmente foi salvo com a extensão errada, como `index.html.txt`.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Montando e verificando o ambiente',
+        steps: [
+          'Crie uma pasta chamada `meu-primeiro-site` e abra a pasta inteira no editor (no VS Code, **File > Open Folder**).',
+          'Crie dentro dela um arquivo `index.html` com o conteúdo abaixo e salve.',
+          'Abra o arquivo no navegador (arraste-o para a janela ou dê dois cliques).',
+          'Troque o texto do parágrafo no editor, salve e atualize o navegador (`F5`).',
+          'Pressione `F12` e encontre o seu parágrafo na aba **Elements**.',
+        ],
+        sample: html(
+          `
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+          <head>
+            <meta charset="UTF-8">
+            <title>Teste do ambiente</title>
+          </head>
+          <body>
+            <p>Meu ambiente está funcionando.</p>
+          </body>
+        </html>
+      `,
+          'index.html',
+        ),
+        expected:
+          'A barra de título da aba mostra "Teste do ambiente", o parágrafo aparece com acentos corretos e a alteração surge depois de salvar e atualizar. Na aba Elements, o `<p>` aparece dentro do `<body>`.',
+        hint: 'Se a alteração não aparecer, confira se o arquivo foi salvo (muitos editores mostram um ponto na aba quando há mudanças não salvas) e se o navegador está mostrando o mesmo arquivo que você editou: o caminho aparece na barra de endereços.',
+      },
     ],
     mistakes: [
       {
@@ -442,6 +626,60 @@ export const CONTENT: CourseLessonContent = {
       'O ciclo de trabalho é editar, salvar e atualizar o navegador.',
       'As ferramentas do desenvolvedor (`F12`) mostram o HTML, os estilos, os erros e os arquivos carregados.',
     ],
+    reflection: [
+      {
+        question: 'Por que abrir a pasta inteira no editor é melhor do que abrir arquivos soltos?',
+        answer:
+          'Porque um site é um conjunto de arquivos que se referenciam (HTML que carrega CSS, imagens, scripts). Com a pasta aberta, o editor mostra a estrutura do projeto, sugere caminhos e permite buscar em todos os arquivos, o que evita erros de caminho e arquivos esquecidos.',
+      },
+      {
+        question:
+          'Você alterou um estilo no DevTools e a página ficou certa. Ao atualizar, a mudança sumiu. O que isso revela sobre o papel do DevTools?',
+        answer:
+          'Que o DevTools altera apenas a cópia da página carregada na memória do navegador, não o arquivo no disco. Ele serve para inspecionar e testar; a correção definitiva precisa ser feita no arquivo, no editor.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Editor de código',
+        definition:
+          'Programa para escrever código com recursos como destaque de sintaxe, autocompletar e busca no projeto.',
+      },
+      {
+        term: 'Pasta do projeto',
+        definition:
+          'Pasta que reúne todos os arquivos de um site e que é aberta inteira no editor.',
+      },
+      {
+        term: 'Ferramentas do desenvolvedor (DevTools)',
+        definition:
+          'Painéis do navegador, abertos com `F12`, que mostram o HTML, os estilos, o console e a rede da página.',
+      },
+      {
+        term: 'Extensão de arquivo',
+        definition:
+          'Final do nome do arquivo, como `.html` ou `.css`, que indica o tipo de conteúdo.',
+      },
+    ],
+    nextStep:
+      'Com o ambiente pronto, a próxima aula escreve o primeiro documento HTML completo, explicando cada parte da sua estrutura.',
+    selfCheck: [
+      {
+        question:
+          'Qual nome de arquivo é mais adequado: `Minha Página.html`, `minha-pagina.html` ou `MinhaPágina.HTML`?',
+        answer:
+          '`minha-pagina.html`: minúsculas, sem espaços e sem acentos, com hífen separando as palavras.',
+      },
+      {
+        question: 'Qual é o ciclo de trabalho ao editar uma página localmente?',
+        answer: 'Editar no editor, salvar o arquivo e atualizar o navegador.',
+      },
+      {
+        question: 'Em qual aba do DevTools você confere se um arquivo CSS foi carregado?',
+        answer: 'Na aba **Network** (Rede), que lista cada arquivo pedido e o status da resposta.',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: 'Installing basic software',
@@ -471,6 +709,10 @@ export const CONTENT: CourseLessonContent = {
       'Explicar a função de `<!DOCTYPE>`, `<html>`, `<head>` e `<body>`',
       'Identificar tags de abertura e fechamento, atributos e conteúdo',
       'Aninhar e indentar elementos corretamente',
+    ],
+    priorKnowledge: [
+      'Ambiente preparado: editor com a pasta do projeto aberta e o ciclo editar, salvar e atualizar (aula 1.3).',
+      'O papel do HTML como camada de estrutura (aula 1.2).',
     ],
     body: [
       { type: 'heading', text: 'Anatomia de um elemento' },
@@ -590,6 +832,85 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Para checar se o seu HTML está correto, use o validador oficial do W3C (link nas referências). Ele aponta tags não fechadas, atributos inválidos e outros problemas.',
       },
+      {
+        type: 'comparison',
+        title: 'Três versões do mesmo documento',
+        text: 'As três versões abaixo exibem o mesmo texto. A diferença está no que acontece fora da sua tela: acentuação, idioma, celulares e manutenção.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(
+              `
+            <html>
+            <title>Receitas</title>
+            <h1>Receitas da vovó
+            <p>Bolo de cenoura e pão de queijo.</p>
+            </html>
+          `,
+              'index.html',
+            ),
+            comment:
+              'Sem `<!DOCTYPE html>`, o navegador entra no modo de compatibilidade (quirks mode). Sem `charset`, os acentos podem virar símbolos estranhos. O `<h1>` não foi fechado, e não há `<head>` nem `<body>`: o navegador tenta adivinhar a estrutura, e cada navegador pode adivinhar de um jeito.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(
+              `
+            <!DOCTYPE html>
+            <html>
+            <head>
+            <meta charset="UTF-8">
+            <title>Receitas</title>
+            </head>
+            <body>
+            <h1>Receitas da vovó</h1>
+            <p>Bolo de cenoura e pão de queijo.</p>
+            </body>
+            </html>
+          `,
+              'index.html',
+            ),
+            comment:
+              'A estrutura obrigatória está completa e todas as tags estão fechadas. Ainda faltam o idioma da página e a adaptação a celulares, e a falta de indentação dificulta enxergar o que está dentro de quê.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(
+              `
+            <!DOCTYPE html>
+            <html lang="pt-BR">
+              <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Receitas da vovó</title>
+              </head>
+              <body>
+                <h1>Receitas da vovó</h1>
+                <p>Bolo de cenoura e pão de queijo.</p>
+              </body>
+            </html>
+          `,
+              'index.html',
+            ),
+            comment:
+              '`lang="pt-BR"` permite que leitores de tela pronunciem o texto corretamente e que o navegador ofereça tradução; `viewport` faz a página se ajustar à largura do celular. A indentação mostra o aninhamento de relance. Esta é a base que você vai repetir em todos os projetos.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Escrevendo a estrutura de memória',
+        text: 'Feche esta aula ou role a página para não ver os exemplos.',
+        steps: [
+          'Em um arquivo novo, `sobre.html`, escreva de memória a estrutura completa de um documento HTML5.',
+          'No `<body>`, coloque um título `<h1>` com o seu nome e dois parágrafos sobre você.',
+          'Abra o arquivo no navegador e confira se os acentos aparecem corretamente.',
+          'Compare o seu arquivo com a versão "melhor" da comparação acima e anote o que faltou.',
+        ],
+        expected:
+          'O documento começa com `<!DOCTYPE html>`, tem `<html lang="pt-BR">` como raiz, um `<head>` com `charset`, `viewport` e `<title>`, e um `<body>` com o título e os parágrafos. Todas as tags estão fechadas na ordem inversa da abertura, e a indentação mostra o aninhamento.',
+        hint: 'Se os acentos aparecerem trocados por símbolos, falta (ou está fora do lugar) o `<meta charset="UTF-8">`, que deve ser uma das primeiras linhas do `<head>`.',
+      },
     ],
     mistakes: [
       {
@@ -623,6 +944,65 @@ export const CONTENT: CourseLessonContent = {
       '`lang`, `charset` e `viewport` garantem idioma, acentuação e adaptação a celulares.',
       'Elementos aninhados devem ser fechados na ordem inversa em que foram abertos.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que o conteúdo do `<head>` não aparece na página, se ele também está no arquivo HTML?',
+        answer:
+          'Porque o `<head>` guarda informações **sobre** o documento (metadados), como codificação, título da aba e configurações para celulares. Ele é lido pelo navegador e por outros programas, como buscadores, mas não é conteúdo a ser exibido. O que o usuário vê fica no `<body>`.',
+      },
+      {
+        question:
+          'O navegador exibiu corretamente uma página com uma tag sem fechamento. Isso significa que o código está correto?',
+        answer:
+          'Não. O navegador corrige erros automaticamente para mostrar algo, mas a correção é uma adivinhação e pode mudar a estrutura de formas inesperadas, afetando estilos, scripts e leitores de tela. Código correto não depende da tolerância do navegador.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Elemento',
+        definition:
+          'Unidade da estrutura HTML, normalmente formada por tag de abertura, conteúdo e tag de fechamento.',
+      },
+      {
+        term: 'Tag',
+        definition: 'Marcação entre `<` e `>` que abre ou fecha um elemento, como `<p>` e `</p>`.',
+      },
+      {
+        term: 'Atributo',
+        definition:
+          'Informação adicional escrita na tag de abertura, no formato `nome="valor"`, como `lang="pt-BR"`.',
+      },
+      {
+        term: 'Aninhamento',
+        definition:
+          'Colocação de elementos dentro de outros; os internos devem ser fechados antes dos externos.',
+      },
+      {
+        term: 'Metadados',
+        definition:
+          'Informações sobre o documento, colocadas no `<head>`, como `charset` e `title`.',
+      },
+    ],
+    nextStep:
+      'A próxima aula, **Tags, elementos e atributos** (módulo 2), aprofunda a anatomia vista aqui: elementos vazios, regras de atributos e como consultar a referência de cada elemento.',
+    selfCheck: [
+      {
+        question: 'Qual é a primeira linha de um documento HTML5?',
+        answer: '`<!DOCTYPE html>`, que faz o navegador usar o modo padrão de renderização.',
+      },
+      {
+        question: 'Em qual parte do documento fica o `<title>`?',
+        answer:
+          'No `<head>`. Ele define o texto da aba do navegador, não um título visível na página.',
+      },
+      {
+        question: 'O trecho `<p><strong>Olá</p></strong>` está correto?',
+        answer:
+          'Não. Os elementos foram fechados fora de ordem; o correto é `<p><strong>Olá</strong></p>`.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'Getting started with HTML',

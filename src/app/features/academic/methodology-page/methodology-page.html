@@ -1,0 +1,172 @@
+<section class="head" aria-labelledby="metodologia-titulo">
+  <div class="container head__inner">
+    <p class="head__eyebrow">Proposta pedagógica</p>
+    <h1 class="head__title" id="metodologia-titulo">Metodologia de ensino do DevMaster</h1>
+    <p class="head__lead">
+      Programação ensinada como área de conhecimento: compreender conceitos, raciocinar, resolver
+      problemas, interpretar e corrigir código e justificar decisões técnicas.
+    </p>
+    <nav class="toc" aria-label="Seções da metodologia">
+      <a routerLink="/metodologia" fragment="principios">Princípios</a>
+      <a routerLink="/metodologia" fragment="objetivos">Objetivos</a>
+      <a routerLink="/metodologia" fragment="niveis">Níveis</a>
+      <a routerLink="/metodologia" fragment="aulas">Modelo de aula</a>
+      <a routerLink="/metodologia" fragment="avaliacao">Avaliação</a>
+      <a routerLink="/metodologia" fragment="referencias">Referências</a>
+    </nav>
+  </div>
+</section>
+
+<div class="container page">
+  <p class="notice">{{ disclaimer }}</p>
+
+  <section class="section" id="principios" aria-labelledby="principios-titulo">
+    <h2 class="section__title" id="principios-titulo">Princípios</h2>
+    <ul class="cards" role="list">
+      @for (p of principles; track p.id) {
+        <li class="card">
+          <h3 class="card__title">{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <p class="card__practice"><strong>Na plataforma:</strong> {{ p.inPractice }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="objetivos" aria-labelledby="objetivos-titulo">
+    <h2 class="section__title" id="objetivos-titulo">Objetivos de aprendizagem</h2>
+    <p class="muted">
+      Os objetivos seguem a Taxonomia de Bloom revisada (Anderson e Krathwohl, 2001). Cada objetivo
+      começa por um verbo que descreve um desempenho observável; verbos vagos como "entender" e
+      "conhecer" não são usados, porque não permitem verificar se o objetivo foi atingido.
+    </p>
+    <ol class="bloom" role="list">
+      @for (b of bloom; track b.id) {
+        <li class="bloom__item">
+          <span class="bloom__rank" aria-hidden="true">{{ b.rank }}</span>
+          <div>
+            <h3 class="bloom__label">{{ b.label }}</h3>
+            <p class="muted">{{ b.description }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="section" id="niveis" aria-labelledby="niveis-titulo">
+    <h2 class="section__title" id="niveis-titulo">Progressão entre os níveis</h2>
+    <p class="muted">
+      A mudança de nível é de conteúdo e de exigência cognitiva, e não apenas de nome. Os testes
+      automatizados da plataforma conferem que o nível médio dos objetivos sobe do básico ao
+      avançado em cada tecnologia.
+    </p>
+    <div class="levels">
+      @for (level of levels; track level.id) {
+        <article class="card">
+          <h3 class="card__title">{{ levelLabels[level.id] }}</h3>
+          <p class="card__focus">{{ level.focus }}</p>
+          <ul class="list">
+            @for (c of level.criteria; track $index) {
+              <li>{{ c }}</li>
+            }
+          </ul>
+          <p class="chips">
+            @for (b of level.predominantLevels; track b) {
+              <span class="chip">{{ bloomLabel(b) }}</span>
+            }
+          </p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section" id="aulas" aria-labelledby="aulas-titulo">
+    <h2 class="section__title" id="aulas-titulo">Modelo de aula</h2>
+    <p class="muted">
+      Toda aula explica o conceito antes de exigir sua aplicação. A estrutura se adapta ao conteúdo:
+      seções marcadas como opcionais aparecem quando fazem sentido para o assunto.
+    </p>
+    <ol class="steps">
+      @for (s of sections; track s.id) {
+        <li>
+          {{ s.title }}
+          @if (!s.required) {
+            <span class="chip">quando aplicável</span>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="section" id="avaliacao" aria-labelledby="avaliacao-titulo">
+    <h2 class="section__title" id="avaliacao-titulo">Avaliação</h2>
+    <div class="levels">
+      <article class="card">
+        <h3 class="card__title">Formativa e automática</h3>
+        <p>
+          Exercícios corrigidos automaticamente somente quando existem critérios objetivos e
+          verificáveis (estrutura do HTML, estilos calculados, resultado de testes). O retorno
+          explica cada critério atendido ou não atendido.
+        </p>
+      </article>
+      <article class="card">
+        <h3 class="card__title">Autoavaliação com rubricas</h3>
+        <p>
+          Projetos e decisões que exigem julgamento humano são avaliados com rubricas de três
+          níveis. A plataforma não atribui notas a eles nem simula uma correção inteligente.
+        </p>
+        <ul class="list">
+          @for (r of rubricLevels; track r.id) {
+            <li>
+              <strong>{{ r.label }}:</strong> {{ r.meaning }}
+            </li>
+          }
+        </ul>
+      </article>
+      <article class="card">
+        <h3 class="card__title">Formatos de atividade</h3>
+        <p class="chips">
+          @for (f of formats; track f) {
+            <span class="chip">{{ f }}</span>
+          }
+        </p>
+        <p class="muted">
+          Abrir uma atividade não é o mesmo que concluí-la. A plataforma diferencia atividade
+          acessada, tentada e concluída; uma competência só é considerada demonstrada quando todos
+          os exercícios que a comprovam foram concluídos.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="carga" aria-labelledby="carga-titulo">
+    <h2 class="section__title" id="carga-titulo">Carga horária estimada</h2>
+    <p class="muted">
+      A carga horária de cada curso é uma estimativa pedagógica de dedicação, e não carga horária
+      oficial: {{ minutes.basico }} minutos por aula no nível básico, {{ minutes.intermediario }} no
+      intermediário e {{ minutes.avancado }} no avançado (leitura, exemplos e prática orientada),
+      mais {{ consolidationMinutes }} minutos de consolidação por módulo e as horas previstas para
+      cada projeto.
+    </p>
+  </section>
+
+  <section class="section" id="referencias" aria-labelledby="referencias-titulo">
+    <h2 class="section__title" id="referencias-titulo">Política de referências</h2>
+    <p class="muted">
+      As referências são documentação oficial, especificações técnicas e material complementar
+      identificável. Nenhum autor, livro, edição ou endereço é inventado. Os endereços devem ser
+      conferidos periodicamente, e a data da conferência só é exibida depois que ela é feita.
+      {{ checkNote }} As referências são classificadas como:
+    </p>
+    <p class="chips">
+      @for (k of referenceKinds; track k) {
+        <span class="chip">{{ k }}</span>
+      }
+    </p>
+  </section>
+
+  <p class="next">
+    <a class="btn btn--primary" routerLink="/curriculo">Ver o mapa curricular</a>
+    <a class="btn btn--secondary" routerLink="/cursos">Ver os cursos</a>
+  </p>
+</div>

@@ -12,8 +12,12 @@ export const CONTENT: CourseLessonContent = {
     objectives: [
       'Explicar o papel do CSS na construção de uma página',
       'Reconhecer os estilos padrão que o navegador aplica',
-      'Entender, em linhas gerais, o que é a cascata',
+      'Descrever, em linhas gerais, como a cascata escolhe entre regras em conflito',
       'Escrever e aplicar suas primeiras regras CSS',
+    ],
+    priorKnowledge: [
+      'Estrutura de um documento HTML com `<head>` e `<body>` (HTML Básico, módulo 1).',
+      'A separação entre estrutura (HTML) e apresentação (CSS) (HTML Básico, aula 1.2).',
     ],
     body: [
       { type: 'heading', text: 'Conteúdo e apresentação separados' },
@@ -125,6 +129,19 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Comece a reparar no CSS dos sites que você usa. Clique com o botão direito em um elemento, escolha "Inspecionar" e veja, no painel de estilos, as regras aplicadas. Na última aula deste módulo você vai aprender a usar essa ferramenta em detalhes.',
       },
+      {
+        type: 'practice',
+        title: 'Observando a cascata e a herança',
+        steps: [
+          'Crie uma página com um `<h1>`, dois parágrafos e um link.',
+          'Em um bloco `<style>`, defina `body { color: darkslategray; font-family: Georgia, serif; }`.',
+          'Observe quais elementos mudaram de cor e de fonte sem terem regra própria.',
+          'Acrescente `p { color: purple; }` e depois, abaixo dela, outra regra `p { color: teal; }`. Anote qual cor venceu.',
+        ],
+        expected:
+          'O título e os parágrafos herdam a cor e a fonte do `body`; o link mantém a cor própria, porque o navegador aplica a ele uma regra padrão (que vence a herança). Entre as duas regras `p`, vence `teal`, que aparece por último e tem a mesma especificidade.',
+        hint: 'Herança só acontece quando o elemento não tem nenhuma regra própria para aquela propriedade, nem mesmo as do navegador.',
+      },
     ],
     mistakes: [
       {
@@ -149,6 +166,57 @@ export const CONTENT: CourseLessonContent = {
       'Quando regras conflitam, a cascata decide o vencedor pela especificidade e pela ordem.',
       'Algumas propriedades, como `color` e `font-family`, são herdadas pelos elementos filhos.',
     ],
+    reflection: [
+      {
+        question: 'Por que o link não herdou a cor definida no `body`?',
+        answer:
+          'Porque a folha de estilos do navegador já define uma cor para links. A herança só preenche propriedades que nenhuma regra definiu para o elemento; como existe uma regra do navegador para `a`, ela vale em vez do valor herdado.',
+      },
+      {
+        question:
+          'Se duas regras definem a mesma propriedade para o mesmo elemento, por que o navegador precisa de critérios para escolher?',
+        answer:
+          'Porque o CSS permite que várias folhas e regras se apliquem ao mesmo elemento: as do navegador, as suas e, às vezes, as do usuário. Sem critérios previsíveis, como origem, especificidade e ordem, o resultado dependeria do acaso. A cascata torna o resultado determinístico.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'CSS',
+        definition: 'Linguagem de folhas de estilo que define a apresentação de documentos HTML.',
+      },
+      {
+        term: 'Folha de estilos do navegador',
+        definition:
+          'Estilos padrão que o navegador aplica antes de qualquer CSS do autor (user agent stylesheet).',
+      },
+      {
+        term: 'Cascata',
+        definition:
+          'Algoritmo que decide qual declaração vale quando várias se aplicam ao mesmo elemento.',
+      },
+      {
+        term: 'Herança',
+        definition:
+          'Mecanismo pelo qual algumas propriedades, como `color`, passam do elemento pai para os filhos.',
+      },
+    ],
+    nextStep:
+      'A próxima aula detalha a sintaxe que você usou aqui: seletores, propriedades, valores e como agrupar regras.',
+    selfCheck: [
+      {
+        question: 'A propriedade `color` é herdada? E `border`?',
+        answer: '`color` é herdada; `border` não é.',
+      },
+      {
+        question: 'Uma página sem nenhum CSS seu aparece sem estilo?',
+        answer: 'Não. O navegador aplica a sua folha de estilos padrão.',
+      },
+      {
+        question: 'Entre duas regras iguais em especificidade, qual vence?',
+        answer: 'A que aparece por último.',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: 'What is CSS?',
@@ -178,6 +246,10 @@ export const CONTENT: CourseLessonContent = {
       'Usar seletores de tipo, classe, id e descendente',
       'Agrupar seletores para evitar repetição',
       'Escrever CSS legível, com comentários e formatação consistente',
+    ],
+    priorKnowledge: [
+      'Como o navegador aplica o CSS e a ideia de cascata (aula 1.1).',
+      'Atributos `class` e `id` no HTML (HTML Básico).',
     ],
     body: [
       { type: 'heading', text: 'Anatomia de uma regra' },
@@ -318,6 +390,85 @@ export const CONTENT: CourseLessonContent = {
           'O `<strong>` fica azul apenas quando está **dentro** de um aviso; em outras partes da página ele não muda.',
         ],
       },
+      {
+        type: 'comparison',
+        title: 'Três formas de estilizar o mesmo aviso',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            #aviso1, #aviso2, #aviso3 {
+              background:#fff3cd;padding:16px;border-left:4px solid #b7791f}
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Usa ids, que exigem uma regra nova a cada aviso e têm especificidade alta, difícil de sobrescrever. Tudo em uma linha, sem espaços e sem o último ponto e vírgula, dificulta a leitura e as alterações.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            .aviso {
+              background: #fff3cd;
+              padding: 16px;
+              border-left: 4px solid #b7791f;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Uma classe reaproveitável, com uma declaração por linha. Qualquer elemento com `class="aviso"` recebe o estilo.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            /* Avisos: destaque para informações que o leitor não deve perder. */
+            .aviso {
+              padding: 16px;
+              border-left: 4px solid #b7791f;
+              background: #fff3cd;
+            }
+
+            .aviso strong {
+              color: #7c4a03;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Além da classe, o comentário explica o propósito do componente, e um seletor descendente ajusta um detalhe interno sem precisar de outra classe no HTML.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Escolhendo o seletor certo',
+        text: 'Use a marcação abaixo e escreva, para cada pedido, o seletor mais simples que atinge somente os elementos indicados.',
+        steps: [
+          'Todos os parágrafos da página.',
+          'Apenas os parágrafos com a classe `destaque`.',
+          'Apenas os links que estão dentro do `<nav>`.',
+          'Os títulos `<h1>` e `<h2>` com as mesmas declarações, sem repetir o bloco.',
+        ],
+        sample: html(
+          `
+        <nav>
+          <a href="/">Início</a>
+          <a href="/sobre">Sobre</a>
+        </nav>
+        <h1>Blog</h1>
+        <p class="destaque">Novidade da semana.</p>
+        <p>Texto comum com <a href="/post">um link</a>.</p>
+        <h2>Posts</h2>
+      `,
+        ),
+        expected:
+          '`p`; `.destaque` (ou `p.destaque`, se quiser restringir a parágrafos); `nav a`, um seletor descendente que não afeta o link do parágrafo; e `h1, h2`, com a vírgula para agrupar.',
+        hint: 'Espaço entre seletores significa "dentro de"; vírgula significa "e também".',
+      },
     ],
     mistakes: [
       {
@@ -348,6 +499,60 @@ export const CONTENT: CourseLessonContent = {
       'Prefira classes para estilizar; evite ids no CSS.',
       'Vírgulas agrupam seletores que compartilham as mesmas declarações.',
     ],
+    reflection: [
+      {
+        question: 'Por que se recomenda estilizar com classes em vez de ids?',
+        answer:
+          'Classes podem ser reaproveitadas em quantos elementos for preciso e têm especificidade moderada, fácil de sobrescrever. Um id é único na página e tem especificidade muito alta, o que obriga a criar seletores cada vez mais fortes para mudar o estilo depois.',
+      },
+      {
+        question:
+          '`h1, h2` e `h1 h2` diferem apenas por uma vírgula. Qual é a diferença de significado?',
+        answer:
+          'Com vírgula, a regra vale para todo `h1` e todo `h2`. Sem vírgula, é um seletor descendente: vale apenas para `h2` que esteja dentro de um `h1`, o que quase nunca existe. Uma vírgula esquecida faz a regra simplesmente não se aplicar.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Regra',
+        definition: 'Conjunto formado por um seletor e um bloco de declarações.',
+      },
+      {
+        term: 'Seletor',
+        definition: 'Parte da regra que indica a quais elementos as declarações se aplicam.',
+      },
+      {
+        term: 'Declaração',
+        definition: 'Par `propriedade: valor;` dentro do bloco de uma regra.',
+      },
+      {
+        term: 'Seletor descendente',
+        definition:
+          'Combinação de seletores separados por espaço, que atinge elementos dentro de outros.',
+      },
+      {
+        term: 'Agrupamento',
+        definition:
+          'Lista de seletores separados por vírgula que compartilham as mesmas declarações.',
+      },
+    ],
+    nextStep:
+      'Até aqui o CSS ficou no `<style>`. A próxima aula compara as três formas de levar o CSS à página e mostra por que a folha externa é o padrão profissional.',
+    selfCheck: [
+      {
+        question: 'Em `.card p { color: gray; }`, qual é o seletor, a propriedade e o valor?',
+        answer: 'O seletor é `.card p`, a propriedade é `color` e o valor é `gray`.',
+      },
+      {
+        question: '`16 px` é um valor válido?',
+        answer: 'Não. Número e unidade devem ficar juntos: `16px`.',
+      },
+      {
+        question: 'Qual caractere inicia um seletor de classe?',
+        answer: 'O ponto (`.`).',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'CSS selectors',
@@ -376,7 +581,11 @@ export const CONTENT: CourseLessonContent = {
       'Aplicar estilos com o atributo `style`, com `<style>` e com `<link>`',
       'Comparar as vantagens e limitações de cada forma',
       'Organizar um projeto com uma folha de estilos externa',
-      'Entender como a forma escolhida afeta a cascata',
+      'Prever qual estilo prevalece quando inline, interno e externo definem a mesma propriedade',
+    ],
+    priorKnowledge: [
+      'Sintaxe de regras CSS e seletores de classe (aula 1.2).',
+      'Caminhos relativos de arquivos em `href` e `src` (HTML Básico, módulo 3).',
     ],
     body: [
       { type: 'heading', text: 'CSS inline' },
@@ -492,6 +701,34 @@ export const CONTENT: CourseLessonContent = {
           'Se os estilos não forem aplicados, abra a aba **Network** do DevTools e procure o arquivo CSS. Um status `404` indica caminho errado.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Migrando para uma folha externa',
+        text: 'Uma página tem estilos espalhados em atributos `style` e em um bloco `<style>`. Organize o projeto.',
+        steps: [
+          'Crie a pasta `css` e, dentro dela, o arquivo `estilos.css`.',
+          'Mova as regras do bloco `<style>` para o arquivo e remova o bloco do HTML.',
+          'Transforme cada atributo `style` em uma classe com regra no arquivo.',
+          'Ligue o arquivo com `<link rel="stylesheet" href="css/estilos.css">` no `<head>` e confira na aba Network se ele carregou com status `200`.',
+        ],
+        sample: html(
+          `
+        <head>
+          <style>
+            h1 { color: navy; }
+          </style>
+        </head>
+        <body>
+          <h1>Agenda</h1>
+          <p style="color: gray; font-size: 14px;">Atualizada semanalmente.</p>
+        </body>
+      `,
+          'index.html',
+        ),
+        expected:
+          'O HTML fica sem `<style>` e sem atributos `style`; o parágrafo ganha uma classe, como `class="nota"`, e o arquivo `css/estilos.css` contém `h1 { color: navy; }` e `.nota { color: gray; font-size: 14px; }`. A página continua com a mesma aparência.',
+        hint: 'Se a página perdeu o estilo, abra a aba Network: um `404` no `estilos.css` indica caminho errado no `href`.',
+      },
     ],
     mistakes: [
       {
@@ -516,6 +753,53 @@ export const CONTENT: CourseLessonContent = {
       'Externo (`<link>` + arquivo `.css`) é o padrão profissional: reaproveitável, organizado e armazenado em cache.',
       'Entre folhas de estilo, a ordem no documento importa; o inline vence as regras das folhas, exceto as marcadas com `!important`.',
     ],
+    reflection: [
+      {
+        question: 'Por que o CSS externo melhora o desempenho de um site com várias páginas?',
+        answer:
+          'Porque o navegador baixa o arquivo uma vez e o guarda em cache; as páginas seguintes reaproveitam a cópia. Com CSS interno, as mesmas regras são enviadas de novo dentro de cada HTML.',
+      },
+      {
+        question: 'Usar `style` inline para "ganhar" um conflito resolve o problema?',
+        answer:
+          'Resolve o sintoma e cria outro: o estilo inline vence as folhas de estilo e fica preso a um único elemento, longe das demais regras. Na próxima mudança, será preciso encontrá-lo no HTML. O correto é entender por que a regra perdeu, usando o DevTools, e ajustar a folha.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'CSS inline',
+        definition: 'Estilo escrito no atributo `style` de um elemento.',
+      },
+      {
+        term: 'CSS interno',
+        definition: 'Regras escritas em um bloco `<style>` dentro do documento.',
+      },
+      {
+        term: 'CSS externo',
+        definition: 'Regras em um arquivo `.css` separado, ligado com `<link rel="stylesheet">`.',
+      },
+      {
+        term: 'Cache',
+        definition: 'Cópia de um arquivo guardada pelo navegador para evitar baixá-lo de novo.',
+      },
+    ],
+    nextStep:
+      'Quando um estilo não aparece, adivinhar a causa custa tempo. A próxima aula ensina a investigar com o inspetor do DevTools.',
+    selfCheck: [
+      {
+        question: 'Qual forma de aplicar CSS é reaproveitada entre várias páginas?',
+        answer: 'A folha de estilos externa.',
+      },
+      {
+        question: 'Onde fica a tag `<link>` que carrega o CSS?',
+        answer: 'No `<head>` do documento.',
+      },
+      {
+        question: 'Um arquivo `.css` pode conter a tag `<style>`?',
+        answer: 'Não. O arquivo contém apenas regras CSS.',
+      },
+    ],
+    estimatedMinutes: 45,
     references: [
       {
         title: 'Getting started with CSS: adding CSS to a document',
@@ -540,6 +824,10 @@ export const CONTENT: CourseLessonContent = {
       'Identificar regras sobrescritas e declarações inválidas',
       'Editar estilos em tempo real para testar ideias',
       'Usar a aba Computed e o diagrama do box model',
+    ],
+    priorKnowledge: [
+      'Cascata, seletores e folhas de estilo externas (aulas 1.1 a 1.3).',
+      'Abrir as ferramentas do desenvolvedor com `F12` (HTML Básico, aula 1.3).',
     ],
     body: [
       { type: 'heading', text: 'Abrindo o inspetor' },
@@ -622,6 +910,34 @@ export const CONTENT: CourseLessonContent = {
           'Está tudo ativo, mas o resultado não muda? Confira a aba Computed e o box model.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Investigando três estilos que não funcionam',
+        text: 'Monte a página abaixo e descubra, apenas com o DevTools, por que cada estilo não aparece como esperado.',
+        steps: [
+          'Inspecione o título e encontre a regra que deveria deixá-lo vermelho.',
+          'Inspecione o parágrafo e descubra por que ele não ficou com fundo amarelo.',
+          'Inspecione o botão e descubra por que o `padding` não foi aplicado.',
+          'Corrija os três problemas no arquivo e confirme no navegador.',
+        ],
+        sample: html(
+          `
+        <style>
+          h1 { color: red; }
+          .titulo { color: blue; }
+          .aviso { backgound: yellow; }
+          .botao { padding: 12 px; }
+        </style>
+
+        <h1 class="titulo">Inscrições abertas</h1>
+        <p class="aviso">Vagas limitadas.</p>
+        <button class="botao">Inscrever</button>
+      `,
+        ),
+        expected:
+          'No título, `color: red` aparece riscado: a regra `.titulo` tem especificidade maior e vence. No parágrafo, `backgound` aparece com um alerta de propriedade desconhecida (falta o "r"). No botão, `12 px` aparece com alerta de valor inválido; o correto é `12px`.',
+        hint: 'Regras riscadas perderam para outras; regras com ícone de alerta são inválidas e foram ignoradas.',
+      },
     ],
     mistakes: [
       {
@@ -646,6 +962,58 @@ export const CONTENT: CourseLessonContent = {
       'Edições no DevTools são ótimas para testar, mas precisam ser copiadas para o arquivo.',
       'A aba Computed mostra os valores finais e o diagrama do box model.',
     ],
+    reflection: [
+      {
+        question:
+          'Qual é a diferença entre uma declaração riscada e uma declaração com alerta no painel Styles?',
+        answer:
+          'A riscada é válida, mas perdeu para outra regra na cascata; a solução é entender quem venceu e por quê. A declaração com alerta é inválida, por erro de digitação ou valor incorreto, e foi descartada pelo navegador; a solução é corrigir a escrita.',
+      },
+      {
+        question:
+          'Por que a aba Computed é útil quando várias regras atuam sobre o mesmo elemento?',
+        answer:
+          'Porque ela mostra o resultado final de cada propriedade depois da cascata e da herança, e indica de qual regra o valor veio. Em vez de ler todas as regras, você parte do valor efetivo e chega à origem.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Inspetor',
+        definition:
+          'Ferramenta do DevTools para selecionar um elemento e ver o HTML e os estilos dele.',
+      },
+      {
+        term: 'Painel Styles',
+        definition:
+          'Lista das regras que se aplicam ao elemento selecionado, da mais forte para a mais fraca.',
+      },
+      {
+        term: 'Aba Computed',
+        definition: 'Mostra o valor final de cada propriedade e a regra de origem.',
+      },
+      {
+        term: 'Box model',
+        definition:
+          'Modelo em que cada elemento é uma caixa com conteúdo, preenchimento, borda e margem.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **Seletores e cascata**, aprofunda o que você investigou aqui: tipos de seletores, especificidade e a ordem exata em que a cascata decide.',
+    selfCheck: [
+      {
+        question: 'Você alterou um valor no DevTools e gostou do resultado. O que falta fazer?',
+        answer: 'Copiar a alteração para o arquivo CSS; o DevTools não salva no arquivo.',
+      },
+      {
+        question: 'O que indica uma declaração riscada?',
+        answer: 'Que ela foi sobrescrita por outra regra mais forte ou posterior.',
+      },
+      {
+        question: 'Onde ver as medidas de margem, borda e preenchimento de um elemento?',
+        answer: 'No diagrama do box model, na aba Computed (ou na base do painel Styles).',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: 'View and change CSS',

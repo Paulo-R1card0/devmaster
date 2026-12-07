@@ -17,6 +17,10 @@ export const CONTENT: CourseLessonContent = {
       'Identificar o eixo principal e o eixo transversal',
       'Prever como os itens se comportam por padrão',
     ],
+    priorKnowledge: [
+      'Box model, `display` e diferença entre elementos de bloco e em linha (CSS Básico, módulo 4).',
+      'Seletores de classe e inspeção de estilos no DevTools (CSS Básico, módulo 1).',
+    ],
     body: [
       { type: 'heading', text: 'Contêiner e itens' },
       {
@@ -114,6 +118,29 @@ export const CONTENT: CourseLessonContent = {
         title: 'Visualizando os eixos no DevTools',
         text: 'No Chrome e no Firefox, elementos com `display: flex` ganham um selo **flex** no painel Elements. Clique nele para desenhar sobre a página o contorno do contêiner, os itens e os espaços. No painel Styles, ao lado de `display: flex`, um ícone abre o editor visual de Flexbox, onde você pode testar valores de alinhamento clicando em diagramas.',
       },
+      {
+        type: 'practice',
+        title: 'Prevendo o comportamento padrão',
+        text: 'Antes de abrir o navegador, escreva o que você espera ver. Depois confira.',
+        steps: [
+          'Monte a marcação abaixo e aplique `display: flex` à `.barra`, com uma altura de `120px` e uma borda para enxergar o contêiner.',
+          'Preveja: os itens ficam lado a lado ou empilhados? Em que posição horizontal? Qual altura?',
+          'Abra o DevTools, clique no selo **flex** ao lado da `.barra` e observe a sobreposição.',
+          'Aplique `display: flex` também ao primeiro `<li>` e verifique o que muda no `<a>` dentro dele.',
+        ],
+        sample: html(
+          `
+        <ul class="barra">
+          <li><a href="#">Início</a></li>
+          <li><a href="#">Cursos</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      `,
+        ),
+        expected:
+          'Os itens ficam lado a lado, no início do eixo principal, e se esticam até a altura do contêiner (`align-items: stretch`). A sobreposição mostra os itens e os espaços. O `display: flex` no `<li>` torna esse item um contêiner para o `<a>`, mas não afeta os outros itens da barra.',
+        hint: 'Só os filhos diretos de um contêiner flexível são itens flexíveis.',
+      },
     ],
     mistakes: [
       {
@@ -141,6 +168,58 @@ export const CONTENT: CourseLessonContent = {
       '`justify-content` atua no eixo principal e `align-items` no transversal.',
       'Por padrão, os itens ficam em uma linha, no início, esticados na altura do contêiner.',
     ],
+    reflection: [
+      {
+        question:
+          'Por que é útil pensar em "eixo principal" e "eixo transversal" em vez de "horizontal" e "vertical"?',
+        answer:
+          'Porque os eixos acompanham a direção do contêiner. Com `flex-direction: column`, o eixo principal passa a ser vertical. Pensar em eixos permite usar as mesmas propriedades de alinhamento em qualquer direção, sem decorar casos.',
+      },
+      {
+        question: 'Por que `gap` é preferível a margens para separar itens flexíveis?',
+        answer:
+          'Porque `gap` cria espaço apenas entre os itens, nunca nas bordas do contêiner, e continua correto quando a ordem ou o número de itens muda. Com margens, é preciso remover a do último item e cuidar das quebras de linha.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Contêiner flexível',
+        definition: 'Elemento com `display: flex` ou `inline-flex`.',
+      },
+      {
+        term: 'Item flexível',
+        definition: 'Filho direto de um contêiner flexível.',
+      },
+      {
+        term: 'Eixo principal',
+        definition: 'Direção em que os itens são dispostos, definida por `flex-direction`.',
+      },
+      {
+        term: 'Eixo transversal',
+        definition: 'Direção perpendicular ao eixo principal.',
+      },
+      {
+        term: '`gap`',
+        definition: 'Propriedade que define o espaço entre os itens do contêiner.',
+      },
+    ],
+    nextStep:
+      'A próxima aula mostra como girar o eixo principal, permitir quebras de linha e mudar a ordem visual dos itens.',
+    selfCheck: [
+      {
+        question: 'Em qual elemento se aplica `display: flex`: no contêiner ou nos itens?',
+        answer: 'No contêiner.',
+      },
+      {
+        question: 'Com `flex-direction: row`, qual é o eixo transversal?',
+        answer: 'O vertical.',
+      },
+      {
+        question: 'Qual é o valor padrão de `align-items`?',
+        answer: '`stretch`, que estica os itens no eixo transversal.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'Basic concepts of flexbox',
@@ -171,6 +250,7 @@ export const CONTENT: CourseLessonContent = {
       'Usar o atalho `flex-flow`',
       'Reordenar itens com `order` sem prejudicar a acessibilidade',
     ],
+    priorKnowledge: ['Contêiner, itens e os dois eixos do Flexbox (aula 1.1).'],
     body: [
       { type: 'heading', text: '`flex-direction`: girando o eixo principal' },
       {
@@ -305,6 +385,19 @@ export const CONTENT: CourseLessonContent = {
           'A partir de 640px, `row wrap` coloca os grupos lado a lado e permite que um deles desça se não houver espaço.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Rodapé que se reorganiza',
+        steps: [
+          'Crie um rodapé flexível com quatro blocos de `220px` de largura cada.',
+          'Reduza a janela até que os blocos não caibam. Observe o que acontece sem `flex-wrap`.',
+          'Acrescente `flex-wrap: wrap` e repita a observação.',
+          'Use `flex-flow` para escrever direção e quebra em uma única declaração.',
+        ],
+        expected:
+          'Sem `flex-wrap`, os blocos encolhem e, quando o conteúdo não permite encolher mais, transbordam, criando rolagem horizontal. Com `flex-wrap: wrap`, os blocos passam para a linha seguinte. O atalho fica `flex-flow: row wrap`.',
+        hint: 'Defina a largura dos blocos com `flex-basis: 220px` ou `width: 220px` e use `gap` para o espaço entre eles.',
+      },
     ],
     mistakes: [
       {
@@ -329,6 +422,55 @@ export const CONTENT: CourseLessonContent = {
       '`flex-flow` é o atalho para direção e quebra.',
       '`order` muda só a posição visual; teclado e leitores de tela seguem o HTML.',
     ],
+    reflection: [
+      {
+        question: 'Por que `order` não deve ser usado para corrigir uma ordem errada no HTML?',
+        answer:
+          'Porque `order` muda apenas a posição visual. Leitores de tela e a navegação por teclado continuam seguindo a ordem do HTML. Se a ordem visual e a do código divergirem, quem usa teclado vê o foco saltar de forma confusa (critério 2.4.3 da WCAG).',
+      },
+      {
+        question:
+          '`row-reverse` coloca o primeiro item à direita. Por que não é a forma recomendada de alinhar itens à direita?',
+        answer:
+          'Porque inverte a ordem visual dos itens, além de mudar o alinhamento. Para apenas alinhar à direita, use `justify-content: flex-end` ou uma margem automática, que mantêm a ordem coerente com o HTML.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`flex-direction`',
+        definition:
+          'Define a direção do eixo principal: `row`, `row-reverse`, `column` ou `column-reverse`.',
+      },
+      {
+        term: '`flex-wrap`',
+        definition: 'Permite (`wrap`) ou impede (`nowrap`) a quebra dos itens em novas linhas.',
+      },
+      {
+        term: '`flex-flow`',
+        definition: 'Atalho para `flex-direction` e `flex-wrap`.',
+      },
+      {
+        term: '`order`',
+        definition: 'Altera a posição visual de um item, sem mudar a ordem no HTML.',
+      },
+    ],
+    nextStep:
+      'Com a direção definida, a próxima aula trata do alinhamento: como distribuir os itens nos dois eixos.',
+    selfCheck: [
+      {
+        question: 'Qual é o valor padrão de `flex-wrap`?',
+        answer: '`nowrap`.',
+      },
+      {
+        question: 'Com `flex-direction: column`, os itens ficam empilhados ou lado a lado?',
+        answer: 'Empilhados.',
+      },
+      {
+        question: '`order` altera a ordem em que o teclado percorre os itens?',
+        answer: 'Não. O teclado segue a ordem do HTML.',
+      },
+    ],
+    estimatedMinutes: 50,
     references: [
       {
         title: 'flex-direction',
@@ -359,6 +501,7 @@ export const CONTENT: CourseLessonContent = {
       'Centralizar um elemento horizontal e verticalmente',
       'Usar margens automáticas para empurrar itens',
     ],
+    priorKnowledge: ['Eixos, direção e quebra no Flexbox (aulas 1.1 e 1.2).'],
     body: [
       { type: 'heading', text: '`justify-content`: o eixo principal' },
       {
@@ -485,6 +628,77 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Quando os itens quebram em várias linhas (`flex-wrap: wrap`), a propriedade `align-content` controla a distribuição das **linhas** no eixo transversal, com os mesmos valores de `justify-content`.',
       },
+      {
+        type: 'comparison',
+        title: 'Centralizando um conteúdo na tela',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            .tela {
+              height: 100vh;
+            }
+
+            .mensagem {
+              margin-top: 45vh;
+              margin-left: 40%;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Os números foram ajustados "no olho" para uma tela específica. Em outra largura ou com mais texto, o conteúdo sai do centro, e os valores precisam ser recalculados.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            .tela {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              'Centraliza nos dois eixos, qualquer que seja o tamanho do conteúdo. Porém `height: 100vh` fixa a altura: se o conteúdo for maior do que a tela, ele transborda.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            .tela {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              padding: 16px;
+            }
+          `,
+              'estilos.css',
+            ),
+            comment:
+              '`min-height` garante pelo menos a altura da tela, mas deixa o contêiner crescer quando o conteúdo for maior; o `padding` evita que o conteúdo encoste nas bordas em telas pequenas.',
+          },
+        ],
+      },
+      {
+        type: 'practice',
+        title: 'Cartões com botões alinhados',
+        text: 'Três cartões lado a lado têm textos de tamanhos diferentes, e os botões "Saiba mais" ficaram desalinhados.',
+        steps: [
+          'Monte três cartões em uma linha flexível; cada cartão tem título, texto e botão.',
+          'Transforme cada cartão em um contêiner flexível em coluna.',
+          'Use uma margem automática para empurrar o botão para o fim do cartão.',
+          'Confira se os botões ficam alinhados mesmo quando um texto é muito maior.',
+        ],
+        expected:
+          'A linha de cartões estica todos à mesma altura (`align-items: stretch`). Cada cartão usa `display: flex; flex-direction: column;` e o botão recebe `margin-top: auto`, ocupando o espaço livre acima dele. Os botões ficam alinhados na base.',
+        hint: 'Em uma coluna, `margin-top: auto` consome todo o espaço livre acima do item.',
+      },
     ],
     mistakes: [
       {
@@ -509,6 +723,57 @@ export const CONTENT: CourseLessonContent = {
       '`justify-content: center` com `align-items: center` centraliza nos dois eixos.',
       'Margens automáticas empurram itens e alinham botões no fim de cartões.',
     ],
+    reflection: [
+      {
+        question:
+          'Depois de mudar `flex-direction` para `column`, `justify-content: center` passou a centralizar na vertical. Por quê?',
+        answer:
+          'Porque `justify-content` atua sempre no eixo principal, e em uma coluna o eixo principal é vertical. As propriedades seguem os eixos, não as direções da tela.',
+      },
+      {
+        question:
+          'Por que `align-items: center` não parece ter efeito em um contêiner sem altura definida?',
+        answer:
+          'Porque, sem altura própria, o contêiner fica exatamente da altura dos itens, e não sobra espaço no eixo transversal para distribuir. O alinhamento só é visível quando há espaço livre.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`justify-content`',
+        definition: 'Distribui os itens e o espaço livre no eixo principal.',
+      },
+      {
+        term: '`align-items`',
+        definition: 'Alinha os itens no eixo transversal.',
+      },
+      {
+        term: '`align-self`',
+        definition: 'Ajusta o alinhamento transversal de um único item.',
+      },
+      {
+        term: 'Margem automática',
+        definition:
+          'Margem com valor `auto`, que consome o espaço livre na direção em que é aplicada.',
+      },
+    ],
+    nextStep:
+      'Até aqui os itens mantiveram seus tamanhos. A próxima aula mostra como eles crescem e encolhem para ocupar o espaço disponível.',
+    selfCheck: [
+      {
+        question: 'Qual valor de `justify-content` coloca o espaço livre apenas entre os itens?',
+        answer: '`space-between`.',
+      },
+      {
+        question: 'Como alinhar só um item ao fim do eixo transversal?',
+        answer: 'Com `align-self: flex-end` nesse item.',
+      },
+      {
+        question:
+          'Quais duas declarações centralizam um item nos dois eixos de um contêiner flexível?',
+        answer: '`justify-content: center` e `align-items: center`.',
+      },
+    ],
+    estimatedMinutes: 55,
     references: [
       {
         title: 'Aligning items in a flex container',
@@ -538,6 +803,10 @@ export const CONTENT: CourseLessonContent = {
       'Distribuir o espaço livre com `flex-grow`',
       'Controlar o encolhimento com `flex-shrink`',
       'Usar os valores mais comuns do atalho `flex`',
+    ],
+    priorKnowledge: [
+      'Eixos e alinhamento no Flexbox (aulas 1.1 a 1.3).',
+      'Larguras e o box model (CSS Básico, módulo 4).',
     ],
     body: [
       { type: 'heading', text: 'O ponto de partida: `flex-basis`' },
@@ -646,6 +915,20 @@ export const CONTENT: CourseLessonContent = {
           '`min-width: 0` no campo evita que a largura mínima padrão dos inputs cause rolagem em telas pequenas.',
         ],
       },
+      {
+        type: 'practice',
+        title: 'Calculando a divisão do espaço',
+        text: 'Um contêiner de `600px` tem três itens com `flex-basis: 100px`. Calcule antes de testar.',
+        steps: [
+          'Calcule o espaço livre quando os três itens têm `flex-grow: 1`.',
+          'Calcule a largura de cada item quando o primeiro tem `flex-grow: 2` e os outros, `flex-grow: 1`.',
+          'Monte o exemplo no navegador (sem bordas nem `padding` nos itens) e confira as larguras na aba Computed.',
+          'Troque o `flex-basis` para `0` em todos e refaça o cálculo do segundo caso.',
+        ],
+        expected:
+          'O espaço livre é 600 − 300 = 300px. Com todos em `flex-grow: 1`, cada item fica com 200px. Com 2, 1 e 1, a sobra é dividida em quatro partes de 75px: 250px, 175px e 175px. Com `flex-basis: 0`, toda a largura é dividida pela proporção: 300px, 150px e 150px.',
+        hint: '`flex-grow` divide a **sobra**, não o tamanho total. Só com `flex-basis: 0` as larguras ficam exatamente proporcionais aos valores de `flex-grow`.',
+      },
     ],
     mistakes: [
       {
@@ -670,6 +953,57 @@ export const CONTENT: CourseLessonContent = {
       'O atalho `flex` segue a ordem `grow shrink basis`; `flex: 1` cria colunas iguais.',
       '`min-width: 0` permite que itens com conteúdo longo encolham corretamente.',
     ],
+    reflection: [
+      {
+        question: 'Por que um item com um texto longo, sem espaços, pode se recusar a encolher?',
+        answer:
+          'Porque, por padrão, itens flexíveis têm `min-width: auto`, que os impede de ficar menores do que o conteúdo mínimo. Uma URL longa, por exemplo, define esse mínimo. `min-width: 0` remove a restrição e permite encolher (com `overflow-wrap` cuidando da quebra do texto).',
+      },
+      {
+        question: '`flex: 1` e `flex: auto` produzem o mesmo resultado?',
+        answer:
+          'Não necessariamente. `flex: 1` equivale a `1 1 0%`: os itens partem de zero e dividem todo o espaço igualmente. `flex: auto` equivale a `1 1 auto`: os itens partem do tamanho do conteúdo e dividem apenas a sobra, então itens com mais conteúdo ficam maiores.',
+      },
+    ],
+    glossary: [
+      {
+        term: '`flex-basis`',
+        definition: 'Tamanho inicial do item no eixo principal, antes da divisão do espaço.',
+      },
+      {
+        term: '`flex-grow`',
+        definition: 'Fator que define quanto da sobra de espaço o item recebe.',
+      },
+      {
+        term: '`flex-shrink`',
+        definition: 'Fator que define quanto o item encolhe quando falta espaço.',
+      },
+      {
+        term: 'Espaço livre',
+        definition: 'Diferença entre o tamanho do contêiner e a soma das bases dos itens.',
+      },
+      {
+        term: '`flex`',
+        definition: 'Atalho para `flex-grow`, `flex-shrink` e `flex-basis`, nessa ordem.',
+      },
+    ],
+    nextStep:
+      'A última aula do módulo reúne direção, alinhamento e tamanhos em padrões de componentes usados em quase todos os sites.',
+    selfCheck: [
+      {
+        question: 'Qual é a ordem dos valores no atalho `flex`?',
+        answer: '`flex-grow`, `flex-shrink` e `flex-basis`.',
+      },
+      {
+        question: 'O que `flex: none` faz?',
+        answer: 'Impede o item de crescer e de encolher (`0 0 auto`).',
+      },
+      {
+        question: 'Qual propriedade divide o espaço que falta?',
+        answer: '`flex-shrink`.',
+      },
+    ],
+    estimatedMinutes: 60,
     references: [
       {
         title: 'Controlling ratios of flex items along the main axis',
@@ -694,6 +1028,10 @@ export const CONTENT: CourseLessonContent = {
       'Criar um objeto de mídia (imagem ao lado de texto)',
       'Montar uma linha de cartões que se adapta à largura disponível',
       'Fixar o rodapé no fim da página com pouco conteúdo',
+    ],
+    priorKnowledge: [
+      'Todas as propriedades do Flexbox estudadas no módulo (aulas 1.1 a 1.4).',
+      'Estrutura semântica de cabeçalho, navegação e rodapé (HTML Intermediário, módulo 1).',
     ],
     body: [
       { type: 'heading', text: 'Padrão 1: barra de navegação' },
@@ -835,6 +1173,20 @@ export const CONTENT: CourseLessonContent = {
         variant: 'dica',
         text: 'Uma regra prática para escolher entre Flexbox e Grid: se o layout é definido pelo **conteúdo** e flui em uma direção (menus, barras, grupos de botões), use Flexbox. Se é definido por uma **grade** de linhas e colunas (galerias, painéis, páginas inteiras), use Grid. Os dois também se combinam: Grid para a página, Flexbox para os componentes.',
       },
+      {
+        type: 'practice',
+        title: 'Página completa com quatro padrões',
+        text: 'Monte uma página que use os quatro padrões da aula ao mesmo tempo.',
+        steps: [
+          'Cabeçalho: logotipo à esquerda, links no centro ou à direita e um botão "Entrar" no fim.',
+          'Conteúdo: uma lista de três objetos de mídia (imagem fixa de `80px` e texto ao lado).',
+          'Abaixo, uma linha de cartões que se adapta à largura disponível, sem media queries.',
+          'Rodapé que permanece no fim da janela mesmo quando há pouco conteúdo.',
+        ],
+        expected:
+          'O cabeçalho usa `display: flex`, `align-items: center`, `gap` e `margin-left: auto` no botão. Os objetos de mídia usam `flex: none` na imagem e `flex: 1` (com `min-width: 0`) no texto. Os cartões usam `flex-wrap: wrap` e `flex: 1 1 260px`. O `body` é uma coluna flexível com `min-height: 100vh`, e o `<main>` recebe `flex: 1`.',
+        hint: 'Para conferir o rodapé, apague temporariamente quase todo o conteúdo do `<main>`.',
+      },
     ],
     mistakes: [
       {
@@ -859,6 +1211,51 @@ export const CONTENT: CourseLessonContent = {
       'Cartões com `flex: 1 1 260px` e `flex-wrap: wrap` se adaptam sem media queries.',
       'Um `body` em coluna com `main { flex: 1 }` mantém o rodapé no fim da página.',
     ],
+    reflection: [
+      {
+        question: 'Quando uma grade de cartões passa a exigir CSS Grid em vez de Flexbox?',
+        answer:
+          'Quando é preciso que as colunas fiquem alinhadas entre as linhas. No Flexbox, cada linha é distribuída de forma independente, e a última linha, com menos itens, fica com cartões de outra largura. O Grid controla linhas e colunas ao mesmo tempo, o que é o tema do próximo módulo.',
+      },
+      {
+        question: 'Por que a imagem de um objeto de mídia precisa de `flex: none`?',
+        answer:
+          'Porque, sem isso, a imagem é um item que pode encolher (`flex-shrink: 1`) quando o texto é longo, ficando deformada ou menor do que o planejado. `flex: none` mantém a imagem no tamanho definido, e o texto absorve as variações.',
+      },
+    ],
+    glossary: [
+      {
+        term: 'Padrão de componente',
+        definition:
+          'Solução recorrente para uma necessidade de layout, como barra de navegação ou objeto de mídia.',
+      },
+      {
+        term: 'Objeto de mídia',
+        definition: 'Componente com uma imagem fixa ao lado de um bloco de texto flexível.',
+      },
+      {
+        term: 'Rodapé fixo no fim (sticky footer)',
+        definition: 'Técnica para manter o rodapé no fim da janela quando o conteúdo é curto.',
+      },
+    ],
+    nextStep:
+      'O módulo 2, **CSS Grid**, trata dos layouts em duas dimensões, como grades de cartões com colunas alinhadas, onde o Flexbox chega ao seu limite.',
+    selfCheck: [
+      {
+        question: 'Qual declaração empurra o último item de uma barra para a direita?',
+        answer: '`margin-left: auto` nesse item.',
+      },
+      {
+        question: 'Por que `flex: 1 1 260px` cria cartões adaptáveis?',
+        answer:
+          'Os cartões partem de 260px, crescem para ocupar a linha e, com `flex-wrap: wrap`, quebram quando não cabem.',
+      },
+      {
+        question: 'Qual elemento recebe `flex: 1` no padrão de rodapé no fim?',
+        answer: 'O `<main>`, dentro do `body` em coluna.',
+      },
+    ],
+    estimatedMinutes: 70,
     references: [
       {
         title: 'Typical use cases of flexbox',

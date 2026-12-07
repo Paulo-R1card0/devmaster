@@ -1,0 +1,301 @@
+@if (data(); as d) {
+  @let c = d.course;
+  @let a = d.academic;
+  <section class="head" aria-labelledby="plano-titulo">
+    <div class="container head__inner">
+      <nav class="crumbs" aria-label="Caminho">
+        <a routerLink="/cursos">Cursos</a> /
+        <a [routerLink]="['/cursos', c.slug]">{{ c.title }}</a> /
+        <span aria-current="page">Plano de ensino</span>
+      </nav>
+      <p class="head__eyebrow">Plano de ensino</p>
+      <h1 class="head__title" id="plano-titulo">{{ c.title }}</h1>
+      <dl class="ident">
+        <div>
+          <dt>Área de conhecimento</dt>
+          <dd>{{ a.area }}</dd>
+        </div>
+        <div>
+          <dt>Nível</dt>
+          <dd>{{ c.level.label }}</dd>
+        </div>
+        <div>
+          <dt>Organização</dt>
+          <dd>
+            {{ c.modules.length }} módulos, {{ d.totalLessons }} aulas ({{ d.publishedLessons }}
+            publicadas)
+          </dd>
+        </div>
+        <div>
+          <dt>Carga horária estimada</dt>
+          <dd>
+            {{ d.workload.totalHours }} h
+            <span class="ident__detail"
+              >aulas {{ d.workload.lessonsHours }} h · consolidação
+              {{ d.workload.consolidationHours }} h · projetos
+              {{ d.workload.projectsHours }} h</span
+            >
+          </dd>
+        </div>
+      </dl>
+      <nav class="toc" aria-label="Seções do plano de ensino">
+        <a [routerLink]="[]" fragment="ementa">Ementa</a>
+        <a [routerLink]="[]" fragment="objetivos">Objetivos</a>
+        <a [routerLink]="[]" fragment="competencias">Competências</a>
+        <a [routerLink]="[]" fragment="conteudo">Conteúdo programático</a>
+        <a [routerLink]="[]" fragment="avaliacao">Avaliação</a>
+        <a [routerLink]="[]" fragment="projetos">Projetos</a>
+        <a [routerLink]="[]" fragment="bibliografia">Bibliografia</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container page">
+    <section class="section" id="ementa" aria-labelledby="ementa-titulo">
+      <h2 class="section__title" id="ementa-titulo">Ementa</h2>
+      <p>{{ a.ementa }}</p>
+      <h3 class="section__subtitle">Justificativa</h3>
+      @for (p of a.justification; track $index) {
+        <p class="muted">{{ p }}</p>
+      }
+      <h3 class="section__subtitle">Pré-requisitos</h3>
+      <ul class="list">
+        @for (p of c.prerequisites; track $index) {
+          <li>
+            {{ p.description }}
+            @if (p.courseSlug) {
+              <a [routerLink]="['/cursos', p.courseSlug, 'plano-de-ensino']">(plano do curso)</a>
+            }
+            @if (p.recommended) {
+              <span class="chip">recomendado</span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="section" id="objetivos" aria-labelledby="objetivos-titulo">
+      <h2 class="section__title" id="objetivos-titulo">Objetivos</h2>
+      <p class="general"><strong>Objetivo geral:</strong> {{ a.generalObjective }}</p>
+      <h3 class="section__subtitle">Objetivos específicos</h3>
+      <ul class="objectives" role="list">
+        @for (o of a.specificObjectives; track $index) {
+          <li>
+            <span class="chip chip--bloom" [attr.data-level]="o.level">{{ bloom(o.level) }}</span>
+            <span>{{ o.text }}</span>
+          </li>
+        }
+      </ul>
+      <p class="muted small">
+        Classificação pela Taxonomia de Bloom revisada.
+        <a routerLink="/metodologia" fragment="objetivos">Como os níveis são usados</a>.
+      </p>
+    </section>
+
+    <section class="section" id="competencias" aria-labelledby="competencias-titulo">
+      <h2 class="section__title" id="competencias-titulo">Competências e habilidades</h2>
+      <div class="two">
+        <div>
+          <h3 class="section__subtitle">Competências desenvolvidas</h3>
+          <ul class="list">
+            @for (comp of a.competencies; track $index) {
+              <li>{{ comp }}</li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="section__subtitle">Habilidades técnicas</h3>
+          <ul class="list">
+            @for (s of a.skills; track $index) {
+              <li>{{ s }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conteudo" aria-labelledby="conteudo-titulo">
+      <h2 class="section__title" id="conteudo-titulo">Conteúdo programático</h2>
+      <p class="muted">
+        A situação das competências considera o perfil local ativo. Uma competência é demonstrada
+        quando todos os exercícios que a comprovam foram concluídos; abrir ou tentar um exercício
+        não basta. Competências sem verificação automática são avaliadas por você, com os critérios
+        de domínio.
+      </p>
+      @for (m of a.modules; track $index; let i = $index) {
+        @let mod = c.modules[i];
+        <article class="module" [attr.aria-labelledby]="'modulo-' + mod.number">
+          <h3 class="module__title" [id]="'modulo-' + mod.number">
+            Módulo {{ mod.number }} · {{ mod.title }}
+          </h3>
+          <p><strong>Objetivo:</strong> {{ m.objective }}</p>
+          <p class="muted"><strong>Justificativa:</strong> {{ m.justification }}</p>
+          @if (m.prerequisites?.length) {
+            <p class="muted">
+              <strong>Pré-requisitos:</strong>
+              @for (p of m.prerequisites; track $index) {
+                {{ p }}
+              }
+            </p>
+          }
+          <div class="two">
+            <div>
+              <h4 class="module__subtitle">Aulas</h4>
+              <ol class="lessons" role="list">
+                @for (l of mod.lessons; track l.slug) {
+                  <li>
+                    <span class="lessons__code">{{ l.code }}</span>
+                    <a [routerLink]="lessonLink(mod.number, l.number)">{{ l.title }}</a>
+                    @if (!published().has(l.slug)) {
+                      <span class="chip">em preparação</span>
+                    }
+                  </li>
+                }
+              </ol>
+            </div>
+            <div>
+              <h4 class="module__subtitle">Competências</h4>
+              <ul class="competencies" role="list">
+                @for (comp of m.competencies; track comp.id) {
+                  @let st = status(comp);
+                  <li>
+                    <span>{{ comp.text }}</span>
+                    <span class="state" [attr.data-state]="st.state">
+                      {{ stateLabels[st.state] }}
+                      @if (st.total) {
+                        ({{ st.completed }}/{{ st.total }})
+                      }
+                    </span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+          <div class="consolidation">
+            <h4 class="module__subtitle">Consolidação: {{ m.consolidation.title }}</h4>
+            <p class="muted">{{ m.consolidation.description }}</p>
+            <p class="chips">
+              @for (f of m.consolidation.formats; track f) {
+                <span class="chip">{{ format(f) }}</span>
+              }
+            </p>
+            @if (m.consolidation.exercises?.length) {
+              <ul class="list small">
+                @for (id of m.consolidation.exercises; track id) {
+                  @if (exerciseInfo().get(id); as e) {
+                    <li>
+                      <a [routerLink]="e.path">{{ e.title }}</a>
+                    </li>
+                  }
+                }
+              </ul>
+            }
+          </div>
+          <h4 class="module__subtitle">Critérios de domínio</h4>
+          <ul class="list">
+            @for (item of m.mastery; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </section>
+
+    <section class="section" id="metodologia" aria-labelledby="metodologia-titulo">
+      <h2 class="section__title" id="metodologia-titulo">Metodologia</h2>
+      <ul class="list">
+        @for (p of a.methodology; track $index) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+      <p class="muted small">
+        Princípios comuns a todos os cursos na página de
+        <a routerLink="/metodologia">metodologia</a>.
+      </p>
+    </section>
+
+    <section class="section" id="avaliacao" aria-labelledby="avaliacao-titulo">
+      <h2 class="section__title" id="avaliacao-titulo">Critérios de avaliação</h2>
+      <ul class="list">
+        @for (p of a.assessment; track $index) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="section" id="projetos" aria-labelledby="projetos-titulo">
+      <h2 class="section__title" id="projetos-titulo">Projetos previstos</h2>
+      @for (p of a.projects; track p.title; let i = $index) {
+        <article class="project">
+          <h3 class="module__title">{{ p.title }}</h3>
+          <p class="muted">
+            Ao fim do módulo {{ c.projects[i].moduleNumber }} · cerca de {{ p.estimatedHours }} h
+          </p>
+          <p>{{ p.goal }}</p>
+          <div class="two">
+            <div>
+              <h4 class="module__subtitle">Requisitos</h4>
+              <ul class="list">
+                @for (r of p.requirements; track $index) {
+                  <li>{{ r }}</li>
+                }
+              </ul>
+            </div>
+            <div>
+              <h4 class="module__subtitle">Entregas</h4>
+              <ul class="list">
+                @for (r of p.deliverables; track $index) {
+                  <li>{{ r }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+          <app-rubric-table
+            [criteria]="p.rubric"
+            [caption]="'Rubrica de autoavaliação: ' + p.title"
+          />
+        </article>
+      }
+    </section>
+
+    <section class="section" id="bibliografia" aria-labelledby="bibliografia-titulo">
+      <h2 class="section__title" id="bibliografia-titulo">Bibliografia</h2>
+      <div class="two">
+        <div>
+          <h3 class="section__subtitle">Básica</h3>
+          <ul class="refs" role="list">
+            @for (r of a.bibliography.basic; track r.url) {
+              <li>
+                <a [href]="r.url" target="_blank" rel="noopener noreferrer"
+                  >{{ r.title }}<span class="sr-only"> (abre em nova aba)</span></a
+                >
+                <span class="muted small">{{ r.source }} · {{ kind(r.url) }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="section__subtitle">Complementar</h3>
+          <ul class="refs" role="list">
+            @for (r of a.bibliography.complementary; track r.url) {
+              <li>
+                <a [href]="r.url" target="_blank" rel="noopener noreferrer"
+                  >{{ r.title }}<span class="sr-only"> (abre em nova aba)</span></a
+                >
+                <span class="muted small">{{ r.source }} · {{ kind(r.url) }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      <p class="muted small">{{ checkNote }}</p>
+    </section>
+
+    <p class="notice">{{ disclaimer }}</p>
+  </div>
+} @else {
+  <div class="container page">
+    <h1 class="head__title">Plano de ensino não encontrado</h1>
+    <p><a routerLink="/cursos">Ver todos os cursos</a></p>
+  </div>
+}

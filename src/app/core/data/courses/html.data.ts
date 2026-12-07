@@ -168,11 +168,11 @@ export const HTML_COURSES: readonly CourseRecord[] = [
         ],
         lessons: [
           'Anatomia de um formulário: form, action e method',
+          'Rótulos, fieldset e legend',
           'Campos de texto, e-mail, senha e número',
           'Campos de seleção: checkbox, radio, select e datalist',
-          'Rótulos, fieldset e legend',
-          'Validação nativa: required, pattern, min e max',
           'Botões e envio do formulário',
+          'Validação nativa: required, pattern, min e max',
         ],
       },
       {
@@ -251,8 +251,14 @@ export const HTML_COURSES: readonly CourseRecord[] = [
       },
       { description: 'Noções de CSS para estilizar componentes.', courseSlug: 'css-basico' },
       {
-        description: 'Noções de JavaScript para os módulos de interatividade e Web Components.',
-        courseSlug: 'javascript-basico',
+        description:
+          'Manipulação do DOM e eventos com JavaScript, para os módulos de elementos interativos.',
+        courseSlug: 'javascript-intermediario',
+      },
+      {
+        description: 'Classes em JavaScript, para o módulo de Web Components.',
+        courseSlug: 'javascript-avancado',
+        recommended: true,
       },
     ],
     audience: [
