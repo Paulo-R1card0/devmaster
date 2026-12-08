@@ -262,12 +262,12 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'What is CSS?',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/CSS/First_steps/What_is_CSS`,
+        url: `${MDN}/Learn_web_development/Core/Styling_basics/What_is_CSS`,
       },
       {
         title: 'How CSS works',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/CSS/First_steps/How_CSS_works`,
+        url: `${MDN}/Learn_web_development/Core/Styling_basics/What_is_CSS`,
       },
       {
         title: 'CSS Zen Garden',
@@ -598,12 +598,12 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'CSS selectors',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/CSS_selectors`,
+        url: `${MDN}/Web/CSS/Guides/Selectors`,
       },
       {
         title: 'Getting started with CSS',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/CSS/First_steps/Getting_started`,
+        url: `${MDN}/Learn_web_development/Core/Styling_basics/Getting_started`,
       },
       {
         title: 'Selectors',
@@ -881,12 +881,12 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'Getting started with CSS: adding CSS to a document',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/CSS/First_steps/Getting_started`,
+        url: `${MDN}/Learn_web_development/Core/Styling_basics/Getting_started`,
       },
       {
         title: '<link>: The External Resource Link element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/link`,
+        url: `${MDN}/Web/HTML/Reference/Elements/link`,
       },
     ],
   },
@@ -1144,7 +1144,7 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'What are browser developer tools?',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/Common_questions/Tools_and_setup/What_are_browser_developer_tools`,
+        url: `${MDN}/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools`,
       },
     ],
   },

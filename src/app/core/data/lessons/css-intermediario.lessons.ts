@@ -3,7 +3,7 @@ import { css, html, MDN } from './helpers';
 
 // CSS Intermediário — Módulo 1: Flexbox
 
-const FLEX_GUIDE = `${MDN}/Web/CSS/CSS_flexible_box_layout`;
+const FLEX_GUIDE = `${MDN}/Web/CSS/Guides/Flexible_box_layout`;
 
 export const CONTENT: CourseLessonContent = {
   'eixo-principal-e-eixo-transversal': {
@@ -224,7 +224,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Basic concepts of flexbox',
         source: 'MDN Web Docs (em inglês)',
-        url: `${FLEX_GUIDE}/Basic_concepts_of_flexbox`,
+        url: `${FLEX_GUIDE}/Basic_concepts`,
       },
       {
         title: 'A Complete Guide to Flexbox',
@@ -475,17 +475,17 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'flex-direction',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/flex-direction`,
+        url: `${MDN}/Web/CSS/Reference/Properties/flex-direction`,
       },
       {
         title: 'Mastering wrapping of flex items',
         source: 'MDN Web Docs (em inglês)',
-        url: `${FLEX_GUIDE}/Mastering_wrapping_of_flex_items`,
+        url: `${FLEX_GUIDE}/Wrapping_items`,
       },
       {
         title: 'Ordering flex items',
         source: 'MDN Web Docs (em inglês)',
-        url: `${FLEX_GUIDE}/Ordering_flex_items`,
+        url: `${FLEX_GUIDE}/Ordering_items`,
       },
     ],
   },
@@ -778,17 +778,17 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Aligning items in a flex container',
         source: 'MDN Web Docs (em inglês)',
-        url: `${FLEX_GUIDE}/Aligning_items_in_a_flex_container`,
+        url: `${FLEX_GUIDE}/Aligning_items`,
       },
       {
         title: 'justify-content',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/justify-content`,
+        url: `${MDN}/Web/CSS/Reference/Properties/justify-content`,
       },
       {
         title: 'align-items',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/align-items`,
+        url: `${MDN}/Web/CSS/Reference/Properties/align-items`,
       },
     ],
   },
@@ -1008,12 +1008,12 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Controlling ratios of flex items along the main axis',
         source: 'MDN Web Docs (em inglês)',
-        url: `${FLEX_GUIDE}/Controlling_ratios_of_flex_items_along_the_main_axis`,
+        url: `${FLEX_GUIDE}/Controlling_flex_item_ratios`,
       },
       {
         title: 'flex',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/flex`,
+        url: `${MDN}/Web/CSS/Reference/Properties/flex`,
       },
     ],
   },
@@ -1260,7 +1260,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Typical use cases of flexbox',
         source: 'MDN Web Docs (em inglês)',
-        url: `${FLEX_GUIDE}/Typical_use_cases_of_flexbox`,
+        url: `${FLEX_GUIDE}/Use_cases`,
       },
       {
         title: 'Flexbox',

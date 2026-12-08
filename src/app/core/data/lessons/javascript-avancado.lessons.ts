@@ -849,7 +849,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Closures',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/JavaScript/Closures`,
+        url: `${MDN}/Web/JavaScript/Guide/Closures`,
       },
       {
         title: 'Variable scope, closure',

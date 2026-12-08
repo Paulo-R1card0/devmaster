@@ -11,6 +11,7 @@ import { curriculumCourse } from '../../../core/academic/curriculum';
 import { ACADEMIC_DISCLAIMER, ASSESSMENT_FORMAT_LABELS } from '../../../core/academic/methodology';
 import {
   REFERENCE_KIND_LABELS,
+  isReferencePending,
   referencesCheckNote,
   referenceKind,
 } from '../../../core/academic/references';
@@ -44,6 +45,7 @@ export class SyllabusPage {
   protected readonly published = computed(() => new Set(PUBLISHED_LESSONS[this.slug()] ?? []));
   protected readonly disclaimer = ACADEMIC_DISCLAIMER;
   protected readonly checkNote = referencesCheckNote();
+  protected readonly pending = isReferencePending;
   protected readonly stateLabels = COMPETENCY_STATE_LABELS;
   protected readonly levelLabels = PROJECT_LEVEL_LABELS;
 

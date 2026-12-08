@@ -438,7 +438,7 @@ export const MODULE_4A: CourseLessonContent = {
       {
         title: 'box-sizing',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/box-sizing`,
+        url: `${MDN}/Web/CSS/Reference/Properties/box-sizing`,
       },
       {
         title: 'The box model — The alternative CSS box model',
@@ -664,7 +664,7 @@ export const MODULE_4A: CourseLessonContent = {
       {
         title: 'display',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/display`,
+        url: `${MDN}/Web/CSS/Reference/Properties/display`,
       },
       {
         title: 'Layout',

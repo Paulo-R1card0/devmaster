@@ -447,7 +447,7 @@ export const MODULE_3B: CourseLessonContent = {
       {
         title: 'linear-gradient()',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/gradient/linear-gradient`,
+        url: `${MDN}/Web/CSS/Reference/Values/gradient/linear-gradient`,
       },
       {
         title: 'Backgrounds',

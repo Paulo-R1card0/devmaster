@@ -206,7 +206,7 @@ export const MODULE_2A: CourseLessonContent = {
       {
         title: 'Class selectors',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/Class_selectors`,
+        url: `${MDN}/Web/CSS/Reference/Selectors/Class_selectors`,
       },
       {
         title: 'Selectors',
@@ -443,7 +443,7 @@ export const MODULE_2A: CourseLessonContent = {
       {
         title: 'Attribute selectors',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/Attribute_selectors`,
+        url: `${MDN}/Web/CSS/Reference/Selectors/Attribute_selectors`,
       },
       {
         title: 'Selectors Level 4',
@@ -685,7 +685,7 @@ export const MODULE_2A: CourseLessonContent = {
       {
         title: ':focus-visible',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/:focus-visible`,
+        url: `${MDN}/Web/CSS/Reference/Selectors/:focus-visible`,
       },
       {
         title: 'Pseudo-classes',

@@ -206,7 +206,7 @@ export const MODULE_5B: CourseLessonContent = {
       {
         title: 'Using media queries',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/CSS_media_queries/Using_media_queries`,
+        url: `${MDN}/Web/CSS/Guides/Media_queries/Using`,
       },
       {
         title: 'Media queries',
@@ -432,7 +432,7 @@ export const MODULE_5B: CourseLessonContent = {
       {
         title: 'Using CSS custom properties (variables)',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties`,
+        url: `${MDN}/Web/CSS/Guides/Cascading_variables/Using_custom_properties`,
       },
       {
         title: 'Custom properties',

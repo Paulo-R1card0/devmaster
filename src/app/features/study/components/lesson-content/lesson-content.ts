@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { bloomInfo, bloomLevelOf } from '../../../../core/academic/bloom';
 import {
   REFERENCE_KIND_LABELS,
+  isReferencePending,
   referencesCheckNote,
   referenceKind,
 } from '../../../../core/academic/references';
@@ -32,6 +33,7 @@ export class LessonContentView {
   readonly content = input.required<LessonContent>();
   protected readonly callouts = CALLOUTS;
   protected readonly checkNote = referencesCheckNote();
+  protected readonly pending = isReferencePending;
 
   /** Nível de Bloom do objetivo, pelo verbo inicial; vazio se não classificável. */
   protected bloom(objective: string): string {

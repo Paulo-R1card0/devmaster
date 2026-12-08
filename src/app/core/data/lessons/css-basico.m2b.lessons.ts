@@ -231,7 +231,7 @@ export const MODULE_2B: CourseLessonContent = {
       {
         title: 'Specificity',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/Specificity`,
+        url: `${MDN}/Web/CSS/Guides/Cascade/Specificity`,
       },
       {
         title: 'The cascade',
@@ -455,7 +455,7 @@ export const MODULE_2B: CourseLessonContent = {
       {
         title: 'Inheritance',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/Inheritance`,
+        url: `${MDN}/Web/CSS/Guides/Cascade/Inheritance`,
       },
       {
         title: 'Inheritance',

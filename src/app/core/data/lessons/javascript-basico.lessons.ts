@@ -254,7 +254,7 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'What is JavaScript?',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/JavaScript/First_steps/What_is_JavaScript`,
+        url: `${MDN}/Learn_web_development/Core/Scripting/What_is_JavaScript`,
       },
       {
         title: 'Algorithm',
@@ -500,7 +500,7 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'A first splash into JavaScript',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/JavaScript/First_steps/A_first_splash`,
+        url: `${MDN}/Learn_web_development/Core/Scripting/A_first_splash`,
       },
       {
         title: 'console: log() static method',
@@ -794,7 +794,7 @@ const MODULE_1: CourseLessonContent = {
       {
         title: '<script>: The Script element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/script`,
+        url: `${MDN}/Web/HTML/Reference/Elements/script`,
       },
       {
         title: 'Document: querySelector() method',

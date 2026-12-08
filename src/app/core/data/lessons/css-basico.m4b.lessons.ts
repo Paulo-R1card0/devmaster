@@ -407,7 +407,7 @@ export const MODULE_4B: CourseLessonContent = {
       {
         title: 'Mastering margin collapsing',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/CSS_box_model/Mastering_margin_collapsing`,
+        url: `${MDN}/Web/CSS/Guides/Box_model/Margin_collapsing`,
       },
       {
         title: 'Box Model — Margin collapse',
@@ -641,7 +641,7 @@ export const MODULE_4B: CourseLessonContent = {
       {
         title: 'position',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/position`,
+        url: `${MDN}/Web/CSS/Reference/Properties/position`,
       },
       {
         title: 'Z-index and stacking contexts',

@@ -295,7 +295,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Using CSS custom properties (variables)',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/Using_CSS_custom_properties`,
+        url: `${MDN}/Web/CSS/Guides/Cascading_variables/Using_custom_properties`,
       },
       {
         title: 'Custom properties',
@@ -541,17 +541,17 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'var()',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/var`,
+        url: `${MDN}/Web/CSS/Reference/Values/var`,
       },
       {
         title: 'calc()',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/calc`,
+        url: `${MDN}/Web/CSS/Reference/Values/calc`,
       },
       {
         title: 'clamp()',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/clamp`,
+        url: `${MDN}/Web/CSS/Reference/Values/clamp`,
       },
     ],
   },
@@ -773,7 +773,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Using CSS custom properties (variables)',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/Using_CSS_custom_properties`,
+        url: `${MDN}/Web/CSS/Guides/Cascading_variables/Using_custom_properties`,
       },
     ],
   },
@@ -1030,12 +1030,12 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'prefers-color-scheme',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/@media/prefers-color-scheme`,
+        url: `${MDN}/Web/CSS/Reference/At-rules/@media/prefers-color-scheme`,
       },
       {
         title: 'color-scheme',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/CSS/color-scheme`,
+        url: `${MDN}/Web/CSS/Reference/Properties/color-scheme`,
       },
       {
         title: 'prefers-color-scheme: Hello darkness, my old friend',

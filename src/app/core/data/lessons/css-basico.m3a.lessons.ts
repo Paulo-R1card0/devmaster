@@ -201,7 +201,7 @@ export const MODULE_3A: CourseLessonContent = {
       {
         title: '<color>',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/color_value`,
+        url: `${MDN}/Web/CSS/Reference/Values/color_value`,
       },
       {
         title: 'Understanding SC 1.4.3: Contrast (Minimum)',
@@ -431,7 +431,7 @@ export const MODULE_3A: CourseLessonContent = {
       {
         title: 'line-height',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/line-height`,
+        url: `${MDN}/Web/CSS/Reference/Properties/line-height`,
       },
     ],
   },
@@ -643,7 +643,7 @@ export const MODULE_3A: CourseLessonContent = {
       {
         title: '@font-face',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/CSS/@font-face`,
+        url: `${MDN}/Web/CSS/Reference/At-rules/@font-face`,
       },
       {
         title: 'Typography',

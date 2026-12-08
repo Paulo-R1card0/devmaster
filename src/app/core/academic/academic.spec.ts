@@ -1,7 +1,12 @@
 import { ExerciseProgress } from '../models/progress.model';
 import { bloomLevelOf, objectiveVerb, VAGUE_VERBS } from './bloom';
 import { activityStatus, competencyStatus, ExerciseFacts } from './competency-status';
-import { referenceKind, referencesCheckNote } from './references';
+import {
+  isReferencePending,
+  PENDING_REFERENCE_URLS,
+  referenceKind,
+  referencesCheckNote,
+} from './references';
 
 const progress = (completed: boolean, attempts = 1): ExerciseProgress =>
   ({
@@ -85,7 +90,12 @@ describe('Classificação das referências', () => {
 
 describe('Situação da verificação das referências', () => {
   it('should show a date only when the verification was done', () => {
-    expect(referencesCheckNote('2026-12-07')).toBe('Endereços verificados em 07/12/2026.');
+    expect(referencesCheckNote('2026-12-07', 0)).toBe('Endereços verificados em 07/12/2026.');
+    expect(referencesCheckNote('2026-12-08', 5)).toContain(
+      'exceto os marcados como "verificação pendente"',
+    );
+    expect(isReferencePending(PENDING_REFERENCE_URLS[0])).toBe(true);
+    expect(isReferencePending('https://developer.mozilla.org/en-US/docs/Web/HTML')).toBe(false);
     const pending = referencesCheckNote(null);
     expect(pending).toContain('pendente');
     expect(pending).not.toMatch(/\d{2}\/\d{2}\/\d{4}/);

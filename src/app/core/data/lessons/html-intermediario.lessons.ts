@@ -440,17 +440,17 @@ export const CONTENT: CourseLessonContent = {
       {
         title: '<main>: The Main element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/main`,
+        url: `${MDN}/Web/HTML/Reference/Elements/main`,
       },
       {
         title: '<nav>: The Navigation Section element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/nav`,
+        url: `${MDN}/Web/HTML/Reference/Elements/nav`,
       },
       {
         title: 'Document and website structure',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/HTML/Introduction_to_HTML/Document_and_website_structure`,
+        url: `${MDN}/Learn_web_development/Core/Structuring_content/Structuring_documents`,
       },
     ],
   },
@@ -680,17 +680,17 @@ export const CONTENT: CourseLessonContent = {
       {
         title: '<article>: The Article Contents element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/article`,
+        url: `${MDN}/Web/HTML/Reference/Elements/article`,
       },
       {
         title: '<section>: The Generic Section element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/section`,
+        url: `${MDN}/Web/HTML/Reference/Elements/section`,
       },
       {
         title: '<aside>: The Aside element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/aside`,
+        url: `${MDN}/Web/HTML/Reference/Elements/aside`,
       },
     ],
   },
@@ -917,17 +917,17 @@ export const CONTENT: CourseLessonContent = {
       {
         title: '<time>: The (Date) Time element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/time`,
+        url: `${MDN}/Web/HTML/Reference/Elements/time`,
       },
       {
         title: 'Advanced text formatting',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/HTML/Introduction_to_HTML/Advanced_text_formatting`,
+        url: `${MDN}/Learn_web_development/Core/Structuring_content/Advanced_text_features`,
       },
       {
         title: '<mark>: The Mark Text element',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Element/mark`,
+        url: `${MDN}/Web/HTML/Reference/Elements/mark`,
       },
     ],
   },
@@ -1171,7 +1171,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Document and website structure',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/HTML/Introduction_to_HTML/Document_and_website_structure`,
+        url: `${MDN}/Learn_web_development/Core/Structuring_content/Structuring_documents`,
       },
       {
         title: 'Headings and sections',

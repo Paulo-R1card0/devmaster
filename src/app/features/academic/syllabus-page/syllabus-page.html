@@ -277,7 +277,12 @@
                 <a [href]="r.url" target="_blank" rel="noopener noreferrer"
                   >{{ r.title }}<span class="sr-only"> (abre em nova aba)</span></a
                 >
-                <span class="muted small">{{ r.source }} · {{ kind(r.url) }}</span>
+                <span class="muted small"
+                  >{{ r.source }} · {{ kind(r.url) }}
+                  @if (pending(r.url)) {
+                    · verificação pendente
+                  }
+                </span>
               </li>
             }
           </ul>
@@ -290,7 +295,12 @@
                 <a [href]="r.url" target="_blank" rel="noopener noreferrer"
                   >{{ r.title }}<span class="sr-only"> (abre em nova aba)</span></a
                 >
-                <span class="muted small">{{ r.source }} · {{ kind(r.url) }}</span>
+                <span class="muted small"
+                  >{{ r.source }} · {{ kind(r.url) }}
+                  @if (pending(r.url)) {
+                    · verificação pendente
+                  }
+                </span>
               </li>
             }
           </ul>

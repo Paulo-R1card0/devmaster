@@ -116,6 +116,8 @@
 
   a {
     color: $color-accent-light;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }
 

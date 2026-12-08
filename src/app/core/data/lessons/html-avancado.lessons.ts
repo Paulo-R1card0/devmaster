@@ -519,12 +519,12 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Keyboard-navigable JavaScript widgets',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/Accessibility/Keyboard-navigable_JavaScript_widgets`,
+        url: `${MDN}/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets`,
       },
       {
         title: 'tabindex',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTML/Global_attributes/tabindex`,
+        url: `${MDN}/Web/HTML/Reference/Global_attributes/tabindex`,
       },
       {
         title: 'Developing a Keyboard Interface',

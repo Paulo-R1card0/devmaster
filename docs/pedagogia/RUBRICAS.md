@@ -47,3 +47,31 @@ As descrições completas de cada nível aparecem nos planos de ensino (`/cursos
 | Por autoavaliação       | A competência não tem verificação automática; a plataforma nunca a declara demonstrada. |
 
 O painel (`/dashboard`) e os planos de ensino usam essas definições a partir do progresso local já existente; não há um segundo sistema de progresso.
+
+## Projetos (Etapa 9)
+
+Cada projeto com enunciado completo tem **critérios de avaliação** observáveis, classificados por aspecto, além da rubrica de três níveis. Os aspectos (`ProjectAspect`, `src/app/core/models/academic.model.ts`) são:
+
+| Aspecto                    | O que observa                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Correção técnica           | O resultado funciona e passa nas ferramentas de verificação (validador, DevTools, console).       |
+| Organização                | Arquivos, seções do código e responsabilidades separadas.                                         |
+| Legibilidade               | Nomes, indentação e clareza do código.                                                            |
+| Aplicação dos conceitos    | Uso adequado do que foi ensinado (por exemplo, Grid na grade, textContent para texto do usuário). |
+| Resolução de problemas     | Tratamento de entradas inválidas, casos-limite e testes registrados.                              |
+| Responsividade             | Funcionamento nas larguras indicadas, quando aplicável.                                           |
+| Acessibilidade             | Rótulos, teclado, contraste e textos alternativos, quando aplicável.                              |
+| Justificativa das decisões | Texto curto do aluno explicando as escolhas técnicas.                                             |
+
+Todo projeto básico avalia ao menos correção, organização ou legibilidade, aplicação dos conceitos e justificativa (verificado em `academic.data.spec.ts`).
+
+**Nenhum critério de projeto recebe nota automática.** O aluno confere a própria entrega com cada critério e usa a rubrica para se situar. A plataforma registra apenas fatos:
+
+| Situação           | Quando                                                                                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Não iniciado       | O aluno nunca clicou em "Começar projeto".                                                                                                               |
+| Iniciado           | O projeto foi começado.                                                                                                                                  |
+| Entrega registrada | O aluno informou onde está a entrega (endereço de repositório, pasta ou descrição). Nada é enviado a servidor.                                           |
+| Concluído          | Com a entrega registrada, o aluno marcou todos os critérios como conferidos e declarou a conclusão. Desmarcar um critério ou reabrir desfaz a conclusão. |
+
+Esses estados ficam no mesmo progresso local de aulas e exercícios (`ProfileData.projects`), aparecem na página do curso, no plano de ensino, no painel e no histórico. Dados salvos antes da Etapa 9 continuam válidos: o campo é opcional e começa vazio.

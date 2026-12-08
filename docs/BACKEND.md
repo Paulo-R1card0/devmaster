@@ -54,7 +54,8 @@ Chaves no LocalStorage:
   lessons:       { ["curso/aula"]: LessonProgress },  // início, último acesso, conclusão
   courses:       { [courseSlug]: CourseProgress },    // início, última atividade, conclusão registrada
   activity:      ActivityEvent[],                     // histórico, mais recente primeiro (máx. 300)
-  labDrafts:     { ["curso/aula"]: CodeFiles }        // rascunhos do laboratório
+  labDrafts:     { ["curso/aula"]: CodeFiles },       // rascunhos do laboratório
+  projects:      { ["curso/projeto"]: ProjectProgress } // Etapa 9: início, entrega registrada, critérios conferidos, conclusão
 }
 ```
 
@@ -94,6 +95,7 @@ Ao abrir o site, o progresso do perfil ativo é lido e validado:
 
 | Situação                                   | O que acontece                                                                                                                                                                                                                    |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versão 2 sem `projects` (antes da Etapa 9) | Válida: começa sem projetos, nada é descartado                                                                                                                                                                                    |
 | Versão 2 válida                            | Usada como está                                                                                                                                                                                                                   |
 | Versão 1 (Etapa 5)                         | Original copiado para `.copia-seguranca`, convertido para a versão 2 e salvo. Exercícios e rascunhos são preservados; cada curso com exercícios recebe como início a data mais antiga conhecida; aulas e histórico começam vazios |
 | Alguns itens inválidos                     | Itens inválidos descartados, o restante aproveitado; original copiado; aviso no painel                                                                                                                                            |
@@ -107,18 +109,22 @@ Mudanças feitas em outra aba são recebidas pelo evento `storage` e recarregada
 
 Com autenticação real, o "perfil local" passa a ser o usuário autenticado (`/api/me/...`). Operações que o frontend já usa:
 
-| Operação no frontend                            | Proposta de endpoint                              |
-| ----------------------------------------------- | ------------------------------------------------- |
-| `loadProfileData`                               | `GET /api/me/progresso` → `ProfileData`           |
-| `recordLessonAccess(curso, aula)`               | `POST /api/me/aulas/{curso}/{aula}/acessos`       |
-| `completeLesson(curso, aula)`                   | `PUT /api/me/aulas/{curso}/{aula}/conclusao`      |
-| `reopenLesson(curso, aula)`                     | `DELETE /api/me/aulas/{curso}/{aula}/conclusao`   |
-| `recordExerciseView(exercício)`                 | `POST /api/me/exercicios/{id}/visualizacoes`      |
-| `recordAttempt(exercício, resposta, resultado)` | `POST /api/me/exercicios/{id}/tentativas`         |
-| `saveLabDraft` / `clearLabDraft`                | `PUT` / `DELETE /api/me/rascunhos/{curso}/{aula}` |
-| `recordLabUse`                                  | `POST /api/me/aulas/{curso}/{aula}/laboratorio`   |
-| histórico                                       | `GET /api/me/atividades?antes=<data>&limite=50`   |
-| aulas publicadas                                | `GET /api/cursos/{curso}/aulas-publicadas`        |
+| Operação no frontend                              | Proposta de endpoint                                              |
+| ------------------------------------------------- | ----------------------------------------------------------------- |
+| `loadProfileData`                                 | `GET /api/me/progresso` → `ProfileData`                           |
+| `recordLessonAccess(curso, aula)`                 | `POST /api/me/aulas/{curso}/{aula}/acessos`                       |
+| `completeLesson(curso, aula)`                     | `PUT /api/me/aulas/{curso}/{aula}/conclusao`                      |
+| `reopenLesson(curso, aula)`                       | `DELETE /api/me/aulas/{curso}/{aula}/conclusao`                   |
+| `recordExerciseView(exercício)`                   | `POST /api/me/exercicios/{id}/visualizacoes`                      |
+| `recordAttempt(exercício, resposta, resultado)`   | `POST /api/me/exercicios/{id}/tentativas`                         |
+| `saveLabDraft` / `clearLabDraft`                  | `PUT` / `DELETE /api/me/rascunhos/{curso}/{aula}`                 |
+| `recordLabUse`                                    | `POST /api/me/aulas/{curso}/{aula}/laboratorio`                   |
+| `startProject(curso, projeto)`                    | `POST /api/me/projetos/{curso}/{projeto}`                         |
+| `submitProject(curso, projeto, entrega)`          | `PUT /api/me/projetos/{curso}/{projeto}/entrega`                  |
+| `setProjectCriterion(curso, projeto, i, marcado)` | `PUT` / `DELETE /api/me/projetos/{curso}/{projeto}/criterios/{i}` |
+| `completeProject` / `reopenProject`               | `PUT` / `DELETE /api/me/projetos/{curso}/{projeto}/conclusao`     |
+| histórico                                         | `GET /api/me/atividades?antes=<data>&limite=50`                   |
+| aulas publicadas                                  | `GET /api/cursos/{curso}/aulas-publicadas`                        |
 
 Recomendações para o servidor:
 

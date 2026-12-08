@@ -54,17 +54,40 @@ export function referenceKind(url: string): ReferenceKind {
 }
 
 /**
- * Data (AAAA-MM-DD) da última verificação completa dos endereços de
- * referência (aulas e bibliografias): a página existe e trata do assunto
- * citado. `null` enquanto a verificação não tiver sido feita; o registro e a
- * lista de pendências ficam em docs/pedagogia/REFERENCIAS.md. Não preencha
- * sem ter conferido cada endereço.
+ * Data (AAAA-MM-DD) da última verificação dos endereços de referência (aulas
+ * e bibliografias): cada página foi aberta e o título conferido com o assunto
+ * citado. O registro completo fica em docs/pedagogia/REFERENCIAS.md. Só altere
+ * depois de conferir de novo cada endereço.
  */
-export const REFERENCES_CHECKED_AT: string | null = null;
+export const REFERENCES_CHECKED_AT: string | null = '2026-12-08';
+
+/**
+ * Endereços que não puderam ser abertos na última verificação (bloqueio de
+ * rede do ambiente de produção do conteúdo, e não página inexistente). São
+ * exibidos com o aviso "verificação pendente" até serem conferidos.
+ */
+export const PENDING_REFERENCE_URLS: readonly string[] = [
+  'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm',
+  'https://www.csszengarden.com/',
+  'https://css-tricks.com/snippets/css/a-guide-to-flexbox/',
+  'https://owasp.org/www-community/attacks/xss/',
+  'https://inclusive-components.design/',
+];
+
+export function isReferencePending(url: string): boolean {
+  return PENDING_REFERENCE_URLS.includes(url);
+}
 
 /** Frase exibida junto às referências, conforme a situação da verificação. */
-export function referencesCheckNote(checkedAt: string | null = REFERENCES_CHECKED_AT): string {
-  return checkedAt
-    ? `Endereços verificados em ${checkedAt.split('-').reverse().join('/')}.`
-    : 'Referências de fontes reais, escolhidas na produção do conteúdo. A conferência periódica dos endereços está pendente; se algum link não abrir, procure o título na fonte indicada.';
+export function referencesCheckNote(
+  checkedAt: string | null = REFERENCES_CHECKED_AT,
+  pending: number = PENDING_REFERENCE_URLS.length,
+): string {
+  if (!checkedAt) {
+    return 'Referências de fontes reais, escolhidas na produção do conteúdo. A conferência periódica dos endereços está pendente; se algum link não abrir, procure o título na fonte indicada.';
+  }
+  const date = checkedAt.split('-').reverse().join('/');
+  return pending
+    ? `Endereços verificados em ${date}, exceto os marcados como "verificação pendente", que não puderam ser acessados na conferência.`
+    : `Endereços verificados em ${date}.`;
 }

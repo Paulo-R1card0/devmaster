@@ -832,4 +832,172 @@ export const EXERCISES: readonly Exercise[] = [
       ],
     },
   },
+  {
+    id: 'css-basico-organizar-o-alerta',
+    courseSlug: course,
+    moduleNumber: 5,
+    lessonSlug: 'organizacao-e-boas-praticas-de-css',
+    type: 'write-code',
+    modality: 'modificar',
+    difficulty: 'medio',
+    title: 'Organize o CSS sem mudar o resultado',
+    description:
+      'O alerta de pagamento recusado aparece corretamente, mas o código usa um id, `!important`, a mesma cor repetida e classes com nomes de aparência. Reorganize o HTML e o CSS mantendo exatamente o mesmo resultado visual.',
+    instructions: [
+      'Declare a cor `#b91c1c` uma única vez, como custom property `--cor-erro` em `:root`, e use `var(--cor-erro)` em todos os lugares.',
+      'Troque as classes `caixa-vermelha` e `texto-vermelho` por nomes que digam o papel: `alerta-erro` (a caixa) e `alerta-erro-titulo` (o título).',
+      'Estilize a caixa só por classe: remova o seletor `#aviso` e o `!important`.',
+      'Separe o CSS em pelo menos duas seções com comentários (por exemplo, variáveis e componentes).',
+      'Confira na pré-visualização: o alerta deve continuar idêntico.',
+    ],
+    hints: [
+      'Comece pelas variáveis: crie `:root { --cor-erro: #b91c1c; }` e substitua cada ocorrência da cor.',
+      'Ao renomear as classes, altere o HTML e o CSS juntos; depois passe para `.alerta-erro` as declarações que estavam em `#aviso`.',
+      'Sem o id, o `!important` deixa de ser necessário: a regra do título já é a única que define a cor dele.',
+    ],
+    starter: {
+      html: c(`
+        <div id="aviso" class="caixa-vermelha">
+          <h2 class="texto-vermelho">Pagamento recusado</h2>
+          <p>Confira os dados do cartão e tente novamente.</p>
+        </div>
+      `),
+      css: c(`
+        #aviso { padding: 16px; background-color: #fef2f2; border-left: 4px solid #b91c1c; }
+        .caixa-vermelha { border-radius: 4px; }
+        .texto-vermelho { color: #b91c1c !important; font-weight: 700; margin: 0 0 8px; }
+        p { color: #b91c1c; margin: 0; }
+      `),
+    },
+    editable: ['html', 'css'],
+    environment: 'dom',
+    checks: [
+      {
+        id: 'classes',
+        kind: 'element',
+        selector: '.alerta-erro .alerta-erro-titulo',
+        description: 'A caixa usa a classe alerta-erro e o título, alerta-erro-titulo',
+        hint: 'Troque `caixa-vermelha` por `alerta-erro` e `texto-vermelho` por `alerta-erro-titulo` no HTML e no CSS.',
+      },
+      {
+        id: 'sem-nomes-de-aparencia',
+        kind: 'source',
+        file: 'html',
+        pattern: 'vermelh|id="aviso"',
+        absent: true,
+        description: 'O HTML não usa mais nomes de aparência nem o id do alerta',
+        hint: 'Remova o atributo `id="aviso"` e as classes com "vermelho" no nome.',
+      },
+      {
+        id: 'variavel',
+        kind: 'source',
+        file: 'css',
+        pattern: '--cor-erro\\s*:\\s*#b91c1c',
+        flags: 'i',
+        description: 'A cor de erro é declarada como --cor-erro',
+        hint: 'Declare `--cor-erro: #b91c1c;` dentro de `:root { }`.',
+      },
+      {
+        id: 'cor-uma-vez',
+        kind: 'source',
+        file: 'css',
+        pattern: '#b91c1c[\\s\\S]*#b91c1c',
+        flags: 'i',
+        absent: true,
+        description: 'O valor #b91c1c aparece uma única vez no CSS',
+        hint: 'Nos outros lugares, escreva `var(--cor-erro)` em vez do código da cor.',
+      },
+      {
+        id: 'especificidade-baixa',
+        kind: 'source',
+        file: 'css',
+        pattern: '#aviso|!important|vermelh',
+        absent: true,
+        description: 'O CSS não usa id, !important nem as classes antigas',
+        hint: 'Troque `#aviso` por `.alerta-erro` e apague o `!important`.',
+      },
+      {
+        id: 'secoes',
+        kind: 'source',
+        file: 'css',
+        pattern: '/\\*[\\s\\S]*?\\*/[\\s\\S]*/\\*[\\s\\S]*?\\*/',
+        description: 'O CSS tem pelo menos duas seções comentadas',
+        hint: 'Escreva comentários como `/* Variáveis */` e `/* Componentes */` antes de cada grupo de regras.',
+      },
+      {
+        id: 'caixa-igual',
+        kind: 'style',
+        selector: '.alerta-erro',
+        property: 'border-left-color',
+        equals: ['rgb(185, 28, 28)'],
+        description: 'A borda da caixa continua com a cor de erro',
+        hint: 'Use `border-left: 4px solid var(--cor-erro)` em `.alerta-erro`.',
+      },
+      {
+        id: 'fundo-igual',
+        kind: 'style',
+        selector: '.alerta-erro',
+        property: 'background-color',
+        equals: ['rgb(254, 242, 242)'],
+        description: 'O fundo e o espaçamento da caixa não mudaram',
+        hint: 'Passe para `.alerta-erro` o `padding` e o `background-color` que estavam em `#aviso`.',
+      },
+      {
+        id: 'titulo-igual',
+        kind: 'style',
+        selector: '.alerta-erro-titulo',
+        property: 'color',
+        equals: ['rgb(185, 28, 28)'],
+        description: 'O título continua na cor de erro',
+        hint: 'Em `.alerta-erro-titulo`, use `color: var(--cor-erro)`.',
+      },
+      {
+        id: 'texto-igual',
+        kind: 'style',
+        selector: '.alerta-erro p',
+        property: 'color',
+        equals: ['rgb(185, 28, 28)'],
+        description: 'O parágrafo continua na cor de erro',
+        hint: 'A regra dos parágrafos também deve usar `var(--cor-erro)`.',
+      },
+    ],
+    solution: {
+      explanation: [
+        'A cor ficou em um só lugar: mudar o tom de erro passa a exigir uma alteração.',
+        'Os nomes descrevem o papel (um alerta de erro), e não a aparência; se a cor mudar, o nome continua verdadeiro.',
+        'Sem id e sem `!important`, todas as regras têm especificidade baixa e previsível, e o resultado visual é o mesmo.',
+      ],
+      code: {
+        html: c(`
+          <div class="alerta-erro">
+            <h2 class="alerta-erro-titulo">Pagamento recusado</h2>
+            <p>Confira os dados do cartão e tente novamente.</p>
+          </div>
+        `),
+        css: c(`
+          /* Variáveis */
+          :root {
+            --cor-erro: #b91c1c;
+          }
+
+          /* Componentes: alerta de erro */
+          .alerta-erro {
+            padding: 16px;
+            background-color: #fef2f2;
+            border-left: 4px solid var(--cor-erro);
+            border-radius: 4px;
+          }
+          .alerta-erro-titulo {
+            margin: 0 0 8px;
+            color: var(--cor-erro);
+            font-weight: 700;
+          }
+          .alerta-erro p {
+            margin: 0;
+            color: var(--cor-erro);
+          }
+        `),
+      },
+    },
+  },
 ];

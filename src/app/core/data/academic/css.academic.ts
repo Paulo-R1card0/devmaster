@@ -254,6 +254,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-basico.m5.c3',
             text: 'Organizar uma folha de estilos em seções, com nomes de classe consistentes',
+            evidence: ['css-basico-organizar-o-alerta'],
           },
         ],
         prerequisites: ['Box model, display e posicionamento (módulo 4).'],
@@ -704,7 +705,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
         {
           title: 'Using CSS custom properties (variables)',
           source: 'MDN Web Docs',
-          url: `${MDN}/Web/CSS/Using_CSS_custom_properties`,
+          url: `${MDN}/Web/CSS/Guides/Cascading_variables/Using_custom_properties`,
         },
       ],
       complementary: [
@@ -713,7 +714,13 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           source: 'web.dev (Google)',
           url: 'https://web.dev/articles/rendering-performance',
         },
-        { title: 'BEM — Block Element Modifier', source: 'getbem.com', url: 'https://getbem.com/' },
+        {
+          // getbem.com deixou de ser sobre BEM (verificado em 08/12/2026); esta página da
+          // MDN apresenta a metodologia BEM ao tratar da organização do CSS.
+          title: 'Organizing your CSS (inclui a metodologia BEM)',
+          source: 'MDN Web Docs',
+          url: `${MDN}/Learn_web_development/Core/Styling_basics/Organizing`,
+        },
       ],
     },
     modules: [

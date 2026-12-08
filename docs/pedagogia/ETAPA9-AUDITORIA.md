@@ -23,11 +23,11 @@ Os números conferem com o relatório da Etapa 8.
 - **Aulas sem conteúdo:** 131. Aparecem como "em preparação" e não podem ser concluídas.
 - **Aulas incompletas:** nenhuma aula publicada está sem alguma das seções obrigatórias do teste da Etapa 8. Porém, **12 das 18 aulas publicadas dos cursos básicos não têm comparação de implementações**. A Etapa 8 exigia uma comparação por curso, e não por aula. Como a Etapa 9 torna as 14 seções obrigatórias, essas 12 aulas precisam ser complementadas.
 
-| Curso             | Aulas publicadas sem comparação                    |
-| ----------------- | -------------------------------------------------- |
-| HTML Básico       | 1.1, 1.2, 1.3                                      |
-| CSS Básico        | 1.1, 1.3, 1.4                                      |
-| JavaScript Básico | 1.1, 1.2, 1.4, 1.5, 2.2, 2.4                       |
+| Curso             | Aulas publicadas sem comparação |
+| ----------------- | ------------------------------- |
+| HTML Básico       | 1.1, 1.2, 1.3                   |
+| CSS Básico        | 1.1, 1.3, 1.4                   |
+| JavaScript Básico | 1.1, 1.2, 1.4, 1.5, 2.2, 2.4    |
 
 ## 2. Cobertura dos temas exigidos para a formação básica
 
@@ -35,58 +35,58 @@ Cada tema exigido na Etapa 9 foi comparado com o currículo de cada curso.
 
 ### HTML Básico
 
-| Tema exigido                              | Onde estava           | Situação                 |
-| ----------------------------------------- | --------------------- | ------------------------ |
-| Estrutura do documento                    | 1.4, 2.2, 2.3         | Coberto (2.x sem texto)  |
-| Elementos, atributos e aninhamento        | 2.1                   | Coberto (sem texto)      |
-| Títulos, parágrafos e textos              | 3.1, 3.2              | Coberto (sem texto)      |
-| Links e navegação                         | 3.3                   | Coberto (sem texto)      |
-| Imagens e caminhos de arquivos            | 3.3, 3.4, 3.5         | Coberto (sem texto)      |
-| Listas e tabelas                          | Módulo 4              | Coberto (sem texto)      |
-| Organização de arquivos, boas práticas    | 2.4, 2.5, 3.5         | Coberto (sem texto)      |
-| **Formulários e tipos de campos**         | HTML Intermediário M2 | **Ausente do básico**    |
-| **Validação nativa**                      | HTML Intermediário M2 | **Ausente do básico**    |
-| **HTML semântico e estrutura de páginas** | HTML Intermediário M1 | **Ausente do básico**    |
-| **Acessibilidade básica**                 | Espalhada, sem aula   | **Sem aula própria**     |
+| Tema exigido                              | Onde estava           | Situação                |
+| ----------------------------------------- | --------------------- | ----------------------- |
+| Estrutura do documento                    | 1.4, 2.2, 2.3         | Coberto (2.x sem texto) |
+| Elementos, atributos e aninhamento        | 2.1                   | Coberto (sem texto)     |
+| Títulos, parágrafos e textos              | 3.1, 3.2              | Coberto (sem texto)     |
+| Links e navegação                         | 3.3                   | Coberto (sem texto)     |
+| Imagens e caminhos de arquivos            | 3.3, 3.4, 3.5         | Coberto (sem texto)     |
+| Listas e tabelas                          | Módulo 4              | Coberto (sem texto)     |
+| Organização de arquivos, boas práticas    | 2.4, 2.5, 3.5         | Coberto (sem texto)     |
+| **Formulários e tipos de campos**         | HTML Intermediário M2 | **Ausente do básico**   |
+| **Validação nativa**                      | HTML Intermediário M2 | **Ausente do básico**   |
+| **HTML semântico e estrutura de páginas** | HTML Intermediário M1 | **Ausente do básico**   |
+| **Acessibilidade básica**                 | Espalhada, sem aula   | **Sem aula própria**    |
 
 ### CSS Básico
 
-| Tema exigido                                  | Onde estava          | Situação              |
-| --------------------------------------------- | -------------------- | --------------------- |
-| Sintaxe, seletores                            | 1.2, 2.1, 2.2        | Coberto (2.x sem texto) |
-| Cascata, especificidade, herança              | 2.4, 2.5             | Coberto (sem texto)   |
-| Pseudoclasses e pseudoelementos               | 2.3                  | Coberto (sem texto)   |
-| Cores, unidades, tipografia, fundos           | Módulo 3             | Coberto (sem texto)   |
-| Box model, margens, display, position         | Módulo 4             | Coberto (sem texto)   |
-| **Flexbox**                                   | CSS Intermediário M1 | **Ausente do básico** |
-| **Grid introdutório**                         | CSS Intermediário M2 | **Ausente do básico** |
-| **Responsividade e media queries**            | CSS Intermediário M3 | **Ausente do básico** |
+| Tema exigido                                        | Onde estava                   | Situação                  |
+| --------------------------------------------------- | ----------------------------- | ------------------------- |
+| Sintaxe, seletores                                  | 1.2, 2.1, 2.2                 | Coberto (2.x sem texto)   |
+| Cascata, especificidade, herança                    | 2.4, 2.5                      | Coberto (sem texto)       |
+| Pseudoclasses e pseudoelementos                     | 2.3                           | Coberto (sem texto)       |
+| Cores, unidades, tipografia, fundos                 | Módulo 3                      | Coberto (sem texto)       |
+| Box model, margens, display, position               | Módulo 4                      | Coberto (sem texto)       |
+| **Flexbox**                                         | CSS Intermediário M1          | **Ausente do básico**     |
+| **Grid introdutório**                               | CSS Intermediário M2          | **Ausente do básico**     |
+| **Responsividade e media queries**                  | CSS Intermediário M3          | **Ausente do básico**     |
 | **Organização de folhas de estilo e boas práticas** | CSS Avançado M2 (arquitetura) | **Sem aula introdutória** |
 
 ### JavaScript Básico
 
-| Tema exigido                                      | Onde estava                 | Situação              |
-| ------------------------------------------------- | --------------------------- | --------------------- |
-| Variáveis, tipos, operadores, conversão           | Módulo 2                    | Coberto e publicado   |
-| Condicionais e repetição                          | Módulo 3                    | Coberto (sem texto)   |
-| Funções, escopo, depuração                        | Módulo 4                    | Coberto (sem texto)   |
-| Organização de código                             | 1.5                         | Coberto e publicado   |
-| **Arrays, objetos e métodos básicos**             | JavaScript Intermediário M1 | **Ausente do básico** |
-| **DOM e eventos**                                 | JavaScript Intermediário M2, M3 | **Ausente do básico** |
-| **Validação de formulários**                      | JavaScript Intermediário 3.3 | **Ausente do básico** |
+| Tema exigido                                       | Onde estava                        | Situação              |
+| -------------------------------------------------- | ---------------------------------- | --------------------- |
+| Variáveis, tipos, operadores, conversão            | Módulo 2                           | Coberto e publicado   |
+| Condicionais e repetição                           | Módulo 3                           | Coberto (sem texto)   |
+| Funções, escopo, depuração                         | Módulo 4                           | Coberto (sem texto)   |
+| Organização de código                              | 1.5                                | Coberto e publicado   |
+| **Arrays, objetos e métodos básicos**              | JavaScript Intermediário M1        | **Ausente do básico** |
+| **DOM e eventos**                                  | JavaScript Intermediário M2, M3    | **Ausente do básico** |
+| **Validação de formulários**                       | JavaScript Intermediário 3.3       | **Ausente do básico** |
 | **JSON introdutório e tratamento básico de erros** | JavaScript Intermediário 3.5 e 4.5 | **Ausente do básico** |
 
 **Conclusão:** com o currículo atual, um aluno que conclui os três cursos básicos ainda não consegue criar um formulário, montar um layout responsivo ou reagir a um clique. Os objetivos da formação básica definidos para a Etapa 9 não seriam alcançados.
 
 ## 3. Dependências e sequência
 
-| Problema                                                                                                                       | Gravidade | Encaminhamento                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------- |
-| Projeto "Página pessoal" (HTML Básico, módulo 3) pede uma lista de interesses, mas listas só são ensinadas no módulo 4           | Média     | O projeto troca a lista por parágrafos e links; a lista volta como desafio adicional, depois do módulo 4            |
-| Projeto "Cartão de perfil" (CSS Básico, módulo 3) exige bordas e espaçamentos, ensinados só no módulo 4 (box model)              | Média     | O projeto passa para o fim do módulo 4                                                                              |
-| Projeto "Jogo de adivinhação" (JavaScript Básico, módulo 3) precisa sortear um número, e `Math.random` não é ensinado             | Baixa     | O enunciado fornece e explica a linha de sorteio; o aluno não precisa deduzi-la                                     |
-| O projeto "Calculadora" fala em "valores informados", mas o básico não ensinava a ler campos de uma página                        | Baixa     | Com o módulo 5 (DOM e eventos), a versão com página passa a ser desafio adicional; a base usa `prompt`             |
-| CSS Básico não cita o HTML necessário para formulários e estrutura semântica usados em exemplos                                  | Baixa     | Os exemplos usam apenas elementos do HTML Básico; formulários entram no CSS só depois do HTML Básico módulo 5        |
+| Problema                                                                                                               | Gravidade | Encaminhamento                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| Projeto "Página pessoal" (HTML Básico, módulo 3) pede uma lista de interesses, mas listas só são ensinadas no módulo 4 | Média     | O projeto troca a lista por parágrafos e links; a lista volta como desafio adicional, depois do módulo 4      |
+| Projeto "Cartão de perfil" (CSS Básico, módulo 3) exige bordas e espaçamentos, ensinados só no módulo 4 (box model)    | Média     | O projeto passa para o fim do módulo 4                                                                        |
+| Projeto "Jogo de adivinhação" (JavaScript Básico, módulo 3) precisa sortear um número, e `Math.random` não é ensinado  | Baixa     | O enunciado fornece e explica a linha de sorteio; o aluno não precisa deduzi-la                               |
+| O projeto "Calculadora" fala em "valores informados", mas o básico não ensinava a ler campos de uma página             | Baixa     | Com o módulo 5 (DOM e eventos), a versão com página passa a ser desafio adicional; a base usa `prompt`        |
+| CSS Básico não cita o HTML necessário para formulários e estrutura semântica usados em exemplos                        | Baixa     | Os exemplos usam apenas elementos do HTML Básico; formulários entram no CSS só depois do HTML Básico módulo 5 |
 
 Nenhuma aula publicada usa um conceito antes de ele ser apresentado. Foram conferidos os conhecimentos prévios e os exemplos das 18 aulas publicadas dos cursos básicos.
 
@@ -94,12 +94,12 @@ Nenhuma aula publicada usa um conceito antes de ele ser apresentado. Foram confe
 
 Os títulos de aula não se repetem entre os cursos. Mas, ao levar para o básico os temas que faltam, parte deles passa a aparecer também no intermediário:
 
-| Tema                             | Básico (novo)    | Intermediário                  |
-| -------------------------------- | ---------------- | ------------------------------ |
-| Formulários e validação nativa   | HTML Básico M5   | HTML Intermediário M2          |
-| Estrutura semântica              | HTML Básico M5   | HTML Intermediário M1 (publicado) |
-| Flexbox, Grid e media queries    | CSS Básico M5    | CSS Intermediário M1, M2, M3   |
-| Arrays, objetos, DOM e eventos   | JS Básico M5     | JS Intermediário M1, M2, M3    |
+| Tema                           | Básico (novo)  | Intermediário                     |
+| ------------------------------ | -------------- | --------------------------------- |
+| Formulários e validação nativa | HTML Básico M5 | HTML Intermediário M2             |
+| Estrutura semântica            | HTML Básico M5 | HTML Intermediário M1 (publicado) |
+| Flexbox, Grid e media queries  | CSS Básico M5  | CSS Intermediário M1, M2, M3      |
+| Arrays, objetos, DOM e eventos | JS Básico M5   | JS Intermediário M1, M2, M3       |
 
 **Decisão:** o currículo passa a ser **em espiral**. O básico apresenta o essencial para construir; o intermediário retoma o tema com profundidade, casos-limite e decisões de projeto. Para evitar repetição real:
 

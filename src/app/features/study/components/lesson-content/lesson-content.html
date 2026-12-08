@@ -190,6 +190,9 @@
           <span class="reference__title">{{ reference.title }}</span>
           <span class="reference__source">
             {{ reference.source }} · {{ kind(reference.url) }}
+            @if (pending(reference.url)) {
+              · verificação pendente
+            }
             <app-icon name="external" [size]="14" />
             <span class="sr-only">(abre em nova aba)</span>
           </span>

@@ -1361,7 +1361,7 @@ export const CONTENT: CourseLessonContent = {
       {
         title: 'Destructuring',
         source: 'MDN Web Docs (em inglês)',
-        url: `${REF}/Operators/Destructuring_assignment`,
+        url: `${REF}/Operators/Destructuring`,
       },
       {
         title: 'Spread syntax (...)',

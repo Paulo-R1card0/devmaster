@@ -245,17 +245,17 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'How the web works',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/Getting_started_with_the_web/How_the_Web_works`,
+        url: `${MDN}/Learn_web_development/Getting_started/Web_standards/How_the_web_works`,
       },
       {
         title: 'What is a URL?',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/Common_questions/Web_mechanics/What_is_a_URL`,
+        url: `${MDN}/Learn_web_development/Howto/Web_mechanics/What_is_a_URL`,
       },
       {
         title: 'An overview of HTTP',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Web/HTTP/Overview`,
+        url: `${MDN}/Web/HTTP/Guides/Overview`,
       },
     ],
   },
@@ -791,12 +791,12 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'Installing basic software',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/Getting_started_with_the_web/Installing_basic_software`,
+        url: `${MDN}/Learn_web_development/Getting_started/Environment_setup/Installing_software`,
       },
       {
         title: 'Dealing with files',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/Getting_started_with_the_web/Dealing_with_files`,
+        url: `${MDN}/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files`,
       },
       {
         title: 'Documentação do Visual Studio Code',
@@ -1114,7 +1114,7 @@ const MODULE_1: CourseLessonContent = {
       {
         title: 'Getting started with HTML',
         source: 'MDN Web Docs (em inglês)',
-        url: `${MDN}/Learn/HTML/Introduction_to_HTML/Getting_started`,
+        url: `${MDN}/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax`,
       },
       {
         title: 'Learn HTML',

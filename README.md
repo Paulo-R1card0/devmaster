@@ -19,6 +19,8 @@ Plataforma gratuita de ensino de programação, com cursos do básico ao avança
 
 - **Etapa 8 — Estrutura acadêmica e qualidade didática (concluída):** metodologia institucional em `/metodologia`, mapa curricular em `/curriculo` e plano de ensino de cada curso em `/cursos/:slug/plano-de-ensino` (ementa, objetivos classificados pela Taxonomia de Bloom, competências, conteúdo programático por módulo, critérios de domínio, projetos com rubricas e bibliografia). Novo padrão de aula (conhecimentos prévios, comparação de implementações, prática orientada, reflexão, vocabulário, autoavaliação e tempo estimado), aplicado às 42 aulas já publicadas, e 5 novas aulas no módulo 2 de JavaScript Básico (47 publicadas de 178). O painel mostra as competências demonstradas. Documentação em [docs/pedagogia](docs/pedagogia/METODOLOGIA.md). O DevMaster não é uma instituição de ensino superior: os cursos são livres, sem reconhecimento oficial, créditos ou certificados.
 
+- **Etapa 9 — Formação básica completa e prática (concluída, aguardando revisão):** HTML Básico, CSS Básico e JavaScript Básico com todas as aulas publicadas no padrão de 14 seções (75 aulas, incluindo um novo módulo 5 em cada curso; 104 publicadas de 194 na plataforma). Exercícios classificados em sete modalidades (interpretação, completar, correção, construção, problema contextualizado, modificação e desafio integrador), com pistas progressivas, orientação "como investigar" e aula sugerida para revisão. Nove projetos básicos com enunciado completo (guiado, parcialmente guiado e independente), página própria em `/cursos/:slug/projetos/:projeto` e acompanhamento iniciado / entrega registrada / concluído no progresso local, sem nota automática. Referências verificadas em 08/12/2026 (292 de 297; 5 pendentes por bloqueio de rede). Documentação em [docs/pedagogia/ETAPA9-PRODUCAO.md](docs/pedagogia/ETAPA9-PRODUCAO.md).
+
 Ainda não há backend nem autenticação. O progresso fica apenas no navegador (LocalStorage) e não é uma conta. A preparação para a API REST está em [docs/BACKEND.md](docs/BACKEND.md).
 
 ## Páginas
@@ -29,6 +31,7 @@ Ainda não há backend nem autenticação. O progresso fica apenas no navegador 
 | `/cursos`                         | Catálogo (aceita `?tecnologia=html` e `?nivel=basico`)                             |
 | `/cursos/:slug`                   | Página do curso, ex.: `/cursos/css-intermediario`                                  |
 | `/cursos/:slug/plano-de-ensino`   | Plano de ensino do curso (ementa, objetivos, competências, rubricas, bibliografia) |
+| `/cursos/:slug/projetos/:projeto` | Projeto: enunciado, etapas, critérios, rubrica e andamento do aluno                |
 | `/metodologia`                    | Metodologia de ensino, níveis, padrão das aulas e avaliação                        |
 | `/curriculo`                      | Mapa curricular, projetos integradores e lacunas                                   |
 | `/aprender/:slug`                 | Abre a primeira aula do curso                                                      |
@@ -146,7 +149,7 @@ A avaliação (`EvaluationService`) nunca compara com uma resposta fixa. Exercí
 | `console`, `no-errors`         | Saída no console e ausência de erros de execução                            |
 | `source`                       | Padrão no texto do código, sem executá-lo (ex.: uso de `for` ou de `rem`)   |
 
-O retorno mostra os critérios atendidos e os pendentes, com uma dica para cada pendente. Os erros de execução aparecem explicados em português, com sugestões para a próxima tentativa. As tentativas são ilimitadas. As dicas ficam sempre disponíveis. A solução comentada é liberada depois que o exercício é concluído ou depois de 2 tentativas (`ATTEMPTS_TO_UNLOCK_SOLUTION`).
+O retorno mostra os critérios atendidos e os pendentes, com uma dica para cada pendente. Os erros de execução aparecem explicados em português, com sugestões para a próxima tentativa. Cada critério pendente traz também "Como investigar" (por onde procurar o problema) e, quando a resposta não está correta, a aula indicada para revisar o conceito. As tentativas são ilimitadas. As pistas são reveladas uma de cada vez, da mais geral para a mais específica, a pedido do aluno. A solução comentada é liberada depois que o exercício é concluído ou depois de 3 tentativas (`ATTEMPTS_TO_UNLOCK_SOLUTION`). Cada exercício tem uma modalidade pedagógica (`modality`): interpretação, completar, correção, construção, problema contextualizado, modificação ou desafio integrador.
 
 **Adicionando exercícios:** acrescente o objeto ao arquivo `src/app/core/data/exercises/<curso>.exercises.ts`, com `lessonSlug` e `moduleNumber` da aula. A aba "Exercícios" aparece sozinha nas aulas que têm exercícios. O teste `exercises.data.spec.ts` confere a aula, os identificadores, as alternativas, as lacunas e as dicas de cada critério.
 

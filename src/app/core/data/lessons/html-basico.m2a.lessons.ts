@@ -727,7 +727,7 @@ export const MODULE_2A: CourseLessonContent = {
       {
         title: 'Viewport meta tag',
         source: 'MDN Web Docs',
-        url: `${MDN}/Web/HTML/Guides/Viewport_meta_element`,
+        url: `${MDN}/Web/HTML/Reference/Elements/meta/name/viewport`,
       },
     ],
   },
