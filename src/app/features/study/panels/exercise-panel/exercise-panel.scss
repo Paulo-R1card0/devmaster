@@ -213,3 +213,27 @@
   gap: $space-3;
   color: $color-text-muted;
 }
+
+.ex__modality {
+  margin-top: $space-1;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.ex__hints-box {
+  display: grid;
+  gap: $space-3;
+}
+
+.ex__hints-box .ex__hints {
+  list-style: decimal;
+}
+
+.ex__hints-intro {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.ex__hint-btn {
+  justify-self: start;
+}

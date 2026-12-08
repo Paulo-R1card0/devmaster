@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'metodos-map-filter-find-e-reduce',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Filtrando e transformando com filter e map',
     description:
@@ -110,6 +111,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'renderizando-listas-a-partir-de-dados',
     type: 'challenge',
+    modality: 'integrador',
     difficulty: 'dificil',
     title: 'Desafio: renderizar uma lista de tarefas',
     description:

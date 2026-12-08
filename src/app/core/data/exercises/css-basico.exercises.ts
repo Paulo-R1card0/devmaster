@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'sintaxe-seletores-propriedades-e-valores',
     type: 'complete-code',
+    modality: 'completar',
     difficulty: 'facil',
     title: 'Sua primeira regra CSS',
     description:
@@ -18,7 +19,10 @@ export const EXERCISES: readonly Exercise[] = [
       'Escolha um seletor que selecione o título `h1`, e não o parágrafo.',
       'Escreva a propriedade que muda a cor do texto.',
     ],
-    hints: ['A propriedade de cor do texto se chama simplesmente `color`.'],
+    hints: [
+      'A propriedade de cor do texto se chama simplesmente `color`.',
+      'O seletor mais simples para escolher todos os títulos de primeiro nível é o próprio nome da tag.',
+    ],
     language: 'css',
     template: c(`
       {{seletor}} {
@@ -65,7 +69,12 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'css-inline-interno-e-externo',
     type: 'multiple-choice',
+    modality: 'interpretacao',
     difficulty: 'facil',
+    hints: [
+      'Imagine que a cor principal do site muda: em quantos lugares você teria de editar em cada opção?',
+      'O navegador também guarda em cache arquivos reaproveitados entre páginas.',
+    ],
     title: 'Onde escrever o CSS de um site',
     description: 'A forma de incluir o CSS influencia a manutenção e o desempenho.',
     instructions: ['Escolha a melhor opção para o cenário.'],
@@ -110,6 +119,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'seletores-de-tipo-classe-e-id',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'facil',
     title: 'Tipo, classe e id na prática',
     description:
@@ -213,7 +223,13 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'cascata-e-especificidade',
     type: 'true-false',
+    modality: 'interpretacao',
     difficulty: 'medio',
+    hints: [
+      'A especificidade é comparada antes da ordem: a ordem só desempata regras igualmente específicas.',
+      'Conte os seletores: id pesa mais que classe, e classe mais que tag.',
+      'Quando há empate, qual regra o navegador leu por último?',
+    ],
     title: 'Quem vence o conflito?',
     description:
       'Cascata e especificidade decidem qual regra vale quando duas regras disputam a mesma propriedade.',
@@ -263,6 +279,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 3,
     lessonSlug: 'tamanho-peso-altura-de-linha-e-alinhamento-do-texto',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Cores e tipografia de um artigo',
     description:
@@ -272,7 +289,11 @@ export const EXERCISES: readonly Exercise[] = [
       'No `h1`: tamanho `2rem` e texto centralizado.',
       'Nos parágrafos: altura de linha 1.5.',
     ],
-    hints: ['`2rem` equivale a duas vezes o tamanho da fonte da raiz (16px por padrão).'],
+    hints: [
+      '`2rem` equivale a duas vezes o tamanho da fonte da raiz (16px por padrão).',
+      'Organize o trabalho em três regras, uma para cada seletor pedido: body, h1 e p.',
+      'Altura de linha e alinhamento de texto têm propriedades próprias; a lista de fontes termina com a família genérica.',
+    ],
     starter: {
       html: c(`
         <h1>Tipografia para a web</h1>
@@ -377,6 +398,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 4,
     lessonSlug: 'conteudo-padding-border-e-margin',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Box model: um cartão com medidas exatas',
     description:
@@ -483,7 +505,13 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 4,
     lessonSlug: 'box-sizing-e-o-calculo-de-dimensoes',
     type: 'multiple-choice',
+    modality: 'interpretacao',
     difficulty: 'medio',
+    hints: [
+      'No content-box, width mede apenas a área de conteúdo.',
+      'Padding e borda aparecem dos dois lados: esquerdo e direito.',
+      'Some o conteúdo com duas vezes o padding e duas vezes a borda.',
+    ],
     title: 'Quanto espaço a caixa ocupa?',
     description: 'Calcular dimensões evita layouts que "estouram" sem motivo aparente.',
     instructions: ['Calcule e escolha a largura total.'],
@@ -516,6 +544,291 @@ export const EXERCISES: readonly Exercise[] = [
       explanation: [
         'content-box: largura total = width + padding (esquerdo e direito) + borda (esquerda e direita).',
         'Com `box-sizing: border-box`, a mesma caixa ocuparia exatamente 200px.',
+      ],
+    },
+  },
+  {
+    id: 'css-basico-menu-com-flexbox',
+    courseSlug: course,
+    moduleNumber: 5,
+    lessonSlug: 'introducao-ao-flexbox',
+    type: 'write-code',
+    modality: 'construir',
+    difficulty: 'medio',
+    title: 'Cabeçalho com logo e menu em Flexbox',
+    description:
+      'O cabeçalho de um site pessoal tem o nome à esquerda e um menu de três links. Hoje os links aparecem um embaixo do outro. Organize o cabeçalho com Flexbox.',
+    instructions: [
+      'Faça o `header` distribuir o logo e o `nav` nos dois extremos, alinhados verticalmente ao centro.',
+      'Coloque os itens do menu lado a lado, com 16px de espaço entre eles, usando `gap`.',
+      'Retire os marcadores e o recuo padrão da lista do menu.',
+      'Não altere o HTML.',
+    ],
+    hints: [
+      'Há dois contêineres neste layout: um que separa o logo do menu e outro que organiza os links.',
+      '`display: flex` vai no pai dos elementos que devem ficar lado a lado. Os itens do menu são os `li`; o pai deles é a `ul`.',
+      'Para "nos extremos", procure o valor de `justify-content` que coloca todo o espaço livre entre os itens.',
+    ],
+    starter: {
+      html: c(`
+        <header class="topo">
+          <a href="/" class="logo">Ana Souza</a>
+          <nav>
+            <ul class="menu">
+              <li><a href="#sobre">Sobre</a></li>
+              <li><a href="#projetos">Projetos</a></li>
+              <li><a href="#contato">Contato</a></li>
+            </ul>
+          </nav>
+        </header>
+      `),
+      css: c(`
+        body { margin: 0; font-family: system-ui, sans-serif; }
+        .topo { padding: 1rem; background: #e0e7ff; }
+      `),
+    },
+    editable: ['css'],
+    environment: 'dom',
+    checks: [
+      {
+        id: 'header-flex',
+        kind: 'style',
+        selector: '.topo',
+        property: 'display',
+        equals: ['flex'],
+        description: 'O cabeçalho é um contêiner flex',
+        hint: 'Acrescente `display: flex` à regra `.topo`.',
+      },
+      {
+        id: 'extremos',
+        kind: 'style',
+        selector: '.topo',
+        property: 'justify-content',
+        equals: ['space-between'],
+        description: 'Logo e menu ficam nos extremos do cabeçalho',
+        hint: '`justify-content: space-between` coloca o primeiro item no início e o último no fim.',
+      },
+      {
+        id: 'centro',
+        kind: 'style',
+        selector: '.topo',
+        property: 'align-items',
+        equals: ['center'],
+        description: 'Logo e menu estão alinhados verticalmente ao centro',
+        hint: 'No eixo transversal (vertical, em uma linha), o alinhamento é feito com `align-items`.',
+      },
+      {
+        id: 'lado-a-lado',
+        kind: 'layout',
+        selector: '.menu li',
+        arrangement: 'row',
+        min: 3,
+        description: 'Os itens do menu estão lado a lado',
+        hint: 'A `ul.menu` também precisa ser um contêiner flex.',
+      },
+      {
+        id: 'gap',
+        kind: 'style',
+        selector: '.menu',
+        property: 'column-gap',
+        equals: ['16px'],
+        description: 'Há 16px de espaço entre os itens do menu',
+        hint: 'Use `gap: 16px` (ou `1rem`) na `.menu`, em vez de margens nos itens.',
+      },
+      {
+        id: 'sem-marcadores',
+        kind: 'style',
+        selector: '.menu',
+        property: 'list-style-type',
+        equals: ['none'],
+        description: 'A lista do menu não tem marcadores',
+        hint: '`list-style: none` remove os marcadores; `padding: 0` remove o recuo.',
+      },
+    ],
+    solution: {
+      explanation: [
+        'O `header` é um contêiner flex com dois itens (logo e `nav`): `space-between` os separa e `align-items: center` os alinha.',
+        'A `ul` é outro contêiner flex, com `gap` para o espaço entre os links. A estrutura semântica do HTML continua a mesma.',
+      ],
+      code: {
+        css: c(`
+          body { margin: 0; font-family: system-ui, sans-serif; }
+          .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #e0e7ff;
+          }
+          .menu {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+          }
+        `),
+      },
+    },
+  },
+  {
+    id: 'css-basico-galeria-em-grid',
+    courseSlug: course,
+    moduleNumber: 5,
+    lessonSlug: 'introducao-ao-css-grid',
+    type: 'write-code',
+    modality: 'modificar',
+    difficulty: 'medio',
+    title: 'Da galeria com inline-block para Grid',
+    description:
+      'A galeria de projetos funciona, mas foi feita com `inline-block` e porcentagens: sobra espaço irregular e, no celular, os cartões ficam estreitos demais. Modifique o CSS para usar Grid, com colunas que se adaptam à largura.',
+    instructions: [
+      'Transforme `.galeria` em um contêiner grid.',
+      'Defina colunas com `repeat(auto-fit, minmax(...))`, com mínimo de 200px.',
+      'Use `gap` de 16px no lugar das margens dos cartões.',
+      'Remova o `display: inline-block` e a largura em porcentagem dos cartões.',
+    ],
+    hints: [
+      'Em Grid, quem define a largura das colunas é o contêiner, e não os itens.',
+      'A função `minmax(mínimo, máximo)` combinada com `auto-fit` deixa o navegador decidir quantas colunas cabem.',
+      'Depois de passar o layout para o contêiner, as regras antigas dos cartões passam a atrapalhar.',
+    ],
+    starter: {
+      html: c(`
+        <section class="galeria">
+          <article class="cartao">Projeto 1</article>
+          <article class="cartao">Projeto 2</article>
+          <article class="cartao">Projeto 3</article>
+          <article class="cartao">Projeto 4</article>
+        </section>
+      `),
+      css: c(`
+        .galeria { padding: 1rem; }
+        .cartao {
+          display: inline-block;
+          width: 31%;
+          margin: 1%;
+          padding: 1rem;
+          background: #e0e7ff;
+          border-radius: 8px;
+        }
+      `),
+    },
+    editable: ['css'],
+    environment: 'dom',
+    checks: [
+      {
+        id: 'grid',
+        kind: 'style',
+        selector: '.galeria',
+        property: 'display',
+        equals: ['grid'],
+        description: 'A galeria é um contêiner grid',
+        hint: 'Acrescente `display: grid` à `.galeria`.',
+      },
+      {
+        id: 'colunas',
+        kind: 'source',
+        file: 'css',
+        pattern:
+          'grid-template-columns:\\s*repeat\\(\\s*auto-(fit|fill)\\s*,\\s*minmax\\(\\s*200px',
+        description: 'As colunas usam repeat(auto-fit, minmax(200px, ...))',
+        hint: 'Escreva `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));`.',
+      },
+      {
+        id: 'gap',
+        kind: 'style',
+        selector: '.galeria',
+        property: 'row-gap',
+        equals: ['16px'],
+        description: 'Há 16px de espaço entre os cartões',
+        hint: 'Use `gap: 16px` na `.galeria`.',
+      },
+      {
+        id: 'sem-inline-block',
+        kind: 'source',
+        file: 'css',
+        pattern: 'inline-block|width:\\s*31%',
+        absent: true,
+        description: 'Os cartões não usam mais inline-block nem largura em porcentagem',
+        hint: 'Apague `display: inline-block`, `width: 31%` e a margem dos cartões: o grid cuida da distribuição.',
+      },
+    ],
+    solution: {
+      explanation: [
+        'O contêiner define a grade; `auto-fit` com `minmax(200px, 1fr)` cria quantas colunas de pelo menos 200px couberem.',
+        'As regras de layout dos cartões foram removidas: eles só precisam cuidar da aparência.',
+      ],
+      code: {
+        css: c(`
+          .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            padding: 1rem;
+          }
+          .cartao {
+            padding: 1rem;
+            background: #e0e7ff;
+            border-radius: 8px;
+          }
+        `),
+      },
+    },
+  },
+  {
+    id: 'css-basico-qual-regra-vale',
+    courseSlug: course,
+    moduleNumber: 5,
+    lessonSlug: 'media-queries-e-abordagem-mobile-first',
+    type: 'multiple-choice',
+    modality: 'interpretacao',
+    difficulty: 'medio',
+    title: 'Qual layout aparece em cada tela?',
+    description:
+      'Prever o efeito de media queries sem abrir o navegador é uma habilidade essencial no design responsivo.',
+    instructions: ['Leia o CSS e escolha a alternativa correta.'],
+    question:
+      'Com o CSS abaixo, quantas colunas a `.lista` tem em uma tela de 700px e em uma de 1100px? (Considere 1rem = 16px.)',
+    code: {
+      language: 'css',
+      code: '.lista { display: grid; grid-template-columns: 1fr; }\n\n@media (min-width: 40rem) {\n  .lista { grid-template-columns: 1fr 1fr; }\n}\n\n@media (min-width: 64rem) {\n  .lista { grid-template-columns: 1fr 1fr 1fr; }\n}',
+    },
+    options: [
+      {
+        id: 'a',
+        text: '1 coluna em 700px e 2 colunas em 1100px',
+        feedback:
+          'Converta os pontos de quebra para pixels: 40rem são 640px. Uma tela de 700px já passou desse ponto.',
+      },
+      {
+        id: 'b',
+        text: '2 colunas em 700px e 3 colunas em 1100px',
+        feedback:
+          'Correto: 700px ≥ 640px (40rem) ativa a primeira media query; 1100px ≥ 1024px (64rem) ativa as duas, e a última, que vem depois no arquivo, vence.',
+      },
+      {
+        id: 'c',
+        text: '2 colunas nas duas telas',
+        feedback:
+          'Em 1100px as duas media queries são verdadeiras. Qual delas vence quando as regras têm a mesma especificidade?',
+      },
+      {
+        id: 'd',
+        text: '3 colunas nas duas telas',
+        feedback: '64rem correspondem a 1024px. Em 700px essa condição ainda é falsa.',
+      },
+    ],
+    correctOptionId: 'b',
+    hints: [
+      'Comece convertendo cada ponto de quebra de rem para pixels.',
+      'Para cada largura de tela, liste quais condições `min-width` são verdadeiras.',
+      'Quando várias regras com o mesmo seletor valem, a que aparece por último no arquivo vence.',
+    ],
+    solution: {
+      explanation: [
+        'Mobile-first: a base tem 1 coluna; a partir de 640px, 2; a partir de 1024px, 3.',
+        'Media queries não aumentam a especificidade: entre regras válidas, decide a ordem no arquivo.',
       ],
     },
   },

@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'closures-na-pratica',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Contador com estado privado',
     description:
@@ -111,6 +112,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'as-regras-do-this',
     type: 'multiple-choice',
+    modality: 'interpretacao',
     difficulty: 'dificil',
     title: 'Qual é o valor de this?',
     description:

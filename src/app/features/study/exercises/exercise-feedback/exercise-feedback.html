@@ -47,11 +47,26 @@
               @if (criterion.hint) {
                 <p class="criterion__hint" [appRichText]="criterion.hint"></p>
               }
+              @if (criterion.investigate) {
+                <p class="criterion__investigate">
+                  <strong>Como investigar:</strong> {{ criterion.investigate }}
+                </p>
+              }
             </div>
           </li>
         }
       </ul>
     </div>
+  }
+
+  @if (result().status !== 'passed' && review(); as lesson) {
+    <p class="feedback__review">
+      <app-icon name="book" [size]="16" />
+      <span>
+        Conceito a revisar:
+        <a [routerLink]="lesson.path">{{ lesson.label }}</a>
+      </span>
+    </p>
   }
 
   @if (passed().length) {

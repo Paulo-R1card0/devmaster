@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'eixo-principal-e-eixo-transversal',
     type: 'multiple-choice',
+    modality: 'interpretacao',
     difficulty: 'facil',
     title: 'Para onde vai o justify-content?',
     description:
@@ -57,6 +58,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'direcao-quebra-e-ordem-dos-itens',
     type: 'complete-code',
+    modality: 'completar',
     difficulty: 'facil',
     title: 'Cartões que quebram linha',
     description:
@@ -138,6 +140,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'alinhamento-com-justify-content-e-align-items',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Cabeçalho com logo e menu',
     description:
@@ -266,6 +269,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'padroes-de-componentes-com-flexbox',
     type: 'challenge',
+    modality: 'integrador',
     difficulty: 'medio',
     title: 'Desafio: cartão de perfil',
     description:
@@ -404,6 +408,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'colunas-linhas-e-a-unidade-fr',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Galeria em grade de três colunas',
     description:
@@ -498,6 +503,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'grades-automaticas-com-repeat-auto-fit-e-minmax',
     type: 'true-false',
+    modality: 'interpretacao',
     difficulty: 'dificil',
     title: 'repeat, auto-fit e minmax',
     description:

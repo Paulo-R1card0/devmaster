@@ -12,6 +12,11 @@
 
   <header class="ex__header">
     <p class="ex__meta">
+      @if (ex.modality) {
+        <span class="ex__tag ex__tag--modality" [attr.title]="modalityDescriptions[ex.modality]">
+          {{ modalityLabels[ex.modality] }}
+        </span>
+      }
       <span class="ex__tag">{{ typeLabels[ex.type] }}</span>
       <span class="ex__tag ex__tag--muted">{{ difficultyLabels[ex.difficulty] }}</span>
       @if (record()?.completed) {
@@ -19,6 +24,9 @@
       }
     </p>
     <h2 class="ex__title">{{ ex.title }}</h2>
+    @if (ex.modality) {
+      <p class="ex__modality">{{ modalityDescriptions[ex.modality] }}</p>
+    }
     <p class="ex__desc" [appRichText]="ex.description"></p>
     @if (ex.instructions.length) {
       <h3 class="ex__subtitle">Instruções</h3>
@@ -123,20 +131,37 @@
   </p>
 
   @if (result(); as r) {
-    <app-exercise-feedback class="ex__feedback" [result]="r" [attempts]="record()?.attempts ?? 1" />
+    <app-exercise-feedback
+      class="ex__feedback"
+      [result]="r"
+      [attempts]="record()?.attempts ?? 1"
+      [review]="reviewLesson()"
+    />
   }
 
   @if (ex.hints?.length) {
-    <details class="ex__box">
-      <summary class="ex__summary">
-        <app-icon name="bulb" [size]="16" /> Dicas ({{ ex.hints!.length }})
-      </summary>
-      <ul class="ex__hints">
-        @for (hint of ex.hints; track $index) {
-          <li [appRichText]="hint"></li>
-        }
-      </ul>
-    </details>
+    <section class="ex__box ex__hints-box" aria-labelledby="pistas-titulo">
+      <h3 class="ex__summary" id="pistas-titulo">
+        <app-icon name="bulb" [size]="16" /> Pistas ({{ hintsShown() }} de {{ ex.hints!.length }})
+      </h3>
+      @if (visibleHints().length) {
+        <ol class="ex__hints" aria-live="polite">
+          @for (hint of visibleHints(); track $index) {
+            <li [appRichText]="hint"></li>
+          }
+        </ol>
+      } @else {
+        <p class="ex__hints-intro">
+          Tente primeiro sozinho. Se travar, peça uma pista: elas vão da mais geral para a mais
+          específica e não entregam a resposta.
+        </p>
+      }
+      @if (hintsShown() < ex.hints!.length) {
+        <button type="button" class="btn btn--ghost ex__hint-btn" (click)="showNextHint()">
+          {{ hintsShown() === 0 ? 'Pedir uma pista' : 'Pedir a próxima pista' }}
+        </button>
+      }
+    </section>
   }
 
   @if (solutionUnlocked()) {

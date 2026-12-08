@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'propriedades-personalizadas-e-escopo',
     type: 'write-code',
+    modality: 'modificar',
     difficulty: 'medio',
     title: 'Tema com propriedades personalizadas',
     description:

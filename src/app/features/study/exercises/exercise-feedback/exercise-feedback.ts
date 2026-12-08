@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { EvaluationResult } from '../../../../core/models/exercise.model';
 import { Icon } from '../../../../shared/components/icon/icon';
 import { RichText } from '../../../../shared/components/rich-text/rich-text';
@@ -16,7 +17,7 @@ const TITLES: Record<EvaluationResult['status'], string> = {
  */
 @Component({
   selector: 'app-exercise-feedback',
-  imports: [Icon, RichText],
+  imports: [Icon, RichText, RouterLink],
   templateUrl: './exercise-feedback.html',
   styleUrl: './exercise-feedback.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +25,8 @@ const TITLES: Record<EvaluationResult['status'], string> = {
 export class ExerciseFeedback {
   readonly result = input.required<EvaluationResult>();
   readonly attempts = input(1);
+  /** Aula em que estão os conceitos do exercício, sugerida quando a resposta não está correta. */
+  readonly review = input<{ label: string; path: readonly string[] }>();
 
   protected readonly title = computed(() => TITLES[this.result().status]);
   protected readonly passed = computed(() => this.result().criteria.filter((c) => c.passed));

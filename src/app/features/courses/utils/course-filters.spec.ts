@@ -53,6 +53,7 @@ describe('course-filters', () => {
 
     it('exige todos os termos, em qualquer ordem', () => {
       expect(slugs(filterCourses(courses, { ...EMPTY_FILTERS, search: 'grid css' }))).toEqual([
+        'css-basico',
         'css-intermediario',
       ]);
     });

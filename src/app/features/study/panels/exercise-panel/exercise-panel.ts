@@ -36,6 +36,8 @@ import { CompleteCodeQuestion } from '../../exercises/complete-code-question/com
 import {
   ATTEMPTS_TO_UNLOCK_SOLUTION,
   DIFFICULTY_LABELS,
+  MODALITY_DESCRIPTIONS,
+  MODALITY_LABELS,
   STATUS_LABELS,
   TYPE_LABELS,
 } from '../../exercises/exercise-labels';
@@ -82,6 +84,8 @@ export class ExercisePanel {
 
   protected readonly typeLabels = TYPE_LABELS;
   protected readonly difficultyLabels = DIFFICULTY_LABELS;
+  protected readonly modalityLabels = MODALITY_LABELS;
+  protected readonly modalityDescriptions = MODALITY_DESCRIPTIONS;
   protected readonly statusLabels = STATUS_LABELS;
   protected readonly unlockAfter = ATTEMPTS_TO_UNLOCK_SOLUTION;
 
@@ -108,6 +112,20 @@ export class ExercisePanel {
   protected readonly files = signal<CodeFiles>({});
 
   protected readonly result = signal<EvaluationResult | null>(null);
+  /** Quantas pistas progressivas o aluno já pediu neste exercício. */
+  protected readonly hintsShown = signal(0);
+  protected readonly visibleHints = computed(() =>
+    (this.exercise()?.hints ?? []).slice(0, this.hintsShown()),
+  );
+  /** Aula a revisar quando a resposta não está correta: a aula do exercício. */
+  protected readonly reviewLesson = computed(() => {
+    const current = this.context.location()?.current;
+    if (!current) return undefined;
+    return {
+      label: `Aula ${current.module.number}.${current.lesson.number}: ${current.lesson.title}`,
+      path: current.path,
+    };
+  });
   protected readonly evaluating = signal(false);
   protected readonly validation = signal('');
   protected readonly showPreview = signal(false);
@@ -174,8 +192,14 @@ export class ExercisePanel {
     inject(DestroyRef).onDestroy(() => this.context.wide.set(false));
   }
 
+  protected showNextHint(): void {
+    const total = this.exercise()?.hints?.length ?? 0;
+    this.hintsShown.update((n) => Math.min(n + 1, total));
+  }
+
   private load(exercise: Exercise | undefined): void {
     this.result.set(null);
+    this.hintsShown.set(0);
     this.validation.set('');
     this.showPreview.set(false);
     this.choice.set(null);

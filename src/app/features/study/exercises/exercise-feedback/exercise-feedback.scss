@@ -135,3 +135,22 @@
 .visually-hidden {
   @include visually-hidden;
 }
+
+.criterion__investigate {
+  margin-top: $space-1;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.feedback__review {
+  display: flex;
+  gap: $space-2;
+  align-items: flex-start;
+  margin-top: $space-3;
+  font-size: $font-size-sm;
+
+  app-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}

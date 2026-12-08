@@ -60,10 +60,28 @@ export function sandboxRuntime(config: RuntimeConfig): void {
     return String(value);
   };
 
+  // Na pré-visualização, cada linha vira uma mensagem para a janela principal.
+  // Um console.log dentro de setInterval geraria mensagens sem fim: depois do
+  // limite, o sandbox para de enviar e avisa uma única vez.
+  const MAX_SENT = 500;
+  let sent = 0;
+  const sendLimited = (type: string, payload: unknown) => {
+    if (sent < MAX_SENT) {
+      sent++;
+      send(type, payload);
+    } else if (sent === MAX_SENT) {
+      sent++;
+      send('console', {
+        level: 'warn',
+        text: `Saída interrompida: mais de ${MAX_SENT} mensagens. Verifique laços e temporizadores (setInterval).`,
+      });
+    }
+  };
+
   const record = (level: 'log' | 'info' | 'warn' | 'error', text: string) => {
     const line = text.slice(0, 2000);
     if (consoleLines.length < MAX_LINES) consoleLines.push(line);
-    if (config.mode === 'preview') send('console', { level, text: line });
+    if (config.mode === 'preview') sendLimited('console', { level, text: line });
   };
 
   const recordError = (name: string, message: string, line?: number) => {
@@ -73,7 +91,7 @@ export function sandboxRuntime(config: RuntimeConfig): void {
       .replace(/^Failed to execute '[^']+' on '[^']+':\s*/, '');
     const error = { name, message: clean, line };
     if (errors.length < 50) errors.push(error);
-    if (config.mode === 'preview') send('error', error);
+    if (config.mode === 'preview') sendLimited('error', error);
   };
 
   // Console e diálogos

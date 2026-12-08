@@ -146,6 +146,42 @@ describe('Exercícios e laboratório na aula', () => {
     expect(text(el().querySelector('.criterion[data-passed="true"]'))).toContain('título');
   });
 
+  it('should reveal hints one at a time, guide the investigation and suggest a lesson', async () => {
+    sandbox.mockResolvedValue({
+      checks: [
+        { id: 'titulo-azul', passed: false },
+        { id: 'paragrafo-intacto', passed: true },
+      ],
+      console: [],
+      errors: [],
+      timedOut: false,
+    });
+    const { el, harness } = await setup(
+      '/aprender/css-basico/modulo-1/aula-2/exercicios/css-basico-completar-regra',
+    );
+    expect(text(el().querySelector('.ex__modality'))).toContain('Preencha as partes');
+    expect(el().querySelectorAll('.ex__hints li').length).toBe(0);
+    expect(text(el().querySelector('.ex__hints-box h3, .ex__hints-box h4'))).toContain('0 de 2');
+
+    await click(harness, el().querySelector('.ex__hint-btn'));
+    expect(el().querySelectorAll('.ex__hints li').length).toBe(1);
+    expect(text(el().querySelector('.ex__hint-btn'))).toBe('Pedir a próxima pista');
+    await click(harness, el().querySelector('.ex__hint-btn'));
+    expect(el().querySelectorAll('.ex__hints li').length).toBe(2);
+    expect(el().querySelector('.ex__hint-btn')).toBeNull();
+
+    for (const blank of el().querySelectorAll<HTMLInputElement>('.template__blank')) {
+      blank.value = 'p';
+      blank.dispatchEvent(new Event('input'));
+    }
+    await click(harness, el().querySelector('.ex__check'));
+    expect(text(el().querySelector('.criterion__investigate'))).toContain('Como investigar');
+    const review = el().querySelector<HTMLAnchorElement>('.feedback__review a');
+    expect(text(review)).toContain('Aula 1.2');
+    expect(review?.getAttribute('href')).toBe('/aprender/css-basico/modulo-1/aula-2');
+    expect(el().querySelector('.ex__solution')).toBeNull();
+  });
+
   it('should only send editable files of write-code exercises', async () => {
     sandbox.mockResolvedValue({ checks: [], console: [], errors: [], timedOut: false });
     const { el, harness } = await setup(

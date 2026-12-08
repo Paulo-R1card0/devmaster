@@ -10,6 +10,19 @@ export type ExerciseType =
 
 export type ExerciseDifficulty = 'facil' | 'medio' | 'dificil';
 
+/**
+ * Modalidade pedagógica (Etapa 9): o que o exercício pede ao aluno,
+ * independentemente do formato da resposta (`ExerciseType`).
+ */
+export type ExerciseModality =
+  | 'interpretacao' // ler código ou situação e prever/explicar o resultado
+  | 'completar' // preencher lacunas em um código quase pronto
+  | 'corrigir' // encontrar e corrigir defeitos em um código dado
+  | 'construir' // escrever uma solução a partir de um enunciado
+  | 'problema' // resolver um problema contextualizado do cotidiano
+  | 'modificar' // alterar um código que funciona para atender a uma nova exigência
+  | 'integrador'; // desafio que combina conceitos de várias aulas
+
 /** Arquivos editáveis no laboratório e nos exercícios de código. */
 export type CodeFileKey = 'html' | 'css' | 'javascript';
 
@@ -34,6 +47,11 @@ interface CheckBase {
   description: string;
   /** Explicação e sugestão exibidas quando o critério não é atendido. */
   hint: string;
+  /**
+   * Como investigar o problema por conta própria (ferramenta e o que observar).
+   * Sem ele, a avaliação usa uma orientação padrão conforme o tipo de verificação.
+   */
+  investigate?: string;
 }
 
 /** Quantidade de elementos que correspondem ao seletor (padrão: pelo menos 1). */
@@ -167,7 +185,12 @@ interface ExerciseBase {
   /** Passo a passo do que fazer. */
   instructions: readonly string[];
   difficulty: ExerciseDifficulty;
-  /** Dicas que o aluno pode consultar a qualquer momento. */
+  /** Modalidade pedagógica; exercícios anteriores à Etapa 9 podem não declarar. */
+  modality?: ExerciseModality;
+  /**
+   * Pistas progressivas, da mais geral para a mais específica. São reveladas
+   * uma de cada vez, a pedido do aluno, e nunca contêm a solução completa.
+   */
   hints?: readonly string[];
   /** Solução comentada: liberada após a conclusão ou após algumas tentativas. */
   solution: SolutionNote;
@@ -271,6 +294,8 @@ export interface CriterionResult {
   hint?: string;
   /** Detalhe do que foi encontrado, ex.: "Encontrados 0 elementos". */
   detail?: string;
+  /** Como investigar o problema (presente quando não atendido em exercícios de código). */
+  investigate?: string;
 }
 
 export interface ExecutionError {

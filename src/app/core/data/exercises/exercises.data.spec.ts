@@ -1,6 +1,7 @@
 import { Exercise } from '../../models/exercise.model';
 import { toCourse } from '../../services/course.service';
 import { COURSE_RECORDS } from '../courses.data';
+import { INVESTIGATION_BY_KIND } from '../../services/evaluation.service';
 import { EXERCISE_LOADERS } from './index';
 
 const COURSES = COURSE_RECORDS.map(toCourse);
@@ -114,5 +115,36 @@ describe('exercise data', () => {
         }
       }
     }
+  });
+  const BASIC = ['html-basico', 'css-basico', 'javascript-basico'];
+  const MODALITIES = [
+    'completar',
+    'construir',
+    'corrigir',
+    'integrador',
+    'interpretacao',
+    'modificar',
+    'problema',
+  ];
+
+  it('should classify every exercise in one of the seven modalities', () => {
+    for (const e of all) expect(MODALITIES, e.id).toContain(e.modality);
+  });
+
+  it('should cover all seven modalities in the basic courses', () => {
+    const used = new Set(all.filter((e) => BASIC.includes(e.courseSlug)).map((e) => e.modality));
+    expect([...used].sort()).toEqual(MODALITIES);
+  });
+
+  it('should give at least two progressive hints in every basic exercise', () => {
+    for (const e of all.filter((x) => BASIC.includes(x.courseSlug))) {
+      expect(e.hints?.length ?? 0, e.id).toBeGreaterThanOrEqual(2);
+      expect(new Set(e.hints).size, e.id).toBe(e.hints!.length);
+    }
+  });
+
+  it('should explain how to investigate a failure of every check kind', () => {
+    for (const text of Object.values(INVESTIGATION_BY_KIND))
+      expect(text.length).toBeGreaterThan(20);
   });
 });

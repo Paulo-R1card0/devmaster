@@ -47,6 +47,36 @@ const ERROR_EXPLANATIONS: Record<string, string> = {
 const GENERIC_EXPLANATION =
   'O código lançou um erro durante a execução. Leia a mensagem e a linha indicadas para localizar o problema.';
 
+/**
+ * Como investigar um critério não atendido, por tipo de verificação. Orienta
+ * a observar o próprio código com as ferramentas do navegador, sem revelar a
+ * resposta.
+ */
+export const INVESTIGATION_BY_KIND: Record<Check['kind'], string> = {
+  element:
+    'Abra a pré-visualização, inspecione a página no DevTools (painel Elements) e confira se o elemento existe, com o nome e o lugar esperados na estrutura.',
+  attribute:
+    'Inspecione o elemento no DevTools e leia seus atributos: confira o nome do atributo, as aspas e o valor exato.',
+  text: 'Compare o texto exibido na pré-visualização com o enunciado, letra a letra, inclusive acentos e espaços.',
+  style:
+    'Inspecione o elemento e abra a aba Computed: veja o valor final da propriedade e, no painel Styles, se sua regra aparece riscada ou com alerta.',
+  'css-rule':
+    'Releia o seletor e as declarações no seu CSS: confira a grafia da propriedade, os dois-pontos e o ponto e vírgula.',
+  layout:
+    'Inspecione o contêiner no DevTools e use o destaque de Flexbox ou Grid para ver como os itens estão distribuídos.',
+  test: 'Chame a função no console com os mesmos valores do critério e compare o resultado com o esperado; use console.log para ver os valores intermediários.',
+  console:
+    'Execute o código e leia a saída do console: compare cada linha exibida com o que o enunciado pede.',
+  'no-errors':
+    'Leia a mensagem de erro (tipo, descrição e linha) e vá até a linha indicada antes de mudar qualquer outra coisa.',
+  source:
+    'Releia seu código procurando o recurso pedido no enunciado; ele precisa aparecer escrito, e não apenas produzir o mesmo resultado.',
+};
+
+export function investigationFor(check: Check): string {
+  return check.investigate ?? INVESTIGATION_BY_KIND[check.kind];
+}
+
 export function explainError(error: RuntimeError): ExecutionError {
   return { ...error, explanation: ERROR_EXPLANATIONS[error.name] ?? GENERIC_EXPLANATION };
 }
@@ -167,6 +197,7 @@ export class EvaluationService {
           description: check.description,
           passed,
           hint: passed ? undefined : check.hint,
+          investigate: passed ? undefined : investigationFor(check),
         };
       }
       const r = raw.get(check.id);
@@ -177,6 +208,7 @@ export class EvaluationService {
         passed,
         hint: passed ? undefined : check.hint,
         detail: r?.detail ?? (runtime.timedOut ? 'A execução não terminou.' : undefined),
+        investigate: passed ? undefined : investigationFor(check),
       };
     });
 

@@ -237,10 +237,15 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-basico.m5.c1',
             text: 'Construir formulários com rótulos, tipos de campo adequados e validação nativa',
+            evidence: ['html-basico-formulario-de-inscricao', 'html-basico-corrigir-validacao'],
           },
           {
             id: 'html-basico.m5.c2',
             text: 'Estruturar uma página com elementos semânticos e verificar sua acessibilidade básica',
+            evidence: [
+              'html-basico-elemento-semantico',
+              'html-basico-acessibilidade-verdadeiro-ou-falso',
+            ],
           },
         ],
         prerequisites: ['Links, imagens, listas e tabelas (módulos 3 e 4).'],
@@ -249,6 +254,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Construir, de forma independente, a página de um evento com estrutura semântica e um formulário de inscrição validado pelo navegador, conferida com a lista de checagem de acessibilidade básica.',
           formats: ['implementacao', 'correcao-de-codigo', 'desafio-pratico', 'autoavaliacao'],
+          exercises: ['html-basico-formulario-de-inscricao', 'html-basico-corrigir-validacao'],
         },
         mastery: [
           'Associar cada campo a um rótulo visível e explicar por que o placeholder não substitui o rótulo.',

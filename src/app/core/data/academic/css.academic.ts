@@ -243,10 +243,12 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-basico.m5.c1',
             text: 'Organizar elementos em linhas, colunas e grades com Flexbox e Grid',
+            evidence: ['css-basico-menu-com-flexbox', 'css-basico-galeria-em-grid'],
           },
           {
             id: 'css-basico.m5.c2',
             text: 'Adaptar uma página a telas pequenas e grandes com medidas fluidas e media queries',
+            evidence: ['css-basico-galeria-em-grid', 'css-basico-qual-regra-vale'],
           },
           {
             id: 'css-basico.m5.c3',
@@ -259,6 +261,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Construir, de forma independente, a folha de estilos de uma página de apresentação que funcione de 320 px a telas largas, com layout em Flexbox e Grid e CSS organizado.',
           formats: ['implementacao', 'correcao-de-codigo', 'desafio-pratico', 'autoavaliacao'],
+          exercises: ['css-basico-menu-com-flexbox', 'css-basico-galeria-em-grid'],
         },
         mastery: [
           'Escolher entre Flexbox e Grid para um layout e justificar a escolha.',

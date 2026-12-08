@@ -42,8 +42,9 @@ describe('Catalog page', () => {
   it('should filter as the user types and clear the search', async () => {
     const { el, titles, type, stable } = await setup();
     await type('flexbox');
-    expect(titles()).toEqual(['CSS Intermediário']);
-    expect(el.querySelector('.catalog__count')?.textContent).toContain('1 de 9 cursos encontrados');
+    // O CSS Básico apresenta o Flexbox no módulo 5; o Intermediário o aprofunda.
+    expect(titles()).toEqual(['CSS Básico', 'CSS Intermediário']);
+    expect(el.querySelector('.catalog__count')?.textContent).toContain('2 de 9 cursos encontrados');
 
     el.querySelector<HTMLButtonElement>('.filters__clear')!.click();
     await stable();

@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'por-que-a-semantica-importa',
     type: 'true-false',
+    modality: 'interpretacao',
     difficulty: 'facil',
     title: 'Mitos e fatos sobre semântica',
     description:
@@ -62,6 +63,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'elementos-de-estrutura-header-nav-main-e-footer',
     type: 'challenge',
+    modality: 'integrador',
     difficulty: 'medio',
     title: 'Desafio: esqueleto semântico de um blog',
     description:
@@ -190,6 +192,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'rotulos-fieldset-e-legend',
     type: 'write-code',
+    modality: 'construir',
     difficulty: 'medio',
     title: 'Formulário de inscrição acessível',
     description:
@@ -272,6 +275,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 2,
     lessonSlug: 'validacao-nativa-required-pattern-min-e-max',
     type: 'complete-code',
+    modality: 'completar',
     difficulty: 'medio',
     title: 'Validação de idade sem JavaScript',
     description:

@@ -212,6 +212,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-basico.m4.c2',
             text: 'Depurar programas com console e pontos de interrupção',
+            evidence: ['javascript-basico-corrigir-total-do-carrinho'],
           },
         ],
         consolidation: {
@@ -236,14 +237,24 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-basico.m5.c1',
             text: 'Representar e percorrer dados com arrays e objetos',
+            evidence: [
+              'javascript-basico-media-sem-extremos',
+              'javascript-basico-resumo-do-pedido',
+            ],
           },
           {
             id: 'javascript-basico.m5.c2',
             text: 'Alterar a página pelo DOM em resposta a eventos e validar formulários',
+            evidence: [
+              'javascript-basico-lista-de-livros-no-dom',
+              'javascript-basico-contador-de-caracteres',
+              'javascript-basico-desafio-cadastro-de-voluntarios',
+            ],
           },
           {
             id: 'javascript-basico.m5.c3',
             text: 'Converter dados com JSON e tratar erros com try...catch',
+            evidence: ['javascript-basico-ler-preferencias-salvas'],
           },
         ],
         prerequisites: [
@@ -255,6 +266,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Construir, de forma independente, uma lista de compras em que o usuário adiciona, marca e remove itens por um formulário validado, com os dados em um array de objetos.',
           formats: ['implementacao', 'correcao-de-codigo', 'desafio-pratico', 'autoavaliacao'],
+          exercises: ['javascript-basico-desafio-cadastro-de-voluntarios'],
         },
         mastery: [
           'Escolher entre array e objeto para representar um conjunto de dados.',

@@ -10,6 +10,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'navegacao-por-teclado-e-ordem-de-foco',
     type: 'write-code',
+    modality: 'corrigir',
     difficulty: 'medio',
     title: 'Corrija um botão inacessível',
     description:
@@ -110,6 +111,7 @@ export const EXERCISES: readonly Exercise[] = [
     moduleNumber: 1,
     lessonSlug: 'roles-estados-e-propriedades-aria',
     type: 'multiple-choice',
+    modality: 'interpretacao',
     difficulty: 'medio',
     title: 'A primeira regra da ARIA',
     description: 'ARIA complementa o HTML, mas não substitui elementos nativos.',
