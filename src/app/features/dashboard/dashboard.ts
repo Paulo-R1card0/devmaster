@@ -10,6 +10,7 @@ import { DateFormatPipe } from '../../shared/pipes/date-format';
 import { DashboardActivity } from './components/dashboard-activity/dashboard-activity';
 import { DashboardCourses } from './components/dashboard-courses/dashboard-courses';
 import { DashboardCompetencies } from './components/dashboard-competencies/dashboard-competencies';
+import { DashboardProjects } from './components/dashboard-projects/dashboard-projects';
 import { DashboardExercises } from './components/dashboard-exercises/dashboard-exercises';
 import { DashboardResume } from './components/dashboard-resume/dashboard-resume';
 
@@ -39,6 +40,7 @@ export function greetingFor(hour: number): string {
     DashboardExercises,
     DashboardActivity,
     DashboardCompetencies,
+    DashboardProjects,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',

@@ -133,4 +133,47 @@ describe('migrateProfileData', () => {
     expect(migrateProfileData({ version: 0 }, COURSES)).toMatchObject({ issue: 'corrupted' });
     expect(migrateProfileData(null, COURSES)).toEqual({ data: null, dropped: 0 });
   });
+  it('should start version 2 data saved before projects existed with no projects', () => {
+    const result = migrateProfileData({ version: 2, exercises: {}, activity: [] }, COURSES);
+    expect(result.data?.projects).toEqual({});
+    expect(result.issue).toBeUndefined();
+  });
+
+  it('should keep valid projects and drop invalid ones', () => {
+    const at = '2026-12-01T10:00:00.000Z';
+    const result = migrateProfileData(
+      {
+        version: 2,
+        projects: {
+          'html-basico/pagina-pessoal': {
+            courseSlug: 'html-basico',
+            projectSlug: 'pagina-pessoal',
+            startedAt: at,
+            lastUpdatedAt: at,
+            delivery: 'repo',
+            submittedAt: at,
+            checkedCriteria: [2, 0, 2, -1, 'x'],
+            completedAt: at,
+          },
+          // Concluído sem entrega: a conclusão não é aproveitada.
+          'css-basico/cartao-de-perfil': {
+            courseSlug: 'css-basico',
+            projectSlug: 'cartao-de-perfil',
+            startedAt: at,
+            lastUpdatedAt: at,
+            completedAt: at,
+          },
+          'css-basico/outro': { courseSlug: 'css-basico', projectSlug: 'diferente', startedAt: at },
+        },
+      },
+      COURSES,
+    );
+    const projects = result.data!.projects;
+    expect(projects['html-basico/pagina-pessoal'].checkedCriteria).toEqual([0, 2]);
+    expect(projects['html-basico/pagina-pessoal'].completedAt).toBe(at);
+    expect(projects['css-basico/cartao-de-perfil'].completedAt).toBeUndefined();
+    expect(projects['css-basico/cartao-de-perfil'].checkedCriteria).toEqual([]);
+    expect(projects['css-basico/outro']).toBeUndefined();
+    expect(result.issue).toBe('repaired');
+  });
 });

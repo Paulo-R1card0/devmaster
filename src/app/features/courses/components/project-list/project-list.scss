@@ -53,3 +53,26 @@
     color: $color-accent-light;
   }
 }
+
+.project__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-2;
+  margin-top: $space-4;
+  font-size: $font-size-sm;
+}
+
+.project__status {
+  color: $color-text-muted;
+}
+
+.project__link {
+  color: $color-accent-light;
+  font-weight: $font-weight-semibold;
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

@@ -206,7 +206,7 @@
           <section class="detail-section" id="projetos" aria-labelledby="projetos-titulo">
             <h2 class="detail-section__title" id="projetos-titulo">Projetos práticos</h2>
             <p class="detail-section__lead">Projetos que você vai desenvolver ao longo do curso:</p>
-            <app-project-list [projects]="course.projects" />
+            <app-project-list [projects]="course.projects" [courseSlug]="course.slug" />
           </section>
         </div>
 

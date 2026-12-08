@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
 import { map } from 'rxjs';
+import { findCourseProject } from '../../core/academic/projects';
 import { CourseService } from '../../core/services/course.service';
 
 /** Título da aba do navegador na página de um curso. */
@@ -21,6 +22,15 @@ const syllabusTitle: ResolveFn<string> = (route) =>
       ),
     );
 
+/** Título da aba na página de um projeto. */
+const projectTitle: ResolveFn<string> = (route) => {
+  const info = findCourseProject(
+    route.paramMap.get('slug') ?? '',
+    route.paramMap.get('projeto') ?? '',
+  );
+  return info ? `Projeto: ${info.project.title} | DevMaster` : 'Projeto não encontrado | DevMaster';
+};
+
 export const COURSES_ROUTES: Routes = [
   {
     path: '',
@@ -37,5 +47,10 @@ export const COURSES_ROUTES: Routes = [
     title: syllabusTitle,
     loadComponent: () =>
       import('../academic/syllabus-page/syllabus-page').then((m) => m.SyllabusPage),
+  },
+  {
+    path: ':slug/projetos/:projeto',
+    title: projectTitle,
+    loadComponent: () => import('../academic/project-page/project-page').then((m) => m.ProjectPage),
   },
 ];

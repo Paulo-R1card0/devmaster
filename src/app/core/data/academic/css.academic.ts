@@ -1,4 +1,5 @@
 import { CourseAcademicRecord } from '../../models/academic.model';
+import { BASIC_PROJECT_BRIEFS, NEW_BASIC_PROJECTS } from './basic-projects';
 import { CRITERIA } from './rubric-criteria';
 
 const MDN = 'https://developer.mozilla.org/en-US/docs';
@@ -283,6 +284,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
         ],
         deliverables: ['Arquivos HTML e CSS do cartão.'],
         estimatedHours: 2,
+        brief: BASIC_PROJECT_BRIEFS['cartao-de-perfil'],
         rubric: [
           CRITERIA.legibilidadeCss,
           {
@@ -316,6 +318,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Texto curto explicando um conflito de cascata resolvido.',
         ],
         estimatedHours: 4,
+        brief: BASIC_PROJECT_BRIEFS['pagina-estilizada'],
         rubric: [
           CRITERIA.legibilidadeCss,
           {
@@ -338,6 +341,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           CRITERIA.aplicacaoConceitos,
         ],
       },
+      NEW_BASIC_PROJECTS['css-basico'],
     ],
   },
 

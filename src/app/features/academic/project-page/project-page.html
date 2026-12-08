@@ -1,0 +1,273 @@
+@if (info(); as i) {
+  @let c = i.course;
+  @let p = i.project;
+  @let plan = i.plan;
+  <section class="head" aria-labelledby="projeto-titulo">
+    <div class="container head__inner">
+      <nav class="crumbs" aria-label="Caminho">
+        <a routerLink="/cursos">Cursos</a> /
+        <a [routerLink]="['/cursos', c.slug]">{{ c.title }}</a> /
+        <a [routerLink]="['/cursos', c.slug, 'plano-de-ensino']" fragment="projetos">Projetos</a> /
+        <span aria-current="page">{{ p.title }}</span>
+      </nav>
+      <p class="head__eyebrow">
+        {{ plan.brief ? levelLabels[plan.brief.level] : 'Projeto planejado' }}
+      </p>
+      <h1 class="head__title" id="projeto-titulo">{{ p.title }}</h1>
+      <p class="head__lead">{{ plan.goal }}</p>
+      <dl class="ident">
+        <div>
+          <dt>Curso</dt>
+          <dd>
+            <a [routerLink]="['/cursos', c.slug]">{{ c.title }}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Quando fazer</dt>
+          <dd>Ao fim do módulo {{ p.moduleNumber }}</dd>
+        </div>
+        <div>
+          <dt>Dedicação estimada</dt>
+          <dd>Cerca de {{ plan.estimatedHours }} h</dd>
+        </div>
+        @if (plan.brief) {
+          <div>
+            <dt>Orientação</dt>
+            <dd>{{ levelDescriptions[plan.brief.level] }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  @if (plan.brief; as b) {
+    <div class="container page">
+      <section class="section card status" aria-labelledby="andamento-titulo">
+        <h2 class="section__title" id="andamento-titulo">Seu andamento</h2>
+        <p class="status__line">
+          <span class="badge" [attr.data-status]="status()">{{ statusLabel() }}</span>
+          @if (state(); as s) {
+            <span class="muted">
+              Iniciado em {{ date(s.startedAt) }}
+              @if (s.submittedAt) {
+                · entrega registrada em {{ date(s.submittedAt) }}
+              }
+              @if (s.completedAt) {
+                · concluído em {{ date(s.completedAt) }}
+              }
+            </span>
+          }
+        </p>
+        <p class="muted small">
+          O andamento fica salvo apenas neste navegador, no perfil ativo. O DevMaster não recebe nem
+          corrige a sua entrega: registrar a entrega é anotar onde ela está, e a conferência dos
+          critérios é feita por você. Nenhuma nota é atribuída automaticamente.
+        </p>
+        <p class="status__message" role="status">{{ message() }}</p>
+
+        @if (status() === 'nao-iniciado') {
+          <button type="button" class="btn btn--primary status__start" (click)="start()">
+            Começar projeto
+          </button>
+        } @else {
+          <form class="delivery" novalidate (submit)="submit($event)">
+            <label class="field__label" for="projeto-entrega">Onde está a sua entrega?</label>
+            <textarea
+              id="projeto-entrega"
+              class="field__input"
+              rows="2"
+              [attr.maxlength]="maxDelivery"
+              [value]="deliveryValue()"
+              [attr.aria-invalid]="deliveryError() ? 'true' : null"
+              aria-describedby="projeto-entrega-ajuda projeto-entrega-erro"
+              (input)="onDelivery($event)"
+            ></textarea>
+            <p class="field__help" id="projeto-entrega-ajuda">
+              Um endereço de repositório, o nome da pasta no seu computador ou uma descrição curta.
+              Até {{ maxDelivery }} caracteres.
+            </p>
+            <p class="field__error" id="projeto-entrega-erro" aria-live="polite">
+              @if (deliveryError(); as e) {
+                <app-icon name="alert" [size]="16" /> {{ e }}
+              }
+            </p>
+            <button type="submit" class="btn btn--secondary">
+              {{ state()?.submittedAt ? 'Atualizar entrega' : 'Registrar entrega' }}
+            </button>
+          </form>
+        }
+      </section>
+
+      <section class="section" aria-labelledby="contexto-titulo">
+        <h2 class="section__title" id="contexto-titulo">Contextualização</h2>
+        @for (t of b.context; track $index) {
+          <p class="prose">{{ t }}</p>
+        }
+        <h3 class="section__subtitle">Problema a resolver</h3>
+        <p class="prose">{{ b.problem }}</p>
+      </section>
+
+      <div class="two">
+        <section class="section" aria-labelledby="competencias-titulo">
+          <h2 class="section__title" id="competencias-titulo">Competências necessárias</h2>
+          <ul class="list">
+            @for (t of b.competencies; track $index) {
+              <li>{{ t }}</li>
+            }
+          </ul>
+        </section>
+        <section class="section" aria-labelledby="prerequisitos-titulo">
+          <h2 class="section__title" id="prerequisitos-titulo">Pré-requisitos</h2>
+          <p class="muted small">Aulas do curso usadas neste projeto:</p>
+          <ul class="list">
+            @for (l of prerequisites(); track l.code) {
+              <li>
+                @if (l.path) {
+                  <a [routerLink]="l.path">Aula {{ l.code }}: {{ l.title }}</a>
+                } @else {
+                  Aula {{ l.code }}: {{ l.title }} <span class="muted">(em preparação)</span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <div class="two">
+        <section class="section" aria-labelledby="funcionais-titulo">
+          <h2 class="section__title" id="funcionais-titulo">Requisitos funcionais</h2>
+          <ul class="list">
+            @for (t of b.functionalRequirements; track $index) {
+              <li>{{ t }}</li>
+            }
+          </ul>
+        </section>
+        <section class="section" aria-labelledby="tecnicos-titulo">
+          <h2 class="section__title" id="tecnicos-titulo">Requisitos técnicos</h2>
+          <ul class="list">
+            @for (t of plan.requirements; track $index) {
+              <li>{{ t }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="etapas-titulo">
+        <h2 class="section__title" id="etapas-titulo">Etapas de desenvolvimento</h2>
+        <ol class="steps">
+          @for (step of b.steps; track step.title; let n = $index) {
+            <li class="card step">
+              <h3 class="step__title">{{ n + 1 }}. {{ step.title }}</h3>
+              <ul class="list">
+                @for (t of step.instructions; track $index) {
+                  <li>{{ t }}</li>
+                }
+              </ul>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="entregaveis-titulo">
+        <h2 class="section__title" id="entregaveis-titulo">Entregáveis</h2>
+        <ul class="list">
+          @for (t of plan.deliverables; track $index) {
+            <li>{{ t }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="criterios-titulo">
+        <h2 class="section__title" id="criterios-titulo">Critérios de avaliação</h2>
+        <p class="muted small">
+          Confira sua entrega com cada critério e marque os que ela atende.
+          @if (status() === 'nao-iniciado') {
+            A lista fica disponível depois que você começar o projeto.
+          }
+        </p>
+        <fieldset class="criteria" [disabled]="status() === 'nao-iniciado'">
+          <legend class="visually-hidden">Critérios conferidos</legend>
+          @for (cr of b.criteria; track $index; let n = $index) {
+            <label class="criteria__item">
+              <input
+                type="checkbox"
+                class="criteria__check"
+                [checked]="checked().has(n)"
+                (change)="toggle(n, $event)"
+              />
+              <span>
+                <span class="chip">{{ aspectLabels[cr.aspect] }}</span>
+                {{ cr.description }}
+              </span>
+            </label>
+          }
+        </fieldset>
+        <p class="criteria__count" aria-live="polite">
+          {{ checkedCount() }} de {{ b.criteria.length }} critérios conferidos
+        </p>
+        @if (status() === 'concluido') {
+          <button type="button" class="btn btn--secondary" (click)="reopen()">
+            Reabrir projeto
+          </button>
+        } @else if (status() !== 'nao-iniciado') {
+          <button
+            type="button"
+            class="btn btn--primary"
+            [disabled]="!canComplete()"
+            [attr.aria-describedby]="canComplete() ? null : 'concluir-ajuda'"
+            (click)="complete()"
+          >
+            Marcar como concluído
+          </button>
+          @if (!canComplete()) {
+            <p class="muted small" id="concluir-ajuda">
+              Para concluir, registre a entrega e confira todos os critérios.
+            </p>
+          }
+        }
+      </section>
+
+      <section class="section" aria-labelledby="rubrica-titulo">
+        <h2 class="section__title" id="rubrica-titulo">Rubrica</h2>
+        <p class="muted small">
+          Use a rubrica para situar o seu trabalho em cada critério. Ela orienta a autoavaliação e
+          não gera nota.
+        </p>
+        <app-rubric-table [criteria]="plan.rubric" [caption]="'Rubrica: ' + p.title" />
+      </section>
+
+      <section class="section" aria-labelledby="desafios-titulo">
+        <h2 class="section__title" id="desafios-titulo">Desafios adicionais</h2>
+        <ul class="list">
+          @for (t of b.extraChallenges; track $index) {
+            <li>{{ t }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+  } @else {
+    <div class="container page">
+      <section class="section card" aria-labelledby="planejado-titulo">
+        <h2 class="section__title" id="planejado-titulo">Enunciado em preparação</h2>
+        <p class="prose">
+          Este projeto está apenas planejado: o objetivo, os requisitos e a rubrica estão no plano
+          de ensino, mas o enunciado completo, com etapas e critérios, ainda não foi produzido.
+        </p>
+        <a
+          class="btn btn--secondary"
+          [routerLink]="['/cursos', c.slug, 'plano-de-ensino']"
+          fragment="projetos"
+          >Ver o plano de ensino</a
+        >
+      </section>
+    </div>
+  }
+} @else {
+  <div class="container page">
+    <section class="section" aria-labelledby="nao-encontrado-titulo">
+      <h1 class="section__title" id="nao-encontrado-titulo">Projeto não encontrado</h1>
+      <p class="prose">O endereço não corresponde a nenhum projeto deste curso.</p>
+      <a class="btn btn--secondary" routerLink="/cursos">Voltar ao catálogo</a>
+    </section>
+  </div>
+}

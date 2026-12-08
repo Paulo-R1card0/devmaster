@@ -105,6 +105,7 @@ describe('Painel do aluno (/dashboard)', () => {
       'Você ainda não abriu nenhuma aula',
       'Nenhum curso iniciado',
       'Nenhum exercício realizado',
+      'Nenhum projeto iniciado',
       'Nenhuma competência em andamento',
       'Nenhuma atividade registrada',
     ]);

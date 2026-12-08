@@ -1,4 +1,5 @@
 import { CourseAcademicRecord } from '../../models/academic.model';
+import { BASIC_PROJECT_BRIEFS, NEW_BASIC_PROJECTS } from './basic-projects';
 import { CRITERIA } from './rubric-criteria';
 
 const MDN = 'https://developer.mozilla.org/en-US/docs';
@@ -279,6 +280,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Relatório do validador sem erros.',
         ],
         estimatedHours: 3,
+        brief: BASIC_PROJECT_BRIEFS['pagina-pessoal'],
         rubric: [
           CRITERIA.estruturaHtml,
           {
@@ -317,6 +319,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Parágrafo justificando as escolhas de estrutura.',
         ],
         estimatedHours: 2,
+        brief: BASIC_PROJECT_BRIEFS['cronograma-de-estudos'],
         rubric: [
           CRITERIA.estruturaHtml,
           {
@@ -340,6 +343,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           },
         ],
       },
+      NEW_BASIC_PROJECTS['html-basico'],
     ],
   },
 

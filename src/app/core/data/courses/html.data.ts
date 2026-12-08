@@ -116,7 +116,7 @@ export const HTML_COURSES: readonly CourseRecord[] = [
         description:
           'Uma página de apresentação com biografia, foto, lista de interesses e links para suas redes e projetos.',
         skills: ['Estrutura do documento', 'Títulos e parágrafos', 'Links e imagens'],
-        moduleNumber: 3,
+        moduleNumber: 4,
       },
       {
         title: 'Cronograma de estudos',
@@ -124,6 +124,13 @@ export const HTML_COURSES: readonly CourseRecord[] = [
           'Uma página com seu plano semanal de estudos organizado em tabela, acompanhado de uma lista de metas.',
         skills: ['Tabelas', 'Listas', 'Hierarquia de conteúdo'],
         moduleNumber: 4,
+      },
+      {
+        title: 'Página de inscrição em evento',
+        description:
+          'Uma página semântica com as informações de um evento e um formulário de inscrição acessível, com validação nativa.',
+        skills: ['Estrutura semântica', 'Formulários', 'Validação nativa', 'Acessibilidade básica'],
+        moduleNumber: 5,
       },
     ],
     keywords: ['tags', 'elementos', 'marcação', 'página web', 'iniciante'],

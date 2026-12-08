@@ -122,6 +122,18 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
         skills: ['Variáveis e operadores', 'Funções', 'Condicionais'],
         moduleNumber: 4,
       },
+      {
+        title: 'Lista de compras interativa',
+        description:
+          'Uma lista de compras no navegador que acrescenta, marca e remove itens e guarda o estado entre visitas.',
+        skills: [
+          'Arrays e objetos',
+          'DOM e eventos',
+          'Validação de formulários',
+          'JSON e localStorage',
+        ],
+        moduleNumber: 5,
+      },
     ],
     keywords: ['lógica de programação', 'algoritmos', 'variáveis', 'funções', 'loops', 'iniciante'],
   },

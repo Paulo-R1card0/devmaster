@@ -1,4 +1,5 @@
 import { CourseAcademicRecord } from '../../models/academic.model';
+import { BASIC_PROJECT_BRIEFS, NEW_BASIC_PROJECTS } from './basic-projects';
 import { CRITERIA } from './rubric-criteria';
 
 const MDN = 'https://developer.mozilla.org/en-US/docs';
@@ -289,6 +290,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
         ],
         deliverables: ['Arquivos HTML e JavaScript.', 'Algoritmo em português.'],
         estimatedHours: 3,
+        brief: BASIC_PROJECT_BRIEFS['jogo-de-adivinhacao'],
         rubric: [
           {
             criterion: 'Correção da lógica',
@@ -313,6 +315,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
         ],
         deliverables: ['Arquivos HTML e JavaScript.', 'Registro de uma sessão de depuração.'],
         estimatedHours: 3,
+        brief: BASIC_PROJECT_BRIEFS['calculadora'],
         rubric: [
           {
             criterion: 'Organização em funções',
@@ -327,6 +330,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           CRITERIA.legibilidadeJs,
         ],
       },
+      NEW_BASIC_PROJECTS['javascript-basico'],
     ],
   },
 

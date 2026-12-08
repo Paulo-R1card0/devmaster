@@ -125,7 +125,7 @@ export const CSS_COURSES: readonly CourseRecord[] = [
         description:
           'Um cartão de apresentação com foto, nome, descrição e botões, praticando cores, bordas e espaçamentos.',
         skills: ['Cores e fundos', 'Tipografia', 'Bordas e espaçamentos'],
-        moduleNumber: 3,
+        moduleNumber: 4,
       },
       {
         title: 'Página estilizada',
@@ -133,6 +133,13 @@ export const CSS_COURSES: readonly CourseRecord[] = [
           'A estilização completa de uma página HTML existente, com paleta de cores, tipografia e espaçamentos definidos por você.',
         skills: ['Seletores e cascata', 'Tipografia', 'Box model'],
         moduleNumber: 4,
+      },
+      {
+        title: 'Página responsiva de apresentação',
+        description:
+          'A página de um pequeno negócio, construída do celular para a tela larga com Flexbox, Grid e media queries.',
+        skills: ['Flexbox', 'Grid', 'Media queries', 'Mobile-first'],
+        moduleNumber: 5,
       },
     ],
     keywords: ['estilo', 'seletores', 'cores', 'fontes', 'box model', 'margin', 'padding'],

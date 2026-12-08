@@ -95,6 +95,8 @@ export interface CourseModule {
 }
 
 export interface PracticalProject {
+  /** Identificador na URL: gerado a partir do título. */
+  slug: string;
   title: string;
   description: string;
   skills: readonly string[];

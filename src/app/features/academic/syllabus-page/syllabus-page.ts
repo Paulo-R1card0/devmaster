@@ -6,6 +6,7 @@ import {
   COMPETENCY_STATE_LABELS,
   competencyStatus,
 } from '../../../core/academic/competency-status';
+import { PROJECT_LEVEL_LABELS } from '../../../core/academic/projects';
 import { curriculumCourse } from '../../../core/academic/curriculum';
 import { ACADEMIC_DISCLAIMER, ASSESSMENT_FORMAT_LABELS } from '../../../core/academic/methodology';
 import {
@@ -44,6 +45,7 @@ export class SyllabusPage {
   protected readonly disclaimer = ACADEMIC_DISCLAIMER;
   protected readonly checkNote = referencesCheckNote();
   protected readonly stateLabels = COMPETENCY_STATE_LABELS;
+  protected readonly levelLabels = PROJECT_LEVEL_LABELS;
 
   /** Títulos e aulas dos exercícios, para os links da consolidação. */
   private readonly exercises = rxResource({

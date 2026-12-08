@@ -9,7 +9,9 @@ import {
   LessonProgress,
   MAX_ACTIVITY,
   PROGRESS_SCHEMA_VERSION,
+  MAX_DELIVERY_LENGTH,
   ProfileData,
+  ProjectProgress,
 } from '../models/progress.model';
 
 // =============================================================
@@ -19,7 +21,8 @@ import {
 //   versão 2 sem inventar nada: aulas e histórico começam vazios, e cada
 //   curso com exercícios recebe como início a data mais antiga conhecida.
 // - Versão 2: validada item a item. Itens inválidos são descartados e o
-//   restante é aproveitado.
+//   restante é aproveitado. Projetos (Etapa 9) são um campo opcional:
+//   dados salvos antes dele começam sem projetos.
 // - Versão desconhecida ou conteúdo ilegível: nada é convertido. Quem
 //   chama decide como preservar o original (ver LocalStorageProgressStore).
 // =============================================================
@@ -61,6 +64,9 @@ const ACTIVITY_TYPES = new Set<ActivityType>([
   'exercise-completed',
   'exercise-best-score',
   'lab-used',
+  'project-started',
+  'project-submitted',
+  'project-completed',
 ]);
 
 /** Curso de um exercício pelo prefixo do id (ex.: "html-basico-..." -> "html-basico"). */
@@ -184,6 +190,30 @@ function parseCourse(key: string, v: unknown): CourseProgress | null {
   };
 }
 
+function parseProject(key: string, v: unknown): ProjectProgress | null {
+  if (!isObj(v) || !isStr(v['courseSlug']) || !isStr(v['projectSlug'])) return null;
+  if (key !== `${v['courseSlug']}/${v['projectSlug']}`) return null;
+  if (!isDate(v['startedAt']) || !isDate(v['lastUpdatedAt'])) return null;
+  const checked = Array.isArray(v['checkedCriteria'])
+    ? [...new Set(v['checkedCriteria'].filter((n) => Number.isInteger(n) && n >= 0))].sort(
+        (a, b) => a - b,
+      )
+    : [];
+  const delivery = isStr(v['delivery']) ? v['delivery'].trim().slice(0, MAX_DELIVERY_LENGTH) : '';
+  const submitted = isDate(v['submittedAt']) && delivery !== '';
+  return {
+    courseSlug: v['courseSlug'],
+    projectSlug: v['projectSlug'],
+    startedAt: v['startedAt'],
+    lastUpdatedAt: v['lastUpdatedAt'],
+    checkedCriteria: checked,
+    ...(delivery ? { delivery } : {}),
+    ...(submitted ? { submittedAt: v['submittedAt'] as string } : {}),
+    // Concluir exige entrega registrada: uma conclusão sem entrega não é aproveitada.
+    ...(submitted && isDate(v['completedAt']) ? { completedAt: v['completedAt'] as string } : {}),
+  };
+}
+
 function parseEvent(v: unknown): ActivityEvent | null {
   if (!isObj(v) || !isStr(v['id']) || !isDate(v['at'])) return null;
   if (!isStr(v['type']) || !ACTIVITY_TYPES.has(v['type'] as ActivityType)) return null;
@@ -196,6 +226,7 @@ function parseEvent(v: unknown): ActivityEvent | null {
     courseSlug: v['courseSlug'],
     ...(isStr(v['lessonSlug']) ? { lessonSlug: v['lessonSlug'] } : {}),
     ...(isStr(v['exerciseId']) ? { exerciseId: v['exerciseId'] } : {}),
+    ...(isStr(v['projectSlug']) ? { projectSlug: v['projectSlug'] } : {}),
     ...(isNum(v['score']) ? { score: clampScore(v['score']) } : {}),
     ...(isStr(v['status']) && STATUSES.has(v['status'])
       ? { status: v['status'] as ActivityEvent['status'] }
@@ -272,6 +303,7 @@ export function migrateProfileData(raw: unknown, courseSlugs: readonly string[])
       courses: coursesFromExercises(exercises),
       activity: [],
       labDrafts,
+      projects: {},
     };
   } else {
     data = {
@@ -282,6 +314,7 @@ export function migrateProfileData(raw: unknown, courseSlugs: readonly string[])
       courses: c.record(raw['courses'], parseCourse),
       activity: parseActivity(raw['activity'], c),
       labDrafts,
+      projects: c.record(raw['projects'], parseProject),
     };
   }
   return {

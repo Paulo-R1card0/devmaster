@@ -113,4 +113,63 @@ describe('ProgressService', () => {
     expect(service.activeProfile()?.id).toBe('x');
     expect(service.exercises()).toEqual({});
   });
+  describe('projetos', () => {
+    const C = 'html-basico';
+    const P = 'pagina-pessoal';
+
+    it('should go from started to submitted to completed, without grades', () => {
+      const service = create();
+      expect(service.projectProgress(C, P)).toBeUndefined();
+      service.startProject(C, P);
+      service.startProject(C, P);
+      const started = service.projectProgress(C, P)!;
+      expect(started.checkedCriteria).toEqual([]);
+      expect(started.submittedAt).toBeUndefined();
+      expect(service.courses()[C]).toBeDefined();
+
+      expect(service.completeProject(C, P, 2)).toBe(false);
+      expect(service.submitProject(C, P, '   ')).toContain('Informe');
+      expect(service.submitProject(C, P, 'x'.repeat(501))).toContain('500');
+      expect(service.submitProject(C, P, ' github.com/aluno/pagina ')).toBeNull();
+      expect(service.projectProgress(C, P)!.delivery).toBe('github.com/aluno/pagina');
+
+      service.setProjectCriterion(C, P, 1, true);
+      expect(service.completeProject(C, P, 2)).toBe(false);
+      service.setProjectCriterion(C, P, 0, true);
+      expect(service.projectProgress(C, P)!.checkedCriteria).toEqual([0, 1]);
+      expect(service.completeProject(C, P, 2)).toBe(true);
+      expect(service.projectProgress(C, P)!.completedAt).toBeDefined();
+
+      const types = service.activity().map((e) => e.type);
+      expect(types).toContain('project-started');
+      expect(types).toContain('project-submitted');
+      expect(types).toContain('project-completed');
+      expect(types.filter((t) => t === 'project-started').length).toBe(1);
+    });
+
+    it('should reopen when a criterion is unchecked or on request, keeping the delivery', () => {
+      const service = create();
+      service.submitProject(C, P, 'pasta pagina-pessoal');
+      service.setProjectCriterion(C, P, 0, true);
+      expect(service.completeProject(C, P, 1)).toBe(true);
+      service.setProjectCriterion(C, P, 0, false);
+      expect(service.projectProgress(C, P)!.completedAt).toBeUndefined();
+      service.setProjectCriterion(C, P, 0, true);
+      service.completeProject(C, P, 1);
+      service.reopenProject(C, P);
+      const p = service.projectProgress(C, P)!;
+      expect(p.completedAt).toBeUndefined();
+      expect(p.submittedAt).toBeDefined();
+      expect(p.delivery).toBe('pasta pagina-pessoal');
+    });
+
+    it('should persist projects per profile', () => {
+      const service = create();
+      service.startProject(C, P);
+      const again = create();
+      expect(again.projectProgress(C, P)).toBeDefined();
+      again.createProfile('Outra pessoa');
+      expect(again.projectProgress(C, P)).toBeUndefined();
+    });
+  });
 });

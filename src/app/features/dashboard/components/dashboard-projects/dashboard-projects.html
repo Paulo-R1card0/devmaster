@@ -1,0 +1,36 @@
+<section class="panel" aria-labelledby="projetos-painel-titulo">
+  <h2 class="section-title" id="projetos-painel-titulo">Projetos</h2>
+  @if (!rows().length) {
+    <div class="empty">
+      <p class="empty__title">Nenhum projeto iniciado</p>
+      <p class="empty__text">
+        Os cursos básicos têm {{ available }} projetos com enunciado completo, do guiado ao
+        independente. Comece pela página do curso que você está estudando.
+      </p>
+      <div class="empty__actions">
+        <a class="btn btn--secondary" routerLink="/cursos/html-basico" fragment="projetos"
+          >Ver os projetos de HTML Básico</a
+        >
+      </div>
+    </div>
+  } @else {
+    <p class="lead">
+      {{ completed() }} concluído{{ completed() === 1 ? '' : 's' }} de
+      {{ rows().length }} iniciado{{ rows().length === 1 ? '' : 's' }}. A conclusão é declarada por
+      você depois de conferir os critérios de avaliação; não há nota automática.
+    </p>
+    <ul class="rows" role="list">
+      @for (r of rows(); track r.key) {
+        <li class="row">
+          <div class="row__text">
+            <a class="row__title" [routerLink]="r.path">{{ r.title }}</a>
+            <span class="row__meta"
+              >{{ r.course }} · {{ r.level }} · {{ r.statusLabel }} · atualizado
+              {{ r.updated }}</span
+            >
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

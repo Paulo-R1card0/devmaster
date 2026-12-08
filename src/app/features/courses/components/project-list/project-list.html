@@ -1,7 +1,15 @@
 <ul class="projects" role="list">
-  @for (project of projects(); track project.title) {
+  @for (item of items(); track item.project.title) {
+    @let project = item.project;
     <li class="project">
-      <p class="project__module">Ao final do Módulo {{ project.moduleNumber }}</p>
+      <p class="project__module">
+        Ao final do Módulo {{ project.moduleNumber }}
+        @if (item.level) {
+          · {{ item.level }}
+        } @else {
+          · Planejado
+        }
+      </p>
       <h3 class="project__title">{{ project.title }}</h3>
       <p class="project__description">{{ project.description }}</p>
       <ul
@@ -13,6 +21,14 @@
           <li>{{ skill }}</li>
         }
       </ul>
+      @if (item.path) {
+        <p class="project__footer">
+          <span class="project__status">Situação: {{ item.status }}</span>
+          <a class="project__link" [routerLink]="item.path"
+            >Ver projeto <span class="visually-hidden">{{ project.title }}</span></a
+          >
+        </p>
+      }
     </li>
   }
 </ul>

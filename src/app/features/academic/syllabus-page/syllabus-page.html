@@ -229,12 +229,20 @@
         <article class="project">
           <h3 class="module__title">{{ p.title }}</h3>
           <p class="muted">
-            Ao fim do módulo {{ c.projects[i].moduleNumber }} · cerca de {{ p.estimatedHours }} h
+            Ao fim do módulo {{ c.projects[i].moduleNumber }} · cerca de {{ p.estimatedHours }} h ·
+            {{ p.brief ? levelLabels[p.brief.level] : 'Planejado (enunciado em preparação)' }}
           </p>
           <p>{{ p.goal }}</p>
+          @if (p.brief) {
+            <p>
+              <a [routerLink]="['/cursos', c.slug, 'projetos', c.projects[i].slug]"
+                >Enunciado completo, etapas e acompanhamento do projeto</a
+              >
+            </p>
+          }
           <div class="two">
             <div>
-              <h4 class="module__subtitle">Requisitos</h4>
+              <h4 class="module__subtitle">Requisitos técnicos</h4>
               <ul class="list">
                 @for (r of p.requirements; track $index) {
                   <li>{{ r }}</li>

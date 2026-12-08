@@ -17,8 +17,11 @@ import {
   lessonKey,
   LocalProfile,
   MAX_ACTIVITY,
+  MAX_DELIVERY_LENGTH,
   ProfileData,
   ProfilesState,
+  projectKey,
+  ProjectProgress,
 } from '../models/progress.model';
 import { LoadIssue } from './progress-migration';
 import { PROGRESS_STORE } from './progress-store';
@@ -81,6 +84,7 @@ export class ProgressService {
   readonly lessons = computed(() => this.data().lessons);
   readonly courses = computed(() => this.data().courses);
   readonly activity = computed(() => this.data().activity);
+  readonly projects = computed(() => this.data().projects);
 
   /** Último acesso do perfil ativo: a atividade mais recente registrada. */
   readonly lastActivityAt = computed<string | undefined>(() => {
@@ -516,5 +520,137 @@ export class ProgressService {
         this.event(profile, 'lab-used', at, id, { courseSlug, lessonSlug }),
       ]);
     });
+  }
+
+  // -----------------------------------------------------------
+  // Projetos
+  //
+  // Iniciado -> enviado (entrega registrada) -> concluído (o aluno conferiu
+  // todos os critérios). Não há nota: a conferência é do próprio aluno.
+  // -----------------------------------------------------------
+
+  projectProgress(courseSlug: string, projectSlug: string): ProjectProgress | undefined {
+    return this.data().projects[projectKey(courseSlug, projectSlug)];
+  }
+
+  /** Registra o início do projeto (só na primeira vez). */
+  startProject(courseSlug: string, projectSlug: string): void {
+    if (!courseSlug || !projectSlug || this.projectProgress(courseSlug, projectSlug)) return;
+    const at = this.now();
+    const key = projectKey(courseSlug, projectSlug);
+    this.update((data, profile) => {
+      const touched = this.touchCourse(data, profile, courseSlug, at);
+      const project: ProjectProgress = {
+        courseSlug,
+        projectSlug,
+        startedAt: at,
+        lastUpdatedAt: at,
+        checkedCriteria: [],
+      };
+      return this.withEvents(
+        { ...touched.data, projects: { ...touched.data.projects, [key]: project } },
+        [
+          ...touched.events,
+          this.event(profile, 'project-started', at, key, { courseSlug, projectSlug }),
+        ],
+      );
+    });
+  }
+
+  /**
+   * Registra onde está a entrega (endereço ou descrição). Retorna uma
+   * mensagem de erro, ou null quando registrou. Pode ser chamado de novo
+   * para corrigir a entrega.
+   */
+  submitProject(courseSlug: string, projectSlug: string, delivery: string): string | null {
+    const text = delivery.trim();
+    if (!text) return 'Informe onde está a sua entrega: um endereço ou uma descrição curta.';
+    if (text.length > MAX_DELIVERY_LENGTH) {
+      return `Use no máximo ${MAX_DELIVERY_LENGTH} caracteres.`;
+    }
+    this.startProject(courseSlug, projectSlug);
+    const key = projectKey(courseSlug, projectSlug);
+    const current = this.data().projects[key];
+    if (!current || (current.delivery === text && current.submittedAt)) return null;
+    const at = this.now();
+    this.update((data, profile) => {
+      const project: ProjectProgress = {
+        ...current,
+        delivery: text,
+        submittedAt: current.submittedAt ?? at,
+        lastUpdatedAt: at,
+      };
+      const next = { ...data, projects: { ...data.projects, [key]: project } };
+      const touched = this.touchCourse(next, profile, courseSlug, at);
+      const events = current.submittedAt
+        ? []
+        : [this.event(profile, 'project-submitted', at, key, { courseSlug, projectSlug })];
+      return this.withEvents(touched.data, [...touched.events, ...events]);
+    });
+    return null;
+  }
+
+  /** Marca ou desmarca um critério conferido. Desmarcar reabre um projeto concluído. */
+  setProjectCriterion(
+    courseSlug: string,
+    projectSlug: string,
+    index: number,
+    checked: boolean,
+  ): void {
+    const key = projectKey(courseSlug, projectSlug);
+    const current = this.data().projects[key];
+    if (!current || !Number.isInteger(index) || index < 0) return;
+    if (current.checkedCriteria.includes(index) === checked) return;
+    const at = this.now();
+    const checkedCriteria = checked
+      ? [...current.checkedCriteria, index].sort((a, b) => a - b)
+      : current.checkedCriteria.filter((i) => i !== index);
+    this.update((data) => {
+      const { completedAt: _done, ...rest } = current;
+      const project: ProjectProgress = {
+        ...(checked ? current : rest),
+        checkedCriteria,
+        lastUpdatedAt: at,
+      };
+      return { ...data, projects: { ...data.projects, [key]: project } };
+    });
+  }
+
+  /**
+   * Conclusão declarada pelo aluno: exige entrega registrada e todos os
+   * `totalCriteria` critérios conferidos. Retorna false se não for possível.
+   */
+  completeProject(courseSlug: string, projectSlug: string, totalCriteria: number): boolean {
+    const key = projectKey(courseSlug, projectSlug);
+    const current = this.data().projects[key];
+    if (!current?.submittedAt) return false;
+    if (current.completedAt) return true;
+    for (let i = 0; i < totalCriteria; i++) {
+      if (!current.checkedCriteria.includes(i)) return false;
+    }
+    const at = this.now();
+    this.update((data, profile) => {
+      const project: ProjectProgress = { ...current, completedAt: at, lastUpdatedAt: at };
+      const next = { ...data, projects: { ...data.projects, [key]: project } };
+      const touched = this.touchCourse(next, profile, courseSlug, at);
+      return this.withEvents(touched.data, [
+        ...touched.events,
+        this.event(profile, 'project-completed', at, `${key}:${at}`, { courseSlug, projectSlug }),
+      ]);
+    });
+    return true;
+  }
+
+  /** Desfaz a conclusão (o projeto volta a "enviado" para ser revisto). */
+  reopenProject(courseSlug: string, projectSlug: string): void {
+    const key = projectKey(courseSlug, projectSlug);
+    const current = this.data().projects[key];
+    if (!current?.completedAt) return;
+    const at = this.now();
+    const { completedAt: _done, ...rest } = current;
+    this.update((data) => ({
+      ...data,
+      projects: { ...data.projects, [key]: { ...rest, lastUpdatedAt: at } },
+    }));
   }
 }

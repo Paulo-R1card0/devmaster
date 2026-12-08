@@ -27,6 +27,9 @@ const ICONS: Record<ActivityType, IconName> = {
   'exercise-completed': 'check',
   'exercise-best-score': 'progress',
   'lab-used': 'flask',
+  'project-started': 'briefcase',
+  'project-submitted': 'briefcase',
+  'project-completed': 'check',
 };
 
 const STATUS: Record<string, string> = {
@@ -47,6 +50,10 @@ export function describeActivity(
   const lessonName = lesson ? `a aula ${lesson.lesson.code} · ${lesson.lesson.title}` : 'uma aula';
   const exercise = event.exerciseId ? exercises.get(event.exerciseId) : undefined;
   const exerciseName = exercise ? `“${exercise.title}”` : 'um exercício';
+  const project = course?.projects.find((p) => p.slug === event.projectSlug);
+  const projectName = project ? `“${project.title}”` : 'um projeto';
+  const projectLink =
+    project && course ? ['/cursos', course.slug, 'projetos', project.slug] : undefined;
   const score = event.score !== undefined ? `${event.score}%` : '';
 
   let text: string;
@@ -91,6 +98,18 @@ export function describeActivity(
     case 'lab-used':
       text = `Praticou no laboratório d${lesson ? `a aula ${lesson.lesson.code} · ${lesson.lesson.title}` : 'e uma aula'}`;
       link = lesson ? [...lesson.path, 'laboratorio'] : undefined;
+      break;
+    case 'project-started':
+      text = `Começou o projeto ${projectName}`;
+      link = projectLink;
+      break;
+    case 'project-submitted':
+      text = `Registrou a entrega do projeto ${projectName}`;
+      link = projectLink;
+      break;
+    case 'project-completed':
+      text = `Concluiu o projeto ${projectName}`;
+      link = projectLink;
       break;
   }
   return {

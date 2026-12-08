@@ -74,16 +74,70 @@ export interface RubricCriterion {
   levels: Readonly<Record<RubricLevelId, string>>;
 }
 
+/**
+ * Grau de orientação do projeto:
+ * - guiado: etapas detalhadas, com o que fazer e como conferir;
+ * - parcialmente guiado: etapas indicam o caminho, e o aluno decide a implementação;
+ * - independente: o aluno recebe os requisitos e planeja a própria solução.
+ */
+export type ProjectLevel = 'guiado' | 'parcialmente-guiado' | 'independente';
+
+/** Aspectos considerados na avaliação de projetos. */
+export type ProjectAspect =
+  | 'correcao'
+  | 'organizacao'
+  | 'legibilidade'
+  | 'aplicacao'
+  | 'resolucao'
+  | 'responsividade'
+  | 'acessibilidade'
+  | 'justificativa';
+
+export interface ProjectStep {
+  title: string;
+  /** Orientações da etapa: detalhadas nos guiados, mais abertas nos demais. */
+  instructions: readonly string[];
+}
+
+/** Critério de avaliação observável, conferido pelo próprio aluno (sem nota automática). */
+export interface ProjectCriterion {
+  aspect: ProjectAspect;
+  description: string;
+}
+
+/** Enunciado completo do projeto, usado na página do projeto. */
+export interface ProjectBrief {
+  /** Identificador na URL e no progresso salvo. Nunca deve mudar. */
+  slug: string;
+  level: ProjectLevel;
+  /** Contextualização: a situação em que o projeto se passa. */
+  context: readonly string[];
+  /** Problema a resolver, em uma frase. */
+  problem: string;
+  /** Competências necessárias, em linguagem do aluno. */
+  competencies: readonly string[];
+  /** Aulas do mesmo curso que o projeto exige, no formato "módulo.aula" (ex.: "3.3"). */
+  prerequisiteLessons: readonly string[];
+  /** O que a solução precisa fazer ou apresentar. */
+  functionalRequirements: readonly string[];
+  steps: readonly ProjectStep[];
+  criteria: readonly ProjectCriterion[];
+  extraChallenges: readonly string[];
+}
+
 /** Plano de um projeto (ligado a `ProjectRecord` pelo título). */
 export interface ProjectAcademicRecord {
   /** Igual ao título do projeto em `CourseRecord.projects`. */
   title: string;
   goal: string;
+  /** Requisitos técnicos. */
   requirements: readonly string[];
   deliverables: readonly string[];
   /** Estimativa pedagógica de dedicação, em horas. */
   estimatedHours: number;
   rubric: readonly RubricCriterion[];
+  /** Enunciado completo. Ausente = projeto apenas planejado, sem página própria. */
+  brief?: ProjectBrief;
 }
 
 export interface Bibliography {

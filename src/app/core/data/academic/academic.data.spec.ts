@@ -159,4 +159,69 @@ describe('Dados acadêmicos', () => {
       expect(p.courses.length).toBeGreaterThanOrEqual(2);
     }
   });
+  describe('projetos dos cursos básicos', () => {
+    const BASIC = ['html-basico', 'css-basico', 'javascript-basico'];
+
+    it('should give every basic project a complete brief, in increasing autonomy', () => {
+      for (const slug of BASIC) {
+        const course = COURSE_RECORDS.find((c) => c.slug === slug)!;
+        const projects = academicBySlug(slug)!.projects;
+        expect(
+          projects.map((p) => p.brief?.level),
+          slug,
+        ).toEqual(['guiado', 'parcialmente-guiado', 'independente']);
+        projects.forEach((p, i) => {
+          const b = p.brief!;
+          expect(b.slug, p.title).toBe(slugify(p.title));
+          expect(b.context.length, b.slug).toBeGreaterThan(0);
+          expect(b.problem.length, b.slug).toBeGreaterThan(30);
+          expect(b.competencies.length, b.slug).toBeGreaterThanOrEqual(3);
+          expect(b.functionalRequirements.length, b.slug).toBeGreaterThanOrEqual(3);
+          expect(p.requirements.length, b.slug).toBeGreaterThanOrEqual(3);
+          expect(p.deliverables.length, b.slug).toBeGreaterThan(0);
+          expect(b.steps.length, b.slug).toBeGreaterThanOrEqual(b.level === 'guiado' ? 4 : 2);
+          for (const step of b.steps)
+            expect(step.instructions.length, step.title).toBeGreaterThan(0);
+          expect(b.criteria.length, b.slug).toBeGreaterThanOrEqual(5);
+          expect(p.rubric.length, b.slug).toBeGreaterThanOrEqual(3);
+          expect(b.extraChallenges.length, b.slug).toBeGreaterThanOrEqual(2);
+          // O projeto independente é o último, ao fim do módulo 5.
+          if (b.level === 'independente') expect(course.projects[i].moduleNumber).toBe(5);
+        });
+      }
+    });
+
+    it('should only require lessons studied before the end of the project module', () => {
+      for (const slug of BASIC) {
+        const course = COURSE_RECORDS.find((c) => c.slug === slug)!;
+        academicBySlug(slug)!.projects.forEach((p, i) => {
+          const moduleNumber = course.projects[i].moduleNumber;
+          for (const code of p.brief!.prerequisiteLessons) {
+            const [m, l] = code.split('.').map(Number);
+            expect(course.modules[m - 1]?.lessons[l - 1], `${p.title}: ${code}`).toBeDefined();
+            expect(m, `${p.title}: ${code}`).toBeLessThanOrEqual(moduleNumber);
+          }
+        });
+      }
+    });
+
+    it('should evaluate correctness, organization or readability, application and justification', () => {
+      for (const slug of BASIC) {
+        for (const p of academicBySlug(slug)!.projects) {
+          const aspects = new Set(p.brief!.criteria.map((c) => c.aspect));
+          expect(aspects.has('correcao'), p.title).toBe(true);
+          expect(aspects.has('organizacao') || aspects.has('legibilidade'), p.title).toBe(true);
+          expect(aspects.has('aplicacao'), p.title).toBe(true);
+          expect(aspects.has('justificativa'), p.title).toBe(true);
+        }
+      }
+    });
+
+    it('should use unique project slugs within each course', () => {
+      for (const course of COURSE_RECORDS) {
+        const slugs = course.projects.map((p) => slugify(p.title));
+        expect(new Set(slugs).size, course.slug).toBe(slugs.length);
+      }
+    });
+  });
 });

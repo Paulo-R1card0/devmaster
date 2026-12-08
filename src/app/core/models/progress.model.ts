@@ -88,6 +88,35 @@ export interface CourseProgress {
   completedWithLessons?: number;
 }
 
+/**
+ * Projeto do curso. Tudo fica neste dispositivo: "enviar" é registrar onde
+ * está a entrega, e a conclusão é declarada pelo aluno depois de conferir
+ * os critérios. Nada é avaliado automaticamente.
+ * Situação calculada: concluído (completedAt), enviado (submittedAt) ou iniciado.
+ */
+export interface ProjectProgress {
+  courseSlug: string;
+  projectSlug: string;
+  startedAt: string;
+  lastUpdatedAt: string;
+  /** Onde está a entrega (endereço de repositório, pasta ou descrição curta). */
+  delivery?: string;
+  submittedAt?: string;
+  /** Índices dos critérios de avaliação que o aluno conferiu na entrega. */
+  checkedCriteria: readonly number[];
+  completedAt?: string;
+}
+
+export type ProjectStatus = 'iniciado' | 'enviado' | 'concluido';
+
+export function projectStatus(p: ProjectProgress): ProjectStatus {
+  if (p.completedAt) return 'concluido';
+  return p.submittedAt ? 'enviado' : 'iniciado';
+}
+
+/** Tamanho máximo do texto que identifica a entrega. */
+export const MAX_DELIVERY_LENGTH = 500;
+
 export type ActivityType =
   | 'course-started'
   | 'course-completed'
@@ -98,7 +127,10 @@ export type ActivityType =
   | 'exercise-attempted'
   | 'exercise-completed'
   | 'exercise-best-score'
-  | 'lab-used';
+  | 'lab-used'
+  | 'project-started'
+  | 'project-submitted'
+  | 'project-completed';
 
 /** Evento do histórico. Traz só identificadores; os títulos vêm do catálogo. */
 export interface ActivityEvent {
@@ -110,6 +142,7 @@ export interface ActivityEvent {
   courseSlug: string;
   lessonSlug?: string;
   exerciseId?: string;
+  projectSlug?: string;
   /** Resultado (0 a 100) em tentativas e novas melhores pontuações. */
   score?: number;
   status?: EvaluationStatus;
@@ -127,6 +160,8 @@ export interface ProfileData {
   activity: readonly ActivityEvent[];
   /** Rascunhos do laboratório, por chave "curso/aula". */
   labDrafts: Readonly<Record<string, CodeFiles>>;
+  /** Projetos, por chave "curso/projeto". */
+  projects: Readonly<Record<string, ProjectProgress>>;
 }
 
 export interface ProfilesState {
@@ -136,6 +171,9 @@ export interface ProfilesState {
 
 /** Quantidade máxima de eventos guardados no histórico de cada perfil. */
 export const MAX_ACTIVITY = 300;
+
+export const projectKey = (courseSlug: string, projectSlug: string) =>
+  `${courseSlug}/${projectSlug}`;
 
 export const lessonKey = (courseSlug: string, lessonSlug: string) => `${courseSlug}/${lessonSlug}`;
 
@@ -148,5 +186,6 @@ export function emptyProfileData(): ProfileData {
     courses: {},
     activity: [],
     labDrafts: {},
+    projects: {},
   };
 }

@@ -32,7 +32,7 @@ function toModule(record: ModuleRecord, index: number): CourseModule {
 
 /** Converte o registro armazenado no modelo usado pela interface. */
 export function toCourse(record: CourseRecord): Course {
-  const { technologyId, levelId, objectives, prerequisites, modules, ...rest } = record;
+  const { technologyId, levelId, objectives, prerequisites, modules, projects, ...rest } = record;
   const technology = getTechnology(technologyId);
   return {
     ...rest,
@@ -42,6 +42,7 @@ export function toCourse(record: CourseRecord): Course {
     objectives: objectives.map((description) => ({ description })),
     prerequisites: prerequisites.map((p) => ({ ...p, recommended: p.recommended ?? false })),
     modules: modules.map(toModule),
+    projects: projects.map((p) => ({ ...p, slug: slugify(p.title) })),
   };
 }
 
