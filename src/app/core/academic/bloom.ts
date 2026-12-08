@@ -141,6 +141,13 @@ const VERBS: Readonly<Record<BloomLevel, readonly string[]>> = {
     'estilizar',
     'posicionar',
     'animar',
+    'corrigir',
+    'consultar',
+    'tratar',
+    'reescrever',
+    'ajustar',
+    'limitar',
+    'alterar',
   ],
   analisar: [
     'analisar',
@@ -154,7 +161,7 @@ const VERBS: Readonly<Record<BloomLevel, readonly string[]>> = {
     'encontrar',
     'revisar',
   ],
-  avaliar: ['avaliar', 'decidir', 'escolher', 'justificar', 'priorizar', 'criticar'],
+  avaliar: ['avaliar', 'decidir', 'escolher', 'justificar', 'priorizar', 'criticar', 'verificar'],
   criar: [
     'criar',
     'construir',

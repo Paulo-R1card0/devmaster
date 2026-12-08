@@ -7,10 +7,10 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
     technologyId: 'javascript',
     levelId: 'basico',
     description:
-      'Aprenda lógica de programação com JavaScript: variáveis, tipos de dados, condicionais, laços e funções, escrevendo seus primeiros programas.',
+      'Aprenda lógica de programação com JavaScript: variáveis, condicionais, laços, funções, arrays e objetos, e crie suas primeiras páginas interativas com DOM e eventos.',
     about: [
       'JavaScript é a linguagem de programação da web e, para muitas pessoas, a primeira linguagem aprendida. Com ela, as páginas deixam de ser estáticas e passam a reagir, calcular e tomar decisões.',
-      'Este curso ensina lógica de programação desde o início, usando JavaScript. Você vai aprender a pensar de forma estruturada para resolver problemas e a escrever programas pequenos, mas completos.',
+      'Este curso ensina lógica de programação desde o início, usando JavaScript. Você vai aprender a pensar de forma estruturada para resolver problemas e a escrever programas pequenos, mas completos. No último módulo, os programas saem do console: você organiza dados em arrays e objetos, altera a página pelo DOM, responde a eventos, valida formulários e guarda dados com JSON.',
     ],
     objectives: [
       'Decompor problemas em passos e representá-los como algoritmos',
@@ -18,7 +18,9 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
       'Usar operadores aritméticos, de comparação e lógicos',
       'Controlar o fluxo do programa com condicionais e laços de repetição',
       'Organizar o código em funções reutilizáveis, com parâmetros e retorno',
-      'Encontrar e corrigir erros usando o console do navegador',
+      'Encontrar e corrigir erros usando o console e o depurador do navegador',
+      'Organizar dados em arrays e objetos',
+      'Criar interações na página com DOM, eventos e validação de formulários',
     ],
     prerequisites: [
       { description: 'Saber usar o computador e o navegador.' },
@@ -84,6 +86,24 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
           'Escopo de variáveis',
           'Arrow functions',
           'Depuração com console e DevTools',
+        ],
+      },
+      {
+        title: 'Dados e interação com a página',
+        description:
+          'Guarde coleções de dados em arrays e objetos e use-os para alterar a página em resposta às ações do usuário.',
+        objectives: [
+          'Representar dados com arrays e objetos e percorrê-los',
+          'Alterar a página pelo DOM em resposta a eventos',
+          'Validar formulários, converter dados com JSON e tratar erros',
+        ],
+        lessons: [
+          'Arrays: listas de valores',
+          'Objetos: agrupando dados relacionados',
+          'O DOM: selecionando e alterando elementos',
+          'Eventos: respondendo às ações do usuário',
+          'Validando formulários com JavaScript',
+          'JSON e tratamento básico de erros',
         ],
       },
     ],

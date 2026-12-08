@@ -11,7 +11,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
     slug: 'css-basico',
     area: 'Desenvolvimento web — linguagens de estilo',
     ementa:
-      'Papel do CSS e modelo de aplicação de estilos pelo navegador. Sintaxe de regras. Formas de vincular estilos. Ferramentas do desenvolvedor. Seletores de tipo, classe, id, atributo, combinadores, pseudo-classes e pseudo-elementos. Cascata, especificidade, herança e valores iniciais. Formatos de cor e unidades absolutas e relativas. Tipografia e fontes da web. Fundos. Box model, box-sizing, tipos de exibição, dimensões, overflow, colapso de margens e posicionamento.',
+      'Papel do CSS e modelo de aplicação de estilos pelo navegador. Sintaxe de regras. Formas de vincular estilos. Ferramentas do desenvolvedor. Seletores de tipo, classe, id, atributo, combinadores, pseudo-classes e pseudo-elementos. Cascata, especificidade, herança e valores iniciais. Formatos de cor e unidades absolutas e relativas. Tipografia e fontes da web. Fundos. Box model, box-sizing, tipos de exibição, dimensões, overflow, colapso de margens e posicionamento. Layout com Flexbox e Grid em nível introdutório. Design responsivo: viewport, medidas fluidas, imagens flexíveis e media queries com abordagem mobile-first. Organização da folha de estilos.',
     justification: [
       'O CSS separa a apresentação da estrutura. Quem não entende como o navegador resolve conflitos entre regras recorre a tentativas, !important e seletores cada vez mais específicos, o que torna o código difícil de manter.',
       'A disciplina constrói o modelo mental necessário para os layouts do curso intermediário: como os estilos chegam a um elemento e como o tamanho de cada caixa é calculado.',
@@ -232,6 +232,39 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Calcular a largura ocupada por um elemento nos dois valores de box-sizing.',
           'Explicar quando as margens verticais colapsam.',
           'Escolher o valor de position adequado e indicar em relação a que o elemento é posicionado.',
+        ],
+      },
+      {
+        objective:
+          'Montar layouts essenciais com Flexbox e Grid, adaptá-los a diferentes telas com medidas fluidas e media queries, e organizar a folha de estilos.',
+        justification:
+          'Com box model e posicionamento o aluno controla elementos isolados, mas ainda não consegue organizar uma página inteira nem adaptá-la ao celular. O módulo apresenta o uso essencial de Flexbox, Grid e media queries; o CSS Intermediário aprofunda cada um.',
+        competencies: [
+          {
+            id: 'css-basico.m5.c1',
+            text: 'Organizar elementos em linhas, colunas e grades com Flexbox e Grid',
+          },
+          {
+            id: 'css-basico.m5.c2',
+            text: 'Adaptar uma página a telas pequenas e grandes com medidas fluidas e media queries',
+          },
+          {
+            id: 'css-basico.m5.c3',
+            text: 'Organizar uma folha de estilos em seções, com nomes de classe consistentes',
+          },
+        ],
+        prerequisites: ['Box model, display e posicionamento (módulo 4).'],
+        consolidation: {
+          title: 'Projeto: página responsiva de apresentação',
+          description:
+            'Construir, de forma independente, a folha de estilos de uma página de apresentação que funcione de 320 px a telas largas, com layout em Flexbox e Grid e CSS organizado.',
+          formats: ['implementacao', 'correcao-de-codigo', 'desafio-pratico', 'autoavaliacao'],
+        },
+        mastery: [
+          'Escolher entre Flexbox e Grid para um layout e justificar a escolha.',
+          'Montar uma grade de cartões que muda de uma para três colunas conforme a largura.',
+          'Escrever estilos mobile-first, com media queries baseadas no conteúdo.',
+          'Reorganizar uma folha de estilos confusa em seções, sem alterar o resultado visual.',
         ],
       },
     ],

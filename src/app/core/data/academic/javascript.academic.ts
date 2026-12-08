@@ -11,7 +11,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
     slug: 'javascript-basico',
     area: 'Computação — lógica e linguagens de programação',
     ementa:
-      'Algoritmos e decomposição de problemas. Execução de JavaScript no navegador e no console. Vínculo de scripts a documentos HTML. Entrada e saída de dados. Comentários e organização do código. Variáveis e declarações (let e const). Tipos primitivos: números, textos e booleanos. Operadores aritméticos, de comparação e lógicos. Conversão de tipos. Estruturas condicionais (if, switch, operador ternário). Estruturas de repetição (while, do...while, for). Funções: declaração, parâmetros, retorno, escopo e arrow functions. Depuração.',
+      'Algoritmos e decomposição de problemas. Execução de JavaScript no navegador e no console. Vínculo de scripts a documentos HTML. Entrada e saída de dados. Comentários e organização do código. Variáveis e declarações (let e const). Tipos primitivos: números, textos e booleanos. Operadores aritméticos, de comparação e lógicos. Conversão de tipos. Estruturas condicionais (if, switch, operador ternário). Estruturas de repetição (while, do...while, for). Funções: declaração, parâmetros, retorno, escopo e arrow functions. Depuração. Arrays e objetos. Introdução ao DOM: seleção e alteração de elementos. Eventos. Validação de formulários. JSON e tratamento de erros com try...catch.',
     justification: [
       'Programar é expressar um raciocínio de forma precisa o bastante para que uma máquina o execute. A disciplina trata a lógica de programação como objeto de estudo, usando JavaScript por ser a linguagem executada por todo navegador, sem instalação.',
       'Os conceitos estudados (estado, tipos, controle de fluxo, abstração por funções) são comuns à maioria das linguagens e formam a base de todos os cursos seguintes de JavaScript.',
@@ -225,6 +225,43 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Diferenciar parâmetro de argumento e retorno de exibição no console.',
           'Prever se uma variável é acessível em determinado ponto do código.',
           'Usar um ponto de interrupção para inspecionar valores durante a execução.',
+        ],
+      },
+      {
+        objective:
+          'Representar dados com arrays e objetos e usá-los para alterar a página pelo DOM em resposta a eventos, validando formulários, convertendo dados com JSON e tratando erros.',
+        justification:
+          'Até o módulo 4 os programas conversam com o console. Para criar interações reais, o aluno precisa guardar coleções de dados e ligar o código à página. O módulo apresenta o essencial; o JavaScript Intermediário aprofunda métodos de arrays, DOM, eventos e persistência.',
+        competencies: [
+          {
+            id: 'javascript-basico.m5.c1',
+            text: 'Representar e percorrer dados com arrays e objetos',
+          },
+          {
+            id: 'javascript-basico.m5.c2',
+            text: 'Alterar a página pelo DOM em resposta a eventos e validar formulários',
+          },
+          {
+            id: 'javascript-basico.m5.c3',
+            text: 'Converter dados com JSON e tratar erros com try...catch',
+          },
+        ],
+        prerequisites: [
+          'Funções e laços (módulos 3 e 4).',
+          'Formulários do HTML Básico, módulo 5, para a aula de validação.',
+        ],
+        consolidation: {
+          title: 'Projeto: lista de compras interativa',
+          description:
+            'Construir, de forma independente, uma lista de compras em que o usuário adiciona, marca e remove itens por um formulário validado, com os dados em um array de objetos.',
+          formats: ['implementacao', 'correcao-de-codigo', 'desafio-pratico', 'autoavaliacao'],
+        },
+        mastery: [
+          'Escolher entre array e objeto para representar um conjunto de dados.',
+          'Percorrer um array de objetos e exibir seus dados na página.',
+          'Reagir a um evento de clique ou de envio e atualizar a página sem recarregá-la.',
+          'Validar um formulário e exibir mensagens de erro associadas aos campos.',
+          'Converter dados com JSON.parse dentro de try...catch, tratando entradas inválidas.',
         ],
       },
     ],

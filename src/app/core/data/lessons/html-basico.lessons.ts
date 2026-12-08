@@ -1,9 +1,17 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { css, html, js, MDN, text } from './helpers';
+import { MODULE_2A } from './html-basico.m2a.lessons';
+import { MODULE_2B } from './html-basico.m2b.lessons';
+import { MODULE_3A } from './html-basico.m3a.lessons';
+import { MODULE_3B } from './html-basico.m3b.lessons';
+import { MODULE_4A } from './html-basico.m4a.lessons';
+import { MODULE_4B } from './html-basico.m4b.lessons';
+import { MODULE_5A } from './html-basico.m5a.lessons';
+import { MODULE_5B } from './html-basico.m5b.lessons';
 
 // HTML Básico — Módulo 1: Introdução à web e ao HTML
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'como-a-web-funciona-navegador-servidor-e-url': {
     introduction: [
       'Toda vez que você abre um site, uma pequena conversa acontece em poucos milissegundos: o seu navegador pede um arquivo a um computador do outro lado da internet, recebe a resposta e transforma esse arquivo em uma página. Entender essa conversa é o primeiro passo para criar páginas, porque é exatamente isso que você vai produzir: os arquivos que o navegador pede e exibe.',
@@ -99,6 +107,37 @@ export const CONTENT: CourseLessonContent = {
         type: 'callout',
         variant: 'dica',
         text: 'Você não precisa de um servidor para começar a estudar. O navegador também consegue abrir arquivos HTML direto do seu computador; nesse caso a URL começa com `file://` em vez de `https://`. É assim que você vai trabalhar nas próximas aulas.',
+      },
+      {
+        type: 'comparison',
+        title: 'Compartilhando o endereço de uma página',
+        text: 'Uma pessoa quer enviar a um colega o endereço da agenda de eventos do site da biblioteca.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: text(`file:///C:/Users/ana/Downloads/agenda.html`, 'Endereço enviado'),
+            comment:
+              'É o caminho de um arquivo no computador de quem enviou. O protocolo `file:` não passa por nenhum servidor: no computador do colega, esse arquivo não existe.',
+          },
+          {
+            verdict: 'correta',
+            sample: text(
+              `http://bibliotecadobairro.exemplo/eventos/agenda.html`,
+              'Endereço enviado',
+            ),
+            comment:
+              'É uma URL real, com domínio e caminho, que qualquer pessoa pode abrir. Mas usa `http`: os dados trafegam sem criptografia, e os navegadores atuais marcam a página como "não segura".',
+          },
+          {
+            verdict: 'melhor',
+            sample: text(
+              `https://bibliotecadobairro.exemplo/eventos/agenda.html`,
+              'Endereço enviado',
+            ),
+            comment:
+              'Mesmo recurso, com `https`: a conexão entre navegador e servidor é criptografada, e ninguém no caminho pode ler ou alterar a página. É o padrão esperado para qualquer site hoje.',
+          },
+        ],
       },
       {
         type: 'practice',
@@ -350,6 +389,31 @@ export const CONTENT: CourseLessonContent = {
         text: 'Manter estrutura, aparência e comportamento em arquivos separados permite mudar o visual inteiro de um site sem tocar no HTML, ou corrigir um script sem risco de quebrar o layout. Equipes profissionais organizam o código assim para que cada parte possa evoluir de forma independente.',
       },
       {
+        type: 'comparison',
+        title: 'Um aviso em vermelho',
+        text: 'A página precisa de um aviso destacado em vermelho. Observe onde cada versão coloca a aparência.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`<p><font color="red">Inscrições encerradas</font></p>`),
+            comment:
+              'O elemento `font` é obsoleto: mistura aparência no HTML e não comunica que o texto é um aviso. Para mudar a cor de todos os avisos, seria preciso editar cada um, página por página.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`<p style="color: red">Inscrições encerradas</p>`),
+            comment:
+              'A cor agora é definida em CSS, a linguagem certa para a aparência. Mas o estilo está preso a este parágrafo: outros avisos precisariam repetir a mesma declaração.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`<p class="aviso">Inscrições encerradas</p>`),
+            comment:
+              'O HTML diz apenas o que o conteúdo é (um aviso, pela classe), e uma folha de estilos define `.aviso { color: red; }` uma única vez para todo o site. Cada linguagem cuida de sua responsabilidade.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Classificando as camadas de uma interface',
         text: 'Abra a página inicial de um site que você conhece e observe-a com atenção.',
@@ -570,6 +634,49 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           'Se o título aparece grande e em negrito, o navegador interpretou a tag `<h1>` corretamente.',
           'Se aparecer o texto com os sinais `<h1>` visíveis, o arquivo provavelmente foi salvo com a extensão errada, como `index.html.txt`.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Três formas de começar um projeto',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: text(
+              `
+              Escrever o HTML em um processador de textos (Word, Google Docs)
+              e salvar como "pagina.html.docx" na Área de Trabalho.
+              `,
+              'Fluxo',
+            ),
+            comment:
+              'Processadores de texto acrescentam formatação própria e trocam aspas retas por aspas curvas, que o HTML não reconhece. O arquivo nem chega a ser um `.html`.',
+          },
+          {
+            verdict: 'correta',
+            sample: text(
+              `
+              Escrever no Bloco de Notas, salvar como "index.html"
+              e abrir com dois cliques no navegador.
+              `,
+              'Fluxo',
+            ),
+            comment:
+              'Funciona: é texto puro com a extensão certa. Mas não há destaque de sintaxe, indentação automática nem aviso de tags sem fechamento, e é fácil salvar como `index.html.txt` sem perceber.',
+          },
+          {
+            verdict: 'melhor',
+            sample: text(
+              `
+              Criar a pasta "meu-site", abri-la no VS Code,
+              criar "index.html" dentro dela e manter o navegador ao lado:
+              editar → salvar (Ctrl+S) → atualizar (F5).
+              `,
+              'Fluxo',
+            ),
+            comment:
+              'O editor mostra a pasta inteira, destaca erros e formata o código. A pasta do projeto concentra todos os arquivos desde o início, e o ciclo editar-salvar-atualizar fica rápido.',
+          },
         ],
       },
       {
@@ -1021,4 +1128,16 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2A,
+  ...MODULE_2B,
+  ...MODULE_3A,
+  ...MODULE_3B,
+  ...MODULE_4A,
+  ...MODULE_4B,
+  ...MODULE_5A,
+  ...MODULE_5B,
 };

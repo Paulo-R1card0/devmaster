@@ -146,7 +146,7 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
       const { harness, router, el } = await setup(`/aprender/css-basico/modulo-1/aula-${last}`);
       const next = el().querySelector<HTMLAnchorElement>('.pager__link--next')!;
       expect(text(next)).toContain('2.1');
-      expect(text(next)).toContain('Em preparação');
+      expect(text(next)).not.toContain('Em preparação');
       next.click();
       await settle(harness);
       expect(router.url).toBe('/aprender/css-basico/modulo-2/aula-1');
@@ -179,7 +179,7 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
 
   describe('aulas sem conteúdo', () => {
     it('should present lessons in preparation honestly', async () => {
-      const { harness, router, el } = await setup('/aprender/html-basico/modulo-2/aula-1');
+      const { harness, router, el } = await setup('/aprender/html-intermediario/modulo-2/aula-1');
       expect(text(el().querySelector('h1'))).toContain('Aula 2.1');
       expect(el().querySelector('app-lesson-content')).toBeNull();
       const pending = el().querySelector('.lesson-pending')!;
@@ -189,7 +189,7 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
       expect(text(back)).toBe('Estudar a partir da aula 1.1');
       back.click();
       await settle(harness);
-      expect(router.url).toBe('/aprender/html-basico/modulo-1/aula-1');
+      expect(router.url).toBe('/aprender/html-intermediario/modulo-1/aula-1');
     });
   });
 

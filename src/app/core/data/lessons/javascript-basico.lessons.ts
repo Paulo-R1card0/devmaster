@@ -1,9 +1,15 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { html, js, MDN, text } from './helpers';
+import { MODULE_3A } from './javascript-basico.m3a.lessons';
+import { MODULE_3B } from './javascript-basico.m3b.lessons';
+import { MODULE_4A } from './javascript-basico.m4a.lessons';
+import { MODULE_4B } from './javascript-basico.m4b.lessons';
+import { MODULE_5A } from './javascript-basico.m5a.lessons';
+import { MODULE_5B } from './javascript-basico.m5b.lessons';
 
 // JavaScript Básico — Módulo 1: Introdução à programação
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'o-que-e-programacao-e-o-que-sao-algoritmos': {
     introduction: [
       'Programar é escrever instruções para que um computador execute uma tarefa. O computador é extremamente rápido, mas não interpreta intenções: ele faz exatamente o que foi escrito, na ordem em que foi escrito. Por isso, antes de aprender a sintaxe de uma linguagem, é preciso aprender a **pensar em passos**.',
@@ -105,6 +111,55 @@ export const CONTENT: CourseLessonContent = {
         type: 'example',
         title: 'Exercício de decomposição',
         text: 'Escreva, em português, um algoritmo para decidir o valor do frete de uma loja: compras a partir de R$ 200,00 têm frete grátis; abaixo disso, o frete custa R$ 15,00. Identifique quais passos são de sequência e qual é a decisão. Guarde a resposta: você vai transformá-la em código ao estudar condicionais.',
+      },
+      {
+        type: 'comparison',
+        title: 'Um algoritmo para preparar café',
+        text: 'Instruções escritas para alguém que nunca preparou café em uma cafeteira de filtro.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: text(
+              `
+              1. Faça o café.
+              2. Sirva.
+              `,
+              'Algoritmo',
+            ),
+            comment:
+              'O passo 1 esconde todo o problema. Para quem não sabe fazer café, a instrução não diz nada; para um computador, um passo assim é impossível de executar.',
+          },
+          {
+            verdict: 'correta',
+            sample: text(
+              `
+              1. Coloque água na cafeteira.
+              2. Coloque o filtro e o pó.
+              3. Ligue a cafeteira.
+              4. Espere um pouco e sirva.
+              `,
+              'Algoritmo',
+            ),
+            comment:
+              'Agora o problema foi decomposto em passos na ordem certa. Mas "água", "pó" e "um pouco" são ambíguos: duas pessoas seguiriam essas instruções e chegariam a cafés diferentes.',
+          },
+          {
+            verdict: 'melhor',
+            sample: text(
+              `
+              1. Coloque 500 ml de água no reservatório.
+              2. Encaixe o filtro de papel no porta-filtro.
+              3. Coloque 4 colheres de sopa de pó no filtro.
+              4. Ligue a cafeteira.
+              5. Enquanto ainda houver água no reservatório, aguarde.
+              6. Desligue a cafeteira e sirva.
+              `,
+              'Algoritmo',
+            ),
+            comment:
+              'Cada passo é preciso e verificável, e o passo 5 usa uma repetição com condição de parada clara, uma das estruturas básicas de todo algoritmo. É esse nível de precisão que um programa exige.',
+          },
+        ],
       },
       {
         type: 'practice',
@@ -313,6 +368,31 @@ export const CONTENT: CourseLessonContent = {
           'O resultado é `2240`.',
           'Em JavaScript, a parte decimal é separada por **ponto**, e não por vírgula. `0,3` não representa três décimos.',
           'Separadores de milhar não são usados: `3200`, e não `3.200`, que o JavaScript entende como 3,2.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Conferindo o resultado de um cálculo no console',
+        text: 'Você quer verificar o valor guardado em `total` depois de um cálculo.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`console.log('total');`, 'Console'),
+            comment:
+              'As aspas transformam `total` em um texto: o console exibe a palavra "total", e não o valor calculado.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`console.log(total);`, 'Console'),
+            comment:
+              'Exibe o valor da variável. Com vários `console.log` no programa, porém, aparecem números soltos, e fica difícil saber qual linha corresponde a qual valor.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`console.log('Total da compra:', total);`, 'Console'),
+            comment:
+              'Um rótulo seguido do valor, separados por vírgula: a saída se explica sozinha, e o valor continua sendo exibido com o seu tipo (números em azul, textos entre aspas, conforme o navegador).',
+          },
         ],
       },
       {
@@ -873,6 +953,47 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Somando dois valores digitados',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`
+              const a = prompt('Primeiro valor:');
+              const b = prompt('Segundo valor:');
+              alert('Soma: ' + (a + b));
+            `),
+            comment:
+              '`prompt` devolve texto: para 2 e 3, o resultado é "23", porque `+` junta textos.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`
+              const a = Number(prompt('Primeiro valor:'));
+              const b = Number(prompt('Segundo valor:'));
+              alert('Soma: ' + (a + b));
+            `),
+            comment:
+              'A conversão com `Number()` faz a soma funcionar. Mas, se a pessoa digitar "dois", o programa exibe "Soma: NaN" sem explicar o que deu errado.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`
+              const a = Number(prompt('Primeiro valor:'));
+              const b = Number(prompt('Segundo valor:'));
+
+              if (Number.isNaN(a) || Number.isNaN(b)) {
+                alert('Digite apenas números, como 12 ou 3.5.');
+              } else {
+                alert('Soma: ' + (a + b));
+              }
+            `),
+            comment:
+              'A entrada é convertida e validada antes do cálculo, e a mensagem de erro explica o que digitar. Ainda falta um caso: campo vazio e cancelamento viram 0 com `Number()`, e precisam ser verificados no texto original, antes da conversão.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Calculadora de média com validação',
         text: 'Crie uma página com dois campos numéricos, um botão e um parágrafo para o resultado.',
@@ -1105,6 +1226,38 @@ export const CONTENT: CourseLessonContent = {
         type: 'callout',
         variant: 'importante',
         text: 'Ferramentas como o Prettier formatam o código automaticamente ao salvar, garantindo um padrão único para toda a equipe. O DevMaster usa o Prettier. Vale instalá-lo como extensão no VS Code.',
+      },
+      {
+        type: 'comparison',
+        title: 'Explicando um cálculo de desconto',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`
+              const x = p * 0.9; // multiplica p por 0.9
+            `),
+            comment:
+              'O comentário repete o que o código já diz e não explica o essencial: o que são `x` e `p`, e por que 0.9.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`
+              const precoComDesconto = preco * 0.9;
+            `),
+            comment:
+              'Os nomes explicam o que é calculado, e o comentário inútil sumiu. Mas o 0.9 é um "número mágico": quem lê não sabe que ele representa 10% de desconto, nem de onde vem essa regra.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`
+              // Pagamentos via Pix têm 10% de desconto (política comercial de 2026).
+              const DESCONTO_PIX = 0.1;
+              const precoComDesconto = preco * (1 - DESCONTO_PIX);
+            `),
+            comment:
+              'O número ganhou um nome, e o comentário explica o **porquê** da regra, algo que o código sozinho não consegue dizer. Se o desconto mudar, há um único lugar a alterar.',
+          },
+        ],
       },
       {
         type: 'practice',
@@ -1607,6 +1760,41 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Dividindo uma conta entre amigos',
+        text: 'Uma conta de R$ 100 será dividida entre 3 pessoas, e o valor de cada uma deve aparecer na tela.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`
+              const porPessoa = 100 / 3;
+              console.log('Cada um paga: ' + porPessoa);
+              // Cada um paga: 33.333333333333336
+            `),
+            comment:
+              'O cálculo está certo, mas o valor é exibido com todas as casas decimais, inclusive a imprecisão típica dos números decimais. Ninguém paga 33,333333333333336 reais.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`
+              const porPessoa = Math.floor(100 / 3);
+              console.log('Cada um paga: ' + porPessoa); // 33
+            `),
+            comment:
+              'O valor fica legível, mas `Math.floor` descarta os centavos: 3 × 33 = 99, e falta R$ 1 na conta.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`
+              const porPessoa = 100 / 3;
+              console.log('Cada um paga: R$ ' + porPessoa.toFixed(2)); // 33.33
+            `),
+            comment:
+              'O número continua completo para outros cálculos, e só a **exibição** é arredondada com `toFixed(2)`. (Sistemas financeiros reais costumam calcular em centavos inteiros para evitar a imprecisão dos decimais.)',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Calculadora de compra parcelada',
         text: 'Um produto custa R$ 1.299,90 e será pago em 12 parcelas, com 5% de acréscimo sobre o preço.',
@@ -2084,6 +2272,39 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Verificando se a pessoa é maior de idade',
+        text: 'A idade foi lida de um campo de formulário, por isso está em `idade` como texto, por exemplo `"9"` ou `"25"`.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`
+              const maiorDeIdade = idade >= '18';
+              // para "9": true
+            `),
+            comment:
+              'Dois textos são comparados letra a letra, como em um dicionário: "9" vem depois de "1", então "9" >= "18" é verdadeiro. Uma criança de 9 anos passa na verificação.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`
+              const maiorDeIdade = idade >= 18;
+            `),
+            comment:
+              'Comparando texto com número, o JavaScript converte o texto e o resultado fica certo. Mas a correção depende de uma conversão implícita, invisível para quem lê o código.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`
+              const idadeEmAnos = Number(idade);
+              const maiorDeIdade = idadeEmAnos >= 18;
+            `),
+            comment:
+              'A conversão é explícita e acontece uma única vez, e a comparação é entre números. O booleano tem um nome que descreve a pergunta, pronto para ser usado em uma decisão.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Prevendo comparações',
         text: 'Escreva no papel o resultado de cada expressão antes de executá-la no console. Depois, para cada erro de previsão, explique o motivo.',
@@ -2457,4 +2678,14 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_3A,
+  ...MODULE_3B,
+  ...MODULE_4A,
+  ...MODULE_4B,
+  ...MODULE_5A,
+  ...MODULE_5B,
 };

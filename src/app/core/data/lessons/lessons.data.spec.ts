@@ -7,6 +7,8 @@ import { toCourse } from '../../services/course.service';
 import { LESSON_CONTENT_LOADERS } from './index';
 import { PUBLISHED_LESSONS } from './published-lessons';
 
+const BASIC_COURSES = ['html-basico', 'css-basico', 'javascript-basico'];
+
 /** Todos os trechos de código de uma aula. */
 function samplesOf(content: LessonContent) {
   const fromBlocks = content.body.flatMap((block: ContentBlock) =>
@@ -146,6 +148,25 @@ describe('Conteúdo das aulas', () => {
       );
       expect(comparisons.length).toBeGreaterThanOrEqual(1);
     });
+
+    // Etapa 9: os três cursos básicos estão completos, e cada aula segue o
+    // padrão inteiro, inclusive a comparação de implementações.
+    if (BASIC_COURSES.includes(slug)) {
+      it('should publish every lesson of the basic course', () => {
+        for (const lesson of record.modules.flatMap((m) => m.lessons)) {
+          expect(content[lesson.slug], lesson.slug).toBeDefined();
+        }
+      });
+
+      it('should compare implementations in every lesson of the basic course', () => {
+        for (const [lesson, c] of Object.entries(content)) {
+          expect(
+            c.body.some((b) => b.type === 'comparison'),
+            `${lesson}: comparação de implementações`,
+          ).toBe(true);
+        }
+      });
+    }
 
     it('should highlight every code sample without losing characters', () => {
       for (const c of Object.values(content)) {

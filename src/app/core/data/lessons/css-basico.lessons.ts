@@ -1,9 +1,17 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
-import { css, html, MDN } from './helpers';
+import { css, html, MDN, text } from './helpers';
+import { MODULE_2A } from './css-basico.m2a.lessons';
+import { MODULE_2B } from './css-basico.m2b.lessons';
+import { MODULE_3A } from './css-basico.m3a.lessons';
+import { MODULE_3B } from './css-basico.m3b.lessons';
+import { MODULE_4A } from './css-basico.m4a.lessons';
+import { MODULE_4B } from './css-basico.m4b.lessons';
+import { MODULE_5A } from './css-basico.m5a.lessons';
+import { MODULE_5B } from './css-basico.m5b.lessons';
 
 // CSS Básico — Módulo 1: Introdução ao CSS
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'o-que-e-css-e-como-o-navegador-o-aplica': {
     introduction: [
       'No curso de HTML você aprendeu a estruturar o conteúdo. Sem estilos, porém, toda página se parece: texto preto em fundo branco, títulos grandes, links azuis sublinhados. O **CSS** (Cascading Style Sheets, ou folhas de estilo em cascata) é a linguagem que define a aparência desse conteúdo: cores, fontes, espaçamentos, tamanhos e a disposição dos elementos na tela.',
@@ -128,6 +136,39 @@ export const CONTENT: CourseLessonContent = {
         type: 'callout',
         variant: 'dica',
         text: 'Comece a reparar no CSS dos sites que você usa. Clique com o botão direito em um elemento, escolha "Inspecionar" e veja, no painel de estilos, as regras aplicadas. Na última aula deste módulo você vai aprender a usar essa ferramenta em detalhes.',
+      },
+      {
+        type: 'comparison',
+        title: 'Destacando uma frase de boas-vindas',
+        text: 'A frase de abertura de uma página deve aparecer em letras grandes e na cor da marca.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`<h1>Seja bem-vindo à nossa loja!</h1>`),
+            comment:
+              'O `<h1>` foi escolhido só porque "deixa o texto grande". A página passa a ter um título principal que não é título, e leitores de tela e buscadores recebem uma estrutura falsa. A cor da marca continua faltando.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(
+              `<p style="font-size: 2rem; color: #1d4ed8;">Seja bem-vindo à nossa loja!</p>`,
+            ),
+            comment:
+              'O elemento agora é o adequado e a aparência vem do CSS. Mas o estilo está preso a este parágrafo: outras frases de destaque precisarão repetir as mesmas declarações.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(`
+              /* HTML: <p class="destaque">Seja bem-vindo à nossa loja!</p> */
+              .destaque {
+                font-size: 2rem;
+                color: #1d4ed8;
+              }
+            `),
+            comment:
+              'O HTML diz o que o conteúdo é (um parágrafo de destaque) e o CSS, em uma regra separada, diz como ele aparece. Qualquer elemento com a classe recebe o mesmo estilo, e mudar a cor exige alterar uma linha.',
+          },
+        ],
       },
       {
         type: 'practice',
@@ -702,6 +743,42 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Estilizando um site com cinco páginas',
+        text: 'Todas as páginas do site devem usar a mesma fonte e a mesma cor de títulos.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <h1 style="color: #1e3a8a; font-family: Georgia, serif;">Início</h1>
+              <h2 style="color: #1e3a8a; font-family: Georgia, serif;">Novidades</h2>
+            `),
+            comment:
+              'CSS inline em cada elemento: o mesmo par de declarações se repete em todos os títulos de todas as páginas, e o inline vence as outras regras, dificultando mudanças futuras.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <!-- repetido no <head> de cada uma das cinco páginas -->
+              <style>
+                h1, h2 { color: #1e3a8a; font-family: Georgia, serif; }
+              </style>
+            `),
+            comment:
+              'CSS interno: dentro de cada página, uma única regra resolve. Mas o bloco é copiado nas cinco páginas; trocar a cor exige editar cinco arquivos, e é fácil uma cópia ficar diferente.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <!-- no <head> de todas as páginas -->
+              <link rel="stylesheet" href="css/estilos.css">
+            `),
+            comment:
+              'Uma folha externa compartilhada: a regra existe em um só arquivo, que o navegador baixa uma vez e reaproveita nas outras páginas (cache). Mudar a identidade visual do site é editar um único lugar.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Migrando para uma folha externa',
         text: 'Uma página tem estilos espalhados em atributos `style` e em um bloco `<style>`. Organize o projeto.',
@@ -911,6 +988,50 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Descobrindo por que um título não ficou vermelho',
+        text: 'A regra `.titulo { color: red; }` está no arquivo, mas o título continua preto.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(`
+              .titulo {
+                color: red !important;
+              }
+            `),
+            comment:
+              'Forçar com `!important` sem investigar: o título fica vermelho, mas a causa continua escondida. Se o problema era o arquivo não carregar ou a classe estar escrita errada no HTML, nem isso resolve.',
+          },
+          {
+            verdict: 'correta',
+            sample: text(
+              `
+              1. Editar estilos.css
+              2. Salvar e recarregar a página
+              3. Não mudou? Voltar ao passo 1 e tentar outra coisa
+              `,
+              'Tentativa e erro',
+            ),
+            comment:
+              'Alterar o arquivo e recarregar até funcionar pode chegar à solução, mas cada tentativa é lenta e não revela o motivo: você corrige sem saber o que estava errado.',
+          },
+          {
+            verdict: 'melhor',
+            sample: text(
+              `
+              1. Inspecionar o título no DevTools
+              2. A regra .titulo aparece? Se não: conferir a classe no HTML e a aba Network
+              3. color está riscado? Ver qual regra acima a sobrescreveu
+              4. Testar a correção no painel Styles e só então aplicá-la no arquivo
+              `,
+              'Diagnóstico com o DevTools',
+            ),
+            comment:
+              'O DevTools mostra exatamente quais regras atingem o elemento e qual venceu. A causa é encontrada em segundos, a correção é testada ao vivo e só depois vai para o arquivo.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Investigando três estilos que não funcionam',
         text: 'Monte a página abaixo e descubra, apenas com o DevTools, por que cada estilo não aparece como esperado.',
@@ -1027,4 +1148,16 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2A,
+  ...MODULE_2B,
+  ...MODULE_3A,
+  ...MODULE_3B,
+  ...MODULE_4A,
+  ...MODULE_4B,
+  ...MODULE_5A,
+  ...MODULE_5B,
 };

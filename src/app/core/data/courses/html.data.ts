@@ -7,10 +7,10 @@ export const HTML_COURSES: readonly CourseRecord[] = [
     technologyId: 'html',
     levelId: 'basico',
     description:
-      'Dê os primeiros passos na web: entenda a estrutura de um documento HTML e crie páginas com textos, links, imagens e listas.',
+      'Dê os primeiros passos na web: entenda a estrutura de um documento HTML e crie páginas com textos, links, imagens, listas, tabelas e formulários semânticos e acessíveis.',
     about: [
       'O HTML é a linguagem que dá estrutura a todas as páginas da web. Antes de estilizar ou programar, é preciso saber organizar o conteúdo de forma que navegadores, buscadores e pessoas consigam entendê-lo.',
-      'Neste curso você parte do zero: entende como a web funciona, monta seus primeiros documentos e aprende a usar os elementos essenciais para textos, links, imagens, listas e tabelas. É a base para todos os demais cursos de Front-end.',
+      'Neste curso você parte do zero: entende como a web funciona, monta seus primeiros documentos e aprende a usar os elementos essenciais para textos, links, imagens, listas e tabelas. No último módulo, cria formulários com validação nativa e organiza páginas com estrutura semântica e cuidados básicos de acessibilidade. É a base para todos os demais cursos de Front-end.',
     ],
     objectives: [
       'Explicar o papel do navegador, do servidor e do HTML na exibição de uma página',
@@ -19,6 +19,8 @@ export const HTML_COURSES: readonly CourseRecord[] = [
       'Criar links entre páginas e inserir imagens com texto alternativo',
       'Apresentar informações em listas e tabelas simples',
       'Organizar os arquivos de um pequeno site em pastas',
+      'Construir formulários com rótulos, tipos de campo adequados e validação nativa',
+      'Estruturar páginas com elementos semânticos e práticas básicas de acessibilidade',
     ],
     prerequisites: [
       { description: 'Saber usar o computador, um navegador e criar pastas e arquivos.' },
@@ -89,6 +91,22 @@ export const HTML_COURSES: readonly CourseRecord[] = [
           'Estrutura de tabelas',
           'Cabeçalhos, legendas e mesclagem de células',
           'Quando usar listas e quando usar tabelas',
+        ],
+      },
+      {
+        title: 'Formulários e páginas semânticas',
+        description:
+          'Colete dados com formulários acessíveis e validados pelo navegador, e estruture páginas completas com elementos semânticos.',
+        objectives: [
+          'Construir formulários com campos rotulados, tipos adequados e validação nativa',
+          'Estruturar páginas com elementos semânticos e verificar a acessibilidade básica',
+        ],
+        lessons: [
+          'Formulários: form, label, input e button',
+          'Tipos de campos e controles de seleção',
+          'Validação nativa de formulários',
+          'Estrutura semântica de uma página',
+          'Acessibilidade básica no HTML',
         ],
       },
     ],

@@ -12,7 +12,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
     slug: 'html-basico',
     area: 'Desenvolvimento web — linguagens de marcação',
     ementa:
-      'Funcionamento da web: cliente, servidor, URL e o papel do navegador. Papéis de HTML, CSS e JavaScript. Ambiente de desenvolvimento. Anatomia de um elemento: tags, atributos e aninhamento. Estrutura obrigatória do documento e metadados essenciais. Validação. Hierarquia de títulos, parágrafos e ênfase. Links com caminhos absolutos e relativos. Imagens e texto alternativo. Organização de arquivos de um site. Listas ordenadas, não ordenadas, aninhadas e de definição. Tabelas de dados com cabeçalhos e legendas.',
+      'Funcionamento da web: cliente, servidor, URL e o papel do navegador. Papéis de HTML, CSS e JavaScript. Ambiente de desenvolvimento. Anatomia de um elemento: tags, atributos e aninhamento. Estrutura obrigatória do documento e metadados essenciais. Validação. Hierarquia de títulos, parágrafos e ênfase. Links com caminhos absolutos e relativos. Imagens e texto alternativo. Organização de arquivos de um site. Listas ordenadas, não ordenadas, aninhadas e de definição. Tabelas de dados com cabeçalhos e legendas. Formulários: rótulos, tipos de campo, controles de seleção e validação nativa. Estrutura semântica de páginas. Acessibilidade básica.',
     justification: [
       'Todo conteúdo exibido na web parte de um documento HTML. Antes de estilizar ou programar, é preciso saber descrever a estrutura de uma informação de forma que navegadores, buscadores e tecnologias assistivas a interpretem corretamente.',
       'A disciplina forma o vocabulário técnico usado em todos os cursos seguintes (elemento, atributo, documento, caminho) e o hábito de validar o próprio código desde a primeira página.',
@@ -226,6 +226,35 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Escolher o tipo de lista adequado a um conjunto de itens e justificar.',
           'Montar uma tabela com caption, thead, tbody e th com scope.',
           'Recusar o uso de tabela para fins de layout, explicando o problema que ele causa.',
+        ],
+      },
+      {
+        objective:
+          'Coletar dados com formulários rotulados, com tipos de campo adequados e validação nativa, e estruturar páginas completas com elementos semânticos e acessibilidade básica.',
+        justification:
+          'Sem formulários, o aluno não consegue construir páginas que recebem dados; sem estrutura semântica, as páginas não são compreendidas por leitores de tela e buscadores. O módulo apresenta o essencial de cada tema; o HTML Intermediário retoma ambos com profundidade.',
+        competencies: [
+          {
+            id: 'html-basico.m5.c1',
+            text: 'Construir formulários com rótulos, tipos de campo adequados e validação nativa',
+          },
+          {
+            id: 'html-basico.m5.c2',
+            text: 'Estruturar uma página com elementos semânticos e verificar sua acessibilidade básica',
+          },
+        ],
+        prerequisites: ['Links, imagens, listas e tabelas (módulos 3 e 4).'],
+        consolidation: {
+          title: 'Projeto: página de inscrição em evento',
+          description:
+            'Construir, de forma independente, a página de um evento com estrutura semântica e um formulário de inscrição validado pelo navegador, conferida com a lista de checagem de acessibilidade básica.',
+          formats: ['implementacao', 'correcao-de-codigo', 'desafio-pratico', 'autoavaliacao'],
+        },
+        mastery: [
+          'Associar cada campo a um rótulo visível e explicar por que o placeholder não substitui o rótulo.',
+          'Escolher o tipo de campo e as regras de validação adequados a cada dado pedido.',
+          'Estruturar uma página com header, nav, main e footer, com um único main e títulos em ordem.',
+          'Conferir uma página com a lista de checagem de acessibilidade básica e corrigir o que falhar.',
         ],
       },
     ],

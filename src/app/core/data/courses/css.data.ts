@@ -7,10 +7,10 @@ export const CSS_COURSES: readonly CourseRecord[] = [
     technologyId: 'css',
     levelId: 'basico',
     description:
-      'Aprenda a estilizar páginas com seletores, cores, tipografia e box model, entendendo como a cascata define a aparência dos elementos.',
+      'Aprenda a estilizar páginas com seletores, cores, tipografia e box model, entendendo a cascata, e construa seus primeiros layouts responsivos com Flexbox e Grid.',
     about: [
       'O CSS controla a aparência das páginas: cores, fontes, espaçamentos e organização visual. Sem ele, todo site seria apenas texto em sequência.',
-      'Neste curso você aprende como o navegador decide qual estilo aplicar a cada elemento e como usar as propriedades fundamentais para transformar uma página HTML simples em uma interface organizada e agradável.',
+      'Neste curso você aprende como o navegador decide qual estilo aplicar a cada elemento e como usar as propriedades fundamentais para transformar uma página HTML simples em uma interface organizada e agradável. No último módulo, você distribui elementos com Flexbox e Grid, adapta a página a diferentes telas com media queries e organiza o CSS para que ele continue fácil de manter.',
     ],
     objectives: [
       'Conectar folhas de estilo a documentos HTML',
@@ -19,6 +19,8 @@ export const CSS_COURSES: readonly CourseRecord[] = [
       'Aplicar cores, unidades de medida e tipografia de forma consistente',
       'Controlar tamanhos e espaçamentos com o box model',
       'Inspecionar e ajustar estilos com as ferramentas do navegador',
+      'Montar layouts simples com Flexbox e Grid',
+      'Adaptar páginas a diferentes telas com medidas fluidas e media queries',
     ],
     prerequisites: [
       {
@@ -97,6 +99,23 @@ export const CSS_COURSES: readonly CourseRecord[] = [
           'Largura, altura e overflow',
           'Colapso de margens',
           'Posicionamento: relative, absolute, fixed e sticky',
+        ],
+      },
+      {
+        title: 'Layout e responsividade essenciais',
+        description:
+          'Organize os elementos em linhas, colunas e grades e adapte a página a telas de diferentes tamanhos, com uma folha de estilos bem organizada.',
+        objectives: [
+          'Montar layouts com Flexbox e Grid em sua forma essencial',
+          'Adaptar páginas a diferentes telas com medidas fluidas e media queries',
+          'Organizar uma folha de estilos de forma legível e consistente',
+        ],
+        lessons: [
+          'Introdução ao Flexbox',
+          'Introdução ao CSS Grid',
+          'Design responsivo: viewport, medidas fluidas e imagens flexíveis',
+          'Media queries e abordagem mobile-first',
+          'Organização e boas práticas de CSS',
         ],
       },
     ],

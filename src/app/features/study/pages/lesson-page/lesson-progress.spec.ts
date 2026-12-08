@@ -50,8 +50,8 @@ describe('Progresso no ambiente de aprendizagem', () => {
     expect(text(el().querySelector('.lesson-state--done'))).toBe('Aula concluída');
     expect(text(el().querySelector('.completion__title'))).toBe('Aula concluída');
     expect(text(el().querySelector('.sidebar-lesson.is-current'))).toContain('Concluída');
-    expect(text(el().querySelector('.sidebar__progress'))).toContain('25%');
-    expect(text(el().querySelector('.sidebar__progress'))).toContain('1 de 4 aulas concluídas');
+    expect(text(el().querySelector('.sidebar__progress'))).toContain('4%');
+    expect(text(el().querySelector('.sidebar__progress'))).toContain('1 de 24 aulas concluídas');
     expect(progress.activity()[0].type).toBe('lesson-completed');
 
     // Revisão: a aula pode ser reaberta (conclusão desmarcada).
@@ -75,7 +75,7 @@ describe('Progresso no ambiente de aprendizagem', () => {
   });
 
   it('should not offer completion for lessons still in preparation', async () => {
-    const { el, progress } = await setup('/aprender/html-basico/modulo-2/aula-1');
+    const { el, progress } = await setup('/aprender/html-intermediario/modulo-2/aula-1');
     expect(el().querySelector('.lesson-pending')).not.toBeNull();
     expect(el().querySelector('.completion')).toBeNull();
     // O acesso continua registrado (última aula acessada), sem conclusão.
@@ -96,10 +96,10 @@ describe('Progresso no ambiente de aprendizagem', () => {
     progress.completeLesson('html-basico', 'como-a-web-funciona-navegador-servidor-e-url');
     await go('/cursos');
     const card = el().querySelector('[data-tech="html"] app-course-progress');
-    expect(text(card)).toContain('Em andamento · 25%');
+    expect(text(card)).toContain('Em andamento · 4%');
     await go('/cursos/html-basico');
     expect(text(el().querySelector('.detail-progress'))).toContain(
-      '1 de 4 aulas disponíveis concluídas',
+      '1 de 24 aulas disponíveis concluídas',
     );
     expect(text(el().querySelector('.detail-hero__actions .btn--primary'))).toContain(
       'Continuar: aula 1.2',
