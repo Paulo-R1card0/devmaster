@@ -449,6 +449,9 @@ export function sandboxRuntime(
       try { importScripts(${JSON.stringify(blobUrl(config.tests || 'self.__dmTests = {};'))}); } catch (e) { __err(e); }
       var __checks = ${JSON.stringify(checks)};
       (async function () {
+        // Como no modo DOM, espera o código terminar o que deixou agendado
+        // (por exemplo, console.log depois de um await) antes de avaliar.
+        await new Promise(function (resolve) { setTimeout(resolve, 80); });
         for (var i = 0; i < __checks.length; i++) {
           var c = __checks[i];
           if (c.kind === 'test') {
