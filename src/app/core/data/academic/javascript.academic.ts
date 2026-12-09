@@ -753,12 +753,16 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-avancado.m1.c1',
             text: 'Usar closures para encapsular estado',
-            evidence: ['javascript-avancado-contador-com-closure'],
+            evidence: [
+              'javascript-avancado-zona-morta',
+              'javascript-avancado-corrigir-escopo',
+              'javascript-avancado-contador-com-closure',
+            ],
           },
           {
             id: 'javascript-avancado.m1.c2',
             text: 'Prever e controlar o valor de this',
-            evidence: ['javascript-avancado-valor-do-this'],
+            evidence: ['javascript-avancado-valor-do-this', 'javascript-avancado-bind-no-ouvinte'],
           },
         ],
         prerequisites: ['Escopo de variáveis e funções (JavaScript Básico, módulo 4).'],
@@ -770,6 +774,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           exercises: [
             'javascript-avancado-contador-com-closure',
             'javascript-avancado-valor-do-this',
+            'javascript-avancado-bind-no-ouvinte',
           ],
         },
         mastery: [
@@ -786,10 +791,17 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-avancado.m2.c1',
             text: 'Explicar a cadeia de protótipos e a busca de propriedades',
+            evidence: ['javascript-avancado-busca-no-prototipo'],
           },
           {
             id: 'javascript-avancado.m2.c2',
             text: 'Modelar entidades com classes, herança e campos privados, avaliando a alternativa de composição',
+            evidence: [
+              'javascript-avancado-classe-com-validacao',
+              'javascript-avancado-subclasse',
+              'javascript-avancado-campos-privados',
+              'javascript-avancado-composicao-em-vez-de-heranca',
+            ],
           },
         ],
         consolidation: {
@@ -797,6 +809,10 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Modelar um pequeno domínio com classes, depois com composição, e comparar as duas versões quanto a acoplamento e extensibilidade.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: [
+            'javascript-avancado-campos-privados',
+            'javascript-avancado-composicao-em-vez-de-heranca',
+          ],
         },
         mastery: [
           'Descrever onde o JavaScript procura uma propriedade que o objeto não tem.',
@@ -813,10 +829,16 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-avancado.m3.c1',
             text: 'Organizar código em módulos ES com responsabilidades claras',
+            evidence: [
+              'javascript-avancado-exportar-e-importar',
+              'javascript-avancado-dependencias-circulares',
+              'javascript-avancado-versoes-semanticas',
+            ],
           },
           {
             id: 'javascript-avancado.m3.c2',
             text: 'Descrever o event loop e tratar erros síncronos e assíncronos',
+            evidence: ['javascript-avancado-ordem-com-raf', 'javascript-avancado-erros-de-dominio'],
           },
         ],
         prerequisites: ['Promises e async/await (JavaScript Intermediário, módulo 4).'],
@@ -825,6 +847,10 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver o gerenciador de despesas do projeto e avaliá-lo com a rubrica, incluindo um diagrama da dependência entre módulos.',
           formats: ['implementacao', 'interpretacao-de-codigo', 'autoavaliacao'],
+          exercises: [
+            'javascript-avancado-dependencias-circulares',
+            'javascript-avancado-erros-de-dominio',
+          ],
         },
         mastery: [
           'Dividir um programa em módulos sem dependências circulares.',
@@ -841,10 +867,19 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-avancado.m4.c1',
             text: 'Identificar e aplicar padrões de projeto adequados ao problema',
+            evidence: [
+              'javascript-avancado-revisao-de-codigo',
+              'javascript-avancado-observador-com-eventtarget',
+            ],
           },
           {
             id: 'javascript-avancado.m4.c2',
             text: 'Escrever testes unitários e refatorar com segurança',
+            evidence: [
+              'javascript-avancado-primeiro-teste',
+              'javascript-avancado-casos-limite',
+              'javascript-avancado-refatorar-com-testes',
+            ],
           },
         ],
         consolidation: {
@@ -852,6 +887,10 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver a biblioteca do projeto com testes escritos antes da refatoração e avaliá-la com a rubrica.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: [
+            'javascript-avancado-casos-limite',
+            'javascript-avancado-refatorar-com-testes',
+          ],
         },
         mastery: [
           'Explicar o problema que os padrões Module, Factory e Observer resolvem.',
@@ -868,10 +907,18 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-avancado.m5.c1',
             text: 'Escolher estruturas de dados e mover cálculos pesados para Web Workers',
+            evidence: [
+              'javascript-avancado-map-ou-objeto',
+              'javascript-avancado-calculo-no-worker',
+            ],
           },
           {
             id: 'javascript-avancado.m5.c2',
             text: 'Validar dados não confiáveis e documentar contratos de funções',
+            evidence: [
+              'javascript-avancado-validar-origem-da-mensagem',
+              'javascript-avancado-biblioteca-documentada',
+            ],
           },
         ],
         prerequisites: ['Event loop e tarefas longas (módulo 3).', 'Testes unitários (módulo 4).'],
@@ -880,6 +927,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Revisar um pequeno módulo, mapeando fontes e destinos de dados não confiáveis, trocando estruturas inadequadas e documentando os contratos públicos, com testes para os validadores.',
           formats: ['interpretacao-de-codigo', 'implementacao', 'autoavaliacao'],
+          exercises: ['javascript-avancado-biblioteca-documentada'],
         },
         mastery: [
           'Justificar a escolha entre objeto, Map, Set e WeakMap para um caso dado.',

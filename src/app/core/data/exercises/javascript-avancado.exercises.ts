@@ -1,9 +1,11 @@
 import { Exercise } from '../../models/exercise.model';
 import { dedent as c } from '../lessons/helpers';
+import { EXERCISES_M1_3 } from './javascript-avancado.m1-3.exercises';
+import { EXERCISES_M4_5 } from './javascript-avancado.m4-5.exercises';
 
 const course = 'javascript-avancado';
 
-export const EXERCISES: readonly Exercise[] = [
+const EXISTING: readonly Exercise[] = [
   {
     id: 'javascript-avancado-contador-com-closure',
     courseSlug: course,
@@ -169,3 +171,5 @@ export const EXERCISES: readonly Exercise[] = [
     },
   },
 ];
+
+export const EXERCISES: readonly Exercise[] = [...EXISTING, ...EXERCISES_M1_3, ...EXERCISES_M4_5];
