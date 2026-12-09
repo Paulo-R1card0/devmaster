@@ -11,18 +11,22 @@
 4. Cada aula publicada tem pelo menos duas referências; cada curso tem bibliografia básica e complementar.
 5. A data de verificação (`REFERENCES_CHECKED_AT`) registra a última conferência real dos endereços: a página existe e trata do assunto citado. Endereços que não puderam ser abertos ficam em `PENDING_REFERENCE_URLS` e aparecem nas páginas com o aviso "verificação pendente"; nunca são declarados verificados.
 
-## Situação da verificação (Etapa 9, 08/12/2026)
+## Situação da verificação (Etapa 10, 09/12/2026)
 
-Registro completo, endereço por endereço: [REFERENCIAS-VERIFICACAO.md](REFERENCIAS-VERIFICACAO.md).
+Registro completo, endereço por endereço: [REFERENCIAS-VERIFICACAO.md](REFERENCIAS-VERIFICACAO.md). Todos os endereços foram conferidos de novo em 09/12/2026.
 
 | Situação                                                           | Endereços |
 | ------------------------------------------------------------------ | --------- |
-| Verificados por requisição direta (HTTP 200, assunto conferido)    | 291       |
+| Verificados por requisição direta (HTTP 200, assunto conferido)    | 423       |
 | Verificado por outra via (GitHub, leitura da página)               | 1         |
 | **Pendentes** (inacessíveis a partir do ambiente; não verificados) | 5         |
-| **Total de endereços únicos**                                      | 297       |
+| **Total de endereços únicos**                                      | 429       |
 
-A Etapa 8 contou 171 endereços; o total subiu para 297 com as aulas produzidas na Etapa 9 (cada uma com pelo menos duas referências).
+A Etapa 9 contou 297 endereços; o total subiu para 429 com as aulas intermediárias produzidas na Etapa 10. Nenhum endereço novo falhou: os 5 pendentes são os mesmos da Etapa 9. Nenhum endereço da MDN redireciona; web.dev, Google Search Central e Chrome for Developers redirecionam só para a versão traduzida (`?hl=pt-br`).
+
+## Situação da verificação (Etapa 9, 08/12/2026)
+
+291 verificados por requisição direta, 1 por outra via e 5 pendentes, de 297.
 
 ### Problemas encontrados e corrigidos
 

@@ -59,7 +59,7 @@ export function referenceKind(url: string): ReferenceKind {
  * citado. O registro completo fica em docs/pedagogia/REFERENCIAS.md. Só altere
  * depois de conferir de novo cada endereço.
  */
-export const REFERENCES_CHECKED_AT: string | null = '2026-12-08';
+export const REFERENCES_CHECKED_AT: string | null = '2026-12-09';
 
 /**
  * Endereços que não puderam ser abertos na última verificação (bloqueio de

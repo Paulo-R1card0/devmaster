@@ -375,7 +375,7 @@ export const INTERMEDIATE_PROJECT_BRIEFS: Readonly<Record<string, ProjectBrief>>
         title: 'Alinhe o conteúdo dos cartões',
         instructions: [
           'Transforme cada cartão em um contêiner flexível em coluna.',
-          'Empurre o número para a base com margin-top: auto (ou justify-content: space-between).',
+          'Separe o título e o número com justify-content: space-between (aula 1.3), para o número ficar na base.',
           'Teste com um título longo em um dos cartões.',
         ],
       },
@@ -664,7 +664,7 @@ export const INTERMEDIATE_PROJECT_BRIEFS: Readonly<Record<string, ProjectBrief>>
         title: 'Conecte a busca e os filtros',
         instructions: [
           'No evento input do campo de busca, atualize estado.busca e chame render().',
-          'Nos botões de gênero, atualize estado.genero e o aria-pressed de cada botão.',
+          'Nos botões de gênero, atualize estado.genero e o atributo aria-pressed de cada botão: "true" no filtro ativo e "false" nos demais. Esse atributo informa aos leitores de tela qual botão está selecionado, o que a cor sozinha não faz.',
           'Normalize a comparação com toLowerCase() (e, se quiser, ignore acentos).',
         ],
       },

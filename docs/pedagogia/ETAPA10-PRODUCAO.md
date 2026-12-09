@@ -2,7 +2,7 @@
 
 Este é o documento de fechamento da Etapa 10. A auditoria inicial está em [ETAPA10-AUDITORIA.md](ETAPA10-AUDITORIA.md). A matriz aula por aula, com a situação do início da etapa, está em [MATRIZ-PRODUCAO-INTERMEDIARIO.md](MATRIZ-PRODUCAO-INTERMEDIARIO.md).
 
-Este documento é preenchido a cada super etapa. Em 09/12/2026, as seções 1 a 3 estão completas.
+Este documento é preenchido a cada super etapa. Em 09/12/2026, as seções 1 a 5 estão completas.
 
 ## 1. Aulas (super etapa 2)
 
@@ -148,4 +148,62 @@ Testes:
 
 ## 5. Revisão, referências e testes (super etapa 5)
 
-Pendente.
+### Revisão pedagógica
+
+- Os 9 enunciados de projeto foram conferidos contra o conteúdo das aulas: cada conceito exigido nos requisitos e nas etapas tem de aparecer em uma aula de pré-requisito.
+- Duas lacunas foram encontradas e corrigidas no enunciado, sem alterar aulas:
+  - **Catálogo interativo com filtros:** `aria-pressed` só é ensinado no HTML Intermediário e no HTML Avançado, que não são pré-requisito do JavaScript Intermediário. A etapa agora explica o atributo e por que a cor sozinha não basta.
+  - **Interface com Grid e Flexbox:** `margin-top: auto` em contêiner flexível não é ensinado. A etapa passou a usar `justify-content: space-between`, da aula 1.3.
+- Conceitos que aparecem só em desafios adicionais (`toSorted`, `history.replaceState`, `subgrid`, `Blob`) são extensão declarada, não requisito.
+- A estrutura de aulas e exercícios (objetivos com verbos de Bloom, 14 seções, referências, evidência de cada competência) continua coberta pelos testes de dados.
+
+### Referências
+
+Todas as referências foram conferidas de novo em **09/12/2026**, por requisição HTTP real (registro em [REFERENCIAS-VERIFICACAO.md](REFERENCIAS-VERIFICACAO.md)):
+
+| Situação                                      | Endereços |
+| --------------------------------------------- | --------- |
+| Verificados por requisição direta (HTTP 200)  | 423       |
+| Verificado por outra via (GitHub)             | 1         |
+| Pendentes (bloqueio de rede, não verificados) | 5         |
+| Total (132 novos desde a Etapa 9)             | 429       |
+
+- Nenhum endereço novo falhou. Os 5 pendentes são os mesmos da Etapa 9 (planalto.gov.br, csszengarden.com, css-tricks.com, owasp.org e inclusive-components.design): o proxy recusou a conexão, e a leitura alternativa falhou por DNS. Eles continuam com o aviso "verificação pendente".
+- Os títulos que não coincidiam palavra por palavra foram conferidos um a um: são traduções automáticas (web.dev, Google Search Central, Chrome for Developers) ou o título genérico "HTML Standard" da especificação.
+- `REFERENCES_CHECKED_AT` passou para `2026-12-09`.
+
+### Testes
+
+| Verificação                                     | Resultado                                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| Testes unitários (`ng test`)                    | 467 de 467, em 44 arquivos                                                   |
+| Tipos (`tsc`) e formatação (Prettier)           | Sem erros                                                                    |
+| Build de produção                               | Sem erros; pacote inicial de 385,28 kB                                       |
+| Smoke das 72 aulas intermediárias               | Todas com conteúdo, sem erros no console                                     |
+| Exercícios de código no sandbox real            | 81 de 81: a solução passa e o código inicial falha                           |
+| E2E no build de produção (e2e3 a e2e9)          | Todas passando (por exemplo: e2e5 53/53, e2e6 57/57, e2e8 52/52, e2e9 33/33) |
+| Páginas dos 9 projetos e persistência do início | Ok, sem erros no console                                                     |
+
+Atualizações das suítes E2E, preservando a intenção de cada verificação:
+
+- **Contagens:** 206 aulas cadastradas e 161 publicadas (antes 194 e 104); planos de ensino com 5 módulos nos básicos e intermediários.
+- **Aula em preparação:** os casos passaram do HTML Intermediário (agora publicado) para o HTML Avançado (módulo 2).
+- **Data das referências:** 09/12/2026.
+- **Segurança do sandbox (e2e5):** três verificações foram escritas antes do armazenamento e da API simulados.
+  - `localStorage` e `sessionStorage` agora existem no iframe, mas são os simulados: o teste confere que o dado do aplicativo continua invisível (`null`, sem o token), em vez de esperar erro.
+  - O `fetch` é recusado pela API simulada antes de chegar à rede. O teste confere o bloqueio e a mensagem do laboratório. A CSP `connect-src 'none'` continua no documento.
+  - O Chromium informa a violação de script externo como `script-src-elem`; a verificação aceita essa diretiva.
+  - Não houve nenhuma mudança na segurança: cookies, `parent`, `top`, origem opaca, popups e IndexedDB continuam bloqueados.
+
+### Acessibilidade
+
+axe-core (WCAG 2.0 A e AA, 2.1 AA e 2.2 AA) em 40 páginas: as páginas dos 3 cursos, os planos de ensino, uma aula de cada módulo, listas e páginas de exercício, os 9 projetos, o painel, o currículo e a metodologia.
+
+- Nos dois temas (DevMaster Blue e Monochrome) e em 375, 768 e 1280 px: 240 execuções, **0 violações** e nenhuma rolagem horizontal.
+
+### Pendências
+
+- 5 referências com verificação pendente (bloqueio de rede do ambiente).
+- 6 aulas intermediárias sem exercício: HTML 1.5, 3.2, 4.2 e 4.4 e JavaScript 1.2 e 2.3.
+- 6 projetos dos cursos avançados continuam só planejados.
+- A suíte E2E mais antiga (`e2e.js`, da Etapa 4) foi substituída pela e2e3 e não foi executada.
