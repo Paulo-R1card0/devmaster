@@ -696,7 +696,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
     slug: 'css-avancado',
     area: 'Desenvolvimento web — arquitetura de estilos',
     ementa:
-      'Propriedades personalizadas, escopo e valores de reserva. Cálculos com calc(). Design tokens e temas claro e escuro. Problemas de escala em CSS. Metodologia BEM. Organização de arquivos. Camadas de cascata (@layer). Reset e normalização. Animações com @keyframes e seu controle. Pipeline de renderização: estilo, layout, pintura e composição. Propriedades seguras para animar. Animações acessíveis. Container queries e unidades de contêiner. Seletores :has(), :is() e :where(). Aninhamento nativo.',
+      'Propriedades personalizadas, escopo e valores de reserva. Cálculos com calc(). Design tokens e temas claro e escuro. Problemas de escala em CSS. Metodologia BEM. Organização de arquivos. Camadas de cascata (@layer). Reset e normalização. Animações com @keyframes e seu controle. Pipeline de renderização: estilo, layout, pintura e composição. Propriedades seguras para animar. Animações acessíveis. Container queries e unidades de contêiner. Seletores :has(), :is() e :where(). Aninhamento nativo. Baseline e @supports na decisão de uso em produção. Cores forçadas e alto contraste. Desempenho de CSS: contain, content-visibility e CSS crítico. Estilos para impressão.',
     justification: [
       'Em projetos grandes, o principal problema do CSS não é a sintaxe, mas a manutenção: estilos que vazam, conflitos imprevisíveis e duplicação. A disciplina trata o CSS como arquitetura.',
       'Recursos recentes da linguagem (camadas, container queries, :has()) mudam decisões que antes dependiam de convenções ou de JavaScript. Avaliá-los exige conhecer também seus limites de suporte.',
@@ -728,6 +728,10 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
         text: 'Projetar uma biblioteca de componentes que se adapta ao espaço disponível',
         level: 'criar',
       },
+      {
+        text: 'Avaliar a compatibilidade, a robustez em cores forçadas e o custo de carregamento de uma folha de estilos antes de publicá-la',
+        level: 'avaliar',
+      },
     ],
     competencies: [
       'Projetar sistemas de tema com tokens e propriedades personalizadas',
@@ -742,6 +746,9 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
       'Criar animações com @keyframes',
       'Usar container queries e unidades de contêiner',
       'Usar :has(), :is(), :where() e aninhamento nativo',
+      'Consultar o status Baseline e escrever recuos com @supports',
+      'Adaptar interfaces a cores forçadas e à impressão',
+      'Reduzir o custo de renderização com contain e content-visibility',
     ],
     methodology: [
       'As aulas analisam problemas de folhas de estilo reais (vazamentos, conflitos, duplicação) antes de apresentar a técnica que os resolve.',
@@ -901,6 +908,38 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Explicar a diferença entre media query e container query para um mesmo componente.',
           'Prever a especificidade de :is() e de :where().',
           'Usar :has() para estilizar um elemento a partir de seu conteúdo.',
+        ],
+      },
+      {
+        objective:
+          'Levar folhas de estilo à produção com decisões de compatibilidade, robustez e desempenho justificadas.',
+        justification:
+          'Os recursos modernos estudados no curso têm datas de suporte diferentes, e uma interface também é usada com cores forçadas, em papel e em aparelhos lentos. O módulo fecha o curso ensinando a decidir com dados (Baseline, medições) e a testar fora do cenário padrão.',
+        competencies: [
+          {
+            id: 'css-avancado.m5.c1',
+            text: 'Avaliar o suporte de um recurso com Baseline e escrever recuos com @supports',
+          },
+          {
+            id: 'css-avancado.m5.c2',
+            text: 'Adaptar interfaces a cores forçadas, impressão e carregamento eficiente',
+          },
+        ],
+        prerequisites: [
+          'Container queries e novos seletores (módulo 4).',
+          'Pipeline de renderização (módulo 3).',
+        ],
+        consolidation: {
+          title: 'Revisão de prontidão para produção',
+          description:
+            'Revisar a biblioteca de componentes do módulo 4: registrar o status Baseline de cada recurso usado, testar a página com cores forçadas emuladas no DevTools, criar uma folha de impressão e medir o efeito de content-visibility em uma lista longa.',
+          formats: ['implementacao', 'autoavaliacao'],
+        },
+        mastery: [
+          'Classificar um recurso como Baseline amplamente disponível, recentemente disponível ou limitado e justificar seu uso.',
+          'Escrever um bloco @supports com recuo que mantém o conteúdo utilizável.',
+          'Prever o que muda em um componente no modo de cores forçadas.',
+          'Explicar quando content-visibility: auto melhora a renderização e o que ele preserva.',
         ],
       },
     ],

@@ -302,6 +302,7 @@ export const CSS_COURSES: readonly CourseRecord[] = [
       'Desenvolver animações com keyframes sem prejudicar a performance',
       'Criar componentes que se adaptam ao contêiner com container queries',
       'Usar seletores modernos como :has(), :is() e :where()',
+      'Avaliar a compatibilidade, a robustez e o desempenho do CSS antes de levá-lo à produção',
     ],
     prerequisites: [
       {
@@ -372,6 +373,21 @@ export const CSS_COURSES: readonly CourseRecord[] = [
           'O seletor :has()',
           'Seletores :is() e :where()',
           'Aninhamento nativo de CSS',
+        ],
+      },
+      {
+        title: 'Compatibilidade, robustez e desempenho',
+        description:
+          'Decida quais recursos usar em produção, respeite as preferências de contraste do sistema e entregue CSS rápido na tela e no papel.',
+        objectives: [
+          'Avaliar o suporte de recursos com Baseline e @supports',
+          'Adaptar interfaces a cores forçadas, impressão e carregamento eficiente',
+        ],
+        lessons: [
+          '@supports e Baseline: decidindo o que usar em produção',
+          'Cores forçadas e alto contraste',
+          'Desempenho de CSS: contain, content-visibility e CSS crítico',
+          'Estilos para impressão',
         ],
       },
     ],

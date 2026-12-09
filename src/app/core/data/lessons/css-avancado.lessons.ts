@@ -1,18 +1,22 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { css, html, js, MDN } from './helpers';
+import { MODULE_2 } from './css-avancado.m2.lessons';
+import { MODULE_3 } from './css-avancado.m3.lessons';
+import { MODULE_4 } from './css-avancado.m4.lessons';
+import { MODULE_5 } from './css-avancado.m5.lessons';
 
 // CSS Avançado — Módulo 1: Variáveis CSS e temas
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'propriedades-personalizadas-e-escopo': {
     introduction: [
       'Em projetos grandes, a mesma cor de marca, o mesmo raio de borda e os mesmos espaçamentos aparecem em dezenas de regras. Quando o design muda, alguém precisa encontrar e substituir cada ocorrência. As **propriedades personalizadas** (custom properties), conhecidas como variáveis CSS, resolvem isso: o valor é declarado uma vez e reutilizado em todo o projeto.',
-      'Diferentemente das variáveis de pré-processadores como Sass, as propriedades personalizadas existem no navegador, participam da cascata e podem mudar em tempo de execução. Nesta aula você vai entender essa diferença e explorar o escopo, que é o que as torna tão poderosas.',
+      'Diferentemente das variáveis de pré-processadores como Sass, as propriedades personalizadas existem no navegador, participam da cascata e podem mudar em tempo de execução. Nesta aula você vai entender essa diferença, explorar o escopo, que é o que as torna tão poderosas, e registrar propriedades com `@property`, que lhes dá tipo, valor inicial e a capacidade de serem animadas.',
     ],
     objectives: [
-      'Declarar propriedades personalizadas e lê-las com `var()`',
-      'Explicar como herança e cascata definem o valor de uma variável',
-      'Usar o escopo para criar variações de componentes',
+      'Prever o valor que um elemento recebe de uma propriedade personalizada pela cascata, herança e escopo',
+      'Aplicar o escopo para criar variações de componentes sem repetir declarações',
+      'Registrar propriedades com `@property`, definindo sintaxe, herança e valor inicial',
       'Diferenciar propriedades personalizadas de variáveis de pré-processadores',
     ],
     priorKnowledge: [
@@ -115,6 +119,39 @@ export const CONTENT: CourseLessonContent = {
           'As duas podem conviver: o Sass é útil para lógica de build (laços, mixins), e as propriedades personalizadas para valores que mudam com o contexto, como temas.',
         ],
       },
+      { type: 'heading', text: 'Propriedades registradas com `@property`' },
+      {
+        type: 'paragraph',
+        text: 'Para o navegador, uma propriedade personalizada comum é apenas um trecho de texto: ele não sabe se `--progresso: 40%` é uma porcentagem, e por isso não consegue fazer uma transição suave entre dois valores. A regra `@property` **registra** a propriedade com um tipo, e isso muda o seu comportamento.',
+      },
+      {
+        type: 'code',
+        sample: css(
+          `
+          @property --progresso {
+            syntax: '<percentage>';
+            inherits: false;
+            initial-value: 0%;
+          }
+
+          .barra {
+            background: linear-gradient(to right, #16a34a var(--progresso), #e2e8f0 0);
+            transition: --progresso 600ms ease-out;
+          }
+
+          .barra[data-concluida] {
+            --progresso: 100%;
+          }
+          `,
+        ),
+        explanation: [
+          '`syntax` define o tipo aceito: `<percentage>`, `<length>`, `<color>`, `<number>`, `<angle>`, entre outros. `*` aceita qualquer valor, como uma propriedade não registrada.',
+          '`inherits: false` faz a propriedade **não** ser herdada: cada elemento parte do `initial-value`, a menos que a declare. Propriedades não registradas são sempre herdadas.',
+          '`initial-value` é o valor usado quando nada foi declarado. Um valor que não corresponde à sintaxe é descartado, e vale o `initial-value`, e não um texto inválido que quebraria a propriedade que o usa.',
+          'Como o navegador sabe que é uma porcentagem, a transição de 0% a 100% é interpolada quadro a quadro. Sem o registro, a variável salta de um valor para o outro.',
+          'Segundo o Baseline, `@property` está disponível nos principais navegadores desde julho de 2024 (status "recentemente disponível", consulta em 09/12/2026).',
+        ],
+      },
       {
         type: 'example',
         title: 'Lendo e alterando variáveis com JavaScript',
@@ -133,6 +170,47 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           '`getPropertyValue` devolve o valor como texto, possivelmente com espaços no início; use `.trim()` antes de compará-lo.',
           'Uma única chamada a `setProperty` atualiza todos os componentes que dependem da variável.',
+        ],
+      },
+      {
+        type: 'example',
+        title: 'Variável registrada x não registrada',
+        text: 'Cole no laboratório (HTML). As duas barras recebem a mesma transição; só a primeira usa uma propriedade registrada.',
+        sample: html(
+          `
+          <style>
+            @property --registrada {
+              syntax: '<percentage>';
+              inherits: false;
+              initial-value: 0%;
+            }
+            .barra { height: 12px; margin: 8px 0; transition: --registrada 1s linear, --livre 1s linear; }
+            #a { background: linear-gradient(to right, #16a34a var(--registrada), #e2e8f0 0); }
+            #b { --livre: 0%; background: linear-gradient(to right, #16a34a var(--livre), #e2e8f0 0); }
+            #a.cheia { --registrada: 100%; }
+            #b.cheia { --livre: 100%; }
+            .pai { --registrada: 40%; }
+          </style>
+          <div class="barra" id="a"></div>
+          <div class="barra" id="b"></div>
+          <div class="pai"><span id="filho"></span></div>
+
+          <script>
+            const valor = (id, nome) => getComputedStyle(document.getElementById(id)).getPropertyValue(nome).trim();
+            console.log('o filho de .pai herda --registrada?', valor('filho', '--registrada'));
+            requestAnimationFrame(() => {
+              document.getElementById('a').classList.add('cheia');
+              document.getElementById('b').classList.add('cheia');
+              setTimeout(() => {
+                console.log('após 0,5 s: registrada =', valor('a', '--registrada'), '| não registrada =', valor('b', '--livre'));
+              }, 500);
+            });
+          </script>
+          `,
+        ),
+        explanation: [
+          'O filho de `.pai` mostra `0%`: com `inherits: false`, ele não recebe os 40% do pai e fica com o valor inicial.',
+          'Na metade da transição, a propriedade registrada está em torno de `50%`, enquanto a não registrada já está em `100%`: ela saltou direto para o valor final, e a segunda barra se preenche de uma vez.',
         ],
       },
       {
@@ -229,6 +307,11 @@ export const CONTENT: CourseLessonContent = {
           '`var()` só funciona em **valores** de propriedades. `@media (min-width: var(--tablet))` não funciona; nesse caso, use variáveis do pré-processador ou valores literais.',
       },
       {
+        title: 'Esperar transição de uma variável não registrada',
+        description:
+          'Uma transição em `--progresso` só é suave se a propriedade for registrada com `@property` e um tipo animável. Sem o registro, o valor salta.',
+      },
+      {
         title: 'Declarar tudo no `:root` por padrão',
         description:
           'Variáveis que só fazem sentido para um componente devem ser declaradas nele. Isso deixa claro de onde vêm e evita que um ajuste local afete a página inteira.',
@@ -239,6 +322,7 @@ export const CONTENT: CourseLessonContent = {
       'Elas são herdadas e podem ser redefinidas em qualquer seletor, como qualquer propriedade CSS.',
       'O escopo permite criar variações de componentes trocando apenas os valores das variáveis.',
       'Ao contrário das variáveis do Sass, elas existem no navegador e podem mudar em tempo de execução.',
+      '`@property` registra uma propriedade com tipo, herança e valor inicial, o que permite animá-la.',
     ],
     reflection: [
       {
@@ -289,8 +373,12 @@ export const CONTENT: CourseLessonContent = {
         question: 'É possível usar `var()` dentro de uma condição de media query?',
         answer: 'Não. `var()` só funciona em valores de propriedades.',
       },
+      {
+        question: 'Uma propriedade registrada com `inherits: false` passa para os filhos?',
+        answer: 'Não. Cada elemento usa o `initial-value`, a menos que declare outro valor.',
+      },
     ],
-    estimatedMinutes: 60,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Using CSS custom properties (variables)',
@@ -302,6 +390,16 @@ export const CONTENT: CourseLessonContent = {
         source: 'web.dev (em inglês)',
         url: 'https://web.dev/learn/css/custom-properties',
       },
+      {
+        title: '@property',
+        source: 'MDN Web Docs (em inglês)',
+        url: `${MDN}/Web/CSS/Reference/At-rules/@property`,
+      },
+      {
+        title: 'CSS Properties and Values API Level 1',
+        source: 'W3C (em inglês)',
+        url: 'https://www.w3.org/TR/css-properties-values-api-1/',
+      },
     ],
   },
 
@@ -311,10 +409,10 @@ export const CONTENT: CourseLessonContent = {
       'Nesta aula você vai aprender a sintaxe de reserva do `var()`, o comportamento de valores inválidos, as regras do `calc()` e o uso de `min()`, `max()` e `clamp()` com variáveis.',
     ],
     objectives: [
-      'Definir valores de reserva com o segundo argumento de `var()`',
-      'Explicar o que acontece quando uma variável tem um valor inválido no momento do cálculo',
+      'Prever o valor final de uma declaração quando a variável falta, tem valor inválido ou é registrada com `@property`',
+      'Aplicar valores de reserva encadeados para criar componentes configuráveis',
       'Combinar variáveis e unidades com `calc()`',
-      'Criar escalas e medidas fluidas com `calc()` e `clamp()`',
+      'Avaliar fórmulas de tipografia fluida com `clamp()` quanto à legibilidade e ao zoom',
     ],
     priorKnowledge: [
       'Declaração e escopo de propriedades personalizadas (aula 1.1).',
@@ -367,6 +465,7 @@ export const CONTENT: CourseLessonContent = {
           'Sem `var()`, uma segunda declaração inválida seria descartada e os `20px` valeriam.',
           'Com `var()`, a segunda declaração é aceita na leitura e falha só no cálculo. Como `font-size` é herdável, o parágrafo herda o tamanho do pai, e não fica com `20px`.',
           'Esse comportamento explica muitos estilos que "somem" sem erro aparente. O DevTools mostra o valor final na aba Computed.',
+          'Com uma propriedade **registrada** (aula 1.1), o valor fora da sintaxe é descartado na própria variável, que fica com o `initial-value`. Quem usa a variável recebe um valor válido do tipo certo.',
         ],
       },
       { type: 'heading', text: 'Cálculos com `calc()`' },
@@ -430,6 +529,52 @@ export const CONTENT: CourseLessonContent = {
           '`min()` escolhe o menor valor: o conteúdo ocupa a largura disponível menos 32px, mas nunca passa de `72rem`. Dentro de `min()`, `max()` e `clamp()` não é preciso escrever `calc()`.',
           '`clamp(mínimo, ideal, máximo)` cria um valor fluido que cresce com a tela, preso entre um piso e um teto. É a base da tipografia fluida.',
           'Use `rem` no mínimo e no máximo do tamanho da fonte, para que a escolha de tamanho do usuário no navegador continue sendo respeitada.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Título com tamanho fluido',
+        text: 'O título deve crescer com a tela, mas continuar ampliável pelo zoom do navegador (critério 1.4.4 da WCAG, Redimensionar texto).',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            h1 {
+              font-size: 5vw;
+            }
+          `,
+            ),
+            comment:
+              'Fica minúsculo em celulares e enorme em monitores largos. Pior: a falha F94 da WCAG documenta que texto definido só em unidades de viewport não acompanha o zoom nem o tamanho de fonte escolhido pelo usuário.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            h1 {
+              font-size: 1.5rem;
+            }
+            @media (min-width: 48rem) {
+              h1 { font-size: 2.25rem; }
+            }
+          `,
+            ),
+            comment:
+              'Usa `rem`, que respeita zoom e preferências, e ajusta o tamanho em telas maiores. Mas a mudança acontece em saltos, e cada novo tamanho exige outro ponto de quebra.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            h1 {
+              font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem);
+            }
+          `,
+            ),
+            comment:
+              'Cresce de forma contínua entre um piso e um teto em `rem`. O termo do meio mistura `rem` com `vw`, então o zoom e o tamanho de fonte do usuário continuam influenciando o resultado. Confira com zoom de 200% que o texto realmente aumenta.',
+          },
         ],
       },
       {
@@ -535,8 +680,13 @@ export const CONTENT: CourseLessonContent = {
         question: 'Em `clamp(16px, 4vw, 24px)`, qual é o valor máximo?',
         answer: '24px.',
       },
+      {
+        question: 'Por que `font-size: 5vw` é um problema de acessibilidade?',
+        answer:
+          'Porque texto definido só em unidades de viewport não acompanha o zoom do navegador (falha F94 da WCAG, critério 1.4.4).',
+      },
     ],
-    estimatedMinutes: 55,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'var()',
@@ -553,6 +703,12 @@ export const CONTENT: CourseLessonContent = {
         source: 'MDN Web Docs (em inglês)',
         url: `${MDN}/Web/CSS/Reference/Values/clamp`,
       },
+      {
+        title:
+          'F94: Failure of Success Criterion 1.4.4 due to incorrect use of viewport units to resize text',
+        source: 'W3C WAI (em inglês)',
+        url: 'https://www.w3.org/WAI/WCAG22/Techniques/failures/F94',
+      },
     ],
   },
 
@@ -562,9 +718,9 @@ export const CONTENT: CourseLessonContent = {
       'Nesta aula você vai organizar tokens em camadas, escolher bons nomes e implementá-los com propriedades personalizadas, preparando o terreno para os temas da próxima aula.',
     ],
     objectives: [
-      'Explicar o que são design tokens e o problema que resolvem',
-      'Organizar tokens em camadas: primitivos, semânticos e de componente',
-      'Nomear tokens pela função, e não pelo valor',
+      'Analisar uma folha de estilos para encontrar valores repetidos e inconsistentes que deveriam ser tokens',
+      'Projetar tokens em camadas: primitivos, semânticos e de componente',
+      'Avaliar nomes de tokens, preferindo os que descrevem a função, e não o valor',
       'Implementar uma base de tokens com propriedades personalizadas',
     ],
     priorKnowledge: ['Propriedades personalizadas, escopo e cálculos (aulas 1.1 e 1.2).'],
@@ -662,8 +818,54 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Cor do link e do botão de ação',
+        text: 'A equipe decide que a cor de ação passará de azul para verde.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            .botao { background: #2563eb; }
+            .link { color: #2564eb; }
+          `,
+            ),
+            comment:
+              'Valores soltos, e já divergentes (`#2563eb` e `#2564eb`). A mudança exige buscar cada ocorrência, e a busca por texto não encontra a cor quase igual.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            :root { --azul-600: #2563eb; }
+            .botao { background: var(--azul-600); }
+            .link { color: var(--azul-600); }
+          `,
+            ),
+            comment:
+              'Um único valor, com nome. Mas os componentes usam o primitivo: para passar a verde, ou `--azul-600` passa a guardar verde, e o nome mente, ou cada componente é editado.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            :root {
+              --azul-600: #2563eb;
+              --verde-700: #15803d;
+              --cor-acao: var(--azul-600);
+            }
+            .botao { background: var(--cor-acao); }
+            .link { color: var(--cor-acao); }
+          `,
+            ),
+            comment:
+              'Os componentes dependem da função (`--cor-acao`). A mudança é uma linha, `--cor-acao: var(--verde-700)`, e todos os nomes continuam verdadeiros. Confira o contraste da nova cor antes de trocar.',
+          },
+        ],
+      },
+      {
         type: 'paragraph',
-        text: 'O próprio DevMaster segue essa ideia: cores, espaçamentos, raios e breakpoints ficam centralizados em um arquivo de tokens (hoje com variáveis do Sass), e os componentes usam apenas esses nomes.',
+        text: 'O próprio DevMaster segue essa ideia e combina as duas tecnologias da aula 1.1. O arquivo `src/styles/_tokens.scss` define nomes do Sass, como `$color-surface`, usados pelos componentes; os de cor apontam para propriedades personalizadas (`var(--dm-surface-base)`), que o serviço de temas preenche no `<html>`. O Sass oferece nomes estáveis no código, e as variáveis CSS permitem trocar o tema sem recompilar.',
       },
       {
         type: 'practice',
@@ -763,7 +965,7 @@ export const CONTENT: CourseLessonContent = {
         answer: 'Primitivos, semânticos e de componente.',
       },
     ],
-    estimatedMinutes: 60,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Design Tokens Community Group',
@@ -785,9 +987,9 @@ export const CONTENT: CourseLessonContent = {
     ],
     objectives: [
       'Aplicar um tema escuro a partir da preferência do sistema',
-      'Usar a propriedade `color-scheme` para ajustar elementos nativos',
+      'Usar a propriedade `color-scheme` e a função `light-dark()` para ajustar elementos nativos e tokens',
       'Implementar a troca manual de tema com um atributo no `<html>`',
-      'Projetar cores escuras com contraste adequado',
+      'Avaliar o contraste de cada tema separadamente, projetando as cores do tema escuro',
     ],
     priorKnowledge: [
       'Design tokens semânticos (aula 1.3).',
@@ -878,7 +1080,31 @@ export const CONTENT: CourseLessonContent = {
           'Sem `data-tema`, vale a preferência do sistema.',
           '`data-tema="claro"` bloqueia o tema escuro mesmo com o sistema no escuro.',
           '`data-tema="escuro"` força o escuro em qualquer sistema.',
-          'O bloco escuro aparece duas vezes; em projetos reais, pré-processadores ou ferramentas de build evitam essa repetição.',
+          'O bloco escuro aparece duas vezes. A função `light-dark()`, a seguir, elimina essa repetição.',
+        ],
+      },
+      { type: 'heading', text: 'Uma única declaração com `light-dark()`' },
+      {
+        type: 'code',
+        sample: css(
+          `
+          :root {
+            color-scheme: light dark;
+            --cor-fundo: light-dark(#ffffff, #080d18);
+            --cor-texto: light-dark(#0f172a, #f8fafc);
+            --cor-acao: light-dark(#2563eb, #60a5fa);
+          }
+
+          :root[data-tema='claro'] { color-scheme: light; }
+          :root[data-tema='escuro'] { color-scheme: dark; }
+          `,
+          'temas.css',
+        ),
+        explanation: [
+          '`light-dark(claro, escuro)` escolhe a primeira cor quando o esquema usado pelo elemento é claro, e a segunda quando é escuro.',
+          'O esquema vem de `color-scheme`: com `light dark`, segue o sistema; a escolha manual só precisa fixar `color-scheme: light` ou `dark`. Cada cor fica escrita uma única vez, lado a lado com a sua versão escura.',
+          'A função só aceita cores. Tokens que não são cores (sombras, imagens) continuam precisando da media query.',
+          'Segundo o Baseline, `light-dark()` é amplamente disponível desde novembro de 2026 (consulta em 09/12/2026). Para atender navegadores mais antigos, declare antes um valor simples: `color: #0f172a; color: light-dark(#0f172a, #f8fafc);`.',
         ],
       },
       {
@@ -938,6 +1164,95 @@ export const CONTENT: CourseLessonContent = {
         text: 'No Chrome DevTools, abra o menu de comandos (`Ctrl + Shift + P`), digite "Rendering" e abra o painel. Na opção **Emulate CSS media feature prefers-color-scheme**, alterne entre `light` e `dark` para ver a página reagir em tempo real, sem mudar as configurações do computador.',
       },
       {
+        type: 'example',
+        title: '`light-dark()` no laboratório',
+        text: 'Cole no laboratório (HTML). O botão alterna `color-scheme` no `<html>`, e as cores mudam sem nenhuma regra duplicada.',
+        sample: html(
+          `
+          <style>
+            :root {
+              color-scheme: light;
+              --cor-fundo: light-dark(#ffffff, #080d18);
+              --cor-texto: light-dark(#0f172a, #f8fafc);
+            }
+            :root[data-tema='escuro'] { color-scheme: dark; }
+            body { background: var(--cor-fundo); color: var(--cor-texto); }
+          </style>
+          <button type="button" id="alternar" aria-pressed="false">Tema escuro</button>
+          <p>Texto de exemplo. <label>Campo <input value="nativo"></label></p>
+
+          <script>
+            const raiz = document.documentElement;
+            const botao = document.getElementById('alternar');
+            const mostrar = () => console.log(raiz.dataset.tema ?? 'claro', '| texto:', getComputedStyle(document.body).color);
+            mostrar();
+            botao.addEventListener('click', () => {
+              const escuro = raiz.dataset.tema !== 'escuro';
+              if (escuro) raiz.dataset.tema = 'escuro'; else delete raiz.dataset.tema;
+              botao.setAttribute('aria-pressed', String(escuro));
+              mostrar();
+            });
+          </script>
+          `,
+        ),
+        explanation: [
+          'O console mostra `claro | texto: rgb(15, 23, 42)` e, após o clique, `escuro | texto: rgb(248, 250, 252)`.',
+          'O campo de texto também muda de aparência, porque `color-scheme: dark` vale para os controles nativos.',
+          'Para manter o foco em `light-dark()`, o exemplo não guarda a escolha. No projeto, combine-o com o script da seção anterior, que a salva no `localStorage`.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Tema escuro de um cartão',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+            .cartao { background: #ffffff; color: #0f172a; }
+            .tema-escuro .cartao { background: #101a2c; color: #f8fafc; }
+            .tema-escuro .botao { background: #60a5fa; }
+            /* ... uma regra extra para cada componente */
+          `,
+            ),
+            comment:
+              'Cada componente ganha uma segunda regra para o escuro. Um componente novo esquecido fica claro no meio da página, e a preferência do sistema é ignorada.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+            :root { --cor-superficie: #ffffff; --cor-texto: #0f172a; }
+            @media (prefers-color-scheme: dark) {
+              :root:not([data-tema='claro']) { --cor-superficie: #101a2c; --cor-texto: #f8fafc; }
+            }
+            :root[data-tema='escuro'] { --cor-superficie: #101a2c; --cor-texto: #f8fafc; }
+            .cartao { background: var(--cor-superficie); color: var(--cor-texto); }
+          `,
+            ),
+            comment:
+              'Os componentes usam tokens e não sabem qual é o tema. Mas as cores escuras aparecem duas vezes, e as duas cópias precisam ser mantidas iguais.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+            :root {
+              color-scheme: light dark;
+              --cor-superficie: light-dark(#ffffff, #101a2c);
+              --cor-texto: light-dark(#0f172a, #f8fafc);
+            }
+            :root[data-tema='claro'] { color-scheme: light; }
+            :root[data-tema='escuro'] { color-scheme: dark; }
+            .cartao { background: var(--cor-superficie); color: var(--cor-texto); }
+          `,
+            ),
+            comment:
+              'Cada cor aparece uma vez, com as duas versões lado a lado; sistema, escolha manual e controles nativos dependem só de `color-scheme`. Para navegadores sem `light-dark()`, mantenha a versão "correta" como recuo.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Tema escuro com preferência do sistema e escolha manual',
         steps: [
@@ -973,6 +1288,7 @@ export const CONTENT: CourseLessonContent = {
       'Com tokens semânticos, trocar de tema é redefinir variáveis, sem reescrever componentes.',
       '`color-scheme: light dark` ajusta controles nativos e barras de rolagem.',
       'A troca manual usa um atributo no `<html>`, salvo em `localStorage`.',
+      '`light-dark()` escreve as duas versões de cada cor em uma declaração, controlada por `color-scheme`.',
       'Cada tema precisa ter contraste verificado de forma independente.',
     ],
     reflection: [
@@ -1025,7 +1341,7 @@ export const CONTENT: CourseLessonContent = {
         answer: 'No `localStorage`, aplicada como atributo no `<html>`.',
       },
     ],
-    estimatedMinutes: 65,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'prefers-color-scheme',
@@ -1042,6 +1358,19 @@ export const CONTENT: CourseLessonContent = {
         source: 'web.dev (em inglês)',
         url: 'https://web.dev/articles/prefers-color-scheme',
       },
+      {
+        title: 'light-dark()',
+        source: 'MDN Web Docs (em inglês)',
+        url: `${MDN}/Web/CSS/Reference/Values/color_value/light-dark`,
+      },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2,
+  ...MODULE_3,
+  ...MODULE_4,
+  ...MODULE_5,
 };

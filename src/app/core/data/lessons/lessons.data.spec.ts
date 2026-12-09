@@ -16,6 +16,7 @@ const COMPLETE_COURSES = [
   'javascript-intermediario',
   'javascript-avancado',
   'html-avancado',
+  'css-avancado',
 ];
 
 /** Todos os trechos de código de uma aula. */
