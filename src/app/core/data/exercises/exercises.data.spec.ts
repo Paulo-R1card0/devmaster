@@ -118,8 +118,9 @@ describe('exercise data', () => {
   });
   const BASIC = ['html-basico', 'css-basico', 'javascript-basico'];
   const INTERMEDIATE = ['html-intermediario', 'css-intermediario', 'javascript-intermediario'];
-  // Formações completas: exigências de modalidades e pistas (Etapas 9 e 10).
-  const COMPLETE = { básicos: BASIC, intermediários: INTERMEDIATE };
+  const ADVANCED = ['html-avancado', 'css-avancado', 'javascript-avancado'];
+  // Formações completas: exigências de modalidades e pistas (Etapas 9, 10 e 11).
+  const COMPLETE = { básicos: BASIC, intermediários: INTERMEDIATE, avançados: ADVANCED };
   const MODALITIES = [
     'completar',
     'construir',
@@ -139,10 +140,19 @@ describe('exercise data', () => {
     expect([...used].sort()).toEqual(MODALITIES);
   });
 
-  it('should cover all seven modalities in each intermediate course', () => {
-    for (const slug of INTERMEDIATE) {
+  it('should cover all seven modalities in each intermediate and advanced course', () => {
+    for (const slug of [...INTERMEDIATE, ...ADVANCED]) {
       const used = new Set(all.filter((e) => e.courseSlug === slug).map((e) => e.modality));
       expect([...used].sort(), slug).toEqual(MODALITIES);
+    }
+  });
+
+  it('should give at least one exercise to every lesson of the advanced courses', () => {
+    for (const slug of ADVANCED) {
+      const course = COURSES.find((c) => c.slug === slug)!;
+      const covered = new Set(all.filter((e) => e.courseSlug === slug).map((e) => e.lessonSlug));
+      for (const lesson of course.modules.flatMap((m) => m.lessons))
+        expect(covered.has(lesson.slug), `${slug}: ${lesson.slug}`).toBe(true);
     }
   });
 

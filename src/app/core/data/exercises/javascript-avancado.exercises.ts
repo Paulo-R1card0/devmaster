@@ -120,6 +120,11 @@ const EXISTING: readonly Exercise[] = [
     description:
       'O this depende de como a função é chamada, e arrow functions seguem uma regra própria.',
     instructions: ['Analise o código e escolha a saída.'],
+    hints: [
+      'Em `curso.normal()`, a função é chamada como método: `this` é o objeto antes do ponto.',
+      'Uma arrow function não tem `this` próprio: usa o do escopo onde foi escrita. No nível superior de um módulo, esse valor é `undefined`.',
+      '`typeof solta` não chama a função: só pergunta o tipo do valor guardado na variável.',
+    ],
     question:
       'O código abaixo está em um módulo (`<script type="module">`). O que ele exibe no console?',
     code: {

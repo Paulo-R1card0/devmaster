@@ -57,8 +57,15 @@ describe('Dados acadêmicos', () => {
     }
   });
 
-  it('should give exercise evidence to every competency of the intermediate courses', () => {
-    for (const slug of ['html-intermediario', 'css-intermediario', 'javascript-intermediario']) {
+  it('should give exercise evidence to every competency of the intermediate and advanced courses', () => {
+    for (const slug of [
+      'html-intermediario',
+      'css-intermediario',
+      'javascript-intermediario',
+      'html-avancado',
+      'css-avancado',
+      'javascript-avancado',
+    ]) {
       for (const module of academicBySlug(slug)!.modules) {
         for (const c of module.competencies)
           expect(c.evidence?.length ?? 0, c.id).toBeGreaterThan(0);

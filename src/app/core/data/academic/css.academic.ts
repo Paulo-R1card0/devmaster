@@ -809,11 +809,12 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-avancado.m1.c1',
             text: 'Declarar e reutilizar propriedades personalizadas com escopo adequado',
-            evidence: ['css-avancado-variaveis-e-escopo'],
+            evidence: ['css-avancado-variaveis-e-escopo', 'css-avancado-reserva-e-calc'],
           },
           {
             id: 'css-avancado.m1.c2',
             text: 'Implementar temas claro e escuro com design tokens',
+            evidence: ['css-avancado-tokens-semanticos', 'css-avancado-tema-escuro'],
           },
         ],
         prerequisites: ['Cascata e herança (CSS Básico, módulo 2).'],
@@ -822,7 +823,11 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver o sistema de temas do projeto, com tokens primitivos e semânticos, e avaliá-lo com a rubrica.',
           formats: ['implementacao', 'autoavaliacao'],
-          exercises: ['css-avancado-variaveis-e-escopo'],
+          exercises: [
+            'css-avancado-variaveis-e-escopo',
+            'css-avancado-tokens-semanticos',
+            'css-avancado-tema-escuro',
+          ],
         },
         mastery: [
           'Prever o valor de uma variável redefinida em um elemento descendente.',
@@ -838,10 +843,20 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-avancado.m2.c1',
             text: 'Nomear e organizar componentes com BEM e estrutura de arquivos',
+            evidence: [
+              'css-avancado-diagnostico-de-folha',
+              'css-avancado-nomes-bem',
+              'css-avancado-ordem-dos-arquivos',
+            ],
           },
           {
             id: 'css-avancado.m2.c2',
             text: 'Controlar a ordem da cascata com camadas',
+            evidence: [
+              'css-avancado-conflito-de-camadas',
+              'css-avancado-organizar-em-camadas',
+              'css-avancado-reset-em-camada',
+            ],
           },
         ],
         consolidation: {
@@ -849,6 +864,11 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Refatorar uma folha de estilos com conflitos usando BEM e @layer, comparando o número de seletores com id e de !important antes e depois.',
           formats: ['correcao-de-codigo', 'autoavaliacao'],
+          exercises: [
+            'css-avancado-nomes-bem',
+            'css-avancado-organizar-em-camadas',
+            'css-avancado-reset-em-camada',
+          ],
         },
         mastery: [
           'Identificar bloco, elemento e modificador em um componente.',
@@ -864,10 +884,20 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-avancado.m3.c1',
             text: 'Criar e controlar animações com @keyframes',
+            evidence: [
+              'css-avancado-carregador-animado',
+              'css-avancado-controle-da-animacao',
+              'css-avancado-pausar-animacao',
+            ],
           },
           {
             id: 'css-avancado.m3.c2',
             text: 'Avaliar o custo de renderização de uma animação',
+            evidence: [
+              'css-avancado-etapa-de-renderizacao',
+              'css-avancado-animar-com-transform',
+              'css-avancado-pausar-animacao',
+            ],
           },
         ],
         prerequisites: ['Transições e transformações (CSS Intermediário, módulo 4).'],
@@ -876,6 +906,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Comparar no painel de desempenho uma animação de width e outra de transform e registrar a diferença observada.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['css-avancado-animar-com-transform', 'css-avancado-pausar-animacao'],
         },
         mastery: [
           'Descrever as etapas estilo, layout, pintura e composição.',
@@ -892,10 +923,16 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-avancado.m4.c1',
             text: 'Adaptar componentes ao contêiner com container queries',
+            evidence: ['css-avancado-cartao-adaptavel', 'css-avancado-tipografia-do-conteiner'],
           },
           {
             id: 'css-avancado.m4.c2',
             text: 'Selecionar elementos com :has(), :is() e :where() e usar aninhamento nativo',
+            evidence: [
+              'css-avancado-formulario-com-has',
+              'css-avancado-especificidade-is-where',
+              'css-avancado-aninhar-sem-exagero',
+            ],
           },
         ],
         consolidation: {
@@ -903,6 +940,11 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver a biblioteca de componentes do projeto e avaliá-la com a rubrica, testando cada componente em contêineres de larguras diferentes.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: [
+            'css-avancado-cartao-adaptavel',
+            'css-avancado-formulario-com-has',
+            'css-avancado-aninhar-sem-exagero',
+          ],
         },
         mastery: [
           'Explicar a diferença entre media query e container query para um mesmo componente.',
@@ -919,10 +961,12 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-avancado.m5.c1',
             text: 'Avaliar o suporte de um recurso com Baseline e escrever recuos com @supports',
+            evidence: ['css-avancado-recuo-com-supports', 'css-avancado-listas-longas'],
           },
           {
             id: 'css-avancado.m5.c2',
             text: 'Adaptar interfaces a cores forçadas, impressão e carregamento eficiente',
+            evidence: ['css-avancado-cores-forcadas', 'css-avancado-versao-impressa'],
           },
         ],
         prerequisites: [
@@ -934,6 +978,12 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Revisar a biblioteca de componentes do módulo 4: registrar o status Baseline de cada recurso usado, testar a página com cores forçadas emuladas no DevTools, criar uma folha de impressão e medir o efeito de content-visibility em uma lista longa.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: [
+            'css-avancado-recuo-com-supports',
+            'css-avancado-cores-forcadas',
+            'css-avancado-listas-longas',
+            'css-avancado-versao-impressa',
+          ],
         },
         mastery: [
           'Classificar um recurso como Baseline amplamente disponível, recentemente disponível ou limitado e justificar seu uso.',

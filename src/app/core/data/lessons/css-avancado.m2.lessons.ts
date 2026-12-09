@@ -1217,7 +1217,7 @@ export const MODULE_2: CourseLessonContent = {
         sample: css(
           `
           @layer reset {
-            :where(*, *::before, *::after) {
+            :where(*), :where(*)::before, :where(*)::after {
               box-sizing: border-box;
             }
 
@@ -1244,7 +1244,7 @@ export const MODULE_2: CourseLessonContent = {
           'reset.css',
         ),
         explanation: [
-          '`box-sizing: border-box`: largura e altura passam a incluir padding e borda, o que torna as medidas previsíveis (CSS Básico, aula 4.2).',
+          '`box-sizing: border-box`: largura e altura passam a incluir padding e borda, o que torna as medidas previsíveis (CSS Básico, aula 4.2). Pseudoelementos não podem ficar dentro de `:where()` (o navegador descarta essa parte da lista); por isso eles vêm depois: `:where(*)::before`. Essa parte tem especificidade (0,0,1), o que não atrapalha, porque a camada `reset` perde para as seguintes.',
           '`body`: remove a margem padrão de 8px, garante a altura mínima da tela e define uma altura de linha confortável para leitura (1,5 também é a referência do critério 1.4.12 da WCAG, Espaçamento de texto).',
           'Mídias: `display: block` remove o espaço que aparece abaixo de imagens tratadas como texto, e `max-width: 100%` impede que elas estourem o contêiner.',
           '`font: inherit` faz campos e botões usarem a fonte da página, em vez da fonte padrão dos controles, menor e diferente.',
@@ -1345,7 +1345,7 @@ export const MODULE_2: CourseLessonContent = {
               `
             @layer reset, base, componentes, utilitarios;
             @layer reset {
-              :where(*, *::before, *::after) { box-sizing: border-box; }
+              :where(*), :where(*)::before, :where(*)::after { box-sizing: border-box; }
               :where(body) { margin: 0; line-height: 1.5; }
               :where(img, svg, video) { display: block; max-width: 100%; }
               :where(input, button, textarea, select) { font: inherit; }
