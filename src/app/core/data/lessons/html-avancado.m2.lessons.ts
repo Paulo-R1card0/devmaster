@@ -1162,10 +1162,10 @@ export const MODULE_2: CourseLessonContent = {
       {
         type: 'example',
         title: 'Do diagnóstico à correção',
-        text: 'Um relatório de celular mostra LCP de 4,1 s (ruim), CLS de 0,24 (ruim) e TBT de 150 ms. Os diagnósticos citam (títulos em tradução livre): "Elemento de LCP carregado de forma adiada" (a capa tem `loading="lazy"`), "Imagens sem dimensões explícitas" (cinco imagens) e "Exibir imagens em formatos modernos" (economia estimada de 380 KB).',
+        text: 'Um relatório de celular mostra LCP de 4,1 s (ruim), CLS de 0,24 (a melhorar, perto do limite de 0,25, acima do qual o web.dev o considera ruim) e TBT de 150 ms. Os diagnósticos citam (títulos em tradução livre): "Elemento de LCP carregado de forma adiada" (a capa tem `loading="lazy"`), "Imagens sem dimensões explícitas" (cinco imagens) e "Exibir imagens em formatos modernos" (economia estimada de 380 KB).',
         explanation: [
           'Prioridade 1: remover `lazy` da capa e acrescentar `fetchpriority="high"` (aulas 2.3 e 2.4). Ataca a pior métrica com uma mudança pequena.',
-          'Prioridade 2: `width` e `height` nas cinco imagens (aula 2.3). Ataca o CLS, também ruim.',
+          'Prioridade 2: `width` e `height` nas cinco imagens (aula 2.3). Ataca o CLS, que está perto do limite considerado ruim.',
           'Prioridade 3: AVIF e WebP com `<picture>` (aula 2.2). Ganho real, mas exige gerar arquivos e muda o fluxo de publicação.',
           'O TBT de 150 ms já está em uma faixa razoável; não é a prioridade deste relatório.',
         ],

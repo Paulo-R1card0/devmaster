@@ -1,9 +1,11 @@
 import { Exercise } from '../../models/exercise.model';
 import { dedent as c } from '../lessons/helpers';
+import { EXERCISES_M1_3 } from './html-avancado.m1-3.exercises';
+import { EXERCISES_M4_5 } from './html-avancado.m4-5.exercises';
 
 const course = 'html-avancado';
 
-export const EXERCISES: readonly Exercise[] = [
+const EXISTING: readonly Exercise[] = [
   {
     id: 'html-avancado-botao-acessivel',
     courseSlug: course,
@@ -21,7 +23,11 @@ export const EXERCISES: readonly Exercise[] = [
       'Dê ao botão um nome acessível em texto, já que "✕" não diz o que ele faz.',
       'O JavaScript (não editável) continua chamando `fechar()` no clique.',
     ],
-    hints: ['Para manter só o ícone visível, use `aria-label` com o nome do botão.'],
+    hints: [
+      'Uma `div` com `onclick` não recebe foco pelo teclado nem é anunciada como botão. O elemento `<button>` já traz as duas coisas.',
+      'Fora de um formulário, use `type="button"`: assim o botão nunca envia nada por engano.',
+      'Para manter só o ícone visível, use `aria-label` com o nome do botão.',
+    ],
     starter: {
       html: c(`
         <div class="aviso">
@@ -116,6 +122,10 @@ export const EXERCISES: readonly Exercise[] = [
     title: 'A primeira regra da ARIA',
     description: 'ARIA complementa o HTML, mas não substitui elementos nativos.',
     instructions: ['Escolha a implementação mais adequada.'],
+    hints: [
+      'A primeira regra da ARIA: se existe um elemento nativo com o papel e o comportamento de que você precisa, use-o.',
+      'O HTML não tem um atributo para dizer "este menu está aberto". É aí que a ARIA complementa o elemento nativo.',
+    ],
     question:
       'Você precisa de um controle que abre e fecha um menu de navegação. Qual implementação é a mais adequada?',
     options: [
@@ -153,3 +163,5 @@ export const EXERCISES: readonly Exercise[] = [
     },
   },
 ];
+
+export const EXERCISES: readonly Exercise[] = [...EXISTING, ...EXERCISES_M1_3, ...EXERCISES_M4_5];

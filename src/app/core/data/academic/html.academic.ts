@@ -803,16 +803,20 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-avancado.m1.c1',
             text: 'Garantir operação completa por teclado com foco visível e ordem lógica',
-            evidence: ['html-avancado-botao-acessivel'],
+            evidence: ['html-avancado-botao-acessivel', 'html-avancado-nome-acessivel'],
           },
           {
             id: 'html-avancado.m1.c2',
             text: 'Usar ARIA somente quando a semântica nativa não atende',
-            evidence: ['html-avancado-primeira-regra-aria'],
+            evidence: ['html-avancado-primeira-regra-aria', 'html-avancado-nome-acessivel'],
           },
           {
             id: 'html-avancado.m1.c3',
             text: 'Conduzir uma auditoria e registrar problemas com critérios da WCAG',
+            evidence: [
+              'html-avancado-classificar-criterios',
+              'html-avancado-relatorio-de-auditoria',
+            ],
           },
         ],
         consolidation: {
@@ -820,7 +824,11 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Auditar a página fornecida no projeto, classificar cada problema pelo critério da WCAG e aplicar as correções.',
           formats: ['implementacao', 'questoes-objetivas', 'autoavaliacao'],
-          exercises: ['html-avancado-botao-acessivel', 'html-avancado-primeira-regra-aria'],
+          exercises: [
+            'html-avancado-botao-acessivel',
+            'html-avancado-primeira-regra-aria',
+            'html-avancado-relatorio-de-auditoria',
+          ],
         },
         mastery: [
           'Percorrer uma página inteira só com teclado e apontar onde o foco se perde.',
@@ -837,10 +845,16 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-avancado.m2.c1',
             text: 'Servir imagens adequadas a cada tela e resolução com srcset, sizes e picture',
+            evidence: ['html-avancado-escolha-do-srcset', 'html-avancado-direcao-de-arte'],
           },
           {
             id: 'html-avancado.m2.c2',
             text: 'Controlar a prioridade de carregamento e medir o resultado',
+            evidence: [
+              'html-avancado-lazy-sem-prejudicar-lcp',
+              'html-avancado-prioridade-de-recursos',
+              'html-avancado-ler-relatorio-lighthouse',
+            ],
           },
         ],
         prerequisites: ['Imagens e texto alternativo (HTML Básico, aula 3.4).'],
@@ -849,6 +863,11 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Medir uma página com o Lighthouse, aplicar imagens responsivas e carregamento sob demanda e comparar as medições antes e depois.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: [
+            'html-avancado-direcao-de-arte',
+            'html-avancado-prioridade-de-recursos',
+            'html-avancado-ler-relatorio-lighthouse',
+          ],
         },
         mastery: [
           'Calcular qual arquivo o navegador escolhe para uma combinação de sizes e largura de tela.',
@@ -865,10 +884,17 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-avancado.m3.c1',
             text: 'Substituir componentes improvisados por details, dialog e popover',
+            evidence: [
+              'html-avancado-acordeao-nativo',
+              'html-avancado-modal-acessivel',
+              'html-avancado-popover-ou-dialog',
+              'html-avancado-progress-ou-meter',
+            ],
           },
           {
             id: 'html-avancado.m3.c2',
             text: 'Controlar o foco de partes inativas da página com inert',
+            evidence: ['html-avancado-painel-inerte'],
           },
         ],
         prerequisites: [
@@ -879,6 +905,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Trocar um modal e um acordeão feitos com div por dialog e details, comparando o comportamento de teclado antes e depois.',
           formats: ['correcao-de-codigo', 'autoavaliacao'],
+          exercises: ['html-avancado-modal-acessivel', 'html-avancado-painel-inerte'],
         },
         mastery: [
           'Explicar a diferença entre show() e showModal() para o foco e o restante da página.',
@@ -894,10 +921,17 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-avancado.m4.c1',
             text: 'Criar e registrar Custom Elements com template, Shadow DOM e slots',
+            evidence: [
+              'html-avancado-lista-com-template',
+              'html-avancado-elemento-personalizado',
+              'html-avancado-o-que-o-shadow-isola',
+              'html-avancado-cartao-com-slots',
+            ],
           },
           {
             id: 'html-avancado.m4.c2',
             text: 'Avaliar quando Web Components são a solução adequada',
+            evidence: ['html-avancado-decidir-web-component'],
           },
         ],
         prerequisites: ['Classes em JavaScript (JavaScript Avançado, módulo 2).'],
@@ -906,6 +940,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver a biblioteca de componentes do projeto e avaliá-la com a rubrica, incluindo testes de teclado.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['html-avancado-cartao-com-slots', 'html-avancado-decidir-web-component'],
         },
         mastery: [
           'Registrar um Custom Element que recebe conteúdo por slots.',
@@ -922,10 +957,16 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-avancado.m5.c1',
             text: 'Avaliar políticas CSP e proteger recursos externos com SRI',
+            evidence: ['html-avancado-diretivas-csp'],
           },
           {
             id: 'html-avancado.m5.c2',
             text: 'Construir páginas multilíngues e componentes de formulário com aprimoramento progressivo',
+            evidence: [
+              'html-avancado-idioma-e-direcao',
+              'html-avancado-funciona-sem-script',
+              'html-avancado-campo-personalizado',
+            ],
           },
         ],
         prerequisites: [
@@ -937,6 +978,11 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Revisar uma página de exemplo: propor a CSP e os atributos integrity, marcar idioma e direção dos trechos, garantir o funcionamento sem JavaScript e transformar um controle improvisado em controle associado ao formulário.',
           formats: ['interpretacao-de-codigo', 'implementacao', 'autoavaliacao'],
+          exercises: [
+            'html-avancado-diretivas-csp',
+            'html-avancado-funciona-sem-script',
+            'html-avancado-campo-personalizado',
+          ],
         },
         mastery: [
           'Prever o que uma CSP dada bloqueia e justificar cada diretiva.',
