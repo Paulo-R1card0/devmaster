@@ -2,7 +2,7 @@
 
 Este é o documento de fechamento da Etapa 11. A auditoria inicial está em [ETAPA11-AUDITORIA.md](ETAPA11-AUDITORIA.md). A matriz aula por aula, com a situação de produção, está em [ETAPA11-MATRIZ-PRODUCAO.md](ETAPA11-MATRIZ-PRODUCAO.md).
 
-Este documento é preenchido a cada super etapa. Em 09/12/2026, a seção da super etapa 2 (produção acadêmica avançada) está completa. As super etapas 3 a 5 (exercícios, projetos e revisão final) ainda não começaram e dependem de autorização explícita.
+Este documento é preenchido a cada super etapa. Em 09/12/2026, as seções das super etapas 2 (produção acadêmica avançada) e 3 (exercícios) estão completas. As super etapas 4 e 5 (projetos e revisão final) ainda não começaram e dependem de autorização explícita.
 
 ## 1. Aulas (super etapa 2)
 
@@ -178,13 +178,79 @@ Atualizações das suítes E2E, que ficam fora do repositório (pendência H3), 
   - O estado "em preparação" em si fica coberto pelos testes unitários com `PARTIAL_PUBLICATION`.
 - **Segurança do sandbox (e2e5):** 53 de 53, sem nenhuma verificação alterada.
 
-## 8. Pendências e próximos passos
+## 8. Exercícios (super etapa 3)
 
-- **SE3 (exercícios):** 67 exercícios avançados novos nas sete modalidades, com pistas e evidência de todas as competências, incluindo as do módulo 5. Não foi iniciada e aguarda autorização explícita.
-- **SE4 (projetos):** enunciados completos dos 6 projetos avançados.
+### Quantidades
+
+67 exercícios avançados novos, um por aula que ainda não tinha exercício, mais os 6 intermediários da pendência H1.
+
+| Curso               | Existentes | Novos  | Total  | Aulas cobertas |
+| ------------------- | ---------- | ------ | ------ | -------------- |
+| HTML Avançado       | 2          | 22     | 24     | 24 de 24       |
+| CSS Avançado        | 1          | 23     | 24     | 23 de 23       |
+| JavaScript Avançado | 2          | 22     | 24     | 24 de 24       |
+| **Total**           | **5**      | **67** | **72** | **71 de 71**   |
+
+Modalidades dos 67 novos: interpretação 17, construção 11, correção 11, problema 11, modificação 8, completar 6 e integrador 3. Cada curso avançado cobre as sete modalidades, e cada um tem um desafio integrador no módulo 5.
+
+- **Pistas progressivas:** todo exercício avançado tem pelo menos duas pistas distintas, além da pista de cada critério. Quatro exercícios antigos ganharam pistas para atender à regra: `html-avancado-botao-acessivel` e `html-avancado-primeira-regra-aria` (HTML), `css-avancado-variaveis-e-escopo` (CSS) e `javascript-avancado-valor-do-this` (JavaScript).
+- **Evidência:** todas as 31 competências avançadas (11 de HTML, 10 de CSS e 10 de JavaScript, incluindo as do módulo 5) têm exercícios como evidência, e cada módulo tem exercícios de consolidação.
+- **Testes de dados:** os avançados entraram nas exigências já aplicadas aos básicos e intermediários: sete modalidades por curso e duas pistas por exercício. Dois testes novos:
+  - evidência para toda competência intermediária e avançada;
+  - pelo menos um exercício por aula intermediária e avançada.
+
+### H1: aulas intermediárias sem exercício
+
+Commit separado (`6efb9cb`), com evidência nas competências correspondentes:
+
+| Aula                         | Exercício                                    | Modalidade    |
+| ---------------------------- | -------------------------------------------- | ------------- |
+| HTML Intermediário 1.5       | `html-intermediario-planejar-estrutura`      | Problema      |
+| HTML Intermediário 3.2       | `html-intermediario-audio-com-fontes`        | Correção      |
+| HTML Intermediário 4.2       | `html-intermediario-titulo-e-descricao`      | Interpretação |
+| HTML Intermediário 4.4       | `html-intermediario-icones-do-site`          | Completar     |
+| JavaScript Intermediário 1.2 | `javascript-intermediario-parar-no-primeiro` | Modificação   |
+| JavaScript Intermediário 2.3 | `javascript-intermediario-texto-seguro`      | Correção      |
+
+### Validação no sandbox real
+
+Cada exercício de código foi executado no runtime do laboratório, compilado a partir do código-fonte do sandbox e rodando no Chromium, com duas condições: a solução é aprovada em todos os critérios, sem erros; o código inicial é reprovado. Na rodada final, foram 131 exercícios de código da plataforma, sem nenhum problema.
+
+As respostas dos exercícios de interpretação que dependem do comportamento do navegador ou do JavaScript foram conferidas antes de escritas:
+
+- No Chromium: precedência do nome acessível; `var()` com valor inválido no momento do cálculo; `!important` entre camadas; especificidade de `:is()` e `:where()`; `@import` depois de uma regra.
+- No Node.js: zona morta temporal; busca na cadeia de protótipos; erros de importação e de dependência circular; o cálculo do frete.
+
+### Correções feitas durante a SE3
+
+- **Runtime do laboratório (`14e9be7`):** a avaliação em um Worker passou a esperar 80 ms antes de conferir o console, como já acontecia no modo DOM. Sem isso, mensagens escritas depois de um `await` não eram vistas. Os 97 exercícios de código existentes foram verificados de novo, sem regressão.
+- **Aula HTML Avançado 2.5:** o CLS de 0,24 estava classificado como "ruim". Pela referência do web.dev, consultada no site, ruim é acima de 0,25. O texto passou a dizer "a melhorar".
+- **Aula CSS Avançado 2.5 (reset):** o exemplo `:where(*, *::before, *::after)` não funciona, porque pseudoelementos não são aceitos dentro de `:where()`. Confirmado no Chromium: o seletor vira só `:where(*)`, e os pseudoelementos ficam com `content-box`. A aula passou a usar `:where(*), :where(*)::before, :where(*)::after` e explica a especificidade (0,0,1) dessa parte.
+
+### Limitações do avaliador e alternativas
+
+- **Foco:** o iframe de avaliação fica oculto, e nele `focus()` não move o foco. Os critérios de foco conferem o elemento que recebe `focus()` ou o foco inicial declarado (`autofocus` ou primeiro controle do diálogo). Na prévia visível, o foco funciona normalmente.
+- **Fechamento do `<dialog>`:** no iframe oculto, o Chromium fecha o diálogo e grava o `returnValue` com `form method="dialog"`, mas não entrega o evento `close`. Com `dialog.close()` o evento chega. Se o evento não vier em 100 ms, a verificação o reproduz. O isolamento do sandbox não foi alterado.
+- **Media features (`forced-colors`, `prefers-color-scheme`, `prefers-reduced-motion`, `print`):** o laboratório não as emula. Os critérios conferem as regras pelo CSSOM, e os enunciados indicam o painel Rendering do DevTools para ver o resultado.
+
+### Verificação final da SE3
+
+| Verificação                               | Resultado                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------------- |
+| Testes unitários (`ng test`)              | 478 de 478, em 44 arquivos                                                 |
+| Tipos (`tsc`) e formatação (Prettier)     | Sem erros                                                                  |
+| Exercícios de código no sandbox (`exrun`) | 131 de 131: a solução é aprovada e o código inicial é reprovado            |
+| Build de produção                         | Sem erros; pacote inicial de 389,41 kB (104,72 kB transferidos)            |
+| Smoke das 71 aulas avançadas no build     | Sem problemas nem erros                                                    |
+| E2E no build de produção                  | e2e3 62, e2e4 64, e2e5 53, e2e6 57, e2e7 47, e2e8 52 e e2e9 33, sem falhas |
+
+Os exercícios ficam no carregamento sob demanda de cada curso; por isso o pacote inicial ficou igual (389,41 kB), com 0,01 kB a mais transferido.
+
+## 9. Pendências e próximos passos
+
+- **SE4 (projetos):** enunciados completos dos 6 projetos avançados. Não foi iniciada e aguarda autorização explícita.
 - **SE5 (revisão final):**
   - nova tentativa nas referências pendentes;
-  - acessibilidade com axe nas páginas das aulas avançadas;
-  - migração das suítes E2E para o repositório (H3);
+  - acessibilidade com axe nas páginas das aulas e dos exercícios avançados;
+  - migração das suítes E2E e do `exrun` para o repositório (H3);
   - relatório final da etapa.
-- **Exercício ligado a cada aula:** o critério 6 da matriz depende da SE3. As aulas avançadas ainda têm apenas os 5 exercícios que já existiam.
