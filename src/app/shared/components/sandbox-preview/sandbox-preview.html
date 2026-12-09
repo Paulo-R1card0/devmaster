@@ -25,6 +25,18 @@
         </button>
       }
     </header>
+    @if (storageKeys()) {
+      <p class="preview__storage">
+        <app-icon name="database" [size]="16" />
+        <span>
+          localStorage simulado: {{ storageKeys() }}
+          {{ storageKeys() === 1 ? 'chave guardada' : 'chaves guardadas' }} para a próxima execução.
+        </span>
+        <button type="button" class="preview__clear" (click)="clearStorage()">
+          Apagar dados salvos
+        </button>
+      </p>
+    }
 
     @if (consoleOpen()) {
       <div class="preview__console-body" [id]="consoleId">

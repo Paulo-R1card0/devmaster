@@ -534,6 +534,35 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Exibir estados de carregamento, vazio e erro.',
         ],
       },
+      {
+        objective:
+          'Organizar aplicações interativas em estado, renderização e eventos, validar dados externos e depurar falhas com método.',
+        justification:
+          'Aplicações que funcionam nos primeiros testes costumam falhar quando crescem, quando recebem dados inesperados ou quando algo dá errado na rede. Organização, validação e depuração são o que separa um exemplo que funciona de uma aplicação em que se pode confiar.',
+        competencies: [
+          {
+            id: 'javascript-intermediario.m5.c1',
+            text: 'Organizar uma aplicação em estado, renderização e eventos, usando closures quando uma função precisa guardar estado',
+          },
+          {
+            id: 'javascript-intermediario.m5.c2',
+            text: 'Validar dados externos e investigar falhas com as ferramentas do navegador',
+          },
+        ],
+        prerequisites: ['Escopo de variáveis e depuração (JavaScript Básico, aulas 4.3 e 4.5).'],
+        consolidation: {
+          title: 'Projeto: planejador de estudos com importação e exportação',
+          description:
+            'Desenvolver o planejador do projeto independente, com dados validados na importação, persistência e estados de erro, registrar uma investigação de defeito e justificar a organização do código.',
+          formats: ['implementacao', 'correcao-de-codigo', 'autoavaliacao'],
+        },
+        mastery: [
+          'Criar uma função que guarda estado privado com closure e explicar por que o estado não é perdido.',
+          'Separar o código de uma aplicação em estado, renderização e tratamento de eventos.',
+          'Rejeitar ou corrigir dados externos inválidos sem interromper a aplicação.',
+          'Localizar a causa de um defeito usando pontos de interrupção e as abas de rede e armazenamento.',
+        ],
+      },
     ],
     projects: [
       {

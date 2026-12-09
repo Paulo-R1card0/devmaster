@@ -155,6 +155,7 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
       'Responder às ações do usuário com eventos',
       'Salvar dados no navegador com localStorage e JSON',
       'Consumir APIs com fetch, promises e async/await, tratando erros',
+      'Organizar aplicações em estado, renderização e eventos, validando dados externos',
     ],
     prerequisites: [
       {
@@ -228,6 +229,22 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
           'async e await',
           'Consumindo APIs com fetch',
           'Tratamento de erros e estados de carregamento',
+        ],
+      },
+      {
+        title: 'Organização e qualidade de aplicações',
+        description:
+          'Organize aplicações interativas, valide os dados que chegam de fora e investigue falhas com método.',
+        objectives: [
+          'Usar closures para criar funções com estado',
+          'Separar estado, renderização e eventos em uma aplicação',
+          'Validar dados externos e depurar aplicações com o DevTools',
+        ],
+        lessons: [
+          'Funções que guardam estado: closures na interface',
+          'Organizando uma aplicação: estado, renderização e eventos',
+          'Validando dados de fontes externas',
+          'Depurando aplicações: rede, armazenamento e eventos',
         ],
       },
     ],

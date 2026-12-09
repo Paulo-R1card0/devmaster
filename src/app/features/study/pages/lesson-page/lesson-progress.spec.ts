@@ -75,7 +75,7 @@ describe('Progresso no ambiente de aprendizagem', () => {
   });
 
   it('should not offer completion for lessons still in preparation', async () => {
-    const { el, progress } = await setup('/aprender/html-intermediario/modulo-2/aula-1');
+    const { el, progress } = await setup('/aprender/html-avancado/modulo-2/aula-1');
     expect(el().querySelector('.lesson-pending')).not.toBeNull();
     expect(el().querySelector('.completion')).toBeNull();
     // O acesso continua registrado (última aula acessada), sem conclusão.

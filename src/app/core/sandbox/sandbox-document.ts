@@ -1,6 +1,8 @@
 import { CodeFiles, ExecutionEnvironment, SandboxCheck } from '../models/exercise.model';
 import { addLoopGuards } from './loop-guard';
-import { RuntimeConfig, SandboxMode } from './sandbox-protocol';
+import { RuntimeConfig, sanitizeStorage, SandboxMode, STORAGE_QUOTA } from './sandbox-protocol';
+import { installSimulatedApi } from './sandbox-lab-api';
+import { installSimulatedStorage } from './sandbox-lab-storage';
 import { sandboxRuntime } from './sandbox-runtime';
 
 /**
@@ -32,7 +34,8 @@ export const SANDBOX_CSP = [
  * - allow-scripts: executa o código do aluno;
  * - allow-forms: dispara o evento submit (o envio real é bloqueado pela CSP);
  * - SEM allow-same-origin: o documento tem origem opaca ("null"), então não
- *   acessa localStorage, cookies, IndexedDB nem o DOM da aplicação;
+ *   acessa localStorage, cookies, IndexedDB nem o DOM da aplicação (o
+ *   localStorage visto pelo aluno é simulado: ver sandbox-lab-storage.ts);
  * - SEM allow-top-navigation, allow-popups e allow-modals.
  */
 export const SANDBOX_PERMISSIONS = 'allow-scripts allow-forms';
@@ -49,6 +52,8 @@ export interface SandboxDocumentOptions {
   checks?: readonly SandboxCheck[];
   loopLimitMs?: number;
   workerTimeoutMs?: number;
+  /** Conteúdo inicial do localStorage simulado. */
+  storage?: Record<string, string>;
 }
 
 /** JSON seguro para ficar dentro de <script>: nada pode fechar a tag. */
@@ -103,13 +108,17 @@ export function buildSandboxDocument(options: SandboxDocumentOptions): string {
     checks,
     loopLimitMs: options.loopLimitMs ?? 1000,
     workerTimeoutMs: options.workerTimeoutMs ?? 3000,
+    storage: sanitizeStorage(options.storage ?? {}) ?? {},
+    storageQuota: STORAGE_QUOTA,
   };
 
   const csp = SANDBOX_CSP.replace(/"/g, '&quot;');
+  // Código da plataforma serializado para dentro do iframe.
+  const fn = (f: (...args: never[]) => unknown) => f.toString().replace(/<\//g, '<\\/');
   // Os elementos do runtime se removem ao iniciar, para não interferir nas
   // verificações de estrutura. A CSP continua valendo depois da remoção.
   const runtime =
-    `<script>(${sandboxRuntime.toString().replace(/<\//g, '<\\/')})(${scriptSafeJson(config)});` +
+    `<script>(${fn(sandboxRuntime)})(${scriptSafeJson(config)}, ${fn(installSimulatedApi)}, ${fn(installSimulatedStorage)});` +
     `document.currentScript.previousElementSibling.remove();document.currentScript.remove();</script>`;
 
   return `${doctype}<meta http-equiv="Content-Security-Policy" content="${csp}">${runtime}${body}`;

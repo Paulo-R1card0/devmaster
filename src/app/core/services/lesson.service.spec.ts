@@ -7,8 +7,9 @@ import { LessonService } from './lesson.service';
 describe('LessonService', () => {
   const service = () => TestBed.inject(LessonService);
   const html = toCourse(COURSE_RECORDS.find((r) => r.slug === 'html-basico')!);
-  // Curso com aulas ainda em preparação (o HTML Básico está completo desde a Etapa 9).
-  const htmlInt = toCourse(COURSE_RECORDS.find((r) => r.slug === 'html-intermediario')!);
+  // Curso com aulas ainda em preparação (HTML Básico e Intermediário estão completos
+  // desde as Etapas 9 e 10; o HTML Avançado só tem o módulo 1 publicado).
+  const htmlAv = toCourse(COURSE_RECORDS.find((r) => r.slug === 'html-avancado')!);
 
   it('should return the content of a published lesson', async () => {
     const slug = html.modules[0].lessons[0].slug;
@@ -17,17 +18,15 @@ describe('LessonService', () => {
   });
 
   it('should return undefined for lessons still in preparation', async () => {
-    const slug = htmlInt.modules[1].lessons[0].slug;
-    expect(
-      await firstValueFrom(service().getLessonContent('html-intermediario', slug)),
-    ).toBeUndefined();
+    const slug = htmlAv.modules[1].lessons[0].slug;
+    expect(await firstValueFrom(service().getLessonContent('html-avancado', slug))).toBeUndefined();
   });
 
   it('should list available lessons and handle unknown courses', async () => {
     const available = await firstValueFrom(service().getAvailableLessons('html-basico'));
     expect(available.size).toBe(html.modules.reduce((n, m) => n + m.lessons.length, 0));
-    const partial = await firstValueFrom(service().getAvailableLessons('html-intermediario'));
-    expect(partial.size).toBe(htmlInt.modules[0].lessons.length);
+    const partial = await firstValueFrom(service().getAvailableLessons('html-avancado'));
+    expect(partial.size).toBe(htmlAv.modules[0].lessons.length);
     expect((await firstValueFrom(service().getAvailableLessons('inexistente'))).size).toBe(0);
   });
 

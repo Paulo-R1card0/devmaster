@@ -162,6 +162,7 @@ export const CSS_COURSES: readonly CourseRecord[] = [
       'Adaptar layouts com abordagem mobile-first e media queries',
       'Criar medidas fluidas com clamp(), min() e max()',
       'Adicionar transições e transformações que melhoram a experiência',
+      'Criar componentes reutilizáveis com variações e manter a folha de estilos organizada',
     ],
     prerequisites: [
       {
@@ -239,6 +240,22 @@ export const CSS_COURSES: readonly CourseRecord[] = [
           'Estados interativos: hover, focus e active',
           'Transformações 2D: translate, rotate e scale',
           'Movimento e acessibilidade com prefers-reduced-motion',
+        ],
+      },
+      {
+        title: 'Estilos reutilizáveis e manutenção',
+        description:
+          'Transforme estilos isolados em componentes com variações e estados, e mantenha a folha de estilos fácil de evoluir.',
+        objectives: [
+          'Criar variações de componentes com custom properties',
+          'Estilizar estados de formulário e conteúdo decorativo com pseudo-classes e pseudo-elementos',
+          'Refatorar CSS removendo duplicação e especificidade desnecessária',
+        ],
+        lessons: [
+          'Custom properties em componentes: variações e estados',
+          'Pseudo-classes de formulário e pseudo-elementos na prática',
+          'Componentes reutilizáveis: base, variações e composição',
+          'Refatorando uma folha de estilos',
         ],
       },
     ],

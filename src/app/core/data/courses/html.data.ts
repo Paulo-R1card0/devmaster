@@ -153,6 +153,7 @@ export const HTML_COURSES: readonly CourseRecord[] = [
       'Aplicar a validação nativa de formulários do navegador',
       'Incorporar áudio, vídeo e conteúdo de outros sites',
       'Configurar metadados para buscadores e para o compartilhamento em redes sociais',
+      'Organizar documentos extensos e prepará-los para CSS e JavaScript',
     ],
     prerequisites: [
       {
@@ -229,6 +230,22 @@ export const HTML_COURSES: readonly CourseRecord[] = [
           'Open Graph e pré-visualização em redes sociais',
           'Favicon e ícones do site',
           'Boas práticas de SEO na estrutura do HTML',
+        ],
+      },
+      {
+        title: 'Documentos extensos e integração com CSS e JavaScript',
+        description:
+          'Organize páginas longas e prepare o HTML para receber estilos e scripts de forma estável e fácil de manter.',
+        objectives: [
+          'Estruturar documentos extensos com sumário, âncoras e link de pular conteúdo',
+          'Preparar o HTML para CSS e JavaScript com ganchos estáveis e carregamento adequado',
+          'Revisar e manter documentos com validação e padrões consistentes',
+        ],
+        lessons: [
+          'Documentos extensos: sumário, âncoras e links de pular',
+          'Classes, ids e atributos data-*: o HTML como base para CSS e JavaScript',
+          'Carregando CSS e JavaScript: link, script, defer e async',
+          'Manutenção de HTML: padrões repetidos, validação e revisão',
         ],
       },
     ],

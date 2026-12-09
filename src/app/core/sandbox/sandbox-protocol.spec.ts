@@ -1,4 +1,10 @@
-import { parseSandboxMessage, SANDBOX_SOURCE } from './sandbox-protocol';
+import {
+  parseSandboxMessage,
+  SANDBOX_SOURCE,
+  sanitizeStorage,
+  STORAGE_MAX_KEYS,
+  STORAGE_QUOTA,
+} from './sandbox-protocol';
 
 const TOKEN = 'abc123';
 const msg = (type: string, payload: unknown, extra: Record<string, unknown> = {}) => ({
@@ -58,5 +64,23 @@ describe('parseSandboxMessage', () => {
     expect(parsed.payload.console).toEqual(['a'.repeat(2000), 'ok']);
     expect(parsed.payload.errors.length).toBe(1);
     expect(parsed.payload.timedOut).toBe(false);
+  });
+});
+
+describe('localStorage simulado: mensagem de armazenamento', () => {
+  it('should accept only string values within the limits', () => {
+    expect(parseSandboxMessage(msg('storage', { tarefas: '[]', tema: 'escuro' }), TOKEN)).toEqual({
+      type: 'storage',
+      payload: { tarefas: '[]', tema: 'escuro' },
+    });
+    expect(parseSandboxMessage(msg('storage', { n: 1 }), TOKEN)).toBeNull();
+    expect(parseSandboxMessage(msg('storage', ['a']), TOKEN)).toBeNull();
+    expect(
+      parseSandboxMessage(msg('storage', { grande: 'x'.repeat(STORAGE_QUOTA + 1) }), TOKEN),
+    ).toBeNull();
+    const many = Object.fromEntries(
+      Array.from({ length: STORAGE_MAX_KEYS + 1 }, (_, i) => [`k${i}`, '']),
+    );
+    expect(sanitizeStorage(many)).toBeNull();
   });
 });

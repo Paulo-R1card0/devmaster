@@ -17,6 +17,8 @@ export interface SandboxRunOptions {
   mode: SandboxMode;
   environment?: ExecutionEnvironment;
   checks?: readonly SandboxCheck[];
+  /** Conteúdo inicial do localStorage simulado. */
+  storage?: Record<string, string>;
 }
 
 /**
@@ -56,6 +58,7 @@ export class SandboxSession {
       mode: options.mode,
       environment: options.environment,
       checks: options.checks,
+      storage: options.storage,
       token: this.token,
       parentOrigin: doc.defaultView?.location.origin ?? '',
     });

@@ -29,7 +29,8 @@ describe('CourseDetail page', () => {
     expect(el.querySelector('h1')?.textContent).toContain('CSS Intermediário');
     expect(el.querySelector('.detail-hero__facts')?.textContent).toContain('Intermediário');
     expect(el.querySelectorAll('#objetivos .check-list li').length).toBeGreaterThanOrEqual(4);
-    expect(el.querySelectorAll('.module')).toHaveLength(4);
+    // Módulos 1 a 4 da ementa + módulo 5 (componentes e manutenção), na Etapa 10.
+    expect(el.querySelectorAll('.module')).toHaveLength(5);
     expect(el.querySelector('.module')?.textContent).toContain('Flexbox');
   });
 

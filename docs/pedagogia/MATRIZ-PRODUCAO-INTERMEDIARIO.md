@@ -2,7 +2,7 @@
 
 Planejamento aula por aula definido na auditoria ([ETAPA10-AUDITORIA.md](ETAPA10-AUDITORIA.md)). Orienta a produção das aulas (Super Etapa 2), dos exercícios (Super Etapa 3) e dos projetos (Super Etapa 4). Os exercícios aparecem sem o prefixo do curso (por exemplo, `dados-enviados` corresponde a `html-intermediario-dados-enviados`). "Novo" indica exercício planejado nesta etapa. Competências: identificadores do plano de ensino (`<curso>.mN.cN`).
 
-A situação registrada é a do início da Etapa 10. A situação final está em [ETAPA10-PRODUCAO.md](ETAPA10-PRODUCAO.md).
+A situação registrada é a do início da Etapa 10. A situação final está em [ETAPA10-PRODUCAO.md](ETAPA10-PRODUCAO.md): as 72 aulas intermediárias estão publicadas desde a super etapa 2.
 
 ## HTML Intermediário
 

@@ -1,25 +1,29 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { css, html, MDN } from './helpers';
+import { MODULE_2 } from './css-intermediario.m2.lessons';
+import { MODULE_3 } from './css-intermediario.m3.lessons';
+import { MODULE_4 } from './css-intermediario.m4.lessons';
+import { MODULE_5 } from './css-intermediario.m5.lessons';
 
 // CSS Intermediário — Módulo 1: Flexbox
 
 const FLEX_GUIDE = `${MDN}/Web/CSS/Guides/Flexible_box_layout`;
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'eixo-principal-e-eixo-transversal': {
     introduction: [
-      'O Flexbox é o modelo de layout do CSS feito para organizar elementos em **uma dimensão**: em linha ou em coluna. Ele resolve, com poucas linhas, problemas que antes exigiam truques, como distribuir itens com espaço igual entre eles ou centralizar algo verticalmente.',
-      'Tudo no Flexbox depende de dois eixos. Quem entende os eixos consegue prever o efeito de qualquer propriedade; quem não entende, passa a testar valores até "dar certo". Nesta aula você vai construir essa base.',
+      'No CSS Básico (aula 5.1) você usou o Flexbox para colocar itens lado a lado, alinhá-los e quebrar linhas. Este módulo aprofunda o modelo: em vez de testar valores até "dar certo", você vai **prever** o resultado. E a previsão começa pelos dois eixos e pelo que os itens fazem **antes** de você escrever qualquer propriedade além de `display: flex`.',
+      'Esse comportamento padrão explica a maior parte das surpresas com Flexbox: cartões que esticam, textos que não quebram e campos que empurram a página para os lados.',
     ],
     objectives: [
-      'Criar um contêiner flexível com `display: flex`',
-      'Diferenciar contêiner flexível de itens flexíveis',
-      'Identificar o eixo principal e o eixo transversal',
-      'Prever como os itens se comportam por padrão',
+      'Diferenciar contêiner flexível de itens flexíveis e o eixo principal do transversal',
+      'Prever o comportamento padrão dos itens: esticamento, encolhimento e largura mínima automática',
+      'Diagnosticar transbordamentos causados por `min-width: auto` e corrigi-los com `min-width: 0`',
+      'Inspecionar contêineres flexíveis com as ferramentas do DevTools',
     ],
     priorKnowledge: [
+      'Introdução ao Flexbox: contêiner, itens, `gap`, `justify-content`, `align-items` e `flex-wrap` (CSS Básico, aula 5.1).',
       'Box model, `display` e diferença entre elementos de bloco e em linha (CSS Básico, módulo 4).',
-      'Seletores de classe e inspeção de estilos no DevTools (CSS Básico, módulo 1).',
     ],
     body: [
       { type: 'heading', text: 'Contêiner e itens' },
@@ -106,6 +110,53 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           'Se um cartão tiver mais texto, todos ficam com a mesma altura: é o `align-items: stretch` em ação.',
           'Esse comportamento, que antes exigia truques, é uma das grandes vantagens do Flexbox para linhas de cartões.',
+        ],
+      },
+      { type: 'heading', text: 'A largura mínima automática' },
+      {
+        type: 'paragraph',
+        text: 'Itens flexíveis têm `min-width: auto` por padrão: eles encolhem, mas **não abaixo da largura mínima do seu conteúdo**. Para um texto, essa largura é a da palavra mais longa; para um `input`, é a largura padrão do campo; para uma `pre`, é a linha de código inteira. Quando o conteúdo mínimo é grande, o item se recusa a encolher e o contêiner transborda.',
+      },
+      {
+        type: 'comparison',
+        title: 'Item com um endereço longo ao lado de um ícone',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+              .contato { display: flex; gap: 8px; }
+              body { overflow-x: hidden; }
+              `,
+            ),
+            comment:
+              'O endereço longo impede o item de encolher e causa rolagem horizontal, que foi escondida no `body`: o fim do endereço fica cortado e inalcançável.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+              .contato { display: flex; gap: 8px; }
+              .contato__texto { overflow-wrap: anywhere; }
+              `,
+            ),
+            comment:
+              'Em textos, permitir a quebra em qualquer ponto reduz a largura mínima do conteúdo, e o item passa a encolher.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+              .contato { display: flex; gap: 8px; }
+              .contato__texto {
+                min-width: 0;
+                overflow-wrap: anywhere;
+              }
+              `,
+            ),
+            comment:
+              '`min-width: 0` libera o item de qualquer conteúdo mínimo (texto, campos, código) e `overflow-wrap` decide como o texto se acomoda. A combinação funciona também quando o conteúdo do item muda.',
+          },
         ],
       },
       {
@@ -250,7 +301,10 @@ export const CONTENT: CourseLessonContent = {
       'Usar o atalho `flex-flow`',
       'Reordenar itens com `order` sem prejudicar a acessibilidade',
     ],
-    priorKnowledge: ['Contêiner, itens e os dois eixos do Flexbox (aula 1.1).'],
+    priorKnowledge: [
+      'Contêiner, itens e os dois eixos do Flexbox (aula 1.1).',
+      '`flex-wrap` e `flex-direction` em sua forma básica (CSS Básico, aula 5.1).',
+    ],
     body: [
       { type: 'heading', text: '`flex-direction`: girando o eixo principal' },
       {
@@ -383,6 +437,53 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           'No celular, a direção `column` empilha os grupos.',
           'A partir de 640px, `row wrap` coloca os grupos lado a lado e permite que um deles desça se não houver espaço.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Botões "Cancelar" e "Confirmar" de uma janela',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(
+              `
+              <div class="acoes" style="display: flex; flex-direction: row-reverse">
+                <button>Confirmar</button>
+                <button>Cancelar</button>
+              </div>
+              `,
+            ),
+            comment:
+              'Visualmente "Cancelar" aparece primeiro, mas o Tab passa por "Confirmar" antes: a ordem de foco contradiz a ordem visual.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(
+              `
+              <div class="acoes" style="display: flex; gap: 8px">
+                <button>Cancelar</button>
+                <button>Confirmar</button>
+              </div>
+              `,
+            ),
+            comment:
+              'A ordem do HTML é a ordem visual e de foco. Os botões ficam encostados à esquerda.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+              .acoes {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 8px;
+              }
+              `,
+            ),
+            comment:
+              'Mesma ordem no HTML, alinhamento à direita feito com `justify-content` em vez de inversão, e quebra de linha se o espaço for pequeno.',
+          },
         ],
       },
       {
@@ -916,6 +1017,45 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Três colunas de mesma largura',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+              .colunas > * { flex-grow: 1; }
+              `,
+            ),
+            comment:
+              'Com `flex-basis: auto`, cada item parte da largura do seu conteúdo e só a sobra é dividida igualmente: colunas com mais texto ficam mais largas.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+              .colunas > * { flex: 1; }
+              `,
+            ),
+            comment:
+              '`flex: 1` equivale a `1 1 0%`: todos partem de zero e dividem o espaço inteiro. Uma palavra muito longa ainda pode alargar uma coluna, por causa de `min-width: auto`.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+              .colunas > * {
+                flex: 1;
+                min-width: 0;
+              }
+              `,
+            ),
+            comment:
+              'Colunas realmente iguais, mesmo com conteúdo largo. Se as colunas precisarem se alinhar com outras linhas, o problema já é de Grid (módulo 2).',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Calculando a divisão do espaço',
         text: 'Um contêiner de `600px` tem três itens com `flex-basis: 100px`. Calcule antes de testar.',
@@ -1174,6 +1314,54 @@ export const CONTENT: CourseLessonContent = {
         text: 'Uma regra prática para escolher entre Flexbox e Grid: se o layout é definido pelo **conteúdo** e flui em uma direção (menus, barras, grupos de botões), use Flexbox. Se é definido por uma **grade** de linhas e colunas (galerias, painéis, páginas inteiras), use Grid. Os dois também se combinam: Grid para a página, Flexbox para os componentes.',
       },
       {
+        type: 'comparison',
+        title: 'Rodapé no fim de páginas com pouco conteúdo',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: css(
+              `
+              footer {
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+              }
+              `,
+            ),
+            comment:
+              'O rodapé fica sempre visível e cobre o fim do conteúdo em páginas longas, além de ocupar espaço permanente em telas pequenas.',
+          },
+          {
+            verdict: 'correta',
+            sample: css(
+              `
+              body { display: flex; flex-direction: column; min-height: 100vh; }
+              main { flex: 1; }
+              `,
+            ),
+            comment:
+              'O conteúdo principal ocupa a sobra e empurra o rodapé para o fim, sem cobrir nada. No celular, `100vh` pode ser maior que a área visível.',
+          },
+          {
+            verdict: 'melhor',
+            sample: css(
+              `
+              body {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                min-height: 100svh;
+                margin: 0;
+              }
+              main { flex: 1; }
+              `,
+            ),
+            comment:
+              'O mesmo padrão, com a altura que considera as barras do navegador do celular (aula 3.1) e sem a margem padrão do `body`, que causaria rolagem desnecessária.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Página completa com quatro padrões',
         text: 'Monte uma página que use os quatro padrões da aula ao mesmo tempo.',
@@ -1269,4 +1457,12 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2,
+  ...MODULE_3,
+  ...MODULE_4,
+  ...MODULE_5,
 };

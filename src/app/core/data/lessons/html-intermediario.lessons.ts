@@ -1,9 +1,16 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { html, MDN, text } from './helpers';
+import { MODULE_2A } from './html-intermediario.m2a.lessons';
+import { MODULE_2B } from './html-intermediario.m2b.lessons';
+import { MODULE_3A } from './html-intermediario.m3a.lessons';
+import { MODULE_3B } from './html-intermediario.m3b.lessons';
+import { MODULE_4A } from './html-intermediario.m4a.lessons';
+import { MODULE_4B } from './html-intermediario.m4b.lessons';
+import { MODULE_5 } from './html-intermediario.m5.lessons';
 
 // HTML Intermediário — Módulo 1: HTML semântico
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'por-que-a-semantica-importa': {
     introduction: [
       'No curso básico você aprendeu a montar páginas que funcionam. Agora o objetivo é montar páginas que **comunicam** bem: não apenas para quem as vê, mas também para leitores de tela, mecanismos de busca, extensões de navegador e para outros desenvolvedores que vão manter o seu código.',
@@ -18,6 +25,7 @@ export const CONTENT: CourseLessonContent = {
     priorKnowledge: [
       'Estrutura básica de um documento HTML e anatomia de um elemento (HTML Básico, módulo 1).',
       'Títulos, parágrafos, links e listas (HTML Básico, módulos 3 e 4).',
+      'Estrutura semântica de uma página e acessibilidade básica (HTML Básico, aulas 5.4 e 5.5).',
     ],
     body: [
       { type: 'heading', text: 'O que muda quando escolhemos a tag certa' },
@@ -248,7 +256,10 @@ export const CONTENT: CourseLessonContent = {
       'Decidir quais grupos de links merecem um `<nav>`',
       'Relacionar cada elemento de estrutura ao ponto de referência que ele expõe às tecnologias assistivas',
     ],
-    priorKnowledge: ['O que é HTML semântico e por que ele importa (aula 1.1).'],
+    priorKnowledge: [
+      'O que é HTML semântico e por que ele importa (aula 1.1).',
+      'Primeiro contato com `header`, `nav`, `main` e `footer` (HTML Básico, aula 5.4).',
+    ],
     body: [
       { type: 'heading', text: 'O esqueleto de uma página' },
       {
@@ -340,6 +351,56 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           '`<header>` do body vira o ponto de referência **banner**; `<footer>` do body vira **contentinfo**.',
           'Dentro de `<article>` ou `<section>`, eles não criam esses pontos de referência, justamente para não poluir a navegação.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Cabeçalho e menu de uma loja',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <div id="header">
+                <div class="menu"><a href="/">Início</a> <a href="/ofertas">Ofertas</a></div>
+              </div>
+              <div id="main">...</div>
+              <main>...</main>
+            `),
+            comment:
+              'Os `div` com `id="header"` e `id="main"` não criam pontos de referência, e há um segundo conteúdo principal. Leitores de tela não conseguem saltar para as regiões.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <header>
+                <nav>
+                  <a href="/">Início</a> <a href="/ofertas">Ofertas</a>
+                </nav>
+              </header>
+              <main>...</main>
+            `),
+            comment:
+              'Regiões reconhecidas e um único `main`. Se a página tiver outro `nav` (no rodapé, por exemplo), os dois serão anunciados apenas como "navegação".',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <header>
+                <nav aria-label="Principal">
+                  <ul>
+                    <li><a href="/" aria-current="page">Início</a></li>
+                    <li><a href="/ofertas">Ofertas</a></li>
+                  </ul>
+                </nav>
+              </header>
+              <main>...</main>
+              <footer>
+                <nav aria-label="Institucional">...</nav>
+              </footer>
+            `),
+            comment:
+              'Cada `nav` tem um nome que o distingue, os links ficam em lista (o leitor de tela anuncia a quantidade) e `aria-current` indica a página atual.',
+          },
         ],
       },
       {
@@ -587,6 +648,52 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Lista de notícias com um bloco lateral',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <section>
+                <section><b>Prefeitura amplia ciclovias</b> ...</section>
+                <section><b>Feira do livro começa sábado</b> ...</section>
+              </section>
+              <section>Anúncio</section>
+            `),
+            comment:
+              '`section` usado como `div`, sem títulos; as notícias, que fazem sentido sozinhas, não são `article`, e o anúncio não está marcado como conteúdo complementar.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <section>
+                <h2>Últimas notícias</h2>
+                <article><h3>Prefeitura amplia ciclovias</h3> ...</article>
+                <article><h3>Feira do livro começa sábado</h3> ...</article>
+              </section>
+              <aside>Anúncio</aside>
+            `),
+            comment:
+              'Cada notícia é um `article` com título, a seção tem título e o anúncio fica em `aside`.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <section aria-labelledby="t-noticias">
+                <h2 id="t-noticias">Últimas notícias</h2>
+                <article aria-labelledby="n1">
+                  <h3 id="n1"><a href="/noticias/ciclovias">Prefeitura amplia ciclovias</a></h3>
+                  <p><time datetime="2027-03-14">14 de março</time></p>
+                </article>
+              </section>
+              <aside aria-label="Publicidade">...</aside>
+            `),
+            comment:
+              'A seção e os artigos recebem nome a partir dos próprios títulos, a data é legível por máquina e o `aside` informa o que contém.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Classificando os blocos de um blog',
         text: 'Uma página de blog contém: a lista dos três posts mais recentes, cada um com título, resumo e data; um bloco "Sobre a autora" na lateral; uma área "Posts populares" e um agrupamento usado apenas para criar duas colunas.',
@@ -806,6 +913,36 @@ export const CONTENT: CourseLessonContent = {
         type: 'callout',
         variant: 'importante',
         text: 'Elementos de texto não substituem a estrutura. Eles ficam **dentro** de parágrafos, itens de lista e títulos, refinando o significado de palavras e frases.',
+      },
+      {
+        type: 'comparison',
+        title: 'Aviso com data, sigla e destaque',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <p><b>ATENÇÃO:</b> o simulado do <span class="sigla">ENEM</span> será em <i>9/11</i>.</p>
+            `),
+            comment:
+              'Os elementos só mudam a aparência: o leitor de tela não sabe que há um aviso importante, a sigla não é explicada e a data é ambígua (9 de novembro ou 11 de setembro?).',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <p><strong>Atenção:</strong> o simulado do <abbr title="Exame Nacional do Ensino Médio">ENEM</abbr> será em <time datetime="2027-11-09">9 de novembro</time>.</p>
+            `),
+            comment:
+              '`strong` marca a importância, `time` fornece a data sem ambiguidade. O `title` do `abbr` só aparece ao passar o mouse e não é lido de forma consistente.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <p><strong>Atenção:</strong> o simulado do Exame Nacional do Ensino Médio (<abbr>Enem</abbr>) da escola será em <time datetime="2027-11-09">9 de novembro de 2027</time>.</p>
+            `),
+            comment:
+              'A sigla é explicada no próprio texto na primeira ocorrência, visível para todos, e a data aparece completa para as pessoas e precisa para as máquinas.',
+          },
+        ],
       },
       {
         type: 'practice',
@@ -1084,6 +1221,62 @@ export const CONTENT: CourseLessonContent = {
         text: 'Quando o design pedir uma ordem visual diferente da ordem do conteúdo (por exemplo, a imagem antes do título), resolva com CSS. A ordem no HTML deve seguir a lógica de leitura.',
       },
       {
+        type: 'comparison',
+        title: 'Planejamento de uma página de evento',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <div class="topo">...</div>
+              <div class="conteudo">
+                <div class="titulo">Semana da Tecnologia</div>
+                <div class="bloco">Programação</div>
+                <div class="bloco">Inscrição</div>
+              </div>
+            `),
+            comment:
+              'Escrito direto, sem planejamento: tudo é `div`, não há títulos nem regiões, e a estrutura só existe no CSS.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <header>...</header>
+              <main>
+                <h1>Semana da Tecnologia</h1>
+                <section><h2>Programação</h2> ...</section>
+                <section><h2>Inscrição</h2> ...</section>
+              </main>
+              <footer>...</footer>
+            `),
+            comment:
+              'Regiões e hierarquia de títulos corretas. Falta decidir como cada palestra é marcada e como chegar às seções.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <header>...</header>
+              <main>
+                <h1>Semana da Tecnologia</h1>
+                <p><time datetime="2027-05-10">10</time> a <time datetime="2027-05-14">14 de maio</time> · Auditório central</p>
+                <nav aria-label="Nesta página">
+                  <a href="#programacao">Programação</a> <a href="#inscricao">Inscrição</a>
+                </nav>
+                <section id="programacao" aria-labelledby="h-prog">
+                  <h2 id="h-prog">Programação</h2>
+                  <article><h3>Acessibilidade na prática</h3> ...</article>
+                </section>
+                <section id="inscricao" aria-labelledby="h-insc">
+                  <h2 id="h-insc">Inscrição</h2> ...
+                </section>
+              </main>
+              <footer>...</footer>
+            `),
+            comment:
+              'O plano define também cada palestra como `article`, as datas com `time` e uma navegação interna para as seções: a estrutura atende quem lê, quem navega por regiões e quem procura um trecho específico.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Planejando uma página de evento',
         text: 'Planeje a página de um evento de tecnologia antes de escrever qualquer tag. O conteúdo é: nome do evento, data e local, programação com quatro palestras (título, palestrante e horário), uma seção de perguntas frequentes, um formulário de inscrição e um rodapé com contatos.',
@@ -1185,4 +1378,15 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2A,
+  ...MODULE_2B,
+  ...MODULE_3A,
+  ...MODULE_3B,
+  ...MODULE_4A,
+  ...MODULE_4B,
+  ...MODULE_5,
 };

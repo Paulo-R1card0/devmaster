@@ -682,12 +682,12 @@ export const MODULE_5B: CourseLessonContent = {
           'Retome a lista de tarefas da aula 5.4 e guarde as tarefas em um array de objetos `{ texto, feita }`.',
           'A cada inclusão ou remoção, salve o array no `localStorage` com `JSON.stringify`.',
           'Ao carregar a página, recupere as tarefas com uma função que trate a ausência de dados e o JSON inválido.',
-          'Recarregue a página e confira que as tarefas permanecem.',
-          'No DevTools (aba Application, em Local Storage), edite o valor salvo para um texto inválido, recarregue e verifique se a página continua funcionando.',
+          'Recarregue a página (no laboratório da plataforma, execute o código de novo) e confira que as tarefas permanecem.',
+          'Corrompa o valor salvo e verifique se a página continua funcionando. Em um arquivo aberto no navegador, edite o valor no DevTools (aba Application, em Local Storage). No laboratório, o `localStorage` é simulado e não aparece no DevTools: acrescente temporariamente `localStorage.setItem("tarefas", "{inválido")` antes da leitura, execute e depois remova a linha.',
         ],
         expected:
           'As tarefas permanecem após recarregar. Com o valor corrompido, a página abre com a lista vazia e o console mostra o erro registrado no `catch`, sem interromper o restante do script.',
-        hint: 'Uma função `renderizar(tarefas)` que limpa a lista e recria os itens a partir do array facilita manter a tela e os dados sincronizados.',
+        hint: 'Uma função `renderizar(tarefas)` que limpa a lista e recria os itens a partir do array facilita manter a tela e os dados sincronizados. No laboratório, os dados ficam salvos entre execuções; o botão "Apagar dados salvos" recomeça do zero.',
       },
     ],
     mistakes: [

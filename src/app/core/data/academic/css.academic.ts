@@ -569,6 +569,35 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Reduzir ou remover o movimento quando o usuário pede menos animações.',
         ],
       },
+      {
+        objective:
+          'Construir componentes reutilizáveis com variações e estados e manter a folha de estilos fácil de evoluir.',
+        justification:
+          'Em projetos reais, o mesmo botão ou cartão aparece em dezenas de lugares com pequenas diferenças. Copiar regras para cada caso multiplica a manutenção e os conflitos de especificidade. O módulo ensina a separar base, variações e estados e a refatorar sem mudar o resultado.',
+        competencies: [
+          {
+            id: 'css-intermediario.m5.c1',
+            text: 'Criar variações e estados de componentes com custom properties e pseudo-classes',
+          },
+          {
+            id: 'css-intermediario.m5.c2',
+            text: 'Refatorar uma folha de estilos removendo duplicação e especificidade desnecessária',
+          },
+        ],
+        prerequisites: ['Organização e boas práticas de CSS (CSS Básico, aula 5.5).'],
+        consolidation: {
+          title: 'Projeto: catálogo de produtos com componentes reutilizáveis',
+          description:
+            'Desenvolver o catálogo do projeto independente com componentes em base, variações e estados, refatorar a primeira versão e justificar as decisões.',
+          formats: ['implementacao', 'correcao-de-codigo', 'autoavaliacao'],
+        },
+        mastery: [
+          'Criar uma variação de componente alterando apenas custom properties.',
+          'Estilizar campos válidos, inválidos, marcados e desativados sem depender de JavaScript.',
+          'Organizar um componente em base, variações e estados com nomes consistentes.',
+          'Refatorar uma folha de estilos mantendo o resultado visual idêntico.',
+        ],
+      },
     ],
     projects: [
       {

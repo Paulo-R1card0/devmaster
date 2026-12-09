@@ -557,6 +557,38 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Apontar quais escolhas de estrutura ajudam buscadores a entender a página.',
         ],
       },
+      {
+        objective:
+          'Organizar documentos extensos e preparar o HTML para receber estilos e scripts de forma estável e sustentável.',
+        justification:
+          'Páginas reais crescem: guias, documentações e portais precisam de navegação interna, e o HTML é a base em que CSS e JavaScript se apoiam. Ganchos frágeis e scripts carregados na ordem errada estão entre as causas mais comuns de defeitos difíceis de encontrar.',
+        competencies: [
+          {
+            id: 'html-intermediario.m5.c1',
+            text: 'Estruturar documentos extensos com sumário, âncoras e link de pular conteúdo',
+          },
+          {
+            id: 'html-intermediario.m5.c2',
+            text: 'Preparar o HTML para CSS e JavaScript com ganchos estáveis e carregamento adequado',
+          },
+        ],
+        prerequisites: [
+          'Seletores de classe e id (CSS Básico, aula 2.1).',
+          'Conectando JavaScript a uma página (JavaScript Básico, aula 1.3).',
+        ],
+        consolidation: {
+          title: 'Projeto: portal informativo acessível',
+          description:
+            'Desenvolver o portal do projeto independente, com sumário, regiões, mídia e metadados, revisá-lo com validador e lista de checagem e justificar as decisões de estrutura.',
+          formats: ['implementacao', 'correcao-de-codigo', 'autoavaliacao'],
+        },
+        mastery: [
+          'Criar um sumário cujos links levam a cada seção e um link de pular conteúdo visível ao receber foco.',
+          'Usar classes para estilo e atributos data-* para comportamento, explicando a diferença.',
+          'Escolher entre defer, async e type="module" prevendo quando o script é executado.',
+          'Validar um documento e corrigir os erros apontados sem alterar o conteúdo.',
+        ],
+      },
     ],
     projects: [
       {

@@ -22,6 +22,10 @@ export interface RuntimeConfig {
   loopLimitMs: number;
   /** Tempo máximo do Worker (ambiente `js`), em ms. */
   workerTimeoutMs: number;
+  /** Conteúdo inicial do localStorage simulado (ver sandbox-lab-storage.ts). */
+  storage: Record<string, string>;
+  /** Cota do localStorage simulado, em caracteres (STORAGE_QUOTA). */
+  storageQuota: number;
 }
 
 export interface ConsoleEntry {
@@ -52,7 +56,31 @@ export type SandboxMessage =
   | { type: 'console'; payload: ConsoleEntry }
   | { type: 'error'; payload: RuntimeError }
   | { type: 'ready'; payload: null }
-  | { type: 'result'; payload: RuntimeResult };
+  | { type: 'result'; payload: RuntimeResult }
+  | { type: 'storage'; payload: Record<string, string> };
+
+/**
+ * Limites do localStorage simulado. A cota vale dentro do sandbox; a
+ * validação da mensagem descarta qualquer cópia que a ultrapasse.
+ */
+export const STORAGE_QUOTA = 100_000;
+export const STORAGE_MAX_KEYS = 100;
+
+/** Cópia do localStorage simulado, validada: só texto e dentro dos limites. */
+export function sanitizeStorage(value: unknown): Record<string, string> | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const entries = Object.entries(value as Record<string, unknown>);
+  if (entries.length > STORAGE_MAX_KEYS) return null;
+  const result: Record<string, string> = {};
+  let total = 0;
+  for (const [key, item] of entries) {
+    if (typeof item !== 'string') return null;
+    total += key.length + item.length;
+    if (total > STORAGE_QUOTA) return null;
+    result[key] = item;
+  }
+  return result;
+}
 
 const MAX_TEXT = 2000;
 const MAX_ITEMS = 200;
@@ -127,6 +155,10 @@ export function parseSandboxMessage(data: unknown, token: string): SandboxMessag
         type: 'result',
         payload: { checks, console: consoleLines, errors, timedOut: p['timedOut'] === true },
       };
+    }
+    case 'storage': {
+      const storage = sanitizeStorage(payload);
+      return storage ? { type: 'storage', payload: storage } : null;
     }
     default:
       return null;

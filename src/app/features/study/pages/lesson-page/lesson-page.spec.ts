@@ -179,7 +179,7 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
 
   describe('aulas sem conteúdo', () => {
     it('should present lessons in preparation honestly', async () => {
-      const { harness, router, el } = await setup('/aprender/html-intermediario/modulo-2/aula-1');
+      const { harness, router, el } = await setup('/aprender/html-avancado/modulo-2/aula-1');
       expect(text(el().querySelector('h1'))).toContain('Aula 2.1');
       expect(el().querySelector('app-lesson-content')).toBeNull();
       const pending = el().querySelector('.lesson-pending')!;
@@ -189,7 +189,7 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
       expect(text(back)).toBe('Estudar a partir da aula 1.1');
       back.click();
       await settle(harness);
-      expect(router.url).toBe('/aprender/html-intermediario/modulo-1/aula-1');
+      expect(router.url).toBe('/aprender/html-avancado/modulo-1/aula-1');
     });
   });
 
@@ -231,8 +231,8 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
 
   describe('currículo lateral', () => {
     it('should list every module and highlight the current lesson', async () => {
-      const record = COURSE_RECORDS.find((r) => r.slug === 'html-intermediario')!;
-      const { el } = await setup('/aprender/html-intermediario/modulo-1/aula-2');
+      const record = COURSE_RECORDS.find((r) => r.slug === 'html-avancado')!;
+      const { el } = await setup('/aprender/html-avancado/modulo-1/aula-2');
       const modules = el().querySelectorAll('.sidebar-module');
       expect(modules).toHaveLength(record.modules.length);
       expect(text(modules[0].querySelector('.sidebar-module__count'))).toBe(

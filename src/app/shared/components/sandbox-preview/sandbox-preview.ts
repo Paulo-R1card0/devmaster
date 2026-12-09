@@ -57,6 +57,13 @@ export class SandboxPreview {
   protected readonly errors = signal<readonly ExecutionError[]>([]);
   protected readonly consoleOpen = signal(true);
   protected readonly truncated = signal(false);
+  /**
+   * localStorage simulado da execução anterior. Fica só na memória deste
+   * componente: executar de novo equivale a recarregar a página, e os dados
+   * permanecem; nada é gravado no armazenamento da aplicação.
+   */
+  protected readonly storage = signal<Record<string, string>>({});
+  protected readonly storageKeys = computed(() => Object.keys(this.storage()).length);
 
   protected readonly summary = computed(() => {
     const status = this.status();
@@ -88,6 +95,11 @@ export class SandboxPreview {
     this.truncated.set(false);
   }
 
+  /** Apaga o localStorage simulado; vale a partir da próxima execução. */
+  protected clearStorage(): void {
+    this.storage.set({});
+  }
+
   protected toggleConsole(): void {
     this.consoleOpen.update((open) => !open);
   }
@@ -104,7 +116,12 @@ export class SandboxPreview {
 
     this.session = new SandboxSession(
       this.frameHost().nativeElement,
-      { files: this.files(), mode: 'preview', environment: this.environment() },
+      {
+        files: this.files(),
+        mode: 'preview',
+        environment: this.environment(),
+        storage: this.storage(),
+      },
       (message) => {
         switch (message.type) {
           case 'console':
@@ -114,6 +131,9 @@ export class SandboxPreview {
             if (this.errors().length < 50) {
               this.errors.update((list) => [...list, explainError(message.payload)]);
             }
+            break;
+          case 'storage':
+            this.storage.set(message.payload);
             break;
           case 'ready':
             clearTimeout(this.readyTimer);

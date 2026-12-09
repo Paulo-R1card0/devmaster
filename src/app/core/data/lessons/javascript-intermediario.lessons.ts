@@ -1,15 +1,19 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { js, MDN } from './helpers';
+import { MODULE_2 } from './javascript-intermediario.m2.lessons';
+import { MODULE_3 } from './javascript-intermediario.m3.lessons';
+import { MODULE_4 } from './javascript-intermediario.m4.lessons';
+import { MODULE_5 } from './javascript-intermediario.m5.lessons';
 
 // JavaScript Intermediário — Módulo 1: Arrays e objetos
 
 const REF = `${MDN}/Web/JavaScript/Reference`;
 const ARRAY = `${REF}/Global_Objects/Array`;
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'arrays-criacao-acesso-e-modificacao': {
     introduction: [
-      'No curso básico, cada valor ficava em uma variável própria. Mas os dados reais vêm em coleções: os cursos de um catálogo, os itens de um carrinho, as mensagens de uma conversa. Criar uma variável para cada item seria inviável. **Arrays** guardam uma lista ordenada de valores em uma única estrutura.',
+      'No JavaScript Básico (aula 5.1) você criou seus primeiros **arrays**, listas ordenadas de valores, e os percorreu com um laço. Aqui o objetivo é ir além: os dados reais de uma aplicação (os cursos de um catálogo, os itens de um carrinho, as mensagens de uma conversa) são lidos e alterados por várias partes do código ao mesmo tempo, e saber exatamente quem altera a lista passa a ser essencial.',
       'Nesta aula você vai criar arrays, acessar e alterar seus elementos e conhecer os métodos que adicionam e removem itens, prestando atenção especial à diferença entre métodos que **modificam** o array original e métodos que **criam** um novo.',
     ],
     objectives: [
@@ -19,8 +23,8 @@ export const CONTENT: CourseLessonContent = {
       'Diferenciar métodos que modificam o array de métodos que retornam um novo',
     ],
     priorKnowledge: [
-      'Variáveis com `let` e `const` e tipos primitivos (JavaScript Básico, módulo 2).',
-      'Laços de repetição e funções (JavaScript Básico, módulos 3 e 4).',
+      'Arrays: criação, índice e `length` (JavaScript Básico, aula 5.1).',
+      'Variáveis com `let` e `const`, laços de repetição e funções (JavaScript Básico, módulos 2 a 4).',
     ],
     body: [
       { type: 'heading', text: 'Criando e acessando' },
@@ -453,6 +457,61 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Procurando o primeiro aluno reprovado',
+        text: 'Uma lista de notas precisa ser percorrida até encontrar a primeira nota abaixo de 6. Depois disso, não há motivo para continuar.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const notas = [8, 7, 4, 9, 5];
+            let primeira;
+            notas.forEach((nota) => {
+              if (nota < 6) {
+                primeira = nota;
+                return; // não interrompe o forEach
+              }
+            });
+            console.log(primeira); // 5
+          `,
+            ),
+            comment:
+              'O `return` encerra apenas a chamada atual da função; o `forEach` continua até o fim. Resultado: a variável é sobrescrita e guarda a última nota baixa (5), não a primeira (4).',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            const notas = [8, 7, 4, 9, 5];
+            let primeira;
+            for (const nota of notas) {
+              if (nota < 6) {
+                primeira = nota;
+                break;
+              }
+            }
+            console.log(primeira); // 4
+          `,
+            ),
+            comment:
+              'Com `for...of` o `break` interrompe o laço de verdade: o resultado é 4 e os elementos restantes não são visitados.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            const notas = [8, 7, 4, 9, 5];
+            const primeira = notas.find((nota) => nota < 6);
+            console.log(primeira); // 4
+          `,
+            ),
+            comment:
+              'Quando a intenção é "encontrar o primeiro que atende a uma condição", `find` diz isso no próprio nome, para no primeiro resultado e dispensa a variável mutável. Você vai estudá-lo na próxima aula.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Analisando as notas de uma turma',
         steps: [
@@ -708,6 +767,58 @@ export const CONTENT: CourseLessonContent = {
         text: 'Escolha o método pela intenção: transformar (`map`), selecionar (`filter`), encontrar (`find`), combinar (`reduce`) ou apenas executar uma ação (`forEach`). Quem lê o código entende o objetivo só pelo nome do método.',
       },
       {
+        type: 'comparison',
+        title: 'Somando o preço dos cursos pagos',
+        text: 'Um carrinho tem cursos gratuitos e pagos. É preciso exibir o total a pagar.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const carrinho = [
+              { titulo: 'HTML', preco: 0 },
+              { titulo: 'CSS', preco: 50 },
+              { titulo: 'JS', preco: 80 },
+            ];
+            const total = carrinho.map((curso) => {
+              if (curso.preco > 0) return curso.preco;
+            });
+            console.log(total); // [undefined, 50, 80]
+          `,
+            ),
+            comment:
+              '`map` sempre devolve um array do mesmo tamanho: o item gratuito vira `undefined` e o resultado nem é um número. É o método errado para "ficar com alguns" e para "combinar em um valor".',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            let total = 0;
+            for (const curso of carrinho) {
+              if (curso.preco > 0) total += curso.preco;
+            }
+            console.log(total); // 130
+          `,
+            ),
+            comment:
+              'O laço com acumulador funciona e é fácil de ler. A desvantagem é misturar filtro e soma no mesmo bloco, e depender de uma variável que muda.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            const total = carrinho
+              .filter((curso) => curso.preco > 0)
+              .reduce((soma, curso) => soma + curso.preco, 0);
+            console.log(total); // 130
+          `,
+            ),
+            comment:
+              'Cada método expressa uma etapa: `filter` seleciona, `reduce` combina. O valor inicial `0` garante um número mesmo com o carrinho vazio. (Aqui o filtro é opcional, pois somar 0 não muda o total; ele foi mantido para mostrar o encadeamento.)',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Relatório de vendas com métodos encadeados',
         text: 'Use o array abaixo e resolva cada item com um método de array, sem laços explícitos.',
@@ -835,7 +946,7 @@ export const CONTENT: CourseLessonContent = {
 
   'objetos-propriedades-e-metodos': {
     introduction: [
-      'Arrays organizam listas de valores semelhantes. Mas um curso não é só um valor: ele tem título, nível, número de aulas, professor. **Objetos** agrupam essas informações relacionadas em uma única estrutura, em que cada valor tem um nome.',
+      'No JavaScript Básico (aula 5.2) você agrupou dados relacionados em **objetos**: um curso com título, nível e número de aulas, cada valor com um nome. Nesta aula o foco é o que acontece quando esses objetos circulam pela aplicação: chaves dinâmicas, métodos e, principalmente, o fato de que duas variáveis podem apontar para o mesmo objeto.',
       'Nesta aula você vai criar objetos, ler e alterar propriedades, percorrer suas chaves, adicionar métodos e entender uma característica fundamental: objetos são passados por **referência**.',
     ],
     objectives: [
@@ -845,8 +956,8 @@ export const CONTENT: CourseLessonContent = {
       'Criar métodos e entender a cópia por referência',
     ],
     priorKnowledge: [
-      'Arrays e métodos de array (aulas 1.1 a 1.3).',
-      'Funções (JavaScript Básico, módulo 4).',
+      'Objetos literais e acesso a propriedades (JavaScript Básico, aula 5.2).',
+      'Arrays e métodos de array (aulas 1.1 a 1.3) e funções (JavaScript Básico, módulo 4).',
     ],
     body: [
       { type: 'heading', text: 'Criando e acessando' },
@@ -992,6 +1103,55 @@ export const CONTENT: CourseLessonContent = {
           console.log(ativos); // ['Ana', 'Carla']
           `,
         ),
+      },
+      {
+        type: 'comparison',
+        title: 'Criando uma versão editada de um curso',
+        text: 'Um formulário de edição precisa de uma cópia do curso para alterar o título sem afetar o curso exibido no catálogo até que o usuário salve.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const curso = { titulo: 'HTML', aulas: 12 };
+            const rascunho = curso;
+            rascunho.titulo = 'HTML Essencial';
+
+            console.log(curso.titulo); // HTML Essencial
+          `,
+            ),
+            comment:
+              '`rascunho` não é uma cópia: as duas variáveis apontam para o mesmo objeto. O catálogo muda antes de o usuário salvar.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            const curso = { titulo: 'HTML', aulas: 12 };
+            const rascunho = Object.assign({}, curso);
+            rascunho.titulo = 'HTML Essencial';
+
+            console.log(curso.titulo); // HTML
+          `,
+            ),
+            comment:
+              '`Object.assign` copia as propriedades para um objeto novo, e o original fica protegido. Funciona, mas a ordem dos argumentos (destino primeiro) costuma confundir.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            const curso = { titulo: 'HTML', aulas: 12 };
+            const rascunho = { ...curso, titulo: 'HTML Essencial' };
+
+            console.log(curso.titulo);    // HTML
+            console.log(rascunho.titulo); // HTML Essencial
+          `,
+            ),
+            comment:
+              'O spread cria o objeto novo e aplica a alteração na mesma expressão, sem modificar nada depois. A sintaxe é detalhada na próxima aula; lembre que ela faz uma cópia rasa.',
+          },
+        ],
       },
       {
         type: 'practice',
@@ -1255,6 +1415,55 @@ export const CONTENT: CourseLessonContent = {
         ),
       },
       {
+        type: 'comparison',
+        title: 'Marcando uma tarefa como concluída',
+        text: 'Uma lista de tarefas é guardada em um array de objetos. Ao clicar em uma tarefa, ela deve ser marcada como concluída, e a versão anterior da lista precisa continuar disponível (por exemplo, para um botão Desfazer).',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const antes = [{ id: 1, feita: false }, { id: 2, feita: false }];
+            const depois = [...antes];
+            depois[0].feita = true;
+
+            console.log(antes[0].feita); // true
+          `,
+            ),
+            comment:
+              'O spread copiou o array, mas os objetos dentro dele continuam compartilhados (cópia rasa). Alterar `depois[0]` alterou também `antes[0]`, e o Desfazer não funciona.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            const depois = structuredClone(antes);
+            depois[0].feita = true;
+
+            console.log(antes[0].feita); // false
+          `,
+            ),
+            comment:
+              '`structuredClone` faz uma cópia profunda e resolve o problema. Porém copia a lista inteira, inclusive os itens que não mudaram.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            const depois = antes.map((tarefa) =>
+              tarefa.id === 1 ? { ...tarefa, feita: true } : tarefa,
+            );
+
+            console.log(antes[0].feita);  // false
+            console.log(depois[0].feita); // true
+          `,
+            ),
+            comment:
+              'Só o objeto alterado é recriado com spread; os demais são reaproveitados. O original fica intacto e o código deixa explícito o que mudou. É o padrão de atualização usado nas aplicações dos próximos módulos.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Atualizando um item sem modificar o original',
         text: 'Use o array de tarefas abaixo.',
@@ -1375,4 +1584,12 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2,
+  ...MODULE_3,
+  ...MODULE_4,
+  ...MODULE_5,
 };

@@ -1,5 +1,7 @@
 import type { RuntimeConfig } from './sandbox-protocol';
 import type { SandboxCheck } from '../models/exercise.model';
+import type { installSimulatedApi } from './sandbox-lab-api';
+import type { installSimulatedStorage } from './sandbox-lab-storage';
 
 /**
  * Runtime executado DENTRO do iframe isolado (origem opaca, sem acesso à
@@ -11,11 +13,17 @@ import type { SandboxCheck } from '../models/exercise.model';
  * - injetar o CSS e o JavaScript do aluno como texto (nunca como HTML);
  * - definir a proteção contra laços infinitos;
  * - no modo de avaliação, executar os critérios e devolver o resultado;
- * - no ambiente `js`, rodar o código em um Web Worker com tempo limite.
+ * - no ambiente `js`, rodar o código em um Web Worker com tempo limite;
+ * - instalar a API e o armazenamento simulados (as funções chegam como
+ *   parâmetros porque também são serializadas para dentro do iframe).
  *
  * A única saída é `parent.postMessage`, sempre para a origem da aplicação.
  */
-export function sandboxRuntime(config: RuntimeConfig): void {
+export function sandboxRuntime(
+  config: RuntimeConfig,
+  installApi: typeof installSimulatedApi,
+  installStorage: typeof installSimulatedStorage,
+): void {
   // Atenção: esta função é serializada com toString() e executada no iframe.
   // Não use espalhamento de objetos ({ ...x }) nem recursos que o compilador
   // converta em funções auxiliares externas: elas não existem lá dentro.
@@ -118,6 +126,22 @@ export function sandboxRuntime(config: RuntimeConfig): void {
   window.addEventListener('unhandledrejection', (event) => {
     const reason = event.reason as Error | undefined;
     recordError(reason?.name ?? 'Error', reason?.message ?? String(event.reason));
+  });
+
+  // API e armazenamento simulados (sem rede e sem acesso ao armazenamento real).
+  installApi(window);
+  let storagePending = false;
+  let storageSnapshot: Record<string, string> = {};
+  installStorage(window, config.storage, config.storageQuota, (snapshot) => {
+    if (config.mode !== 'preview') return;
+    // Agrupa várias alterações seguidas em uma única mensagem.
+    storageSnapshot = snapshot;
+    if (storagePending) return;
+    storagePending = true;
+    setTimeout(() => {
+      storagePending = false;
+      send('storage', storageSnapshot);
+    });
   });
 
   // Proteção contra laços infinitos (ver loop-guard.ts)
@@ -352,6 +376,7 @@ export function sandboxRuntime(config: RuntimeConfig): void {
         };
       });
       ${loopGuardSource}
+      (${installApi.toString()})(self);
       var __errors = [];
       var __err = function (e) { __errors.push({ name: (e && e.name) || 'Error', message: String((e && e.message) || e) }); };
       try { importScripts(${JSON.stringify(blobUrl(config.js))}); } catch (e) { __err(e); }

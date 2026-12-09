@@ -81,13 +81,12 @@ describe('ModuleList (acordeão)', () => {
     const { fixture, triggers } = await setup();
     triggers()[2].click();
     await fixture.whenStable();
-    fixture.componentRef.setInput('modules', toCourse(COURSE_RECORDS[4]).modules);
+    const next = toCourse(COURSE_RECORDS[4]).modules;
+    fixture.componentRef.setInput('modules', next);
     await fixture.whenStable();
     expect(triggers().map((b) => b.getAttribute('aria-expanded'))).toEqual([
       'true',
-      'false',
-      'false',
-      'false',
+      ...next.slice(1).map(() => 'false'),
     ]);
   });
 
