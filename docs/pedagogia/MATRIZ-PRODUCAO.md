@@ -2,6 +2,8 @@
 
 Registrada antes da produção, em 07/12/2026. A coluna "Situação" mostra o estado no início da etapa. O resultado final está em [ETAPA9-PRODUCAO.md](ETAPA9-PRODUCAO.md): todas as linhas foram executadas (75 aulas básicas publicadas, 9 projetos completos).
 
+A matriz da formação intermediária (Etapa 10) está em [MATRIZ-PRODUCAO-INTERMEDIARIO.md](MATRIZ-PRODUCAO-INTERMEDIARIO.md).
+
 Legendas:
 
 - **Situação:** P = publicada; S = sem conteúdo (em preparação); N = aula nova, criada nesta etapa.
