@@ -187,6 +187,11 @@ export const PUBLISHED_LESSONS: Readonly<Record<string, readonly string[]>> = {
     'closures-na-pratica',
     'as-regras-do-this',
     'call-apply-e-bind',
+    'cadeia-de-prototipos',
+    'classes-e-construtores',
+    'heranca-com-extends-e-super',
+    'campos-privados-e-membros-estaticos',
+    'composicao-ou-heranca',
   ],
 };
 

@@ -1,11 +1,12 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { js, MDN, text } from './helpers';
+import { MODULE_2 } from './javascript-avancado.m2.lessons';
 
 // JavaScript Avançado — Módulo 1: Escopo, closures e this
 
 const REF = `${MDN}/Web/JavaScript/Reference`;
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'contexto-de-execucao-e-hoisting': {
     introduction: [
       'Para prever o comportamento de um código JavaScript com segurança, não basta ler as linhas de cima para baixo. Antes de executar qualquer linha, o motor da linguagem prepara um **contexto de execução**, registrando as declarações daquele trecho. É essa preparação que explica por que algumas funções podem ser chamadas antes de declaradas, e por que algumas variáveis existem, mas não podem ser lidas.',
@@ -18,8 +19,9 @@ export const CONTENT: CourseLessonContent = {
       'Explicar a zona morta temporal (TDZ)',
     ],
     priorKnowledge: [
-      'Funções, `var`, `let` e `const` (JavaScript Básico, módulos 2 e 4).',
-      'Arrays, objetos e callbacks (JavaScript Intermediário, módulo 1).',
+      'Variáveis com `let` e `const` e escopo de variáveis (JavaScript Básico, aulas 2.1 e 4.3).',
+      'Declaração de funções e arrow functions (JavaScript Básico, aulas 4.1 e 4.4).',
+      'Código síncrono e a pilha de execução vista de fora (JavaScript Intermediário, aula 4.1).',
     ],
     body: [
       { type: 'heading', text: 'Contextos e a pilha de chamadas' },
@@ -145,6 +147,64 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Inicializando uma aplicação que depende de configuração',
+        text: 'As três versões produzem o mesmo resultado quando tudo dá certo. A diferença aparece quando alguém reorganiza o arquivo.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`
+              iniciar(); // TypeError: Cannot read properties of undefined (reading 'tema')
+
+              var config = carregarConfig();
+              function iniciar() {
+                console.log(config.tema);
+              }
+              function carregarConfig() {
+                return { tema: 'escuro' };
+              }
+            `),
+            comment:
+              'O hoisting permite chamar `iniciar` antes de `config` receber valor, e `var` entrega `undefined` em silêncio. O erro aparece dentro de `iniciar`, longe da causa (a ordem das linhas), e muda de lugar a cada reorganização do arquivo.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`
+              function carregarConfig() {
+                return { tema: 'escuro' };
+              }
+              const config = carregarConfig();
+
+              function iniciar() {
+                console.log(config.tema);
+              }
+              iniciar(); // 'escuro'
+            `),
+            comment:
+              'Com `const` e a chamada depois da declaração, a ordem de leitura é a ordem de execução, e um uso antecipado viraria `ReferenceError` imediato. Mas `iniciar` ainda depende de uma variável externa que não aparece na sua assinatura.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`
+              function carregarConfig() {
+                return { tema: 'escuro' };
+              }
+              function iniciar(config) {
+                console.log(config.tema);
+              }
+
+              iniciar(carregarConfig()); // 'escuro'
+            `),
+            comment:
+              'A dependência vira parâmetro: `iniciar` não depende da ordem das declarações nem de variáveis externas, pode ser testada com qualquer configuração e só é chamada no fim, quando tudo já foi declarado.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Em equipes, essa disciplina costuma ser reforçada por ferramentas: linters como o ESLint têm regras que acusam o uso de um nome antes da declaração (`no-use-before-define`) e o uso de `var` (`no-var`). O objetivo não é decorar o hoisting para tirar proveito dele, e sim conhecê-lo para reconhecer os defeitos que ele produz em código legado.',
+      },
+      {
         type: 'practice',
         title: 'Prevendo a saída antes de executar',
         text: 'Para cada trecho, escreva a saída prevista e a justificativa. Só então execute no console (um trecho de cada vez, recarregando a página entre eles).',
@@ -232,7 +292,7 @@ export const CONTENT: CourseLessonContent = {
         answer: '`ReferenceError`.',
       },
     ],
-    estimatedMinutes: 65,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Hoisting',
@@ -261,9 +321,13 @@ export const CONTENT: CourseLessonContent = {
       'Diferenciar escopo global, de módulo, de função e de bloco',
       'Explicar como a cadeia de escopos resolve um identificador',
       'Prever o resultado de variáveis sombreadas',
-      'Comparar o comportamento de `var` e `let` em blocos e laços',
+      'Avaliar o menor escopo adequado para cada variável, evitando vazamentos para o escopo global',
     ],
-    priorKnowledge: ['Contexto de execução, pilha de chamadas e hoisting (aula 1.1).'],
+    priorKnowledge: [
+      'Contexto de execução, pilha de chamadas e hoisting (aula 1.1).',
+      'Escopo de variáveis, visto pelo lado do uso (JavaScript Básico, aula 4.3).',
+      'Funções que guardam estado, usadas na interface (JavaScript Intermediário, aula 5.1).',
+    ],
     body: [
       { type: 'heading', text: 'Níveis de escopo' },
       {
@@ -391,6 +455,55 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Somando o total de um carrinho',
+        text: 'Quanto menor o escopo de uma variável e menos vezes ela muda, menos lugares do código podem interferir nela.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(`
+              function calcularTotal(itens) {
+                total = 0; // sem declaração: vira variável global (fora do modo estrito)
+                for (var i = 0; i < itens.length; i++) {
+                  total += itens[i].preco;
+                }
+                return total;
+              }
+              calcularTotal([{ preco: 10 }, { preco: 5 }]);
+              console.log(typeof total, typeof i); // 'number' 'undefined'
+            `),
+            comment:
+              '`total` vaza para o escopo global e pode ser sobrescrito por qualquer outro script; `i` pertence à função inteira, e não ao laço. Em um módulo (modo estrito), a primeira linha já lançaria `ReferenceError`.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(`
+              function calcularTotal(itens) {
+                let total = 0;
+                for (let i = 0; i < itens.length; i++) {
+                  total += itens[i].preco;
+                }
+                return total;
+              }
+              console.log(calcularTotal([{ preco: 10 }, { preco: 5 }])); // 15
+            `),
+            comment:
+              'Cada nome fica no menor escopo necessário: `total` na função e `i` no bloco do laço. Nada vaza, mas ainda há um acumulador mutável e um índice para acompanhar.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(`
+              const calcularTotal = (itens) =>
+                itens.reduce((soma, item) => soma + item.preco, 0);
+
+              console.log(calcularTotal([{ preco: 10 }, { preco: 5 }])); // 15
+            `),
+            comment:
+              'Não há variável mutável nem índice: `soma` e `item` são parâmetros do callback, com escopo restrito a uma chamada. A função fica pura e mais fácil de testar e de ler.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Rastreando a cadeia de escopos',
         text: 'Analise o código abaixo antes de executá-lo.',
@@ -502,7 +615,7 @@ export const CONTENT: CourseLessonContent = {
         answer: 'Não, a menos que tenha sido escrita dentro dessa função.',
       },
     ],
-    estimatedMinutes: 60,
+    estimatedMinutes: 70,
     references: [
       {
         title: 'Scope',
@@ -524,46 +637,74 @@ export const CONTENT: CourseLessonContent = {
 
   'closures-na-pratica': {
     introduction: [
-      'Um **closure** é a combinação de uma função com o ambiente léxico em que ela foi criada. Em termos práticos: uma função continua tendo acesso às variáveis do escopo onde foi definida, mesmo depois que esse escopo terminou de executar.',
-      'Closures não são um recurso que se "ativa": eles acontecem sempre que uma função usa variáveis externas. Nesta aula você vai entender por que isso funciona e usá-los de forma intencional para encapsular estado, criar funções configuráveis e controlar a frequência de eventos.',
+      'No JavaScript Intermediário (aula 5.1) você usou closures na interface: contadores criados por funções fábrica e ouvintes configurados. Lá, a pergunta era **como usar**. Aqui a pergunta é **por que funciona** e **que consequências isso tem**: quem compartilha o quê, o que fica na memória e como projetar utilitários que outras pessoas vão reutilizar.',
+      'Pelo modelo da especificação, toda função guarda uma referência ao **ambiente léxico** em que foi criada. Um closure é essa combinação de função e ambiente. Com esse modelo você vai prever casos menos óbvios (funções que compartilham o mesmo ambiente, valores "velhos" capturados) e escrever utilitários como `debounce` e `once`, presentes em praticamente toda base de código profissional.',
     ],
     objectives: [
-      'Explicar o que é um closure e por que as variáveis continuam disponíveis',
-      'Encapsular estado privado com closures',
-      'Criar fábricas de funções configuráveis',
-      'Implementar um `debounce` e reconhecer cuidados de memória',
+      'Explicar, pelo modelo de ambientes léxicos, por que as variáveis capturadas continuam disponíveis',
+      'Prever quando duas funções compartilham o mesmo ambiente e quando cada uma tem o seu',
+      'Encapsular estado privado com closures, expondo apenas as operações permitidas',
+      'Implementar utilitários como `debounce` e `once`, avaliando o custo de memória das referências mantidas',
     ],
     priorKnowledge: [
       'Escopo léxico e cadeia de escopos (aula 1.2).',
-      'Funções que recebem e devolvem funções (JavaScript Intermediário, módulo 1).',
+      'Funções fábrica e closures em ouvintes de eventos (JavaScript Intermediário, aula 5.1).',
+      'Funções que recebem e devolvem funções (JavaScript Intermediário, aula 1.3).',
     ],
     body: [
-      { type: 'heading', text: 'A função lembra onde nasceu' },
+      { type: 'heading', text: 'O mecanismo: a função guarda o ambiente, não os valores' },
+      {
+        type: 'paragraph',
+        text: 'Quando uma função é criada, ela recebe uma referência interna ao ambiente léxico em vigor (na especificação ECMAScript, o campo `[[Environment]]`). Quando ela é chamada, o novo contexto aponta para esse ambiente como escopo externo. Por isso o ambiente de uma função fábrica não é descartado quando ela termina: enquanto alguma função criada ali existir, o coletor de lixo não pode liberá-lo.',
+      },
       {
         type: 'code',
         sample: js(
           `
-          function criarContador() {
-            let contagem = 0;
-
-            return function incrementar() {
-              contagem++;
-              return contagem;
-            };
+          function criarPlacar() {
+            let pontos = 0;
+            const marcar = () => ++pontos;
+            const ler = () => pontos;
+            return { marcar, ler };
           }
 
-          const contador = criarContador();
-          console.log(contador()); // 1
-          console.log(contador()); // 2
-
-          const outro = criarContador();
-          console.log(outro());    // 1
+          const casa = criarPlacar();
+          const visitante = criarPlacar();
+          casa.marcar();
+          casa.marcar();
+          visitante.marcar();
+          console.log(casa.ler(), visitante.ler()); // 2 1
           `,
         ),
         explanation: [
-          '`criarContador` termina sua execução, mas a função retornada continua referenciando `contagem`.',
-          'Como ainda existe uma referência, o ambiente não é descartado pelo coletor de lixo.',
-          'Cada chamada de `criarContador` cria um **novo** ambiente: `contador` e `outro` têm contagens independentes.',
+          '`marcar` e `ler` foram criadas **na mesma chamada** de `criarPlacar`, então compartilham o mesmo ambiente: o que uma altera, a outra lê.',
+          'Cada chamada de `criarPlacar` cria um ambiente novo: `casa` e `visitante` não interferem entre si.',
+          'A regra para prever: funções criadas na mesma execução compartilham; execuções diferentes isolam.',
+        ],
+      },
+      {
+        type: 'code',
+        sample: js(
+          `
+          let taxa = 0.1;
+          const comTaxa = (valor) => valor + valor * taxa;
+
+          console.log(comTaxa(100)); // 110
+          taxa = 0.2;
+          console.log(comTaxa(100)); // 120: a função lê a variável no momento da chamada
+
+          function congelarTaxa(taxaAtual) {
+            return (valor) => valor + valor * taxaAtual;
+          }
+          const comTaxaFixa = congelarTaxa(taxa);
+          taxa = 0.5;
+          console.log(comTaxaFixa(100)); // 120: o parâmetro guardou o valor de quando foi criada
+          `,
+        ),
+        explanation: [
+          'Como o closure referencia a **variável**, mudanças posteriores aparecem na próxima chamada.',
+          'Para "fotografar" um valor, passe-o como argumento a uma função fábrica: o parâmetro é uma variável nova, que ninguém mais altera.',
+          'Esse é o mesmo mecanismo do laço com `var` da aula anterior, agora visto como ferramenta de projeto.',
         ],
       },
       { type: 'heading', text: 'Estado privado' },
@@ -694,61 +835,65 @@ export const CONTENT: CourseLessonContent = {
       },
       {
         type: 'comparison',
-        title: 'Um contador com estado',
+        title: 'Adiando a busca enquanto o usuário digita',
+        text: 'Um utilitário compartilhado por várias telas precisa de estado isolado por uso e de uma forma de ser interrompido.',
         versions: [
           {
             verdict: 'inadequada',
             sample: js(
               `
-            let contagem = 0;
+            let temporizador;
 
-            function incrementar() {
-              contagem += 1;
-              return contagem;
+            function buscarDepois(termo) {
+              clearTimeout(temporizador);
+              temporizador = setTimeout(() => console.log('Buscando', termo), 300);
             }
           `,
             ),
             comment:
-              'O estado fica em uma variável global: qualquer código pode alterá-la (`contagem = -50`), e só é possível ter um contador por página.',
+              'O temporizador é global e único: se dois campos usarem `buscarDepois`, um cancela a busca do outro. A espera e a ação estão fixas, então o código não serve para outro caso.',
           },
           {
             verdict: 'correta',
             sample: js(
               `
-            function criarContador() {
-              let contagem = 0;
-              return function () {
-                contagem += 1;
-                return contagem;
+            function debounce(funcao, espera = 300) {
+              let temporizador;
+              return (...argumentos) => {
+                clearTimeout(temporizador);
+                temporizador = setTimeout(() => funcao(...argumentos), espera);
               };
             }
 
-            const proximo = criarContador();
+            const buscarProdutos = debounce((termo) => console.log('Produtos', termo));
+            const buscarClientes = debounce((termo) => console.log('Clientes', termo));
           `,
             ),
             comment:
-              'O closure torna `contagem` privada e permite criar vários contadores independentes. Mas só há uma operação; reiniciar ou consultar exigiria outras funções soltas.',
+              'Cada chamada de `debounce` cria um ambiente com o próprio temporizador: os dois campos não interferem entre si, e a função e a espera são configuráveis. Mas não há como cancelar uma execução pendente quando a tela é fechada.',
           },
           {
             verdict: 'melhor',
             sample: js(
               `
-            function criarContador(inicio = 0) {
-              let contagem = inicio;
-              return {
-                incrementar: () => ++contagem,
-                reiniciar: () => {
-                  contagem = inicio;
-                },
-                valor: () => contagem,
+            function debounce(funcao, espera = 300) {
+              let temporizador;
+              const adiada = (...argumentos) => {
+                clearTimeout(temporizador);
+                temporizador = setTimeout(() => funcao(...argumentos), espera);
               };
+              adiada.cancelar = () => clearTimeout(temporizador);
+              return adiada;
             }
 
-            const visitas = criarContador();
+            const buscar = debounce((termo) => console.log('Buscando', termo), 300);
+            buscar('cad');
+            buscar('caderno');
+            buscar.cancelar(); // ao fechar a tela: nada é executado depois
           `,
             ),
             comment:
-              'O estado continua privado, e o objeto devolvido define uma interface clara com as operações permitidas. O valor inicial é configurável, e cada contador criado tem o próprio ambiente.',
+              'O estado continua privado e isolado, e a função devolvida ganha uma operação de cancelamento que compartilha o mesmo ambiente. A tela que é fechada interrompe a busca pendente, evitando atualizar uma interface que já não existe.',
           },
         ],
       },
@@ -835,8 +980,10 @@ export const CONTENT: CourseLessonContent = {
         answer: 'Sim, por causa do closure.',
       },
       {
-        question: 'Duas chamadas de `criarContador()` compartilham a mesma contagem?',
-        answer: 'Não. Cada chamada cria um novo ambiente.',
+        question:
+          '`marcar` e `ler`, criadas na mesma chamada de `criarPlacar()`, compartilham `pontos`? E `casa` e `visitante`?',
+        answer:
+          'Sim no primeiro caso (mesmo ambiente); não no segundo, porque cada chamada cria um ambiente novo.',
       },
       {
         question: 'Cite um uso prático de closures em interfaces.',
@@ -844,7 +991,7 @@ export const CONTENT: CourseLessonContent = {
           'Debounce em campos de busca (também `once`, fábricas de funções e estado privado).',
       },
     ],
-    estimatedMinutes: 65,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Closures',
@@ -871,7 +1018,7 @@ export const CONTENT: CourseLessonContent = {
     ],
     objectives: [
       'Determinar o valor de `this` pela forma da chamada',
-      'Reconhecer a perda de `this` ao passar métodos como callback',
+      'Diagnosticar a perda de `this` ao passar métodos como callback',
       'Explicar por que arrow functions herdam o `this` do escopo léxico',
       'Escolher entre função comum e arrow function em métodos e callbacks',
     ],
@@ -1002,6 +1149,64 @@ export const CONTENT: CourseLessonContent = {
         ),
       },
       {
+        type: 'comparison',
+        title: 'Um botão que esvazia o carrinho',
+        text: 'O defeito da primeira versão é um dos mais frequentes em revisões de código: o método funciona quando testado no console e falha quando vira ouvinte.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const carrinho = {
+              itens: ['caderno', 'caneta'],
+              limpar() {
+                this.itens = [];
+              },
+            };
+
+            botaoLimpar.addEventListener('click', carrinho.limpar);
+          `,
+            ),
+            comment:
+              'O navegador chama `limpar` com `this` igual ao botão. O código cria a propriedade `itens` no elemento `button`, não lança erro e não esvazia o carrinho: um defeito silencioso.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            botaoLimpar.addEventListener('click', () => carrinho.limpar());
+          `,
+            ),
+            comment:
+              'A arrow function faz a chamada como método, com `carrinho` antes do ponto. Funciona, mas cada lugar que registrar o método precisa lembrar desse cuidado.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            function criarCarrinho() {
+              let itens = [];
+              return {
+                adicionar: (item) => {
+                  itens = [...itens, item];
+                },
+                limpar: () => {
+                  itens = [];
+                },
+                listar: () => [...itens],
+              };
+            }
+
+            const carrinho = criarCarrinho();
+            botaoLimpar.addEventListener('click', carrinho.limpar);
+          `,
+            ),
+            comment:
+              'As operações não dependem de `this`: usam variáveis capturadas por closure. Podem ser passadas como callback em qualquer lugar sem perder o contexto, e o estado fica privado. Quando o objeto precisar de `this` (por exemplo, em classes), a forma correta continua válida.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Determinando o `this` em cada chamada',
         text: 'Para cada chamada, identifique a regra aplicada e o valor de `this`. Considere o código em modo estrito (por exemplo, dentro de um módulo).',
@@ -1105,7 +1310,7 @@ export const CONTENT: CourseLessonContent = {
         answer: '`undefined`.',
       },
     ],
-    estimatedMinutes: 65,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'this',
@@ -1139,6 +1344,7 @@ export const CONTENT: CourseLessonContent = {
     priorKnowledge: [
       'As regras do `this` (aula 1.4).',
       'Parâmetros rest e spread (JavaScript Intermediário, aula 1.5).',
+      '`addEventListener` e remoção de ouvintes (JavaScript Intermediário, aula 3.1).',
     ],
     body: [
       { type: 'heading', text: '`call`: executar agora, argumentos separados' },
@@ -1206,11 +1412,11 @@ export const CONTENT: CourseLessonContent = {
         type: 'code',
         sample: js(
           `
-          function calcularPreco(taxa, valor) {
-            return valor * (1 + taxa);
+          function calcularPreco(percentual, valor) {
+            return (valor * (100 + percentual)) / 100;
           }
 
-          const comImposto = calcularPreco.bind(null, 0.15);
+          const comImposto = calcularPreco.bind(null, 15);
 
           console.log(comImposto(100)); // 115
           console.log(comImposto(40));  // 46
@@ -1219,7 +1425,8 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           'Argumentos passados ao `bind` depois do `this` ficam fixados no início da lista.',
           '`null` indica que o `this` não importa para essa função.',
-          'O mesmo resultado pode ser obtido com um closure: `const comImposto = (valor) => calcularPreco(0.15, valor);`.',
+          'O percentual inteiro não é acaso: `100 * 1.15` resulta em `114.99999999999999`, porque 1,15 não tem representação exata em ponto flutuante. Em cálculos de dinheiro, trabalhe com inteiros (centavos ou percentuais) e formate só na exibição.',
+          'O mesmo resultado pode ser obtido com um closure: `const comImposto = (valor) => calcularPreco(15, valor);`.',
         ],
       },
       { type: 'heading', text: 'Alternativas no código moderno' },
@@ -1275,6 +1482,78 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           'Reconhecer o padrão `Array.prototype.metodo.call(...)` é útil ao ler código legado.',
           'Em código novo, parâmetros rest e `Array.from` tornam esse empréstimo desnecessário.',
+        ],
+      },
+      {
+        type: 'comparison',
+        title: 'Um painel que escuta o teclado enquanto está aberto',
+        text: 'O painel registra um ouvinte no documento ao abrir e precisa removê-lo ao fechar. Ouvintes esquecidos continuam executando e mantêm o painel na memória.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: js(
+              `
+            const painel = {
+              abrir() {
+                document.addEventListener('keydown', this.aoTeclar.bind(this));
+              },
+              fechar() {
+                document.removeEventListener('keydown', this.aoTeclar.bind(this));
+              },
+              aoTeclar(evento) {
+                if (evento.key === 'Escape') this.fechar();
+              },
+            };
+          `,
+            ),
+            comment:
+              'Cada `bind` cria uma função nova, então `removeEventListener` recebe uma função que nunca foi registrada e não remove nada. A cada abertura, um ouvinte a mais fica ativo.',
+          },
+          {
+            verdict: 'correta',
+            sample: js(
+              `
+            const painel = {
+              abrir() {
+                this.ouvinte = this.aoTeclar.bind(this);
+                document.addEventListener('keydown', this.ouvinte);
+              },
+              fechar() {
+                document.removeEventListener('keydown', this.ouvinte);
+              },
+              aoTeclar(evento) {
+                if (evento.key === 'Escape') this.fechar();
+              },
+            };
+          `,
+            ),
+            comment:
+              'A função vinculada é guardada e reutilizada na remoção, que agora funciona. Mas cada novo ouvinte exige uma propriedade e uma remoção correspondentes, fáceis de esquecer.',
+          },
+          {
+            verdict: 'melhor',
+            sample: js(
+              `
+            const painel = {
+              abrir() {
+                this.controle = new AbortController();
+                const opcoes = { signal: this.controle.signal };
+                document.addEventListener('keydown', (evento) => this.aoTeclar(evento), opcoes);
+                window.addEventListener('resize', () => this.reposicionar(), opcoes);
+              },
+              fechar() {
+                this.controle.abort(); // remove todos os ouvintes registrados com o sinal
+              },
+              aoTeclar(evento) {
+                if (evento.key === 'Escape') this.fechar();
+              },
+              reposicionar() {},
+            };
+          `,
+            ),
+            comment:
+              'Arrow functions preservam o `this` sem `bind`, e o `signal` de um `AbortController` remove todos os ouvintes de uma vez. Não é preciso guardar referência a cada função registrada.',
+          },
         ],
       },
       {
@@ -1380,7 +1659,7 @@ export const CONTENT: CourseLessonContent = {
         answer: 'A forma de passar os argumentos: separados em `call`, em um array em `apply`.',
       },
     ],
-    estimatedMinutes: 55,
+    estimatedMinutes: 70,
     references: [
       {
         title: 'Function.prototype.bind()',
@@ -1399,4 +1678,9 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2,
 };
