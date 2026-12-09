@@ -291,6 +291,7 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
       'Organizar aplicações em módulos ES',
       'Aplicar padrões de projeto adequados a cada problema',
       'Escrever testes automatizados para funções e módulos',
+      'Proteger aplicações contra dados não confiáveis e mover cálculos pesados para Web Workers',
     ],
     prerequisites: [
       {
@@ -361,6 +362,21 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
           'Introdução a testes automatizados',
           'Testes unitários na prática',
           'Refatoração com segurança',
+        ],
+      },
+      {
+        title: 'Estruturas de dados, desempenho e segurança',
+        description:
+          'Escolha estruturas de dados adequadas, mova cálculos pesados para Web Workers, proteja a aplicação contra dados não confiáveis e documente contratos verificáveis.',
+        objectives: [
+          'Escolher estruturas de dados e estratégias de execução pelo tipo de trabalho',
+          'Validar dados não confiáveis e documentar contratos de funções',
+        ],
+        lessons: [
+          'Map, Set e o protocolo de iteração',
+          'Web Workers e tarefas longas',
+          'Segurança em aplicações front-end: dados não confiáveis e mensagens entre janelas',
+          'Contratos de tipos com JSDoc e verificação no editor',
         ],
       },
     ],

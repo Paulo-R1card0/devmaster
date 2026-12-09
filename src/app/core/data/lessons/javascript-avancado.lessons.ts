@@ -1,6 +1,9 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { js, MDN, text } from './helpers';
 import { MODULE_2 } from './javascript-avancado.m2.lessons';
+import { MODULE_3 } from './javascript-avancado.m3.lessons';
+import { MODULE_4 } from './javascript-avancado.m4.lessons';
+import { MODULE_5 } from './javascript-avancado.m5.lessons';
 
 // JavaScript Avançado — Módulo 1: Escopo, closures e this
 
@@ -1683,4 +1686,7 @@ const MODULE_1: CourseLessonContent = {
 export const CONTENT: CourseLessonContent = {
   ...MODULE_1,
   ...MODULE_2,
+  ...MODULE_3,
+  ...MODULE_4,
+  ...MODULE_5,
 };

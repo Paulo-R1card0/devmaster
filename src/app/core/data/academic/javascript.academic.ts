@@ -647,7 +647,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
     slug: 'javascript-avancado',
     area: 'Computação — linguagens de programação e engenharia de software',
     ementa:
-      'Contexto de execução e hoisting. Escopo léxico. Closures. Regras de definição de this; call, apply e bind. Cadeia de protótipos. Classes, construtores, herança, campos privados e membros estáticos. Composição e herança. Módulos ES. Organização de código por responsabilidades. Gerenciamento de pacotes. Event loop: pilha, tarefas e microtarefas. Tratamento avançado de erros. Princípios de código limpo. Padrões Module, Factory e Observer. Testes automatizados e refatoração.',
+      'Contexto de execução e hoisting. Escopo léxico. Closures. Regras de definição de this; call, apply e bind. Cadeia de protótipos. Classes, construtores, herança, campos privados e membros estáticos. Composição e herança. Módulos ES. Organização de código por responsabilidades. Gerenciamento de pacotes. Event loop: pilha, tarefas e microtarefas. Tratamento avançado de erros. Princípios de código limpo. Padrões Module, Factory e Observer. Testes automatizados e refatoração. Map, Set, WeakMap e protocolo de iteração. Web Workers e tarefas longas. Segurança no front-end: dados não confiáveis, XSS baseado em DOM e postMessage. Contratos de tipos com JSDoc.',
     justification: [
       'Para escrever código profissional, não basta saber o que funciona: é preciso entender por que funciona, prever o comportamento da linguagem em casos menos comuns e organizar o código para que outras pessoas possam mantê-lo.',
       'A disciplina estuda o modelo de execução descrito na especificação ECMAScript e práticas de engenharia de software (modularização, padrões e testes) aplicadas a JavaScript.',
@@ -676,6 +676,10 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
         text: 'Desenvolver módulos com testes automatizados e refatorá-los com segurança',
         level: 'criar',
       },
+      {
+        text: 'Avaliar fluxos de dados não confiáveis e a escolha de estruturas de dados e de threads de execução',
+        level: 'avaliar',
+      },
     ],
     competencies: [
       'Prever o comportamento da linguagem a partir de seu modelo de execução',
@@ -690,6 +694,8 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
       'Organizar código com import e export',
       'Ordenar callbacks, promises e timers no event loop',
       'Escrever testes unitários',
+      'Validar mensagens recebidas por postMessage',
+      'Documentar contratos de funções com JSDoc',
     ],
     methodology: [
       'Os conceitos são explicados com o modelo descrito na especificação, traduzido em diagramas de ambientes e pilha de execução.',
@@ -851,6 +857,35 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Explicar o problema que os padrões Module, Factory e Observer resolvem.',
           'Escrever testes com casos comuns, casos-limite e entradas inválidas.',
           'Refatorar uma função mantendo todos os testes aprovados.',
+        ],
+      },
+      {
+        objective:
+          'Escolher estruturas de dados e estratégias de execução adequadas e proteger a aplicação contra dados não confiáveis.',
+        justification:
+          'O módulo fecha lacunas dos cursos anteriores (Map e Set, Web Workers) e aprofunda a segurança estudada desde o JavaScript Básico, com o próprio laboratório da plataforma como estudo de caso. Os contratos com JSDoc completam a biblioteca testada do módulo 4.',
+        competencies: [
+          {
+            id: 'javascript-avancado.m5.c1',
+            text: 'Escolher estruturas de dados e mover cálculos pesados para Web Workers',
+          },
+          {
+            id: 'javascript-avancado.m5.c2',
+            text: 'Validar dados não confiáveis e documentar contratos de funções',
+          },
+        ],
+        prerequisites: ['Event loop e tarefas longas (módulo 3).', 'Testes unitários (módulo 4).'],
+        consolidation: {
+          title: 'Revisão de segurança e desempenho',
+          description:
+            'Revisar um pequeno módulo, mapeando fontes e destinos de dados não confiáveis, trocando estruturas inadequadas e documentando os contratos públicos, com testes para os validadores.',
+          formats: ['interpretacao-de-codigo', 'implementacao', 'autoavaliacao'],
+        },
+        mastery: [
+          'Justificar a escolha entre objeto, Map, Set e WeakMap para um caso dado.',
+          'Mover um cálculo pesado para um Worker com tratamento de erros e cancelamento.',
+          'Validar uma mensagem de postMessage por janela, origem e estrutura.',
+          'Documentar uma função com JSDoc e interpretar os erros apontados pelo editor.',
         ],
       },
     ],
