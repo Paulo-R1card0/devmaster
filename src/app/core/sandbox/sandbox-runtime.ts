@@ -169,6 +169,14 @@ export function sandboxRuntime(
   document.addEventListener(
     'submit',
     (event) => {
+      // method="dialog" não envia nada: apenas fecha o <dialog> e grava o
+      // returnValue. Esse comportamento é mantido (a CSP form-action 'none'
+      // continua bloqueando qualquer envio real).
+      const form = event.target as HTMLFormElement | null;
+      const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
+      const method =
+        submitter && submitter.hasAttribute('formmethod') ? submitter.formMethod : form?.method;
+      if (method === 'dialog') return;
       event.preventDefault();
       record('info', '[formulário] O envio foi simulado: no preview os dados não saem da página.');
     },
