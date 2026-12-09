@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../../app.routes';
+import { PARTIAL_PUBLICATION } from '../../../../core/data/lessons/partial-publication.testing';
 import { COURSE_RECORDS as RECORDS } from '../../../../core/data/courses.data';
 import { toCourse } from '../../../../core/services/course.service';
 
@@ -17,7 +18,8 @@ describe('LessonPage (ambiente de aprendizagem)', () => {
 
   async function setup(url: string) {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding())],
+      // HTML Avançado com apenas o módulo 1 publicado, para testar aulas em preparação.
+      providers: [provideRouter(routes, withComponentInputBinding()), PARTIAL_PUBLICATION],
     });
     const harness = await RouterTestingHarness.create();
     await go(harness, url);

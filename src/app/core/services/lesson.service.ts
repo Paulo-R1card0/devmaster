@@ -29,8 +29,12 @@ export class LessonService {
     return content$;
   }
 
-  /** Conteúdo de uma aula, ou `undefined` se ainda estiver em preparação. */
+  /**
+   * Conteúdo de uma aula, ou `undefined` se ainda estiver em preparação. O índice
+   * de publicação é a referência: um texto fora dele não é exibido.
+   */
   getLessonContent(courseSlug: string, lessonSlug: string): Observable<LessonContent | undefined> {
+    if (!this.published(courseSlug).has(lessonSlug)) return of(undefined);
     return this.getCourseContent(courseSlug).pipe(map((content) => content[lessonSlug]));
   }
 

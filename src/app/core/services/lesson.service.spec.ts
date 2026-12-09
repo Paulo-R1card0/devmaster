@@ -1,14 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { COURSE_RECORDS } from '../data/courses.data';
+import { PARTIAL_PUBLICATION } from '../data/lessons/partial-publication.testing';
 import { toCourse } from './course.service';
 import { LessonService } from './lesson.service';
 
 describe('LessonService', () => {
   const service = () => TestBed.inject(LessonService);
   const html = toCourse(COURSE_RECORDS.find((r) => r.slug === 'html-basico')!);
-  // Curso com aulas ainda em preparação (HTML Básico e Intermediário estão completos
-  // desde as Etapas 9 e 10; o HTML Avançado só tem o módulo 1 publicado).
+  // Todos os cursos estão publicados; o estado "em preparação" é simulado com o
+  // HTML Avançado restrito ao módulo 1 (PARTIAL_PUBLICATION).
+  beforeEach(() => TestBed.configureTestingModule({ providers: [PARTIAL_PUBLICATION] }));
   const htmlAv = toCourse(COURSE_RECORDS.find((r) => r.slug === 'html-avancado')!);
 
   it('should return the content of a published lesson', async () => {
