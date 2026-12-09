@@ -271,8 +271,15 @@ export const CSS_COURSES: readonly CourseRecord[] = [
         title: 'Layout responsivo',
         description:
           'Uma landing page que se adapta a celulares, tablets e desktops, construída com abordagem mobile-first.',
-        skills: ['Mobile-first', 'Media queries', 'Medidas fluidas'],
-        moduleNumber: 3,
+        skills: ['Mobile-first', 'Medidas fluidas', 'Transições acessíveis'],
+        moduleNumber: 4,
+      },
+      {
+        title: 'Catálogo de produtos com componentes reutilizáveis',
+        description:
+          'Um catálogo responsivo com cartões, botões, etiquetas e filtros reutilizáveis, variações por custom properties e um CSS fácil de manter.',
+        skills: ['Componentes', 'Custom properties', 'Refatoração de CSS'],
+        moduleNumber: 5,
       },
     ],
     keywords: ['layout', 'flexbox', 'grid', 'responsivo', 'media queries', 'mobile'],

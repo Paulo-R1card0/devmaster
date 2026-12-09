@@ -250,18 +250,25 @@ export const JAVASCRIPT_COURSES: readonly CourseRecord[] = [
     ],
     projects: [
       {
-        title: 'Lista de tarefas',
+        title: 'Catálogo interativo com filtros',
         description:
-          'Uma aplicação para adicionar, concluir, filtrar e remover tarefas, com os dados salvos no navegador.',
-        skills: ['Manipulação do DOM', 'Eventos', 'localStorage'],
+          'Um catálogo de livros com busca, filtros por gênero e lista de desejos salva no navegador, renderizado a partir de dados.',
+        skills: ['Métodos de array', 'Eventos e delegação', 'localStorage'],
         moduleNumber: 3,
       },
       {
         title: 'Aplicação com consumo de API',
         description:
-          'Uma página de busca que consulta uma API pública e exibe os resultados, com tratamento de carregamento e de erros.',
+          'Uma página de busca de cursos que consulta uma API e exibe os resultados, com tratamento de carregamento, erros e buscas concorrentes.',
         skills: ['fetch', 'async/await', 'Tratamento de erros'],
         moduleNumber: 4,
+      },
+      {
+        title: 'Planejador de estudos com importação e exportação',
+        description:
+          'Um planejador semanal organizado em camadas, com os dados salvos no navegador e planos trocados em JSON com validação.',
+        skills: ['Organização da aplicação', 'Validação de dados', 'Depuração'],
+        moduleNumber: 5,
       },
     ],
     keywords: ['dom', 'eventos', 'arrays', 'objetos', 'fetch', 'api', 'promises', 'async'],

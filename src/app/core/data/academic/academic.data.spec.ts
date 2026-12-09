@@ -169,13 +169,24 @@ describe('Dados acadêmicos', () => {
       expect(p.courses.length).toBeGreaterThanOrEqual(2);
     }
   });
-  describe('projetos dos cursos básicos', () => {
-    const BASIC = ['html-basico', 'css-basico', 'javascript-basico'];
+  describe('projetos dos cursos básicos e intermediários', () => {
+    const BASIC = [
+      'html-basico',
+      'css-basico',
+      'javascript-basico',
+      'html-intermediario',
+      'css-intermediario',
+      'javascript-intermediario',
+    ];
 
     it('should give every basic project a complete brief, in increasing autonomy', () => {
       for (const slug of BASIC) {
         const course = COURSE_RECORDS.find((c) => c.slug === slug)!;
         const projects = academicBySlug(slug)!.projects;
+        expect(
+          projects.map((p) => p.title),
+          slug,
+        ).toEqual(course.projects.map((p) => p.title));
         expect(
           projects.map((p) => p.brief?.level),
           slug,

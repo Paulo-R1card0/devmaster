@@ -1,5 +1,6 @@
 import { CourseAcademicRecord } from '../../models/academic.model';
 import { BASIC_PROJECT_BRIEFS, NEW_BASIC_PROJECTS } from './basic-projects';
+import { INTERMEDIATE_PROJECT_BRIEFS, NEW_INTERMEDIATE_PROJECTS } from './intermediate-projects';
 import { CRITERIA } from './rubric-criteria';
 
 const MDN = 'https://developer.mozilla.org/en-US/docs';
@@ -616,13 +617,14 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
         title: 'Formulário de cadastro',
         goal: 'Integrar estrutura, rótulos, tipos de campo e validação nativa em um formulário completo e utilizável apenas pelo teclado.',
         requirements: [
-          'Campos de texto, e-mail, número, seleção única e múltipla.',
+          'Campos de texto, e-mail, telefone, data, seleção única e múltipla, com autocomplete adequado.',
           'Rótulo visível associado a cada campo; grupos com fieldset e legend.',
           'Validação nativa com required, pattern ou min/max onde fizer sentido.',
-          'Botão de envio e botão de limpar com tipos corretos.',
+          'Botão de envio com tipo e texto corretos, sem botão de limpar.',
         ],
         deliverables: [
           'Arquivo HTML do formulário.',
+          'Tabela dos dados com o tipo de campo, o autocomplete e a validação de cada um.',
           'Lista dos testes feitos com dados inválidos e o resultado de cada um.',
         ],
         estimatedHours: 3,
@@ -647,6 +649,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
             },
           },
         ],
+        brief: INTERMEDIATE_PROJECT_BRIEFS['formulario-de-cadastro'],
       },
       {
         title: 'Estrutura de um site institucional',
@@ -677,7 +680,9 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           },
           CRITERIA.organizacaoArquivos,
         ],
+        brief: INTERMEDIATE_PROJECT_BRIEFS['estrutura-de-um-site-institucional'],
       },
+      NEW_INTERMEDIATE_PROJECTS['html-intermediario'],
     ],
   },
 

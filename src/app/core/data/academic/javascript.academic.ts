@@ -1,5 +1,6 @@
 import { CourseAcademicRecord } from '../../models/academic.model';
 import { BASIC_PROJECT_BRIEFS, NEW_BASIC_PROJECTS } from './basic-projects';
+import { INTERMEDIATE_PROJECT_BRIEFS, NEW_INTERMEDIATE_PROJECTS } from './intermediate-projects';
 import { CRITERIA } from './rubric-criteria';
 
 const MDN = 'https://developer.mozilla.org/en-US/docs';
@@ -609,39 +610,12 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
       },
     ],
     projects: [
-      {
-        title: 'Lista de tarefas',
-        goal: 'Integrar estado, renderização a partir de dados, eventos e persistência em uma aplicação completa.',
-        requirements: [
-          'Adicionar, concluir, filtrar e remover tarefas.',
-          'Interface sempre renderizada a partir do array de tarefas.',
-          'Delegação de eventos na lista.',
-          'Dados salvos no localStorage e recuperados ao abrir a página, com tratamento de dados inválidos.',
-        ],
-        deliverables: ['Arquivos da aplicação.'],
-        estimatedHours: 6,
-        rubric: [
-          {
-            criterion: 'Fonte única de verdade',
-            levels: {
-              'em-desenvolvimento':
-                'O estado é lido do DOM ou fica dividido entre DOM e variáveis.',
-              adequado:
-                'O array de tarefas é a única fonte, e a interface é recriada a partir dele.',
-              avancado:
-                'Funções de alteração do estado separadas da renderização e da persistência.',
-            },
-          },
-          CRITERIA.tratamentoErros,
-          CRITERIA.acessibilidade,
-          CRITERIA.legibilidadeJs,
-        ],
-      },
+      NEW_INTERMEDIATE_PROJECTS['javascript-intermediario-catalogo'],
       {
         title: 'Aplicação com consumo de API',
-        goal: 'Consumir uma API pública tratando todos os estados possíveis da requisição.',
+        goal: 'Consumir uma API tratando todos os estados possíveis da requisição.',
         requirements: [
-          'Busca com async/await e fetch.',
+          'Busca com async/await e fetch na API simulada do laboratório (ou em uma API pública sem chave, com CORS).',
           'Estados de carregamento, resultado vazio, erro de rede e erro HTTP.',
           'Dados exibidos com textContent ou criação de elementos, sem innerHTML com dados externos.',
         ],
@@ -660,7 +634,9 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           CRITERIA.tratamentoErros,
           CRITERIA.legibilidadeJs,
         ],
+        brief: INTERMEDIATE_PROJECT_BRIEFS['aplicacao-com-consumo-de-api'],
       },
+      NEW_INTERMEDIATE_PROJECTS['javascript-intermediario'],
     ],
   },
 

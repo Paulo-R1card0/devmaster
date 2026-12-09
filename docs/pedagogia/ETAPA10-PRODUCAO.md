@@ -132,7 +132,19 @@ As sete modalidades aparecem em **cada** curso intermediário, e não só no con
 
 ## 4. Projetos (super etapa 4)
 
-Pendente.
+Os três cursos intermediários têm agora três projetos completos cada (guiado, parcialmente guiado e independente), com a mesma estrutura dos básicos: contexto, problema, competências, aulas de pré-requisito, requisitos funcionais e técnicos, etapas, entregáveis, critérios, rubrica e desafios adicionais. A tabela e as decisões estão em [PROJETOS.md](PROJETOS.md#projetos-dos-cursos-intermediários-etapa-10).
+
+- **Dados:** `src/app/core/data/academic/intermediate-projects.ts` (`INTERMEDIATE_PROJECT_BRIEFS` e `NEW_INTERMEDIATE_PROJECTS`), ligado aos planos em `html`, `css` e `javascript.academic.ts`. Os títulos e módulos em `courses/*.data.ts` foram atualizados.
+- **Página e progresso reutilizados:** nenhuma mudança de componente. A página `/cursos/:slug/projetos/:projeto` e o `ProgressService` já atendiam; os projetos passaram de "Projeto planejado" para iniciáveis.
+- **Sem avaliação automática:** os critérios são conferidos pelo aluno, como nos básicos. Não há backend.
+- **Pré-requisitos:** cada projeto cita só aulas do próprio curso, até o módulo em que fica. O teste antes restrito aos básicos agora cobre também os intermediários.
+- **Progresso preservado:** dos projetos antigos, só "Lista de tarefas" mudou de identificador. Ele nunca pôde ser iniciado (não tinha enunciado), então não havia progresso salvo.
+
+Testes:
+
+- `academic.data.spec.ts`: o grupo de projetos cobre os seis cursos (básicos e intermediários) e confere também que os títulos do plano acadêmico batem com os do curso, na mesma ordem.
+- `project-page.spec.ts`: o teste de "Projeto planejado" passou a usar um projeto do HTML Avançado, porque o projeto que ele usava (Formulário de cadastro) ficou completo. A intenção do teste foi preservada.
+- Verificação no build de produção: as 9 páginas abrem com o nível certo e o botão de início, cada página de curso lista 3 projetos, e iniciar um projeto persiste o andamento após recarregar. Nenhum erro no console.
 
 ## 5. Revisão, referências e testes (super etapa 5)
 

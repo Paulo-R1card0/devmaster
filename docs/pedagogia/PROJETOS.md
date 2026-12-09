@@ -26,9 +26,32 @@ Correções de pré-requisito:
 - **Jogo de adivinhação:** a linha de sorteio com `Math.random` é fornecida e explicada no enunciado. `Math.random` também é apresentado na aula 3.4.
 - **Calculadora:** a versão base usa `prompt` e `alert` (módulo 1). A versão com campos na página é desafio adicional, para depois do módulo 5.
 
+## Projetos dos cursos intermediários (Etapa 10)
+
+Os três cursos intermediários receberam a mesma experiência completa dos básicos: três projetos por curso, em progressão de autonomia. Os dados ficam em `src/app/core/data/academic/intermediate-projects.ts`. Os 6 projetos dos cursos avançados continuam planejados.
+
+| Curso                    | Projeto                                            | Nível               | Fim do módulo | Situação                                      |
+| ------------------------ | -------------------------------------------------- | ------------------- | ------------- | --------------------------------------------- |
+| HTML Intermediário       | Formulário de cadastro                             | Guiado              | 2             | Completo (sem o botão de limpar do plano)     |
+| HTML Intermediário       | Estrutura de um site institucional                 | Parcialmente guiado | 4             | Completo                                      |
+| HTML Intermediário       | Portal informativo acessível                       | Independente        | 5             | Completo (novo)                               |
+| CSS Intermediário        | Interface com Grid e Flexbox                       | Guiado              | 2             | Completo                                      |
+| CSS Intermediário        | Layout responsivo                                  | Parcialmente guiado | 4 (antes 3)   | Completo                                      |
+| CSS Intermediário        | Catálogo de produtos com componentes reutilizáveis | Independente        | 5             | Completo (novo)                               |
+| JavaScript Intermediário | Catálogo interativo com filtros                    | Guiado              | 3             | Completo (novo, substitui "Lista de tarefas") |
+| JavaScript Intermediário | Aplicação com consumo de API                       | Parcialmente guiado | 4             | Completo                                      |
+| JavaScript Intermediário | Planejador de estudos com importação e exportação  | Independente        | 5             | Completo (novo)                               |
+
+Decisões:
+
+- **Layout responsivo** pede transições e `prefers-reduced-motion`, ensinados no módulo 4. Por isso passou para o fim do módulo 4.
+- **Formulário de cadastro:** o plano pedia um botão de limpar, que a aula 2.5 (Botões e envio do formulário) desaconselha. O requisito foi retirado, e o enunciado explica o motivo.
+- **"Lista de tarefas" → "Catálogo interativo com filtros":** a lista repetia a "Lista de compras interativa" do JavaScript Básico. O identificador mudou porque o projeto nunca teve enunciado nem botão de início, então não havia progresso salvo a preservar.
+- **Aplicação com consumo de API:** usa a API simulada do laboratório (`https://api.devmaster.example/cursos`), que só responde dentro do laboratório. Fora dele, o aluno usa uma API pública sem chave e com CORS e registra qual usou.
+
 ## Estrutura de um projeto completo
 
-Definida em `ProjectBrief` (`src/app/core/models/academic.model.ts`). Os dados ficam em `src/app/core/data/academic/basic-projects.ts`.
+Definida em `ProjectBrief` (`src/app/core/models/academic.model.ts`). Os dados ficam em `src/app/core/data/academic/basic-projects.ts` e `intermediate-projects.ts`.
 
 | Item                      | Campo                                                                     |
 | ------------------------- | ------------------------------------------------------------------------- |
@@ -56,7 +79,8 @@ Definida em `ProjectBrief` (`src/app/core/models/academic.model.ts`). Os dados f
 
 ### Garantias verificadas em teste (`academic.data.spec.ts`)
 
-- Cada curso básico tem os três níveis, nessa ordem; o independente fica no módulo 5.
+- Cada curso básico e intermediário tem os três níveis, nessa ordem; o independente fica no módulo 5.
+- Os títulos do plano acadêmico são os mesmos, e na mesma ordem, da lista de projetos do curso.
 - Todos os itens da estrutura estão preenchidos (mínimos de competências, requisitos, etapas, critérios, rubrica e desafios).
 - As aulas de pré-requisito existem e não são de módulo posterior ao do projeto: **o projeto não exige o que ainda não foi ensinado**.
 - Cada projeto avalia correção, organização ou legibilidade, aplicação dos conceitos e justificativa das decisões.

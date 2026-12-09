@@ -114,7 +114,9 @@ describe('Página de projeto', () => {
   });
 
   it('should keep planned projects without a brief as planned', async () => {
-    const { el } = await setup('/cursos/html-intermediario/projetos/formulario-de-cadastro');
+    const { el } = await setup(
+      '/cursos/html-avancado/projetos/auditoria-e-correcao-de-acessibilidade',
+    );
     expect(text(el().querySelector('.head__eyebrow'))).toBe('Projeto planejado');
     expect(text(el())).toContain('Enunciado em preparação');
     expect(el().querySelector('.status__start')).toBeNull();

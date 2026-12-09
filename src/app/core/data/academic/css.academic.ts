@@ -1,5 +1,6 @@
 import { CourseAcademicRecord } from '../../models/academic.model';
 import { BASIC_PROJECT_BRIEFS, NEW_BASIC_PROJECTS } from './basic-projects';
+import { INTERMEDIATE_PROJECT_BRIEFS, NEW_INTERMEDIATE_PROJECTS } from './intermediate-projects';
 import { CRITERIA } from './rubric-criteria';
 
 const MDN = 'https://developer.mozilla.org/en-US/docs';
@@ -660,6 +661,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           CRITERIA.legibilidadeCss,
           CRITERIA.responsividade,
         ],
+        brief: INTERMEDIATE_PROJECT_BRIEFS['interface-com-grid-e-flexbox'],
       },
       {
         title: 'Layout responsivo',
@@ -670,7 +672,10 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Imagens que não ultrapassam o contêiner.',
           'Estados de foco visíveis e transições que respeitam prefers-reduced-motion.',
         ],
-        deliverables: ['Arquivos da página.', 'Registro dos testes em três larguras.'],
+        deliverables: [
+          'Arquivos da página.',
+          'Registro dos testes em cinco larguras, com o motivo de cada ponto de quebra.',
+        ],
         estimatedHours: 5,
         rubric: [
           CRITERIA.responsividade,
@@ -678,7 +683,9 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           CRITERIA.legibilidadeCss,
           CRITERIA.aplicacaoConceitos,
         ],
+        brief: INTERMEDIATE_PROJECT_BRIEFS['layout-responsivo'],
       },
+      NEW_INTERMEDIATE_PROJECTS['css-intermediario'],
     ],
   },
 

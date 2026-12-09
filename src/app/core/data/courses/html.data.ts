@@ -260,9 +260,16 @@ export const HTML_COURSES: readonly CourseRecord[] = [
       {
         title: 'Estrutura de um site institucional',
         description:
-          'As páginas Início, Sobre, Serviços e Contato de uma empresa fictícia, com estrutura semântica, mídia incorporada e metadados.',
+          'As páginas Início, Sobre, Produtos e Contato de uma cooperativa fictícia, com estrutura semântica, mídia incorporada e metadados.',
         skills: ['HTML semântico', 'Mídia incorporada', 'Metadados e SEO'],
         moduleNumber: 4,
+      },
+      {
+        title: 'Portal informativo acessível',
+        description:
+          'Um portal com várias páginas para a secretaria de uma escola, com documentos extensos navegáveis, formulários e HTML preparado para CSS e JavaScript.',
+        skills: ['Arquitetura de informação', 'Documentos navegáveis', 'HTML sustentável'],
+        moduleNumber: 5,
       },
     ],
     keywords: ['semântica', 'formulários', 'inputs', 'validação', 'mídia', 'seo', 'metadados'],
