@@ -2,6 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { COURSE_RECORDS } from '../../../../core/data/courses.data';
+import {
+  PARTIAL_COURSE,
+  PARTIAL_PUBLICATION,
+} from '../../../../core/data/lessons/partial-publication.testing';
 import { CourseDetail } from './course-detail';
 
 describe('CourseDetail page', () => {
@@ -63,8 +67,24 @@ describe('CourseDetail page', () => {
       expect(el.querySelector(`#${id} h2`), id).not.toBeNull();
     }
     expect(el.querySelectorAll('#metodologia .method__step')).toHaveLength(5);
-    expect(text(el.querySelector('#metodologia .notice'))).toContain('em preparação');
     expect(el.querySelectorAll('#projetos .project').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('should state that every lesson is available in a fully published course', async () => {
+    const { harness, el } = await setup('/cursos/css-avancado');
+    await harness.fixture.whenStable();
+    const notice = text(el.querySelector('#metodologia .notice'));
+    expect(notice).toContain('Todas as 23 aulas deste curso estão disponíveis');
+    expect(notice).not.toContain('em preparação');
+  });
+
+  it('should count available lessons in a partially published course', async () => {
+    TestBed.configureTestingModule({ providers: [PARTIAL_PUBLICATION] });
+    const { harness, el } = await setup(`/cursos/${PARTIAL_COURSE}`);
+    await harness.fixture.whenStable();
+    const notice = text(el.querySelector('#metodologia .notice'));
+    expect(notice).toContain('5 de 24 aulas deste curso já estão disponíveis');
+    expect(notice).toContain('em preparação');
   });
 
   it('should link previous and next levels of the same technology', async () => {

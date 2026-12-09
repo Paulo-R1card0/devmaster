@@ -168,7 +168,11 @@
               }
             </ol>
             <p class="notice">
-              @if (availableCount(); as count) {
+              @if (availableCount() === lessonCount()) {
+                Todas as {{ lessonCount() }} aulas deste curso estão disponíveis na área de
+                aprendizagem, com explicações, exemplos de código, comparações de implementações e
+                erros comuns.
+              } @else if (availableCount(); as count) {
                 {{ count }} de {{ lessonCount() }} aulas deste curso já estão disponíveis na área de
                 aprendizagem, com explicações, exemplos de código e erros comuns. As demais aulas,
                 os exercícios e os desafios estão em preparação.
