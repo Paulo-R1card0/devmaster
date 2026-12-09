@@ -1,5 +1,7 @@
 import { Exercise } from '../../models/exercise.model';
 import { dedent as c } from '../lessons/helpers';
+import { EXERCISES_M1_M3 } from './javascript-intermediario.m1-3.exercises';
+import { EXERCISES_M4_M5 } from './javascript-intermediario.m4-5.exercises';
 
 const course = 'javascript-intermediario';
 
@@ -230,4 +232,6 @@ export const EXERCISES: readonly Exercise[] = [
       },
     },
   },
+  ...EXERCISES_M1_M3,
+  ...EXERCISES_M4_M5,
 ];

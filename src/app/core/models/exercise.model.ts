@@ -115,7 +115,9 @@ export interface LayoutCheck extends CheckBase {
  * Teste automatizado escrito pelo autor do exercício (JavaScript confiável),
  * executado dentro do sandbox depois do código do aluno.
  * O corpo pode usar `assert(condicao, mensagem)` e `equal(atual, esperado, mensagem)`,
- * e deve terminar sem lançar erro para ser aprovado.
+ * e deve terminar sem lançar erro para ser aprovado. O corpo é uma função
+ * assíncrona: pode usar `await` (por exemplo, com a API simulada), dentro do
+ * limite de tempo de cada teste.
  */
 export interface TestCheck extends CheckBase {
   kind: 'test';

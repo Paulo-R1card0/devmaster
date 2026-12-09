@@ -117,6 +117,9 @@ describe('exercise data', () => {
     }
   });
   const BASIC = ['html-basico', 'css-basico', 'javascript-basico'];
+  const INTERMEDIATE = ['html-intermediario', 'css-intermediario', 'javascript-intermediario'];
+  // Formações completas: exigências de modalidades e pistas (Etapas 9 e 10).
+  const COMPLETE = { básicos: BASIC, intermediários: INTERMEDIATE };
   const MODALITIES = [
     'completar',
     'construir',
@@ -131,17 +134,27 @@ describe('exercise data', () => {
     for (const e of all) expect(MODALITIES, e.id).toContain(e.modality);
   });
 
-  it('should cover all seven modalities in the basic courses', () => {
-    const used = new Set(all.filter((e) => BASIC.includes(e.courseSlug)).map((e) => e.modality));
+  it.each(Object.entries(COMPLETE))('should cover all seven modalities in the %s', (_, slugs) => {
+    const used = new Set(all.filter((e) => slugs.includes(e.courseSlug)).map((e) => e.modality));
     expect([...used].sort()).toEqual(MODALITIES);
   });
 
-  it('should give at least two progressive hints in every basic exercise', () => {
-    for (const e of all.filter((x) => BASIC.includes(x.courseSlug))) {
-      expect(e.hints?.length ?? 0, e.id).toBeGreaterThanOrEqual(2);
-      expect(new Set(e.hints).size, e.id).toBe(e.hints!.length);
+  it('should cover all seven modalities in each intermediate course', () => {
+    for (const slug of INTERMEDIATE) {
+      const used = new Set(all.filter((e) => e.courseSlug === slug).map((e) => e.modality));
+      expect([...used].sort(), slug).toEqual(MODALITIES);
     }
   });
+
+  it.each(Object.entries(COMPLETE))(
+    'should give at least two progressive hints in every exercise of the %s',
+    (_, slugs) => {
+      for (const e of all.filter((x) => slugs.includes(x.courseSlug))) {
+        expect(e.hints?.length ?? 0, e.id).toBeGreaterThanOrEqual(2);
+        expect(new Set(e.hints).size, e.id).toBe(e.hints!.length);
+      }
+    },
+  );
 
   it('should explain how to investigate a failure of every check kind', () => {
     for (const text of Object.values(INVESTIGATION_BY_KIND))

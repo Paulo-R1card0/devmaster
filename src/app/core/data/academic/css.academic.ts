@@ -455,7 +455,11 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-intermediario.m1.c1',
             text: 'Configurar eixos, direção e quebra de contêineres flexíveis',
-            evidence: ['css-intermediario-eixo-principal', 'css-intermediario-quebra-de-linha'],
+            evidence: [
+              'css-intermediario-eixo-principal',
+              'css-intermediario-quebra-de-linha',
+              'css-intermediario-flex-basis',
+            ],
           },
           {
             id: 'css-intermediario.m1.c2',
@@ -491,12 +495,20 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-intermediario.m2.c1',
             text: 'Definir grades e posicionar itens por linhas e áreas',
-            evidence: ['css-intermediario-galeria-grid'],
+            evidence: [
+              'css-intermediario-galeria-grid',
+              'css-intermediario-linhas-da-grade',
+              'css-intermediario-layout-com-areas',
+            ],
           },
           {
             id: 'css-intermediario.m2.c2',
             text: 'Criar grades automáticas e escolher entre Grid e Flexbox',
-            evidence: ['css-intermediario-grid-automatico-verdadeiro-ou-falso'],
+            evidence: [
+              'css-intermediario-grid-automatico-verdadeiro-ou-falso',
+              'css-intermediario-cartoes-sem-transbordar',
+              'css-intermediario-grid-ou-flex',
+            ],
           },
         ],
         consolidation: {
@@ -524,10 +536,16 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-intermediario.m3.c1',
             text: 'Planejar layouts mobile-first com pontos de quebra definidos pelo conteúdo',
+            evidence: ['css-intermediario-mobile-first', 'css-intermediario-media-features'],
           },
           {
             id: 'css-intermediario.m3.c2',
             text: 'Aplicar medidas fluidas e mídias flexíveis',
+            evidence: [
+              'css-intermediario-tipografia-fluida',
+              'css-intermediario-midia-proporcional',
+              'css-intermediario-rolagem-horizontal',
+            ],
           },
         ],
         consolidation: {
@@ -535,6 +553,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver a landing page do projeto e testá-la em 320, 768 e 1280 px, registrando os problemas encontrados e as correções.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['css-intermediario-mobile-first', 'css-intermediario-rolagem-horizontal'],
         },
         mastery: [
           'Escrever estilos base para celular e media queries de min-width.',
@@ -551,10 +570,16 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-intermediario.m4.c1',
             text: 'Animar mudanças de estado com transições e transformações',
+            evidence: [
+              'css-intermediario-transicao-do-botao',
+              'css-intermediario-estados-do-link',
+              'css-intermediario-transformacoes',
+            ],
           },
           {
             id: 'css-intermediario.m4.c2',
             text: 'Respeitar a preferência de movimento reduzido',
+            evidence: ['css-intermediario-movimento-reduzido'],
           },
         ],
         consolidation: {
@@ -562,6 +587,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Adicionar estados de hover, focus e active com transições a um conjunto de botões e conferir o comportamento com prefers-reduced-motion ativado.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['css-intermediario-estados-do-link', 'css-intermediario-movimento-reduzido'],
         },
         mastery: [
           'Escolher duração e função de tempo adequadas a uma interação.',
@@ -578,10 +604,16 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'css-intermediario.m5.c1',
             text: 'Criar variações e estados de componentes com custom properties e pseudo-classes',
+            evidence: [
+              'css-intermediario-variacoes-do-botao',
+              'css-intermediario-estados-do-formulario',
+              'css-intermediario-componente-cartao',
+            ],
           },
           {
             id: 'css-intermediario.m5.c2',
             text: 'Refatorar uma folha de estilos removendo duplicação e especificidade desnecessária',
+            evidence: ['css-intermediario-catalogo-integrador'],
           },
         ],
         prerequisites: ['Organização e boas práticas de CSS (CSS Básico, aula 5.5).'],
@@ -590,6 +622,7 @@ export const CSS_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver o catálogo do projeto independente com componentes em base, variações e estados, refatorar a primeira versão e justificar as decisões.',
           formats: ['implementacao', 'correcao-de-codigo', 'autoavaliacao'],
+          exercises: ['css-intermediario-catalogo-integrador'],
         },
         mastery: [
           'Criar uma variação de componente alterando apenas custom properties.',

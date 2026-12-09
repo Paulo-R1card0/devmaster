@@ -73,7 +73,7 @@ export function scriptSafeJson(value: unknown): string {
 export function buildTestsScript(checks: readonly SandboxCheck[]): string {
   const entries = checks
     .filter((c) => c.kind === 'test')
-    .map((c) => `${JSON.stringify(c.id)}: function (assert, equal) {\n${c.code}\n}`);
+    .map((c) => `${JSON.stringify(c.id)}: async function (assert, equal) {\n${c.code}\n}`);
   return entries.length ? `self.__dmTests = {\n${entries.join(',\n')}\n};` : '';
 }
 

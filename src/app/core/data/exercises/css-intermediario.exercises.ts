@@ -1,5 +1,7 @@
 import { Exercise } from '../../models/exercise.model';
 import { dedent as c } from '../lessons/helpers';
+import { EXERCISES_M1_M3 } from './css-intermediario.m1-3.exercises';
+import { EXERCISES_M4_M5 } from './css-intermediario.m4-5.exercises';
 
 const course = 'css-intermediario';
 
@@ -16,6 +18,10 @@ export const EXERCISES: readonly Exercise[] = [
     description:
       'Os eixos do Flexbox mudam com a direção. Entender isso evita "chutar" propriedades.',
     instructions: ['Observe o código e responda.'],
+    hints: [
+      '`justify-content` sempre atua no eixo principal; descubra primeiro qual é o eixo principal deste contêiner.',
+      'O eixo principal segue o `flex-direction`: com `column`, ele é vertical.',
+    ],
     question: 'Neste contêiner, em que direção justify-content: center centraliza os itens?',
     code: {
       language: 'css',
@@ -66,6 +72,10 @@ export const EXERCISES: readonly Exercise[] = [
     instructions: [
       'Transforme a galeria em um contêiner flexível.',
       'Permita que os itens quebrem linha.',
+    ],
+    hints: [
+      'Primeiro o contêiner precisa ser flexível; só então `flex-wrap` tem efeito.',
+      'Os valores são `display: flex` e `flex-wrap: wrap` (o padrão é `nowrap`).',
     ],
     language: 'css',
     template: c(`
@@ -418,7 +428,11 @@ export const EXERCISES: readonly Exercise[] = [
       'Crie três colunas de larguras iguais usando a unidade `fr`.',
       'Defina 16px de espaço entre linhas e colunas.',
     ],
-    hints: ['`repeat(3, 1fr)` é uma forma curta de escrever `1fr 1fr 1fr`.'],
+    hints: [
+      'A grade nasce com `display: grid`; as colunas são definidas em `grid-template-columns`.',
+      '`repeat(3, 1fr)` é uma forma curta de escrever `1fr 1fr 1fr`.',
+      'O espaço entre linhas e colunas é o `gap`.',
+    ],
     starter: {
       html: c(`
         <div class="galeria">
@@ -509,6 +523,10 @@ export const EXERCISES: readonly Exercise[] = [
     description:
       'Analise a regra `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))` em uma área de 700px, sem gap.',
     instructions: ['Marque cada afirmação como verdadeira ou falsa.'],
+    hints: [
+      'Calcule quantas colunas de pelo menos 200px cabem em 700px e quanto sobra para dividir.',
+      'A diferença entre `auto-fit` e `auto-fill` só aparece quando há menos itens do que colunas possíveis.',
+    ],
     statements: [
       {
         id: 'colunas-700',
@@ -550,4 +568,6 @@ export const EXERCISES: readonly Exercise[] = [
       ],
     },
   },
+  ...EXERCISES_M1_M3,
+  ...EXERCISES_M4_M5,
 ];

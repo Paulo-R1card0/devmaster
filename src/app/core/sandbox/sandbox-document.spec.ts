@@ -67,7 +67,7 @@ describe('sandbox document', () => {
     expect(buildSandboxDocument({ ...base, mode: 'evaluate', files: {}, checks })).toContain(
       'assert(1)',
     );
-    expect(buildTestsScript(checks)).toContain('"a": function (assert, equal)');
+    expect(buildTestsScript(checks)).toContain('"a": async function (assert, equal)');
   });
 
   it('should escape characters that could break out of a script element', () => {

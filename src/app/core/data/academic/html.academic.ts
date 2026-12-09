@@ -445,12 +445,15 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m1.c1',
             text: 'Explicar o efeito da semântica para acessibilidade, buscadores e manutenção',
-            evidence: ['html-intermediario-semantica-verdadeiro-ou-falso'],
+            evidence: [
+              'html-intermediario-semantica-verdadeiro-ou-falso',
+              'html-intermediario-article-ou-section',
+            ],
           },
           {
             id: 'html-intermediario.m1.c2',
             text: 'Construir a estrutura semântica completa de uma página',
-            evidence: ['html-intermediario-pagina-semantica'],
+            evidence: ['html-intermediario-pagina-semantica', 'html-intermediario-texto-semantico'],
           },
         ],
         consolidation: {
@@ -478,12 +481,17 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m2.c1',
             text: 'Associar rótulos e agrupar campos de forma acessível',
-            evidence: ['html-intermediario-formulario-newsletter'],
+            evidence: [
+              'html-intermediario-formulario-newsletter',
+              'html-intermediario-dados-enviados',
+              'html-intermediario-controles-de-selecao',
+              'html-intermediario-botoes-do-formulario',
+            ],
           },
           {
             id: 'html-intermediario.m2.c2',
             text: 'Aplicar validação nativa adequada a cada campo',
-            evidence: ['html-intermediario-validacao-nativa'],
+            evidence: ['html-intermediario-validacao-nativa', 'html-intermediario-autocomplete'],
           },
         ],
         prerequisites: ['Estrutura semântica de página (módulo 1).'],
@@ -512,10 +520,16 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m3.c1',
             text: 'Inserir áudio e vídeo com controles, fontes alternativas, legendas e transcrição',
+            evidence: [
+              'html-intermediario-video-acessivel',
+              'html-intermediario-legendas',
+              'html-intermediario-figura',
+            ],
           },
           {
             id: 'html-intermediario.m3.c2',
             text: 'Incorporar conteúdo externo com iframe restrito e título descritivo',
+            evidence: ['html-intermediario-iframe-seguro'],
           },
         ],
         consolidation: {
@@ -523,6 +537,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Montar uma página com um vídeo legendado, um áudio com transcrição e um mapa incorporado, e conferir a lista de verificação de acessibilidade de mídia.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['html-intermediario-video-acessivel', 'html-intermediario-iframe-seguro'],
         },
         mastery: [
           'Oferecer legenda para vídeo e transcrição para áudio.',
@@ -538,10 +553,12 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m4.c1',
             text: 'Escrever título e descrição eficazes e configurar a pré-visualização de links',
+            evidence: ['html-intermediario-ordem-do-head', 'html-intermediario-open-graph'],
           },
           {
             id: 'html-intermediario.m4.c2',
             text: 'Relacionar a estrutura do HTML com fundamentos de SEO',
+            evidence: ['html-intermediario-revisao-de-seo'],
           },
         ],
         prerequisites: ['Metadados essenciais (HTML Básico, aula 2.3).'],
@@ -550,6 +567,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver o site institucional do projeto, com metadados por página, e avaliá-lo com a rubrica.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['html-intermediario-open-graph', 'html-intermediario-revisao-de-seo'],
         },
         mastery: [
           'Cada página tem title único e descrição que resume seu conteúdo.',
@@ -566,10 +584,12 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m5.c1',
             text: 'Estruturar documentos extensos com sumário, âncoras e link de pular conteúdo',
+            evidence: ['html-intermediario-sumario', 'html-intermediario-portal-integrador'],
           },
           {
             id: 'html-intermediario.m5.c2',
             text: 'Preparar o HTML para CSS e JavaScript com ganchos estáveis e carregamento adequado',
+            evidence: ['html-intermediario-atributos-data', 'html-intermediario-defer-ou-async'],
           },
         ],
         prerequisites: [
@@ -581,6 +601,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver o portal do projeto independente, com sumário, regiões, mídia e metadados, revisá-lo com validador e lista de checagem e justificar as decisões de estrutura.',
           formats: ['implementacao', 'correcao-de-codigo', 'autoavaliacao'],
+          exercises: ['html-intermediario-portal-integrador'],
         },
         mastery: [
           'Criar um sumário cujos links levam a cada seção e um link de pular conteúdo visível ao receber foco.',

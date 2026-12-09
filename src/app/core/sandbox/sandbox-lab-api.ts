@@ -176,7 +176,8 @@ export function installSimulatedApi(scope: typeof globalThis): void {
     const method = String(init?.method ?? request?.method ?? 'GET').toUpperCase();
     const body = typeof init?.body === 'string' ? init.body : null;
     const signal = init?.signal ?? request?.signal ?? null;
-    const requested = Number(url.searchParams.get('atraso'));
+    const rawDelay = url.searchParams.get('atraso');
+    const requested = rawDelay === null || rawDelay.trim() === '' ? NaN : Number(rawDelay);
     const delay = Number.isFinite(requested)
       ? Math.min(Math.max(requested, 0), MAX_DELAY)
       : DEFAULT_DELAY;

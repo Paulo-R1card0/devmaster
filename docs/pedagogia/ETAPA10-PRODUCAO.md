@@ -2,7 +2,7 @@
 
 Este é o documento de fechamento da Etapa 10. A auditoria inicial está em [ETAPA10-AUDITORIA.md](ETAPA10-AUDITORIA.md). A matriz aula por aula, com a situação do início da etapa, está em [MATRIZ-PRODUCAO-INTERMEDIARIO.md](MATRIZ-PRODUCAO-INTERMEDIARIO.md).
 
-Este documento é preenchido a cada super etapa. Em 09/12/2026, só as seções 1 e 2 estão completas.
+Este documento é preenchido a cada super etapa. Em 09/12/2026, as seções 1 a 3 estão completas.
 
 ## 1. Aulas (super etapa 2)
 
@@ -69,7 +69,66 @@ A CSP, os atributos `sandbox` e a origem opaca do iframe não mudaram, e qualque
 
 ## 3. Exercícios (super etapa 3)
 
-Pendente.
+|                                       | Antes     | Agora        |
+| ------------------------------------- | --------- | ------------ |
+| Exercícios na plataforma              | 57        | 113          |
+| Exercícios dos cursos intermediários  | 12        | 68           |
+| HTML / CSS / JavaScript Intermediário | 4 / 6 / 2 | 21 / 24 / 23 |
+| Exercícios intermediários com código  | 9         | 51           |
+| Aulas intermediárias com exercício    | 12 de 60  | 66 de 72     |
+
+Os 56 exercícios novos são os que a matriz de produção previu, aula por aula. Seis aulas não têm exercício próprio: HTML 1.5, 3.2, 4.2 e 4.4 e JavaScript 1.2 e 2.3. Com exceção da HTML 1.5, a matriz não previa exercício para elas. A HTML 1.5 indicava o integrador `pagina-semantica`, que está ligado à aula 1.2. O conteúdo dessas aulas é cobrado pelos exercícios das aulas vizinhas e pelos projetos. Todas as aulas de CSS Intermediário têm exercício.
+
+**Modalidades nos cursos intermediários:**
+
+| Modalidade               | Intermediários | Plataforma |
+| ------------------------ | -------------- | ---------- |
+| Interpretação            | 17             | 32         |
+| Completar                | 8              | 12         |
+| Correção                 | 9              | 12         |
+| Construção               | 14             | 31         |
+| Problema contextualizado | 6              | 8          |
+| Modificação              | 8              | 11         |
+| Desafio integrador       | 6              | 7          |
+
+As sete modalidades aparecem em **cada** curso intermediário, e não só no conjunto (verificado em teste).
+
+**Progressão:**
+
+- Cada módulo começa por interpretação (prever, explicar ou escolher).
+- Em seguida vêm completar, corrigir e modificar código.
+- Depois, construir e resolver problemas contextualizados.
+- O desafio integrador fica na última aula do curso: HTML 5.4, CSS 5.4 e JavaScript 5.4.
+- O integrador de JavaScript é um exercício de depuração. São cinco sintomas, um em cada camada: evento, dados, armazenamento e rede.
+
+**Pistas e feedback:**
+
+- Todos os 68 exercícios intermediários têm pelo menos duas pistas, da mais geral para a mais específica (verificado em teste).
+- 7 dos 12 exercícios antigos tinham menos de duas pistas e foram completados.
+- Cada critério tem dica própria. As alternativas e as afirmações têm justificativa.
+
+**Soluções verificadas:**
+
+- O script de verificação executa cada exercício de código no sandbox real (`evaluateInSandbox`, no Chromium).
+  - Com a solução comentada, todos os critérios passam e não há erros.
+  - Com o código inicial, pelo menos um critério falha.
+- Resultado em 09/12/2026: **81 de 81** exercícios de código da plataforma aprovados, nenhum problema.
+- Os exercícios de rede usam a API simulada; os de persistência usam o `localStorage` simulado.
+
+**Evidências de competência:**
+
+- Todas as 30 competências dos cursos intermediários têm pelo menos um exercício de evidência, e todos os módulos têm exercícios de consolidação.
+  - Antes, 20 delas não tinham nenhum: todas as dos módulos 3 a 5 e, em JavaScript, a competência 2 do módulo 1 e a competência 1 do módulo 2.
+- Todo exercício está ligado a uma competência ou a uma consolidação (verificado em teste).
+
+**Revisão do laboratório:**
+
+- **Testes assíncronos:** os testes de critério escritos pela plataforma passaram a ser funções `async`, para poder esperar respostas da API simulada.
+  - O runtime já esperava o resultado de cada teste, com limite de 2 s por teste no DOM e o tempo máximo do worker.
+  - O código do aluno continua no mesmo sandbox, com a mesma CSP.
+- **Atraso padrão da API simulada (defeito corrigido):** sem o parâmetro `atraso`, a resposta saía imediatamente, em vez de após os 300 ms documentados.
+  - `Number(null)` vale 0, e por isso o valor padrão nunca era usado.
+  - Com a correção, o estado "Carregando..." das práticas fica visível. Um teste cobre o caso.
 
 ## 4. Projetos (super etapa 4)
 

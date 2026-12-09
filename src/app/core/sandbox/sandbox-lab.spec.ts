@@ -29,6 +29,14 @@ describe('API simulada do laboratório', () => {
     expect((await missing.json()).erro).toContain('999');
   });
 
+  it('should wait 300 ms by default, so loading states can be seen', async () => {
+    const fetch = apiScope();
+    const settled = (p: Promise<unknown>, ms: number) =>
+      Promise.race([p.then(() => true), new Promise((r) => setTimeout(() => r(false), ms))]);
+    expect(await settled(fetch(`${API}/cursos`), 150)).toBe(false);
+    expect(await settled(fetch(`${API}/cursos?atraso=0`), 150)).toBe(true);
+  });
+
   it('should simulate HTTP errors, network failures, invalid JSON and cancellation', async () => {
     const fetch = apiScope();
     expect((await fetch(`${API}/cursos?status=503&atraso=0`)).status).toBe(503);

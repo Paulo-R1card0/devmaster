@@ -1,5 +1,7 @@
 import { Exercise } from '../../models/exercise.model';
 import { dedent as c } from '../lessons/helpers';
+import { EXERCISES_M1_M3 } from './html-intermediario.m1-3.exercises';
+import { EXERCISES_M4_M5 } from './html-intermediario.m4-5.exercises';
 
 const course = 'html-intermediario';
 
@@ -16,6 +18,10 @@ export const EXERCISES: readonly Exercise[] = [
     description:
       'Semântica é sobre significado, não sobre aparência. Teste se essa diferença ficou clara.',
     instructions: ['Marque cada afirmação como verdadeira ou falsa.'],
+    hints: [
+      'Separe duas perguntas: o que muda na tela e o que muda para quem usa um leitor de tela ou um buscador.',
+      'Elementos semânticos trazem significado e, no caso dos interativos, comportamento de teclado; a aparência vem do CSS.',
+    ],
     statements: [
       {
         id: 'aparencia',
@@ -202,7 +208,10 @@ export const EXERCISES: readonly Exercise[] = [
       'Associe um `label` ao campo, com `for` e `id` ou envolvendo o campo.',
       'Adicione um botão de envio.',
     ],
-    hints: ['O valor de `for` no label deve ser igual ao `id` do campo.'],
+    hints: [
+      'Cada campo precisa de três coisas: um `label` ligado a ele, um `name` (para entrar nos dados enviados) e o tipo adequado.',
+      'O valor de `for` no label deve ser igual ao `id` do campo.',
+    ],
     starter: { html: '<!-- Crie o formulário aqui -->\n' },
     editable: ['html'],
     environment: 'dom',
@@ -285,6 +294,10 @@ export const EXERCISES: readonly Exercise[] = [
       'O preenchimento deve ser obrigatório.',
       'A idade mínima aceita é 18 anos.',
     ],
+    hints: [
+      'Cada lacuna corresponde a um atributo de validação estudado na aula: tipo, obrigatoriedade e limite.',
+      'Para números, o tipo é `number`; o obrigatório é o atributo booleano `required`; o limite inferior é `min`.',
+    ],
     language: 'html',
     template: c(`
       <form>
@@ -351,4 +364,6 @@ export const EXERCISES: readonly Exercise[] = [
       },
     },
   },
+  ...EXERCISES_M1_M3,
+  ...EXERCISES_M4_M5,
 ];

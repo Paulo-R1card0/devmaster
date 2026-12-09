@@ -431,11 +431,19 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-intermediario.m1.c1',
             text: 'Transformar e filtrar listas com métodos de array',
-            evidence: ['javascript-intermediario-nomes-aprovados'],
+            evidence: [
+              'javascript-intermediario-nomes-aprovados',
+              'javascript-intermediario-mutar-ou-copiar',
+              'javascript-intermediario-relatorio-de-vendas',
+            ],
           },
           {
             id: 'javascript-intermediario.m1.c2',
             text: 'Representar entidades com objetos, desestruturação e spread',
+            evidence: [
+              'javascript-intermediario-referencias',
+              'javascript-intermediario-atualizar-sem-mutar',
+            ],
           },
         ],
         prerequisites: ['Funções e arrow functions (JavaScript Básico, módulo 4).'],
@@ -461,11 +469,15 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-intermediario.m2.c1',
             text: 'Selecionar e alterar elementos, textos, atributos e classes',
+            evidence: ['javascript-intermediario-dom-ao-vivo', 'javascript-intermediario-closest'],
           },
           {
             id: 'javascript-intermediario.m2.c2',
             text: 'Criar e remover elementos e renderizar listas a partir de dados',
-            evidence: ['javascript-intermediario-renderizar-tarefas'],
+            evidence: [
+              'javascript-intermediario-renderizar-tarefas',
+              'javascript-intermediario-innerhtml-inseguro',
+            ],
           },
         ],
         prerequisites: ['Estrutura de documentos HTML (HTML Básico).'],
@@ -490,10 +502,19 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-intermediario.m3.c1',
             text: 'Registrar e tratar eventos, incluindo delegação',
+            evidence: [
+              'javascript-intermediario-target-e-currenttarget',
+              'javascript-intermediario-atalho-de-teclado',
+              'javascript-intermediario-delegacao',
+            ],
           },
           {
             id: 'javascript-intermediario.m3.c2',
             text: 'Validar formulários e persistir dados com localStorage e JSON',
+            evidence: [
+              'javascript-intermediario-formdata',
+              'javascript-intermediario-carregar-com-seguranca',
+            ],
           },
         ],
         consolidation: {
@@ -501,6 +522,10 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver a lista de tarefas do projeto e avaliá-la com a rubrica, incluindo o comportamento ao recarregar a página.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: [
+            'javascript-intermediario-delegacao',
+            'javascript-intermediario-carregar-com-seguranca',
+          ],
         },
         mastery: [
           'Usar event.preventDefault() em um formulário e explicar o porquê.',
@@ -516,10 +541,19 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-intermediario.m4.c1',
             text: 'Explicar o funcionamento do código assíncrono com promises',
+            evidence: [
+              'javascript-intermediario-ordem-de-execucao',
+              'javascript-intermediario-promessa-com-tempo',
+              'javascript-intermediario-async-await',
+            ],
           },
           {
             id: 'javascript-intermediario.m4.c2',
             text: 'Consumir APIs com fetch tratando carregamento e erros',
+            evidence: [
+              'javascript-intermediario-buscar-cursos',
+              'javascript-intermediario-estados-da-busca',
+            ],
           },
         ],
         consolidation: {
@@ -527,6 +561,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver a página de busca do projeto, simular falhas de rede no DevTools e conferir cada estado da interface.',
           formats: ['implementacao', 'autoavaliacao'],
+          exercises: ['javascript-intermediario-estados-da-busca'],
         },
         mastery: [
           'Prever a ordem dos console.log em um trecho com promises.',
@@ -543,10 +578,18 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-intermediario.m5.c1',
             text: 'Organizar uma aplicação em estado, renderização e eventos, usando closures quando uma função precisa guardar estado',
+            evidence: [
+              'javascript-intermediario-contador-com-closure',
+              'javascript-intermediario-organizar-aplicacao',
+            ],
           },
           {
             id: 'javascript-intermediario.m5.c2',
             text: 'Validar dados externos e investigar falhas com as ferramentas do navegador',
+            evidence: [
+              'javascript-intermediario-validar-dados',
+              'javascript-intermediario-planejador-integrador',
+            ],
           },
         ],
         prerequisites: ['Escopo de variáveis e depuração (JavaScript Básico, aulas 4.3 e 4.5).'],
@@ -555,6 +598,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           description:
             'Desenvolver o planejador do projeto independente, com dados validados na importação, persistência e estados de erro, registrar uma investigação de defeito e justificar a organização do código.',
           formats: ['implementacao', 'correcao-de-codigo', 'autoavaliacao'],
+          exercises: ['javascript-intermediario-planejador-integrador'],
         },
         mastery: [
           'Criar uma função que guarda estado privado com closure e explicar por que o estado não é perdido.',
