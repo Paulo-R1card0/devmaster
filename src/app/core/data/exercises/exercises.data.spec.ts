@@ -147,8 +147,8 @@ describe('exercise data', () => {
     }
   });
 
-  it('should give at least one exercise to every lesson of the advanced courses', () => {
-    for (const slug of ADVANCED) {
+  it('should give at least one exercise to every lesson of the intermediate and advanced courses', () => {
+    for (const slug of [...INTERMEDIATE, ...ADVANCED]) {
       const course = COURSES.find((c) => c.slug === slug)!;
       const covered = new Set(all.filter((e) => e.courseSlug === slug).map((e) => e.lessonSlug));
       for (const lesson of course.modules.flatMap((m) => m.lessons))

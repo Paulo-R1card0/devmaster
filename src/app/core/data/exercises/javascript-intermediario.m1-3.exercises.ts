@@ -1156,4 +1156,229 @@ export const EXERCISES_M1_M3: readonly Exercise[] = [
       },
     },
   },
+  // ---------------------------------------------------------------------------
+  // Exercícios complementares (Etapa 11, H1)
+  // ---------------------------------------------------------------------------
+  {
+    id: 'javascript-intermediario-parar-no-primeiro',
+    courseSlug: course,
+    moduleNumber: 1,
+    lessonSlug: 'percorrendo-arrays-com-for-of-e-foreach',
+    type: 'write-code',
+    modality: 'modificar',
+    difficulty: 'medio',
+    title: 'Parar no primeiro resultado',
+    description:
+      'A função encontra o primeiro curso com nota abaixo do limite, mas usa `forEach`, que não pode ser interrompido: ela continua percorrendo a lista depois de achar a resposta. Modifique-a para parar no primeiro resultado.',
+    instructions: [
+      'Reescreva o laço com `for...of` e `entries()`, para ter o índice e o item.',
+      'Retorne assim que encontrar o resultado (ou use `break`); os itens seguintes não devem ser lidos.',
+      'O retorno continua o mesmo: `"CSS (posição 2)"` para o exemplo, ou `null` se nenhuma nota estiver abaixo do limite.',
+    ],
+    hints: [
+      '`forEach` chama a função para todos os itens; `return` dentro dela só encerra aquela chamada, e `break` não é permitido.',
+      '`for (const [indice, item] of notas.entries())` percorre pares de índice e valor.',
+      'Dentro do `for...of`, um `return` encerra a função inteira, e o laço para ali.',
+    ],
+    starter: {
+      javascript: c(`
+        const notas = [
+          { curso: "HTML", nota: 9 },
+          { curso: "CSS", nota: 6 },
+          { curso: "JavaScript", nota: 5 },
+        ];
+
+        function primeiraAbaixo(lista, limite) {
+          let resposta = null;
+          lista.forEach((item, indice) => {
+            if (item.nota < limite && resposta === null) {
+              resposta = item.curso + " (posição " + (indice + 1) + ")";
+            }
+          });
+          return resposta;
+        }
+
+        console.log(primeiraAbaixo(notas, 7));
+      `),
+    },
+    editable: ['javascript'],
+    environment: 'js',
+    checks: [
+      {
+        id: 'resultado',
+        kind: 'test',
+        code: c(`
+          const lista = [{ curso: 'HTML', nota: 9 }, { curso: 'CSS', nota: 6 }, { curso: 'JavaScript', nota: 5 }];
+          equal(primeiraAbaixo(lista, 7), 'CSS (posição 2)', 'primeiraAbaixo(notas, 7):');
+          equal(primeiraAbaixo(lista, 5), null, 'primeiraAbaixo(notas, 5):');
+          equal(primeiraAbaixo([], 7), null, 'primeiraAbaixo([], 7):');
+        `),
+        description: 'O resultado continua correto',
+        hint: 'Retorne `item.curso + " (posição " + (indice + 1) + ")"` ao encontrar, e `null` depois do laço.',
+      },
+      {
+        id: 'para-cedo',
+        kind: 'test',
+        code: c(`
+          const lidos = [];
+          const item = (curso, nota) => ({ curso, get nota() { lidos.push(curso); return nota; } });
+          primeiraAbaixo([item('HTML', 9), item('CSS', 6), item('JavaScript', 5), item('Git', 4)], 7);
+          equal(lidos, ['HTML', 'CSS'], 'Notas lidas até a resposta:');
+        `),
+        description: 'O laço para no primeiro resultado',
+        hint: 'Com `for...of`, use `return` (ou `break`) assim que encontrar a nota abaixo do limite.',
+      },
+      {
+        id: 'for-of',
+        kind: 'source',
+        file: 'javascript',
+        pattern:
+          'for\\s*\\(\\s*const\\s*\\[\\s*\\w+\\s*,\\s*\\w+\\s*\\]\\s*of\\s+\\w+\\.entries\\(\\)',
+        description: 'O laço usa for...of com entries()',
+        hint: '`for (const [indice, item] of lista.entries()) { ... }`.',
+      },
+      {
+        id: 'sem-foreach',
+        kind: 'source',
+        file: 'javascript',
+        pattern: '\\.forEach\\(',
+        absent: true,
+        description: 'A função não usa mais forEach',
+        hint: 'Substitua o `forEach` pelo `for...of`.',
+      },
+    ],
+    solution: {
+      explanation: [
+        '`forEach` é ótimo quando cada item precisa ser processado. Para parar cedo, `for...of` permite `break` e `return`.',
+        'Para esse caso também existe `findIndex`, que para no primeiro item que satisfaz a condição. O `for...of` é a escolha quando o laço precisa fazer mais de uma coisa.',
+      ],
+      code: {
+        javascript: c(`
+          const notas = [
+            { curso: "HTML", nota: 9 },
+            { curso: "CSS", nota: 6 },
+            { curso: "JavaScript", nota: 5 },
+          ];
+
+          function primeiraAbaixo(lista, limite) {
+            for (const [indice, item] of lista.entries()) {
+              if (item.nota < limite) {
+                return item.curso + " (posição " + (indice + 1) + ")";
+              }
+            }
+            return null;
+          }
+
+          console.log(primeiraAbaixo(notas, 7));
+        `),
+      },
+    },
+  },
+  {
+    id: 'javascript-intermediario-texto-seguro',
+    courseSlug: course,
+    moduleNumber: 2,
+    lessonSlug: 'alterando-textos-atributos-e-classes',
+    type: 'write-code',
+    modality: 'corrigir',
+    difficulty: 'medio',
+    title: 'O comentário que virou código',
+    description:
+      'A página exibe um comentário enviado por uma pessoa. O texto contém uma tag `<img>` com um atributo `onerror`, e o código o insere com `innerHTML`: o navegador cria a imagem e executa o atributo. Além disso, a classe `destacado` apaga a classe original. Corrija.',
+    instructions: [
+      'Mostre o nome do autor em um `<strong>` e o texto do comentário como texto, usando `textContent` (nunca `innerHTML` com dados de fora).',
+      'O texto deve aparecer exatamente como foi escrito, inclusive com os sinais de `<` e `>`.',
+      'Acrescente a classe `destacado` sem remover a classe `comentario`.',
+    ],
+    hints: [
+      '`innerHTML` interpreta o texto como HTML: tags viram elementos, e atributos como `onerror` podem executar código. `textContent` mostra os caracteres como texto.',
+      'Crie o `<strong>` com `document.createElement`, preencha com `textContent` e use `append` para acrescentá-lo, junto com o texto.',
+      '`className = "destacado"` substitui todas as classes; `classList.add("destacado")` acrescenta uma.',
+    ],
+    starter: {
+      html: '<p id="comentario" class="comentario"></p>\n',
+      css: '.comentario { padding: 0.5rem; }\n.destacado { background: #fef9c3; }\n',
+      javascript: c(`
+        const comentario = {
+          autor: "Ana",
+          texto: 'Ótima aula! <img src="x" onerror="document.body.dataset.invadido = 1">',
+          destaque: true,
+        };
+
+        const caixa = document.querySelector("#comentario");
+        caixa.innerHTML = "<strong>" + comentario.autor + "</strong>: " + comentario.texto;
+        if (comentario.destaque) {
+          caixa.className = "destacado";
+        }
+      `),
+    },
+    editable: ['javascript'],
+    environment: 'dom',
+    checks: [
+      {
+        id: 'sem-html',
+        kind: 'test',
+        code: c(`
+          const caixa = document.querySelector('#comentario');
+          equal(caixa.querySelectorAll('img').length, 0, 'Imagens criadas dentro do comentário:');
+          equal(document.body.dataset.invadido, undefined, 'Atributo criado pelo onerror no body:');
+        `),
+        description: 'O texto do comentário não vira HTML',
+        hint: 'Troque `innerHTML` por `textContent` (ou crie os nós com `createElement` e `append`).',
+      },
+      {
+        id: 'texto',
+        kind: 'test',
+        code: c(`
+          const caixa = document.querySelector('#comentario');
+          equal(caixa.querySelector('strong')?.textContent, 'Ana', 'Autor em <strong>:');
+          equal(caixa.textContent, 'Ana: Ótima aula! <img src="x" onerror="document.body.dataset.invadido = 1">', 'Texto exibido:');
+        `),
+        description: 'Autor em destaque e texto exatamente como foi escrito',
+        hint: '`const nome = document.createElement("strong"); nome.textContent = comentario.autor; caixa.append(nome, ": " + comentario.texto);`.',
+      },
+      {
+        id: 'classes',
+        kind: 'test',
+        code: c(`
+          const classes = [...document.querySelector('#comentario').classList].sort();
+          equal(classes, ['comentario', 'destacado'], 'Classes do comentário:');
+        `),
+        description: 'A classe destacado é acrescentada sem perder a original',
+        hint: 'Use `caixa.classList.add("destacado")`.',
+      },
+      {
+        id: 'sem-innerhtml',
+        kind: 'source',
+        file: 'javascript',
+        pattern: '\\.innerHTML\\s*=',
+        absent: true,
+        description: 'O código não usa innerHTML',
+        hint: 'Com dados de fora (formulários, APIs, URL), use `textContent` ou crie os elementos.',
+      },
+    ],
+    solution: {
+      explanation: [
+        'Com `innerHTML`, qualquer HTML no dado vira parte da página. Aqui, o `onerror` da imagem roda código com os mesmos poderes da página: é um ataque de XSS.',
+        '`textContent` e `append` com strings tratam o dado como texto. `classList.add` preserva as classes existentes.',
+      ],
+      code: {
+        javascript: c(`
+          const comentario = {
+            autor: "Ana",
+            texto: 'Ótima aula! <img src="x" onerror="document.body.dataset.invadido = 1">',
+            destaque: true,
+          };
+
+          const caixa = document.querySelector("#comentario");
+          const nome = document.createElement("strong");
+          nome.textContent = comentario.autor;
+          caixa.append(nome, ": " + comentario.texto);
+          if (comentario.destaque) {
+            caixa.classList.add("destacado");
+          }
+        `),
+      },
+    },
+  },
 ];

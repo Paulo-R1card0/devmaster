@@ -915,4 +915,150 @@ export const EXERCISES_M1_M3: readonly Exercise[] = [
       ],
     },
   },
+  // ---------------------------------------------------------------------------
+  // Exercícios complementares (Etapa 11, H1)
+  // ---------------------------------------------------------------------------
+  {
+    id: 'html-intermediario-planejar-estrutura',
+    courseSlug: course,
+    moduleNumber: 1,
+    lessonSlug: 'planejando-a-estrutura-de-uma-pagina',
+    type: 'multiple-choice',
+    modality: 'problema',
+    difficulty: 'medio',
+    title: 'Planejando a página de um artigo do blog',
+    description:
+      'A página de um artigo do blog tem: logotipo e menu do site; o artigo, com título, data, texto e comentários; uma lista de artigos relacionados; e o rodapé com contato.',
+    instructions: ['Escolha o planejamento que representa melhor o conteúdo.'],
+    hints: [
+      'Comece pelas regiões que se repetem em todas as páginas (cabeçalho, navegação, rodapé) e só depois divida o conteúdo principal.',
+      'Pergunte de cada bloco: ele faz sentido sozinho (`article`)? É um assunto do artigo (`section`)? É complementar ao conteúdo (`aside`)?',
+      'Uma página tem um único `main` visível.',
+    ],
+    question: 'Qual estrutura você usaria?',
+    options: [
+      {
+        id: 'a',
+        text: '`header` (logotipo e `nav`); `main` com um `article` (título, `time`, texto e uma `section` de comentários) e um `aside` com os relacionados; `footer`.',
+        feedback:
+          'Correto. O artigo é independente, os comentários são uma seção dele, e os relacionados complementam o conteúdo principal.',
+      },
+      {
+        id: 'b',
+        text: 'Um `main` para o artigo e outro `main` para os comentários, para separar o conteúdo do autor do conteúdo dos leitores.',
+        feedback:
+          'A página deve ter um único `main` visível: ele marca o conteúdo principal, para onde os leitores de tela e os links de pular levam. Os comentários são uma seção do artigo.',
+      },
+      {
+        id: 'c',
+        text: '`div class="topo"`, `div class="conteudo"`, `div class="lateral"` e `div class="rodape"`, com os nomes das classes descrevendo cada região.',
+        feedback:
+          'As classes ajudam quem lê o código, mas não chegam às tecnologias assistivas nem aos buscadores. Os elementos semânticos comunicam as regiões.',
+      },
+      {
+        id: 'd',
+        text: '`header` com o logotipo, o menu e os artigos relacionados dentro de um `aside`; `main` com o `article`; `footer`.',
+        feedback:
+          'Os relacionados não fazem parte do cabeçalho do site: eles complementam o artigo e ficam ao lado do conteúdo principal.',
+      },
+    ],
+    correctOptionId: 'a',
+    solution: {
+      explanation: [
+        'O planejamento parte das regiões fixas (`header`, `nav`, `footer`) e, dentro do `main`, separa o que é independente (`article`), o que é parte dele (`section`) e o que é complementar (`aside`).',
+        'Desenhar essas caixas antes de escrever o HTML evita trocar a estrutura depois, quando o CSS já depende dela.',
+      ],
+    },
+  },
+  {
+    id: 'html-intermediario-audio-com-fontes',
+    courseSlug: course,
+    moduleNumber: 3,
+    lessonSlug: 'o-elemento-audio-e-multiplas-fontes',
+    type: 'write-code',
+    modality: 'corrigir',
+    difficulty: 'medio',
+    title: 'O episódio que ninguém consegue ouvir',
+    description:
+      'O áudio do episódio não aparece na página, começa a tocar sozinho (quando o navegador deixa) e só tem um formato. Corrija.',
+    instructions: [
+      'Mostre os controles nativos e remova a reprodução automática.',
+      'Use `preload="metadata"`, para carregar só a duração antes do clique.',
+      'Ofereça duas fontes com `source`: primeiro `podcast/ep12.opus` (`type="audio/ogg; codecs=opus"`) e, como alternativa, `podcast/ep12.mp3` (`type="audio/mpeg"`).',
+      'Dentro do `audio`, deixe um link de download do MP3 para navegadores que não exibem o player.',
+      'Depois do player, acrescente um link para `transcricoes/ep12.html` com o texto "Transcrição do episódio 12".',
+    ],
+    hints: [
+      'Sem `controls`, o `audio` não aparece: não há onde clicar. E `autoplay` com som atrapalha quem usa leitor de tela.',
+      'Com várias fontes, tire o `src` do `audio` e use um `<source>` para cada arquivo, em ordem de preferência. O `type` deixa o navegador pular formatos que ele não reproduz sem baixá-los.',
+      'Conteúdo só de áudio precisa de uma transcrição (WCAG 1.2.1). O link fica fora do `audio`, para todos verem.',
+    ],
+    starter: {
+      html: c(`
+        <h2>Episódio 12: semântica na prática</h2>
+        <p>Conversa sobre como escolher os elementos de uma página.</p>
+        <audio src="podcast/ep12.opus" autoplay></audio>
+      `),
+    },
+    editable: ['html'],
+    environment: 'dom',
+    checks: [
+      {
+        id: 'controles',
+        kind: 'test',
+        code: c(`
+          const audio = document.querySelector('audio');
+          assert(audio, 'O elemento audio sumiu.');
+          assert(audio.hasAttribute('controls'), 'O audio precisa de controls.');
+          assert(!audio.hasAttribute('autoplay'), 'Remova o autoplay.');
+          equal(audio.getAttribute('preload'), 'metadata', 'preload do audio:');
+        `),
+        description: 'O player tem controles, sem reprodução automática',
+        hint: '`<audio controls preload="metadata">`.',
+      },
+      {
+        id: 'fontes',
+        kind: 'test',
+        code: c(`
+          const audio = document.querySelector('audio');
+          assert(!audio.hasAttribute('src'), 'Com várias fontes, o src fica nos elementos source, não no audio.');
+          const fontes = [...audio.querySelectorAll('source')].map((s) => [s.getAttribute('src'), s.getAttribute('type')]);
+          equal(fontes, [['podcast/ep12.opus', 'audio/ogg; codecs=opus'], ['podcast/ep12.mp3', 'audio/mpeg']], 'Fontes, na ordem:');
+        `),
+        description: 'Duas fontes com type, na ordem de preferência',
+        hint: '`<source src="podcast/ep12.opus" type="audio/ogg; codecs=opus">` seguido de `<source src="podcast/ep12.mp3" type="audio/mpeg">`.',
+      },
+      {
+        id: 'alternativas',
+        kind: 'test',
+        code: c(`
+          const audio = document.querySelector('audio');
+          assert(audio.querySelector('a[href="podcast/ep12.mp3"]'), 'Dentro do audio, falta o link de download do MP3.');
+          const transcricao = document.querySelector('a[href="transcricoes/ep12.html"]');
+          assert(transcricao && !audio.contains(transcricao), 'Depois do player, falta o link para a transcrição.');
+          equal(transcricao.textContent.trim(), 'Transcrição do episódio 12', 'Texto do link da transcrição:');
+        `),
+        description: 'Há link de download dentro do player e link para a transcrição fora dele',
+        hint: 'Dentro do `audio`: `<a href="podcast/ep12.mp3">Baixar o episódio (MP3)</a>`. Depois: `<p><a href="transcricoes/ep12.html">Transcrição do episódio 12</a></p>`.',
+      },
+    ],
+    solution: {
+      explanation: [
+        'O navegador percorre os `source` em ordem e usa o primeiro que consegue reproduzir; o `type` evita baixar um arquivo só para descobrir que o formato não serve.',
+        'O conteúdo dentro de `audio` só aparece quando o navegador não exibe o player. A transcrição, ao contrário, é para todos e fica fora dele.',
+      ],
+      code: {
+        html: c(`
+          <h2>Episódio 12: semântica na prática</h2>
+          <p>Conversa sobre como escolher os elementos de uma página.</p>
+          <audio controls preload="metadata">
+            <source src="podcast/ep12.opus" type="audio/ogg; codecs=opus">
+            <source src="podcast/ep12.mp3" type="audio/mpeg">
+            <a href="podcast/ep12.mp3">Baixar o episódio (MP3)</a>
+          </audio>
+          <p><a href="transcricoes/ep12.html">Transcrição do episódio 12</a></p>
+        `),
+      },
+    },
+  },
 ];

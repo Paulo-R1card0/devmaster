@@ -743,4 +743,128 @@ export const EXERCISES_M4_M5: readonly Exercise[] = [
       },
     },
   },
+  // ---------------------------------------------------------------------------
+  // Exercícios complementares (Etapa 11, H1)
+  // ---------------------------------------------------------------------------
+  {
+    id: 'html-intermediario-titulo-e-descricao',
+    courseSlug: course,
+    moduleNumber: 4,
+    lessonSlug: 'title-e-meta-description',
+    type: 'multiple-choice',
+    modality: 'interpretacao',
+    difficulty: 'medio',
+    title: 'O título e a descrição de uma página de curso',
+    description:
+      'A página apresenta o curso de CSS Intermediário do site DevMaster, que ensina Flexbox, Grid e responsividade em 25 aulas.',
+    instructions: ['Compare as propostas e escolha a melhor para esta página.'],
+    hints: [
+      'O título aparece na aba e no resultado da busca, onde os buscadores cortam textos longos: o assunto vem antes do nome do site.',
+      'A descrição não melhora a posição na busca, mas ajuda a pessoa a decidir o clique. E cada página precisa dos seus próprios textos.',
+    ],
+    question: 'Qual proposta você escolheria?',
+    options: [
+      {
+        id: 'a',
+        text: 'Título "DevMaster"; descrição "Bem-vindo ao DevMaster, a melhor plataforma de estudos."',
+        feedback:
+          'Vago: o título não diz o assunto da página, e a descrição serviria para qualquer página do site. Os buscadores tendem a reescrever textos assim.',
+      },
+      {
+        id: 'b',
+        text: 'Título "CSS Intermediário: Flexbox, Grid e responsividade | DevMaster"; descrição "Monte layouts com Flexbox e Grid e crie páginas responsivas em 25 aulas com exercícios no navegador."',
+        feedback:
+          'Correto. Título único e específico, com o assunto primeiro e a marca no fim; a descrição resume o que a pessoa vai encontrar.',
+      },
+      {
+        id: 'c',
+        text: 'Título "DevMaster | Cursos | CSS | Intermediário | Flexbox | Grid | Layout | Responsivo | Aprenda CSS grátis online"; descrição com as mesmas palavras repetidas.',
+        feedback:
+          'Uma lista de palavras-chave é cortada no resultado, começa pela marca e não descreve a página. Repetir termos não melhora a posição na busca.',
+      },
+      {
+        id: 'd',
+        text: 'Usar o título e a descrição da opção b em todas as 25 aulas do curso, para reforçar a marca.',
+        feedback:
+          'Títulos repetidos impedem distinguir as páginas nas abas e na busca, e os buscadores podem substituí-los. Cada aula precisa do seu título.',
+      },
+    ],
+    correctOptionId: 'b',
+    solution: {
+      explanation: [
+        'Um bom `title` é único, específico e curto, com o assunto antes do nome do site. A `meta description` resume a página em uma ou duas frases.',
+        'Os buscadores podem reescrever títulos vagos, longos ou repetidos e trocar descrições genéricas por trechos do conteúdo.',
+      ],
+    },
+  },
+  {
+    id: 'html-intermediario-icones-do-site',
+    courseSlug: course,
+    moduleNumber: 4,
+    lessonSlug: 'favicon-e-icones-do-site',
+    type: 'complete-code',
+    modality: 'completar',
+    difficulty: 'facil',
+    title: 'Os três ícones do site',
+    description:
+      'Complete as declarações do `<head>` para o ícone da aba (em ICO e em SVG) e para o ícone usado na tela inicial de celulares.',
+    instructions: [
+      'O `favicon.ico` tem 32 × 32 pixels.',
+      'O `icone.svg` é um ícone vetorial: informe o tipo de mídia dele.',
+      'O `apple-touch-icon.png` (180 × 180 pixels) é usado quando a página é adicionada à tela inicial.',
+    ],
+    hints: [
+      'Os ícones da aba usam o mesmo valor de `rel`; o atributo `sizes` informa a dimensão no formato largura × altura, com um "x" minúsculo.',
+      'O tipo de mídia do SVG é `image/svg+xml`. O ícone da tela inicial tem um `rel` próprio, com o mesmo nome do arquivo.',
+    ],
+    language: 'html',
+    template: c(`
+      <link rel="{{aba}}" href="/favicon.ico" sizes="{{tamanho}}">
+      <link rel="icon" href="/icone.svg" type="{{tipo}}">
+      <link rel="{{inicial}}" href="/apple-touch-icon.png">
+    `),
+    blanks: [
+      { id: 'aba', label: 'rel do ícone da aba', size: 8 },
+      { id: 'tamanho', label: 'Tamanho do favicon.ico', size: 6 },
+      { id: 'tipo', label: 'Tipo de mídia do SVG', size: 14 },
+      { id: 'inicial', label: 'rel do ícone da tela inicial', size: 16 },
+    ],
+    environment: 'dom',
+    checks: [
+      {
+        id: 'favicon',
+        kind: 'test',
+        code: c(`
+          const ico = document.querySelector('link[href="/favicon.ico"]');
+          equal([ico?.getAttribute('rel'), ico?.getAttribute('sizes')], ['icon', '32x32'], 'rel e sizes do favicon.ico:');
+        `),
+        description: 'O favicon.ico é declarado como ícone de 32x32',
+        hint: '`rel="icon"` e `sizes="32x32"`.',
+      },
+      {
+        id: 'svg',
+        kind: 'attribute',
+        selector: 'link[href="/icone.svg"]',
+        attribute: 'type',
+        pattern: '^image/svg\\+xml$',
+        description: 'O ícone SVG informa o tipo image/svg+xml',
+        hint: '`type="image/svg+xml"`.',
+      },
+      {
+        id: 'tela-inicial',
+        kind: 'attribute',
+        selector: 'link[href="/apple-touch-icon.png"]',
+        attribute: 'rel',
+        pattern: '^apple-touch-icon$',
+        description: 'O ícone da tela inicial usa rel="apple-touch-icon"',
+        hint: '`rel="apple-touch-icon"`.',
+      },
+    ],
+    solution: {
+      explanation: [
+        'O `.ico` atende navegadores e ferramentas antigas; o SVG fica nítido em qualquer tamanho; o `apple-touch-icon` é usado ao adicionar a página à tela inicial.',
+        'Três declarações cobrem os casos comuns. Teste o resultado em uma aba e no "adicionar à tela inicial" de um celular.',
+      ],
+    },
+  },
 ];

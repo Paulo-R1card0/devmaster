@@ -436,6 +436,7 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
               'javascript-intermediario-nomes-aprovados',
               'javascript-intermediario-mutar-ou-copiar',
               'javascript-intermediario-relatorio-de-vendas',
+              'javascript-intermediario-parar-no-primeiro',
             ],
           },
           {
@@ -470,7 +471,11 @@ export const JAVASCRIPT_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'javascript-intermediario.m2.c1',
             text: 'Selecionar e alterar elementos, textos, atributos e classes',
-            evidence: ['javascript-intermediario-dom-ao-vivo', 'javascript-intermediario-closest'],
+            evidence: [
+              'javascript-intermediario-dom-ao-vivo',
+              'javascript-intermediario-closest',
+              'javascript-intermediario-texto-seguro',
+            ],
           },
           {
             id: 'javascript-intermediario.m2.c2',

@@ -454,7 +454,11 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m1.c2',
             text: 'Construir a estrutura semântica completa de uma página',
-            evidence: ['html-intermediario-pagina-semantica', 'html-intermediario-texto-semantico'],
+            evidence: [
+              'html-intermediario-pagina-semantica',
+              'html-intermediario-texto-semantico',
+              'html-intermediario-planejar-estrutura',
+            ],
           },
         ],
         consolidation: {
@@ -525,6 +529,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
               'html-intermediario-video-acessivel',
               'html-intermediario-legendas',
               'html-intermediario-figura',
+              'html-intermediario-audio-com-fontes',
             ],
           },
           {
@@ -554,7 +559,12 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           {
             id: 'html-intermediario.m4.c1',
             text: 'Escrever título e descrição eficazes e configurar a pré-visualização de links',
-            evidence: ['html-intermediario-ordem-do-head', 'html-intermediario-open-graph'],
+            evidence: [
+              'html-intermediario-ordem-do-head',
+              'html-intermediario-open-graph',
+              'html-intermediario-titulo-e-descricao',
+              'html-intermediario-icones-do-site',
+            ],
           },
           {
             id: 'html-intermediario.m4.c2',
