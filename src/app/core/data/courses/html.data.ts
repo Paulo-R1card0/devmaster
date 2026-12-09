@@ -292,6 +292,7 @@ export const HTML_COURSES: readonly CourseRecord[] = [
       'Priorizar e adiar o carregamento de recursos para melhorar a performance',
       'Usar dialog, details, popover e outros elementos interativos nativos',
       'Criar componentes reutilizáveis com template, slot e Custom Elements',
+      'Proteger páginas com CSP e SRI e prepará-las para vários idiomas',
     ],
     prerequisites: [
       {
@@ -377,6 +378,21 @@ export const HTML_COURSES: readonly CourseRecord[] = [
           'Shadow DOM e encapsulamento',
           'Composição com slots',
           'Quando usar Web Components',
+        ],
+      },
+      {
+        title: 'Robustez, segurança e internacionalização',
+        description:
+          'Proteja a página com CSP e SRI, atenda a vários idiomas e construa interfaces que funcionam antes do JavaScript.',
+        objectives: [
+          'Avaliar políticas de segurança de conteúdo e proteger recursos externos',
+          'Construir páginas multilíngues e controles de formulário robustos',
+        ],
+        lessons: [
+          'Política de segurança de conteúdo (CSP) e integridade de recursos (SRI)',
+          'Internacionalização: idioma, direção e conteúdo bidirecional',
+          'Aprimoramento progressivo: HTML que funciona antes do JavaScript',
+          'Controles de formulário personalizados com ElementInternals',
         ],
       },
     ],

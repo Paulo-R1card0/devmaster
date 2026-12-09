@@ -693,7 +693,7 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
     slug: 'html-avancado',
     area: 'Desenvolvimento web — acessibilidade, desempenho e componentes',
     ementa:
-      'Princípios e critérios da WCAG. Navegação por teclado e gestão do foco. Leitores de tela e árvore de acessibilidade. Papéis, estados e propriedades ARIA e a regra de preferir a semântica nativa. Auditoria de acessibilidade. Imagens responsivas (srcset, sizes, picture) e formatos modernos. Carregamento sob demanda e prioridade de recursos. Medição de desempenho. Elementos interativos nativos (details, dialog, popover, progress, meter) e o atributo inert. Templates, Custom Elements, Shadow DOM, slots e critérios para adotar Web Components.',
+      'Princípios e critérios da WCAG. Navegação por teclado e gestão do foco. Leitores de tela e árvore de acessibilidade. Papéis, estados e propriedades ARIA e a regra de preferir a semântica nativa. Auditoria de acessibilidade. Imagens responsivas (srcset, sizes, picture) e formatos modernos. Carregamento sob demanda e prioridade de recursos. Medição de desempenho. Elementos interativos nativos (details, dialog, popover, progress, meter) e o atributo inert. Templates, Custom Elements, Shadow DOM, slots e critérios para adotar Web Components. Política de segurança de conteúdo (CSP) e integridade de recursos (SRI). Internacionalização: idioma, direção e texto bidirecional. Aprimoramento progressivo. Controles de formulário personalizados com ElementInternals.',
     justification: [
       'Em projetos profissionais, acessibilidade e desempenho são requisitos de qualidade e, em muitos contextos, obrigações legais. Eles dependem de decisões tomadas no HTML, antes de qualquer estilo ou script.',
       'A plataforma web oferece hoje elementos e APIs que substituem componentes antes feitos com bibliotecas. Avaliar quando usá-los exige entender o que cada um garante e seus limites.',
@@ -725,6 +725,10 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
         text: 'Criar componentes reutilizáveis com Custom Elements, Shadow DOM e slots',
         level: 'criar',
       },
+      {
+        text: 'Avaliar a robustez de uma página quanto a segurança de recursos, idiomas e falhas de JavaScript',
+        level: 'avaliar',
+      },
     ],
     competencies: [
       'Auditar e corrigir a acessibilidade de interfaces',
@@ -739,6 +743,8 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
       'Escrever srcset, sizes e picture',
       'Usar dialog, details, popover e inert',
       'Registrar Custom Elements com template e slots',
+      'Escrever políticas CSP e atributos integrity',
+      'Marcar idioma e direção com lang, dir e bdi',
     ],
     methodology: [
       'Cada recurso é estudado a partir de um problema real de uso ou de desempenho, com medição antes e depois da mudança.',
@@ -905,6 +911,38 @@ export const HTML_ACADEMIC: readonly CourseAcademicRecord[] = [
           'Registrar um Custom Element que recebe conteúdo por slots.',
           'Explicar o que o Shadow DOM isola e o que não isola.',
           'Argumentar a favor ou contra Web Components em um cenário dado.',
+        ],
+      },
+      {
+        objective:
+          'Tornar páginas e componentes robustos diante de recursos comprometidos, de vários idiomas e de falhas de JavaScript.',
+        justification:
+          'Uma página pronta para produção precisa limitar o que scripts podem fazer, atender a pessoas que leem em outros idiomas e direções e continuar funcionando quando o JavaScript falha. O módulo usa a política do próprio laboratório como estudo de caso e fecha os Web Components com controles associados a formulários.',
+        competencies: [
+          {
+            id: 'html-avancado.m5.c1',
+            text: 'Avaliar políticas CSP e proteger recursos externos com SRI',
+          },
+          {
+            id: 'html-avancado.m5.c2',
+            text: 'Construir páginas multilíngues e componentes de formulário com aprimoramento progressivo',
+          },
+        ],
+        prerequisites: [
+          'Web Components (módulo 4).',
+          'Dados não confiáveis e postMessage (JavaScript Avançado, módulo 5, recomendado).',
+        ],
+        consolidation: {
+          title: 'Revisão de robustez',
+          description:
+            'Revisar uma página de exemplo: propor a CSP e os atributos integrity, marcar idioma e direção dos trechos, garantir o funcionamento sem JavaScript e transformar um controle improvisado em controle associado ao formulário.',
+          formats: ['interpretacao-de-codigo', 'implementacao', 'autoavaliacao'],
+        },
+        mastery: [
+          'Prever o que uma CSP dada bloqueia e justificar cada diretiva.',
+          'Calcular e aplicar um atributo integrity com crossorigin.',
+          'Isolar dados de direção desconhecida com bdi ou dir="auto".',
+          'Construir um controle personalizado com valor, validação e rótulo nativos.',
         ],
       },
     ],

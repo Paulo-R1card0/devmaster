@@ -1,25 +1,30 @@
 import { CourseLessonContent } from '../../models/lesson-content.model';
 import { css, html, js, MDN, text } from './helpers';
+import { MODULE_2 } from './html-avancado.m2.lessons';
+import { MODULE_3 } from './html-avancado.m3.lessons';
+import { MODULE_4 } from './html-avancado.m4.lessons';
+import { MODULE_5 } from './html-avancado.m5.lessons';
 
 // HTML Avançado — Módulo 1: Acessibilidade e ARIA
 
 const WAI = 'https://www.w3.org/WAI';
 
-export const CONTENT: CourseLessonContent = {
+const MODULE_1: CourseLessonContent = {
   'principios-da-wcag': {
     introduction: [
-      'A WCAG (Web Content Accessibility Guidelines) é o padrão internacional que define o que torna um conteúdo web acessível. Ela é publicada pelo W3C, é a referência de leis de vários países e é usada no Brasil como base do modelo de acessibilidade do governo (eMAG) e da Lei Brasileira de Inclusão.',
+      'A WCAG (Web Content Accessibility Guidelines) é o padrão internacional que define o que torna um conteúdo web acessível. Ela é publicada pelo W3C e é referenciada por leis e políticas de acessibilidade de vários países; o próprio W3C mantém uma lista dessas normas (Web Accessibility Laws & Policies, nas referências). Em contratos e editais, "acessível" costuma significar "conforme a WCAG no nível AA".',
       'Você já conhece HTML semântico. Nesta aula você vai aprender a organização da WCAG, ler um critério de sucesso e entender o que significam os níveis A, AA e AAA, para conseguir avaliar uma página com critérios objetivos em vez de impressões.',
     ],
     objectives: [
-      'Explicar os quatro princípios da WCAG (POUR)',
-      'Navegar pela estrutura de princípios, diretrizes e critérios de sucesso',
-      'Diferenciar os níveis de conformidade A, AA e AAA',
-      'Relacionar critérios da WCAG a decisões concretas de HTML e CSS',
+      'Explicar os quatro princípios da WCAG (POUR) e a estrutura de diretrizes e critérios de sucesso',
+      'Classificar falhas de acessibilidade pelo critério de sucesso e pelo nível de conformidade',
+      'Analisar uma interface, relacionando cada falha ao critério violado e a uma correção de HTML ou CSS',
+      'Diferenciar os níveis A, AA e AAA e os critérios acrescentados na WCAG 2.2',
     ],
     priorKnowledge: [
+      'Acessibilidade básica no HTML (HTML Básico, aula 5.5).',
       'HTML semântico, pontos de referência e hierarquia de títulos (HTML Intermediário, módulo 1).',
-      'Formulários com rótulos associados (HTML Intermediário, módulo 2).',
+      'Formulários com rótulos associados e validação nativa (HTML Intermediário, módulo 2).',
     ],
     body: [
       { type: 'heading', text: 'Os quatro princípios: POUR' },
@@ -77,6 +82,26 @@ export const CONTENT: CourseLessonContent = {
         variant: 'importante',
         text: 'Os níveis são cumulativos: atender AA significa atender todos os critérios A e AA. E a conformidade vale para a página inteira; um único critério não atendido já impede declarar o nível.',
       },
+      { type: 'heading', text: 'WCAG 2.2: o que mudou' },
+      {
+        type: 'paragraph',
+        text: 'A versão 2.2, publicada pelo W3C em outubro de 2023, manteve os critérios da 2.1 (com uma exceção) e acrescentou outros, vários deles voltados a pessoas com deficiências motoras e cognitivas e a telas de toque. Os que mais afetam o trabalho com HTML e CSS:',
+      },
+      {
+        type: 'list',
+        items: [
+          '**2.4.11 Foco não encoberto (mínimo), AA**: o elemento focado precisa ficar pelo menos parcialmente visível, e não escondido atrás de um cabeçalho fixo ou de um banner de cookies.',
+          '**2.5.7 Movimentos de arrastar, AA**: toda ação feita arrastando precisa de uma alternativa com um ponteiro simples, como botões "subir" e "descer" em uma lista reordenável.',
+          '**2.5.8 Tamanho do alvo (mínimo), AA**: alvos de toque e clique com pelo menos 24 por 24 pixels CSS, ou com espaçamento suficiente, salvo exceções (links dentro de frases, por exemplo).',
+          '**3.2.6 Ajuda consistente (A)**, **3.3.7 Entrada redundante (A)** e **3.3.8 Autenticação acessível (mínimo), AA**: ajuda no mesmo lugar em todas as páginas, não pedir a mesma informação duas vezes no mesmo processo e não obrigar a resolver, lembrar ou transcrever algo para entrar (colar a senha e usar o gerenciador de senhas deve funcionar).',
+          '**4.1.1 Análise sintática** foi considerado obsoleto e removido: os navegadores atuais corrigem o HTML malformado de forma padronizada. Validar o HTML continua sendo boa prática (HTML Básico, aula 2.5), mas deixou de ser um critério.',
+        ],
+      },
+      { type: 'heading', text: 'Técnicas e falhas documentadas' },
+      {
+        type: 'paragraph',
+        text: 'Cada critério tem uma página de entendimento (*Understanding*) que lista **técnicas suficientes**, formas reconhecidas de atender ao critério, e **falhas** documentadas, formas reconhecidas de violá-lo. A falha F65, por exemplo, é "omitir o atributo `alt` ou o texto alternativo em `img`, `area` e `input type=\"image\"`" e viola o 1.1.1. Citar o código da falha em um relatório evita discussões: quem lê encontra a explicação oficial.',
+      },
       { type: 'heading', text: 'Da diretriz ao código' },
       {
         type: 'paragraph',
@@ -132,6 +157,42 @@ export const CONTENT: CourseLessonContent = {
         text: 'Abra a "How to Meet WCAG (Quick Reference)" nas referências desta aula. Filtre pelo nível AA e procure o critério 1.4.10 Reflow. Leia a descrição, abra o link "Understanding" e anote o que ele exige: conteúdo utilizável em 320px de largura sem rolagem horizontal. Esse é o mesmo requisito que o DevMaster verifica nos testes de responsividade.',
       },
       {
+        type: 'comparison',
+        title: 'Informando um erro de preenchimento',
+        text: 'O usuário digitou um CPF com dez números e enviou o formulário.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <label for="cpf">CPF</label>
+              <input id="cpf" style="border-color: red">
+            `),
+            comment:
+              'O erro é comunicado só pela cor da borda (falha do 1.4.1 Uso de cor, A), e nada diz o que está errado (3.3.1 Identificação do erro, A). Quem não distingue vermelho ou usa leitor de tela não percebe o problema.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <label for="cpf">CPF</label>
+              <input id="cpf" class="campo-invalido">
+              <p class="erro">CPF inválido.</p>
+            `),
+            comment:
+              'Há texto, e o 3.3.1 passa a ser atendido visualmente. Mas a mensagem não está associada ao campo: ao voltar ao CPF, o leitor de tela anuncia apenas "CPF, campo de edição". E ela não diz como corrigir (3.3.3 Sugestão de erro, AA).',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <label for="cpf">CPF</label>
+              <input id="cpf" inputmode="numeric" aria-invalid="true" aria-describedby="cpf-erro">
+              <p id="cpf-erro" class="erro">CPF inválido: digite os 11 números, com ou sem pontos e traço.</p>
+            `),
+            comment:
+              '`aria-describedby` faz a mensagem ser anunciada junto com o campo, `aria-invalid` expõe o estado (4.1.2 Nome, função, valor) e o texto explica a correção (3.3.3). A cor passa a ser um reforço, e não o único sinal.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Do critério à decisão de código',
         text: 'Use a referência rápida da WCAG (*How to Meet WCAG*) para os três critérios abaixo.',
@@ -167,6 +228,7 @@ export const CONTENT: CourseLessonContent = {
       'A WCAG organiza a acessibilidade em quatro princípios: perceptível, operável, compreensível e robusto.',
       'Princípios se dividem em diretrizes e critérios de sucesso verificáveis, numerados como 1.4.3.',
       'O nível AA é a meta prática de projetos profissionais e inclui todos os critérios A.',
+      'A WCAG 2.2 acrescentou critérios sobre foco encoberto, arrastar, tamanho de alvos e autenticação, e removeu o 4.1.1.',
       'A WCAG define objetivos; o desenvolvedor os traduz em HTML semântico, CSS e comportamento.',
     ],
     reflection: [
@@ -219,7 +281,7 @@ export const CONTENT: CourseLessonContent = {
         answer: '4,5:1 (3:1 para texto grande).',
       },
     ],
-    estimatedMinutes: 60,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'WCAG 2 Overview',
@@ -236,6 +298,16 @@ export const CONTENT: CourseLessonContent = {
         source: 'WebAIM (em inglês)',
         url: 'https://webaim.org/resources/contrastchecker/',
       },
+      {
+        title: "What's New in WCAG 2.2",
+        source: 'W3C Web Accessibility Initiative (em inglês)',
+        url: `${WAI}/standards-guidelines/wcag/new-in-22/`,
+      },
+      {
+        title: 'Web Accessibility Laws & Policies',
+        source: 'W3C Web Accessibility Initiative (em inglês)',
+        url: `${WAI}/policies/`,
+      },
     ],
   },
 
@@ -245,13 +317,15 @@ export const CONTENT: CourseLessonContent = {
       'Nesta aula você vai entender como o navegador decide a ordem de foco, usar `tabindex` corretamente, gerenciar o foco em componentes dinâmicos e evitar armadilhas de teclado.',
     ],
     objectives: [
-      'Identificar quais elementos são focáveis por padrão',
+      'Diagnosticar falhas de ordem de foco causadas por CSS que reordena elementos interativos',
       'Usar `tabindex="0"` e `tabindex="-1"` e evitar valores positivos',
+      'Implementar o tabindex itinerante em componentes compostos, como barras de ferramentas',
       'Mover o foco programaticamente em componentes dinâmicos',
       'Garantir foco visível e ausência de armadilhas de teclado',
     ],
     priorKnowledge: [
       'Princípios da WCAG, em especial o princípio Operável (aula 1.1).',
+      'Estados interativos e `:focus` no CSS (CSS Intermediário, aula 4.2).',
       'Seleção de elementos e eventos de clique em JavaScript (JavaScript Intermediário, módulos 2 e 3), para o gerenciamento de foco.',
     ],
     body: [
@@ -300,6 +374,62 @@ export const CONTENT: CourseLessonContent = {
           '`tabindex="0"` torna focável um elemento que não seria, na posição em que está no DOM. Use em áreas com rolagem própria, por exemplo.',
           '`tabindex="-1"` permite chamar `elemento.focus()` sem incluir o elemento no ciclo do `Tab`. É o padrão para títulos e contêineres que recebem foco após uma ação.',
           'Valores positivos criam uma ordem paralela que passa na frente de todo o resto, quase sempre causando sequências confusas e difíceis de manter.',
+        ],
+      },
+      {
+        type: 'code',
+        sample: html(`
+          <div class="acoes" style="display: flex; flex-direction: row-reverse">
+            <button>Cancelar</button>
+            <button>Salvar</button>
+          </div>
+        `),
+        explanation: [
+          'Na tela, "Salvar" aparece à esquerda de "Cancelar". Para o teclado, a ordem continua a do HTML: primeiro "Cancelar", depois "Salvar". Quem enxerga e usa `Tab` vê o foco andar da direita para a esquerda.',
+          'A MDN, na seção de acessibilidade de `flex-direction`, alerta que `row-reverse` e `column-reverse` criam uma desconexão entre a apresentação visual e a ordem do DOM. A correção é ordenar o HTML como a pessoa deve percorrer os controles e deixar o CSS apenas posicionar.',
+        ],
+      },
+      { type: 'heading', text: 'Componentes compostos: tabindex itinerante' },
+      {
+        type: 'paragraph',
+        text: 'Uma barra de ferramentas com dez botões, uma lista de abas ou uma grade de datas não deve exigir dez `Tab` para ser atravessada. O ARIA Authoring Practices Guide (APG) descreve duas estratégias para esses componentes compostos: o **tabindex itinerante** (*roving tabindex*) e a propriedade `aria-activedescendant`. Na primeira, só um item do grupo tem `tabindex="0"`; os outros têm `-1`, e as setas movem o foco e o `tabindex="0"` juntos.',
+      },
+      {
+        type: 'example',
+        title: 'Barra de ferramentas com setas',
+        text: 'Cole no laboratório (HTML). Use `Tab` para entrar na barra, as setas para circular entre os botões e `Tab` de novo para sair.',
+        sample: html(`
+          <div role="toolbar" aria-label="Formatação">
+            <button type="button" tabindex="0">Negrito</button>
+            <button type="button" tabindex="-1">Itálico</button>
+            <button type="button" tabindex="-1">Sublinhado</button>
+          </div>
+          <p><a href="#fim">Link depois da barra</a></p>
+          <script>
+            const barra = document.querySelector('[role="toolbar"]');
+            const botoes = [...barra.querySelectorAll('button')];
+
+            barra.addEventListener('keydown', (evento) => {
+              const atual = botoes.indexOf(document.activeElement);
+              let proximo;
+              if (evento.key === 'ArrowRight') proximo = (atual + 1) % botoes.length;
+              else if (evento.key === 'ArrowLeft') proximo = (atual - 1 + botoes.length) % botoes.length;
+              else if (evento.key === 'Home') proximo = 0;
+              else if (evento.key === 'End') proximo = botoes.length - 1;
+              else return;
+
+              evento.preventDefault();
+              botoes[atual].tabIndex = -1;
+              botoes[proximo].tabIndex = 0;
+              botoes[proximo].focus();
+              console.log('foco em', botoes[proximo].textContent);
+            });
+          </script>
+        `),
+        explanation: [
+          'A barra inteira é **uma** parada do `Tab`: o próximo `Tab` vai direto para o link.',
+          'Como o `tabindex="0"` acompanha o foco, quem sai e volta à barra retorna ao último botão usado.',
+          '`role="toolbar"` comunica ao leitor de tela que as setas são o modo de navegação esperado. O papel só é honesto porque o script implementa esse comportamento.',
         ],
       },
       { type: 'heading', text: 'Gerenciando o foco em interfaces dinâmicas' },
@@ -458,6 +588,7 @@ export const CONTENT: CourseLessonContent = {
       'A ordem de foco segue o DOM; mantenha-a coerente com a ordem visual.',
       'Use `tabindex="0"` para incluir e `tabindex="-1"` para focar por script; evite valores positivos.',
       'Em interfaces dinâmicas, mova o foco ao abrir conteúdo e devolva-o ao fechar.',
+      'Componentes compostos são uma única parada do `Tab`, percorrida com as setas (tabindex itinerante).',
     ],
     reflection: [
       {
@@ -514,12 +645,17 @@ export const CONTENT: CourseLessonContent = {
           'Porque mantém o indicador para quem navega por teclado, atendendo ao critério 2.4.7.',
       },
     ],
-    estimatedMinutes: 60,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Keyboard-navigable JavaScript widgets',
         source: 'MDN Web Docs (em inglês)',
         url: `${MDN}/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets`,
+      },
+      {
+        title: 'flex-direction: Accessibility',
+        source: 'MDN Web Docs (em inglês)',
+        url: `${MDN}/Web/CSS/Reference/Properties/flex-direction#accessibility`,
       },
       {
         title: 'tabindex',
@@ -541,13 +677,13 @@ export const CONTENT: CourseLessonContent = {
     ],
     objectives: [
       'Explicar como o navegador gera a árvore de acessibilidade a partir do DOM',
-      'Identificar papel, nome, estado e valor de um elemento',
+      'Analisar a árvore de acessibilidade para prever papel, nome, estado e descrição anunciados',
       'Prever o nome acessível de controles e imagens',
       'Inspecionar a árvore no DevTools e fazer testes básicos com um leitor de tela',
     ],
     priorKnowledge: [
       'Navegação por teclado e foco (aula 1.2).',
-      'Rótulos de formulários e texto alternativo de imagens (HTML Básico e HTML Intermediário).',
+      'Imagens e texto alternativo (HTML Básico, aula 3.4) e rótulos de formulários (HTML Intermediário, aula 2.2).',
     ],
     body: [
       { type: 'heading', text: 'Do DOM à árvore de acessibilidade' },
@@ -628,6 +764,20 @@ export const CONTENT: CourseLessonContent = {
         variant: 'importante',
         text: '`aria-label` **substitui** o conteúdo de texto no cálculo do nome. Se um botão diz "Comprar" na tela e tem `aria-label="Adicionar ao carrinho"`, quem usa comando de voz e diz "clicar Comprar" pode não conseguir acioná-lo. Mantenha o nome acessível igual ou iniciado pelo texto visível (critério 2.5.3).',
       },
+      { type: 'heading', text: 'Nome e descrição' },
+      {
+        type: 'code',
+        sample: html(`
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" aria-describedby="senha-regras">
+          <p id="senha-regras">Pelo menos 12 caracteres.</p>
+        `),
+        explanation: [
+          'O **nome** identifica o controle ("Senha"); a **descrição** acrescenta informação complementar ("Pelo menos 12 caracteres"). O leitor anuncia o nome primeiro, o papel e o estado, e a descrição depois, às vezes após uma pausa.',
+          '`aria-describedby` aceita vários ids separados por espaço, na ordem em que devem ser lidos: `aria-describedby="senha-regras senha-erro"`.',
+          'Mantenha o nome curto e estável e coloque instruções e erros na descrição. Um nome longo é repetido a cada vez que o controle recebe foco.',
+        ],
+      },
       { type: 'heading', text: 'Escondendo e mostrando para tecnologias assistivas' },
       {
         type: 'code',
@@ -660,9 +810,51 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Botões de excluir em uma lista de produtos',
+        text: 'Cada linha da lista tem um ícone de lixeira para remover o item.',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <li>Caderno <span class="icone-lixeira" onclick="remover(7)"></span></li>
+            `),
+            comment:
+              'Na árvore de acessibilidade, o `span` não tem papel, nome nem foco: para o teclado e o leitor de tela, o controle não existe.',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <li>
+                Caderno
+                <button type="button" aria-label="Excluir">
+                  <svg aria-hidden="true" focusable="false"><use href="#lixeira"></use></svg>
+                </button>
+              </li>
+            `),
+            comment:
+              'Papel `button`, nome "Excluir" e foco nativo. Mas a lista de controles do leitor de tela mostra vários "Excluir, botão" idênticos, sem dizer qual item cada um remove (critério 2.4.6, Cabeçalhos e rótulos).',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <li>
+                <span id="item-7">Caderno</span>
+                <button type="button" id="excluir-7" aria-labelledby="excluir-7 item-7">
+                  <svg aria-hidden="true" focusable="false"><use href="#lixeira"></use></svg>
+                  <span class="sr-only">Excluir</span>
+                </button>
+              </li>
+            `),
+            comment:
+              'O nome calculado é "Excluir Caderno": o botão referencia a si mesmo (o texto "Excluir") e o item. Cada botão fica inconfundível fora de contexto, e quem usa comando de voz ainda pode dizer "clicar Excluir".',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Calculando nomes acessíveis',
-        text: 'Preveja o nome acessível de cada controle antes de conferir no DevTools.',
+        text: 'Preveja o nome acessível de cada controle antes de conferir no DevTools. O laboratório da plataforma não mostra a árvore de acessibilidade: use uma página de teste aberta no navegador.',
         steps: [
           'Copie os quatro controles abaixo para uma página de teste.',
           'Para cada um, escreva qual será o nome acessível e de onde ele vem.',
@@ -707,6 +899,7 @@ export const CONTENT: CourseLessonContent = {
       'Tecnologias assistivas leem a árvore de acessibilidade, derivada do DOM.',
       'Cada nó expõe papel, nome, estado e valor.',
       'O nome acessível segue uma ordem: `aria-labelledby`, `aria-label`, rótulo nativo, conteúdo e `title`.',
+      'A descrição (`aria-describedby`) complementa o nome com instruções e erros.',
       '`hidden` esconde de todos, `aria-hidden` esconde só da árvore e `.sr-only` esconde só visualmente.',
       'Inspecione no DevTools e confirme com um leitor de tela real.',
     ],
@@ -766,7 +959,7 @@ export const CONTENT: CourseLessonContent = {
         answer: 'Papel, nome, estado e valor.',
       },
     ],
-    estimatedMinutes: 60,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'Accessibility tree',
@@ -792,7 +985,7 @@ export const CONTENT: CourseLessonContent = {
       'ARIA é poderosa, mas também é uma das maiores fontes de problemas de acessibilidade: ela muda o que é anunciado, mas **não muda o comportamento**. Nesta aula você vai aprender as regras de uso, os três tipos de atributos e a implementar um componente com o padrão correto.',
     ],
     objectives: [
-      'Aplicar as regras de uso de ARIA, priorizando HTML nativo',
+      'Avaliar quando ARIA é necessária e quando a semântica nativa já resolve o problema',
       'Diferenciar roles, estados e propriedades',
       'Implementar um botão de expansão com `aria-expanded` e `aria-controls`',
       'Anunciar mudanças dinâmicas com regiões ao vivo',
@@ -821,7 +1014,7 @@ export const CONTENT: CourseLessonContent = {
         explanation: [
           '`role="button"` faz o leitor anunciar "botão", criando a expectativa de que Enter e Espaço funcionem.',
           'Para cumprir essa promessa com `<div>`, seria preciso adicionar `tabindex="0"` e tratar as teclas com JavaScript.',
-          'Pesquisas de acessibilidade em larga escala, como o WebAIM Million, observam que páginas com ARIA tendem a ter **mais** erros, justamente pelo uso indevido.',
+          'O WebAIM Million, levantamento anual das páginas iniciais de um milhão de sites, registra que páginas com ARIA têm, em média, **mais** erros detectados do que páginas sem ARIA. O próprio relatório ressalva que isso não prova que a ARIA causou os erros (essas páginas também são mais complexas), mas o padrão é consistente com o uso indevido.',
         ],
       },
       { type: 'heading', text: 'Roles, propriedades e estados' },
@@ -914,6 +1107,44 @@ export const CONTENT: CourseLessonContent = {
         ],
       },
       {
+        type: 'comparison',
+        title: 'Indicando a página atual no menu',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: html(`
+              <a href="/cursos" class="ativo">Cursos</a>
+            `),
+            comment:
+              'A página atual é indicada só por uma classe que muda a cor. Não há nada na árvore de acessibilidade, e quem não distingue a cor também não percebe (1.4.1).',
+          },
+          {
+            verdict: 'correta',
+            sample: html(`
+              <a href="/cursos" class="ativo" aria-current="page">Cursos</a>
+            `),
+            comment:
+              '`aria-current="page"` faz o leitor anunciar "página atual". Mas o estado existe em dois lugares (classe e atributo), que o script ou o template precisam manter em sincronia, e o visual continua dependendo só da cor.',
+          },
+          {
+            verdict: 'melhor',
+            sample: html(`
+              <a href="/cursos" aria-current="page">Cursos</a>
+
+              <style>
+                nav a[aria-current='page'] {
+                  font-weight: 700;
+                  text-decoration: underline;
+                  text-decoration-thickness: 3px;
+                }
+              </style>
+            `),
+            comment:
+              'O atributo ARIA é a **única** fonte do estado, e o CSS o seleciona diretamente: visual e anúncio não podem divergir. O indicador não depende de cor.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Implementando um padrão de expansão',
         text: 'Transforme a pergunta frequente abaixo em um padrão de expansão acessível.',
@@ -957,6 +1188,7 @@ export const CONTENT: CourseLessonContent = {
       'Roles definem o tipo, propriedades descrevem características e estados mudam com a interação.',
       'Estados como `aria-expanded` precisam ser atualizados pelo JavaScript.',
       '`role="status"` e `role="alert"` anunciam mudanças dinâmicas sem mover o foco.',
+      'Estilizar a partir do atributo ARIA (`[aria-current]`, `[aria-expanded]`) mantém visual e anúncio sincronizados.',
     ],
     reflection: [
       {
@@ -1008,7 +1240,7 @@ export const CONTENT: CourseLessonContent = {
         answer: '`role="status"`.',
       },
     ],
-    estimatedMinutes: 65,
+    estimatedMinutes: 75,
     references: [
       {
         title: 'ARIA',
@@ -1025,6 +1257,11 @@ export const CONTENT: CourseLessonContent = {
         source: 'W3C (em inglês)',
         url: 'https://www.w3.org/TR/using-aria/',
       },
+      {
+        title: 'The WebAIM Million',
+        source: 'WebAIM (em inglês)',
+        url: 'https://webaim.org/projects/million/',
+      },
     ],
   },
 
@@ -1034,15 +1271,32 @@ export const CONTENT: CourseLessonContent = {
       'Nesta aula você vai seguir um roteiro de auditoria em camadas, registrar os problemas encontrados de forma útil para a equipe e priorizar as correções.',
     ],
     objectives: [
-      'Executar uma verificação automática e interpretar seus resultados',
-      'Conduzir testes manuais de teclado, zoom, contraste e leitor de tela',
-      'Registrar problemas com critério WCAG, impacto e sugestão de correção',
+      'Conduzir uma auditoria seguindo as cinco etapas da metodologia WCAG-EM',
+      'Interpretar resultados de verificações automáticas e completá-los com testes manuais de teclado, zoom, contraste e leitor de tela',
+      'Registrar problemas com critério WCAG, evidência, impacto e sugestão de correção',
       'Priorizar correções pelo impacto no usuário',
     ],
     priorKnowledge: [
       'Princípios da WCAG, teclado, árvore de acessibilidade e ARIA (aulas 1.1 a 1.4).',
+      'Verificação com o Lighthouse (HTML Básico, aula 5.5).',
     ],
     body: [
+      { type: 'heading', text: 'Uma metodologia: WCAG-EM' },
+      {
+        type: 'paragraph',
+        text: 'O W3C publica uma metodologia para avaliar a conformidade de sites e aplicações com a WCAG, a **WCAG-EM** (a versão 2.0 é uma nota do W3C de julho de 2026). Ela organiza a auditoria em cinco etapas, para que duas pessoas que avaliam o mesmo produto cheguem a conclusões comparáveis:',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          '**Definir o escopo**: o que está incluído (domínio, área logada, aplicativo), o nível pretendido (em geral AA) e os navegadores e tecnologias assistivas considerados.',
+          '**Explorar o produto**: identificar páginas comuns, funcionalidades essenciais, tipos de conteúdo e as tecnologias usadas.',
+          '**Selecionar uma amostra representativa**: páginas e **processos completos** (cadastro do início ao fim, compra até a confirmação), mais algumas páginas escolhidas ao acaso.',
+          '**Avaliar a amostra**: aplicar cada critério do nível escolhido, com ferramentas e testes manuais.',
+          '**Relatar os resultados**: registrar o que foi avaliado, como e o que foi encontrado. O W3C oferece uma ferramenta gratuita, o *WCAG-EM Report Tool*, que guia essas etapas e gera o relatório.',
+        ],
+      },
       { type: 'heading', text: 'Camada 1: verificação automática' },
       {
         type: 'paragraph',
@@ -1133,6 +1387,48 @@ export const CONTENT: CourseLessonContent = {
         text: 'Inclua a verificação de acessibilidade no processo da equipe: testes automáticos rodando a cada alteração de código e um roteiro manual curto antes de cada publicação. Assim os problemas são evitados, e não apenas corrigidos.',
       },
       {
+        type: 'comparison',
+        title: 'Registrando um problema de auditoria',
+        versions: [
+          {
+            verdict: 'inadequada',
+            sample: text(`
+              O menu não é acessível.
+            `),
+            comment:
+              'Não diz onde, o que acontece, quem é afetado nem como verificar a correção. Ninguém consegue corrigir, e ninguém consegue discordar com argumentos.',
+          },
+          {
+            verdict: 'correta',
+            sample: text(`
+              Página: todas (cabeçalho)
+              Problema: o botão do menu móvel não abre com o teclado.
+              Critério: 2.1.1 Teclado (A)
+              Correção: usar <button>.
+            `),
+            comment:
+              'Localizável e associado a um critério. Mas não registra como o problema foi reproduzido, o impacto nem como confirmar que a correção funcionou.',
+          },
+          {
+            verdict: 'melhor',
+            sample: text(`
+              ID: A11Y-03          Prioridade: bloqueador
+              Onde: todas as páginas, cabeçalho em telas < 768px
+              Reproduzir: Tab até o ícone de menu; Enter e Espaço não abrem o menu.
+              Evidência: <div class="menu-icone" onclick="..."> sem tabindex nem papel.
+              Critérios: 2.1.1 Teclado (A); 4.1.2 Nome, função, valor (A)
+              Impacto: quem usa teclado ou leitor de tela não acessa a navegação.
+              Correção: <button type="button" aria-expanded="false"
+                        aria-controls="menu">Menu</button>
+              Aceite: menu abre com Enter e Espaço, anuncia "Menu, botão, recolhido"
+                      e expandido ao abrir; Esc fecha e devolve o foco ao botão.
+            `),
+            comment:
+              'Qualquer pessoa da equipe reproduz, entende a gravidade, implementa e **verifica** a correção pelo critério de aceite, que também serve de roteiro para o reteste.',
+          },
+        ],
+      },
+      {
         type: 'practice',
         title: 'Registrando problemas de forma útil',
         text: 'Transforme as anotações vagas abaixo em registros de auditoria completos.',
@@ -1172,9 +1468,10 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
     summary: [
+      'A WCAG-EM organiza a auditoria em cinco etapas: escopo, exploração, amostra, avaliação e relatório.',
       'Uma auditoria combina ferramentas automáticas e testes manuais.',
       'O roteiro manual cobre teclado, zoom, contraste, estrutura, formulários, leitor de tela e movimento.',
-      'Cada problema deve ser registrado com local, critério WCAG, impacto e sugestão de correção.',
+      'Cada problema deve ser registrado com local, passos para reproduzir, evidência, critério WCAG, impacto, correção e critério de aceite.',
       'Corrija primeiro o que impede tarefas, depois o que as dificulta.',
     ],
     reflection: [
@@ -1232,6 +1529,16 @@ export const CONTENT: CourseLessonContent = {
     estimatedMinutes: 75,
     references: [
       {
+        title: 'WCAG Evaluation Methodology (WCAG-EM)',
+        source: 'W3C (em inglês)',
+        url: 'https://www.w3.org/TR/WCAG-EM/',
+      },
+      {
+        title: 'WCAG-EM Report Tool',
+        source: 'W3C Web Accessibility Initiative (em inglês)',
+        url: `${WAI}/eval/report-tool/`,
+      },
+      {
         title: 'Easy Checks — A First Review of Web Accessibility',
         source: 'W3C Web Accessibility Initiative (em inglês)',
         url: `${WAI}/test-evaluate/preliminary/`,
@@ -1248,4 +1555,12 @@ export const CONTENT: CourseLessonContent = {
       },
     ],
   },
+};
+
+export const CONTENT: CourseLessonContent = {
+  ...MODULE_1,
+  ...MODULE_2,
+  ...MODULE_3,
+  ...MODULE_4,
+  ...MODULE_5,
 };
