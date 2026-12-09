@@ -102,13 +102,68 @@ export function sandboxRuntime(
     if (config.mode === 'preview') sendLimited('error', error);
   };
 
-  // Console e diálogos
+  // Console e diálogos. console.group recua as linhas seguintes até groupEnd.
+  let depth = 0;
+  const indented = (text: string) => '  '.repeat(depth) + text;
   for (const level of ['log', 'info', 'warn', 'error'] as const) {
     console[level] = (...args: unknown[]) => {
-      record(level, args.map(format).join(' '));
+      record(level, indented(args.map(format).join(' ')));
       nativeConsole[level](...args);
     };
   }
+  console.debug = console.log;
+  console.assert = (condition?: boolean, ...args: unknown[]) => {
+    if (condition) return;
+    const detail = args.length ? `: ${args.map(format).join(' ')}` : '';
+    record('error', indented(`Falha na asserção${detail}`));
+  };
+  const openGroup = (...args: unknown[]) => {
+    record('log', indented(`▾ ${args.length ? args.map(format).join(' ') : 'grupo'}`));
+    depth = Math.min(depth + 1, 10);
+  };
+  console.group = openGroup;
+  console.groupCollapsed = openGroup;
+  console.groupEnd = () => {
+    depth = Math.max(depth - 1, 0);
+  };
+  // console.table vira uma tabela de texto: uma linha por item (até 50) e uma
+  // coluna por propriedade; valores primitivos ficam na coluna "Valor".
+  console.table = (data?: unknown, columns?: readonly string[]) => {
+    if (!data || typeof data !== 'object') {
+      console.log(data);
+      return;
+    }
+    const keys = Object.keys(data).slice(0, 50);
+    const rows = keys.map((key) => (data as Record<string, unknown>)[key]);
+    const cols: string[] = [];
+    let hasValue = false;
+    for (const row of rows) {
+      if (row && typeof row === 'object') {
+        for (const col of Object.keys(row)) if (cols.indexOf(col) < 0) cols.push(col);
+      } else hasValue = true;
+    }
+    const shown = columns ? columns.slice() : cols;
+    const header = ['(índice)'].concat(shown, hasValue ? ['Valor'] : []);
+    const cells = keys.map((key, i) => {
+      const row = rows[i];
+      const isObject = !!row && typeof row === 'object';
+      const values = shown.map((col) =>
+        isObject && col in (row as object) ? format((row as Record<string, unknown>)[col]) : '',
+      );
+      return [key].concat(values, hasValue ? [isObject ? '' : format(row)] : []);
+    });
+    const widths = header.map((h, c) =>
+      Math.min(30, Math.max(h.length, ...cells.map((r) => r[c].length))),
+    );
+    const line = (r: string[]) =>
+      r.map((v, c) => v.slice(0, widths[c]).padEnd(widths[c])).join(' │ ');
+    const text = [line(header), widths.map((w) => '─'.repeat(w)).join('─┼─')]
+      .concat(cells.map(line))
+      .map(indented)
+      .join('\n');
+    record('log', text);
+    nativeConsole.log(data);
+  };
   window.alert = (message?: unknown) => record('info', `[alert] ${format(message ?? '')}`);
   window.confirm = (message?: unknown) => {
     record('info', `[confirm] ${format(message ?? '')} → false (diálogos ficam desativados)`);
